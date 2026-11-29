@@ -1446,5 +1446,51 @@
     "tone": "mild horror",
     "context": "none",
     "palette": "downgraded-32"
+  },
+  {
+    "n": 38,
+    "slug": "have-your-cake",
+    "date": "2026-11-29",
+    "title": "Have Your Cake",
+    "tagline": "Clink, an iron link that hates surprises, hangs at the bottom of the food chain with nothing below it to eat. A ring can't hold food (it falls straight through), so Clink juggles cupcakes and bakes the crumbs into the Last Layer Cake, while Lorna the lynx keeps pouncing out of the bushes.",
+    "emoji": "🔗🧁",
+    "scale": "millions",
+    "minutes": "75–120",
+    "seed": 1110227809,
+    "subject": {
+      "text": "a link who hates surprises",
+      "emoji": "🔗",
+      "name": "link",
+      "subgroup": "tool",
+      "trait": "{} who hates surprises"
+    },
+    "verb": "juggling",
+    "object": "cupcakes",
+    "interaction": "tap",
+    "arc": {
+      "drive": "hunger",
+      "obstacle": "a misunderstanding",
+      "turn": "they give it all away",
+      "initial": "L"
+    },
+    "length": "short (1–3 hours)",
+    "structure": [
+      "craft: trade many of A for one B",
+      "tech tree with exclusive choices"
+    ],
+    "twist": "nothing extra, keep it pure",
+    "ending": "build one final thing",
+    "look": "tarot cards",
+    "music": {
+      "style": "surf rock",
+      "scale": "in-sen"
+    },
+    "tone": "nature documentary",
+    "context": {
+      "kind": "calendar",
+      "nod": "a harmless historical anniversary on the release date",
+      "topic": "the first arcade table-tennis video game, released 29 November 1972 (a square cupcake volleyed between two paddles)"
+    },
+    "palette": "steam-lords"
   }
 ]

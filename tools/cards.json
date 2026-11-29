@@ -3674,5 +3674,12 @@
    "A CUP COMES HOME",
    "\"Found it in the Nursery,\" says the ghost. \"Exactly where the map said.\" It was not where the map said."
   ]
- }
+ },
+  "have-your-cake": {
+    "started": true, "crumbs": 240000, "total": 3000000, "cup": 17, "baked": 80, "layer": 3,
+    "cards": { "magician": "u", "wheel": "r", "star": "r" },
+    "up": { "toss": 9, "sprinkle": 4, "beetle": 6, "shrew": 4, "owl": 2, "oven1": 1, "bib": 1, "fork": 1, "bell": 1 },
+    "seen": { "toss": 1, "sprinkle": 1, "oven1": 1, "bib": 1, "fork": 1, "bell": 1, "beetle": 1, "shrew": 1, "owl": 1, "fox": 1, "oven2": 1, "hide": 1 },
+    "time": 1500, "taps": 1000, "pounces": 5
+  }
 }

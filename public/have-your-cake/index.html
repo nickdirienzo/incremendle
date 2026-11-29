@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Have Your Cake · Incremendle</title>
+<meta name="description" content="Clink, the bottom link of the food chain, can't hold anything, so it juggles cupcakes. Incremendle.">
+<meta property="og:site_name" content="Incremendle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Have Your Cake">
+<meta property="og:description" content="Clink, an iron link that hates surprises, hangs at the bottom of the food chain with nothing below it to eat. A ring can't hold food (it falls straight through), so Clink juggles cupcakes and bakes the crumbs into the Last Layer Cake, while Lorna the lynx keeps pouncing out of the bushes.">
+<meta property="og:url" content="https://incremendle.com/have-your-cake/">
+<meta property="og:image" content="https://incremendle.com/have-your-cake/og.png?v=d40816b7">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Have Your Cake: Clink, an iron link that hates surprises, hangs at the bottom of the food chain with nothing below it to eat. A ring can't hold food (it falls straight through), so Clink juggles cupcakes and bakes the crumbs into the Last Layer Cake, while Lorna the lynx keeps pouncing out of the bushes.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared/fonts/almendra/font.css">
+<link rel="stylesheet" href="/shared/fonts/alegreya/font.css">
+<style>
+  /* Steam Lords (Slynyrd), all sixteen: a tarot deck at dusk. */
+  :root {
+    --void: #170e19; --plum: #3b2137; --night: #2f213b; --dusk: #433a60; --slate: #4f5277; --steel: #65738c;
+    --mist: #7c94a1; --frost: #a0b9ba; --card: #c0d1cc; --pine: #213b25; --moss: #3a604a; --leaf: #4f7754;
+    --sage: #a19f7c; --olive: #77744f; --clay: #775c4f; --rust: #603b3a;
+    --head: 'Almendra', Georgia, serif; --ui: 'Alegreya', Georgia, serif;
+    color-scheme: dark;
+  }
+  html, body { background: var(--void); color: var(--card); }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; font: 17px/1.4 var(--ui);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: max(14px, env(safe-area-inset-top, 0px)) max(40px, env(safe-area-inset-bottom, 0px));
+    background: radial-gradient(ellipse at 50% 0%, var(--night), var(--void) 70%) fixed;
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; }
+  header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 2px 0 8px; }
+  h1 { font: 700 30px/1 var(--head); margin: 0; color: var(--card); letter-spacing: .5px; }
+  header p { margin: 0; font-style: italic; color: var(--frost); font-size: 16px; }
+  .game { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 20px; align-items: start; }
+  @media (max-width: 760px) { .game { grid-template-columns: 1fr; } }
+  main { min-width: 0; }
+  canvas#stage { display: block; width: 100%; height: auto; aspect-ratio: 760 / 540; max-height: calc(100vh - 190px); object-fit: contain; touch-action: none; cursor: pointer; border-radius: 10px; outline: none; }
+  canvas#stage:focus-visible { box-shadow: 0 0 0 3px var(--sage); }
+  .meter { position: relative; height: 22px; margin: 8px 0 4px; background: var(--night); border: 2px solid var(--clay); border-radius: 4px; overflow: hidden; }
+  .meter i { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, var(--rust), var(--clay) 60%, var(--sage)); transition: width .3s; }
+  .meter span { position: relative; display: block; text-align: center; font: 400 15px/18px var(--head); color: var(--card); text-shadow: 0 1px 0 var(--void); }
+  .stats { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 15px; color: var(--frost); }
+  .stats b { color: var(--card); font-weight: 700; }
+  #log { margin: 6px 0 0; min-height: 2.8em; font-style: italic; color: var(--card); font-size: 16px; }
+  #log em { font-style: normal; font: 400 12px/1 var(--head); letter-spacing: 1.5px; color: var(--sage); margin-right: 6px; }
+
+  /* The column: a tarot spread of its own. */
+  #side { position: sticky; top: 10px; max-height: calc(100vh - 20px); overflow: auto; scrollbar-width: thin; padding: 2px 2px 4px; }
+  #side h2 { font: 700 19px/1.1 var(--head); margin: 10px 0 6px; color: var(--card); }
+  #side h2 span { font: 400 14px var(--ui); color: var(--sage); }
+  .act { display: block; width: 100%; margin: 0 0 6px; padding: 7px 10px 6px; text-align: left; cursor: pointer;
+    font: 400 18px/1.1 var(--head); color: var(--void); background: var(--card); border: 3px double var(--rust); border-radius: 6px; }
+  .act small { display: block; font: 15px/1.2 var(--ui); color: var(--rust); }
+  .act[aria-disabled="true"] { background: var(--steel); color: var(--night); border-color: var(--slate); cursor: default; }
+  .act[aria-disabled="true"] small { color: var(--night); }
+  .act.ready { animation: glow 1.6s ease-in-out infinite; }
+  .act.give { background: var(--sage); }
+  @keyframes glow { 50% { box-shadow: 0 0 0 3px var(--sage), 0 0 14px var(--sage); } }
+  #spread { margin: 6px 0 2px; padding: 6px 7px 7px; background: var(--night); border: 2px solid var(--sage); border-radius: 6px; }
+  #spread p { margin: 0 0 5px; font: 400 15px/1.2 var(--head); color: var(--card); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .up { position: relative; min-width: 0; text-align: left; padding: 5px 7px 4px; cursor: pointer; border-radius: 4px;
+    background: var(--dusk); color: var(--card); border: 2px solid var(--slate); font: 15px/1.15 var(--ui); }
+  .up b { display: block; font: 400 15px/1.15 var(--head); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up em { display: block; font-style: normal; font-size: 13.5px; color: var(--frost); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up.can { background: var(--card); color: var(--void); border-color: var(--rust); }
+  .up.can em { color: var(--rust); }
+  .up[aria-disabled="true"] { cursor: default; }
+  .up.odd b::before, .bought.odd::before { content: '☾ '; }
+  .up.card { border-style: double; border-width: 3px; }
+  .up.card.rev b { transform: none; }
+  .up .tag { position: absolute; top: -7px; right: -4px; font: 400 11px/1 var(--head); font-style: normal; padding: 2px 5px 1px; background: var(--sage); color: var(--void); border-radius: 3px; }
+  .up.new { animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 3px var(--sage); } }
+  .up:focus-visible, .bought:focus-visible, .act:focus-visible { outline: 3px solid var(--frost); outline-offset: 2px; }
+  .empty { font-style: italic; color: var(--mist); font-size: 15px; margin: 4px 0; }
+  #tip { position: fixed; z-index: 50; width: 260px; pointer-events: none; font: 16px/1.25 var(--ui); color: var(--void);
+    background: var(--card); border: 4px double var(--rust); border-radius: 8px; box-shadow: 0 6px 18px #0009; }
+  #tip .hd { display: block; text-align: center; font: 400 12px/1.4 var(--head); letter-spacing: 2px; color: var(--card); background: var(--rust); padding: 1px 6px; }
+  #tip .in { padding: 6px 10px 9px; }
+  #tip b { display: block; text-align: center; font: 700 20px/1.05 var(--head); margin-bottom: 5px; }
+  #tip .fx { display: block; margin-top: 6px; padding: 3px 6px; background: var(--frost); border-radius: 3px; font-weight: 700; font-size: 15px; }
+  #tip i { display: block; margin-top: 6px; padding-top: 5px; border-top: 1px solid var(--clay); color: var(--plum); }
+  #tip small { display: block; margin-top: 5px; font-size: 14.5px; color: var(--rust); }
+  #tip.inline { position: static; width: auto; margin: 8px 0 0; }
+  #bought { margin: 10px 0 0; }
+  #bought summary { display: flex; align-items: center; gap: 6px; font: 400 17px/1 var(--head); cursor: pointer; list-style: none; padding: 3px 2px; }
+  #bought summary::-webkit-details-marker { display: none; }
+  #bought summary::before { content: '▸'; transition: transform .2s; }
+  #bought[open] summary::before { transform: rotate(90deg); }
+  #bought summary:focus-visible { outline: 3px solid var(--frost); outline-offset: 2px; }
+  .shelf { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .bought { max-width: 100%; font: 14px/1 var(--head); color: var(--void); background: var(--card); border: 2px solid var(--clay); border-radius: 3px; padding: 4px 7px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bought.odd { background: var(--frost); }
+  .bought.card { border-style: double; border-width: 3px; }
+  .bought:hover, .bought.on { background: var(--sage); }
+  #ending { margin: 16px auto 0; max-width: 640px; text-align: center; padding: 16px 20px 20px; background: var(--card); color: var(--void); border: 6px double var(--rust); border-radius: 12px; }
+  #ending h2 { font: 700 28px/1.1 var(--head); margin: 0 0 8px; }
+  #ending p { margin: 6px 0; }
+  #shareBtn, #againBtn { font: 400 18px var(--head); padding: 8px 18px; margin: 10px 6px 0; cursor: pointer; background: var(--rust); color: var(--card); border: 0; border-radius: 6px; }
+  #againBtn.quiet { background: var(--steel); }
+  @media (prefers-reduced-motion: reduce) { .up.new, .act.ready { animation: none; } #bought summary::before { transition: none; } .meter i { transition: none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "@strudel/web": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/core": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/webaudio": "/shared/lib/@strudel/web@1.3.0/index.mjs"
+} }
+</script>
+<script src="/shared/daily.js" data-day="38" data-credits data-why></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Have Your Cake</h1>
+    <p>Episode one: the bottom of the food chain.</p>
+  </header>
+  <div class="game">
+    <main>
+      <canvas id="stage" width="760" height="540" tabindex="0" aria-label="Clink juggling cupcakes. Tap or press space to catch."></canvas>
+      <div class="meter" id="meter"><i id="meterBar"></i><span id="meterTxt">The Last Layer Cake</span></div>
+      <div class="stats" id="stats"></div>
+      <p id="log" aria-live="polite"></p>
+    </main>
+    <aside id="side">
+      <div id="acts">
+        <button class="act" id="bakeBtn" type="button" hidden aria-describedby="tip"><span>Bake a cupcake</span><small></small></button>
+        <button class="act" id="stackBtn" type="button" hidden aria-describedby="tip"><span>Stack a layer</span><small></small></button>
+        <button class="act give" id="giveBtn" type="button" hidden aria-describedby="tip"><span>Give it all away</span><small>the whole cake, to the whole chain</small></button>
+      </div>
+      <div id="spread" hidden><p id="spreadTxt"></p><div class="grid2" id="spreadCells"></div></div>
+      <h2 id="shopHead" hidden>Upgrades <span id="afford"></span></h2>
+      <div id="shop"></div>
+      <details id="bought" hidden><summary>Bought · <span id="boughtN">0</span></summary><div class="shelf" id="shelf"></div></details>
+    </aside>
+  </div>
+  <div id="tip" role="tooltip" hidden></div>
+  <section id="ending" hidden>
+    <h2>Have your cake.</h2>
+    <p id="endTxt"></p>
+    <button id="shareBtn" type="button">Share result</button>
+  </section>
+</div>
+<script type="module">
+import { createAudio, scale } from '/shared/kit/audio.mjs';
+import { createMusic } from '/shared/kit/music.mjs';
+import * as Sprites from '/shared/kit/sprites.mjs';
+import * as E from './economy.mjs';
+
+const $ = id => document.getElementById(id);
+const DEBUG = location.search.includes('debug');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const KEY = window.DailyGame ? DailyGame.storageKey('save') : 'di:38:save';
+let S;
+try { S = E.load(JSON.parse(localStorage.getItem(KEY) || 'null')); } catch (e) { S = E.load(null); }
+const save = () => { S.last = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const C = { void: '#170e19', plum: '#3b2137', night: '#2f213b', dusk: '#433a60', slate: '#4f5277', steel: '#65738c', mist: '#7c94a1',
+  frost: '#a0b9ba', card: '#c0d1cc', pine: '#213b25', moss: '#3a604a', leaf: '#4f7754', sage: '#a19f7c', olive: '#77744f', clay: '#775c4f', rust: '#603b3a' };
+
+// ---------- Sound (E in-sen, the music's scale) ----------
+const A = createAudio({ sfxTrim: 2.5, musicTrim: 17.5 });
+const note = scale('in-sen', 64);
+const T = o => A.tone(o);
+let gainNow = 1;
+// Per-effect levels, measured with npm run mix (every effect peaks near -10 dBFS; the idle crumb tick sits a little under).
+const LV = { catch: 1.0, crumbs: 2, bake: 1.25, buy: 0.9, unlock: 1.6, stack: 0.33, card: 1.23, pounce: 4.2, jingle: 2.3, deny: 1.4, finale: 0.5 };
+const v = x => x * gainNow;
+let catchStep = 0;
+const sfx = {
+  catch() {
+    // A twangy pluck walking the in-sen scale up and down, like a surf lick.
+    const walk = [0, 1, 2, 3, 4, 5, 4, 3, 2, 1];
+    const d = walk[catchStep++ % walk.length] + (S.layer >= 3 ? 2 : 0);
+    T({ type: 'pluck', freq: note(d), dur: 0.12, vol: v(0.2), cutoff: 2600 });
+    T({ type: 'sawtooth', freq: note(d), dur: 0.05, vol: v(0.025), cutoff: 1800, release: 0.12 });
+  },
+  crumbs() { T({ type: 'bell', freq: note(10 + Math.floor(Math.random() * 3)), dur: 0.08, vol: v(0.05) }); },
+  bake() { T({ type: 'bell', freq: note(7), dur: 0.2, vol: v(0.12) }); T({ type: 'bell', freq: note(9), dur: 0.3, vol: v(0.11), at: A.now + 0.12 }); },
+  buy() { [2, 4, 7].forEach((d, i) => T({ type: 'pluck', freq: note(d), dur: 0.15, vol: v(0.15), at: A.now + i * 0.07, cutoff: 3000 })); },
+  unlock() { T({ type: 'bell', freq: note(10), dur: 0.2, vol: v(0.09) }); T({ type: 'bell', freq: note(12), dur: 0.35, vol: v(0.08), at: A.now + 0.1 }); },
+  stack() {
+    [0, 2, 4, 5, 7, 9].forEach((d, i) => T({ type: 'keys', freq: note(d), dur: 0.2, vol: v(0.12), at: A.now + i * 0.09 }));
+    T({ type: 'keys', freq: note(-5), dur: 0.9, vol: v(0.1), at: A.now + 0.5 });
+    T({ type: 'bell', freq: note(10), dur: 0.6, vol: v(0.1), at: A.now + 0.55 });
+  },
+  card(way) {
+    const seq = way === 'r' ? [12, 10, 9, 7, 5] : [5, 7, 9, 10, 12];
+    seq.forEach((d, i) => T({ type: 'bell', freq: note(d), dur: 0.2, vol: v(0.08), at: A.now + i * 0.06 }));
+  },
+  pounce() {
+    A.noiseHit('whoosh', { vol: v(0.12), dur: 0.35 });
+    T({ type: 'pulse', freq: note(9), dur: 0.08, vol: v(0.06), glide: 1.5, cutoff: 3000, at: A.now + 0.05 });
+  },
+  jingle() { [11, 13, 11, 13].forEach((d, i) => T({ type: 'bell', freq: note(d), dur: 0.06, vol: v(0.06), at: A.now + i * 0.05 })); },
+  deny() { T({ type: 'triangle', freq: note(-5), dur: 0.08, vol: v(0.12), cutoff: 900 }); },
+  finale() {
+    const t0 = A.now;
+    for (let i = 0; i < 15; i++) T({ type: 'pluck', freq: note(i), dur: 0.2, vol: v(0.09), at: t0 + i * 0.09, cutoff: 3200 });
+    [[0, 2, 4], [1, 3, 5], [-1, 2, 4], [0, 2, 4, 5]].forEach((ch, k) => ch.forEach(d => T({ type: 'keys', freq: note(d), dur: 1.0, vol: v(0.06), at: t0 + 1.5 + k * 1.0 })));
+    [7, 9, 10, 9, 7, 5, 7].forEach((d, i) => T({ type: 'bell', freq: note(d), dur: 0.3, vol: v(0.08), at: t0 + 5.6 + i * 0.22 }));
+    T({ type: 'keys', freq: note(-5), dur: 2.5, vol: v(0.1), at: t0 + 7.2 });
+  },
+};
+for (const [name, f] of Object.entries(sfx)) sfx[name] = (...a) => { gainNow = LV[name] ?? 1; try { f(...a); } finally { gainNow = 1; } };
+if (DEBUG) window.__game = { A, sfx, long: ['finale', 'stack'], S: () => S, E };
+
+// ---------- Music ----------
+let music = null, soundtrack = null, makeSoundtrack = null, lastPhase = null;
+function song() { return (soundtrack ??= makeSoundtrack(music.strudel))(E.phaseOf(S)); }
+import('./music.mjs').then(m => { makeSoundtrack = m.createSoundtrack; return createMusic(A, { song }); })
+  .then(m => { music = m; lastPhase = E.phaseOf(S); music.update(); if (DEBUG) window.__game.music = m; }).catch(e => console.warn('music', e));
+const refreshMusic = () => { const k = E.phaseOf(S); if (k !== lastPhase) { lastPhase = k; if (music) music.update(); } };
+
+// ---------- Log: the narrator ----------
+const logEl = $('log');
+let lastSay = 0;
+function say(tag, text) {
+  logEl.innerHTML = ''; const em = document.createElement('em'); em.textContent = tag; logEl.append(em, document.createTextNode(text));
+  lastSay = performance.now();
+}
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const IDLE_LINES = [
+  'The circle keeps juggling. Crumbs fall like snow. Nobody here has ever seen snow.',
+  'Here, in the half light, the juggling circle settles into its rhythm.',
+  'Remarkable. Not one creature has eaten another for over an hour.',
+  'A cupcake, briefly, at the top of the food chain. Then down again.',
+  'Clink counts the cupcakes. Then counts them again. No surprises.',
+];
+
+// ---------- Sprites ----------
+const SP = {};
+function mk(name, w, h, draw) { const c = Sprites.canvas(w, h); draw(c.getContext('2d'), w, h); SP[name] = c; Sprites.register(name, c); return c; }
+// Tarot figures: flat fill, a dark ink line round the outside, like a woodblock-coloured deck.
+const svg = async (file, color, w, h) => Sprites.svgToCanvas(Sprites.recolor(await Sprites.loadSvg(`./art/${file}`), color), w, h);
+const inked = (src, ink = C.void) => Sprites.outline(src, ink, 2);
+const CRE = { beetle: ['game-icons--scarab-beetle.svg', C.olive, 30], shrew: ['game-icons--mouse.svg', C.mist, 34], owl: ['game-icons--owl.svg', C.sage, 44],
+  fox: ['game-icons--fox.svg', C.clay, 54], lynx: ['game-icons--lynx-head.svg', C.sage, 52], bear: ['game-icons--polar-bear.svg', C.steel, 84] };
+const spritesReady = (async () => {
+  for (const [id, [f, col, s]] of Object.entries(CRE)) {
+    SP[id] = Sprites.register(id, inked(await svg(f, col, s, s)));
+    SP[id + 'Dim'] = Sprites.register(id + '-on-card', Sprites.silhouette(await svg(f, C.void, 22, 22), C.plum));
+    SP[id + 'Lit'] = Sprites.register(id + '-lit', await svg(f, C.rust, 22, 22));
+  }
+  SP.cup = Sprites.register('cupcake', inked(await svg('game-icons--cupcake.svg', C.card, 26, 26), C.rust));
+})().catch(e => console.warn('sprites', e));
+// Clink: drawn by hand, an iron link with a face on its rim and a hole for a middle.
+function drawClink(g, x, y, s = 1, mood = 'calm', t = 0) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  const ring = (w, h, r) => { g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, r); };
+  ring(56, 84, 28); g.lineWidth = 18; g.strokeStyle = C.void; g.stroke();
+  ring(56, 84, 28); g.lineWidth = 13; const gr = g.createLinearGradient(-30, -40, 30, 40); gr.addColorStop(0, C.frost); gr.addColorStop(.5, C.steel); gr.addColorStop(1, C.slate); g.strokeStyle = gr; g.stroke();
+  ring(50, 78, 25); g.lineWidth = 2; g.strokeStyle = C.card; g.globalAlpha = .5; g.beginPath(); g.arc(-12, -26, 14, Math.PI * 1.05, Math.PI * 1.5); g.stroke(); g.globalAlpha = 1;
+  // eyes on the top rim
+  const blink = (t % 4.3) < .12;
+  for (const ex of [-9, 9]) {
+    g.fillStyle = C.card; g.beginPath(); g.ellipse(ex, -36, 5.5, mood === 'startled' ? 6.5 : blink ? 1 : 5, 0, 0, Math.PI * 2); g.fill();
+    g.lineWidth = 1.5; g.strokeStyle = C.void; g.stroke();
+    if (!blink) { g.fillStyle = C.void; g.beginPath(); g.arc(ex + (mood === 'startled' ? 0 : 1), -35 + (mood === 'happy' ? -1 : 0), mood === 'startled' ? 1.6 : 2.3, 0, Math.PI * 2); g.fill(); }
+  }
+  // brows: worried by default (it hates surprises), up when startled, soft when happy
+  g.strokeStyle = C.void; g.lineWidth = 2; g.beginPath();
+  if (mood === 'startled') { g.moveTo(-14, -47); g.lineTo(-5, -46); g.moveTo(5, -46); g.lineTo(14, -47); }
+  else if (mood === 'happy') { g.moveTo(-14, -43); g.quadraticCurveTo(-9, -46, -4, -43); g.moveTo(4, -43); g.quadraticCurveTo(9, -46, 14, -43); }
+  else { g.moveTo(-14, -42); g.lineTo(-5, -44); g.moveTo(5, -44); g.lineTo(14, -42); }
+  g.stroke();
+  g.restore();
+}
+mk('clink', 80, 110, g => drawClink(g, 40, 58, 1, 'calm', 1));
+
+// ---------- The scene ----------
+const cv = $('stage'), g = cv.getContext('2d');
+const W = 760, H = 540;
+function fit() { const d = Math.min(2, devicePixelRatio || 1); cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); }
+fit(); addEventListener('resize', fit);
+const CX = 392, CY = 262;                 // Clink, the bottom of the chain
+const CHAIN = t => ({ x: 40 + (CX - 40) * t, y: 36 + (CY - 42 - 36) * (t * t * .55 + t * .45) - 30 * Math.sin(Math.PI * t) });
+const CHAIN_ORDER = ['bear', 'lynx', 'fox', 'owl', 'shrew', 'beetle'];
+const SPOT = { beetle: [[268, 486], [292, 474], [316, 488], [250, 474], [338, 476], [286, 494], [234, 490], [318, 464]],
+  shrew: [[440, 486], [466, 478], [492, 490], [418, 478], [516, 480], [454, 496], [540, 492], [480, 466]],
+  fox: [[596, 458], [628, 470], [572, 480], [656, 454]], owl: [[676, 186], [640, 176], [702, 214], [612, 200]], bear: [[694, 452], [650, 490]] };
+let anim = { t: 0, beat: 0, speed: 1, bump: 0, startle: 0, pounce: null, give: null, slices: [] };
+const parts = [], floats = [];
+let ground = null;
+
+function tarotFrame() {
+  g.fillStyle = C.card; g.beginPath(); g.roundRect(0, 0, W, H, 14); g.fill();
+  g.strokeStyle = C.rust; g.lineWidth = 3; g.beginPath(); g.roundRect(7, 7, W - 14, H - 14, 10); g.stroke();
+  g.lineWidth = 1; g.beginPath(); g.roundRect(12, 12, W - 24, H - 24, 8); g.stroke();
+}
+function sky(done) {
+  g.save(); g.beginPath(); g.rect(18, 18, W - 36, H - 62); g.clip();
+  const gr = g.createLinearGradient(0, 18, 0, 380);
+  gr.addColorStop(0, C.void); gr.addColorStop(.45, C.night); gr.addColorStop(1, done ? C.slate : C.dusk);
+  g.fillStyle = gr; g.fillRect(18, 18, W - 36, H - 62);
+  // stars
+  g.fillStyle = C.frost;
+  for (let i = 0; i < 40; i++) { const x = 30 + (i * 137.5) % (W - 60), y = 24 + (i * 71.3) % 170; const tw = .5 + .5 * Math.sin(anim.t * 1.3 + i); g.globalAlpha = .25 + .5 * tw; g.fillRect(x, y, 2, 2); }
+  g.globalAlpha = 1;
+  // the moon, with a tarot face
+  const mx = 500, my = 62;
+  g.strokeStyle = C.sage; g.lineWidth = 1.5;
+  for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2 + anim.t * .05; g.beginPath(); g.moveTo(mx + Math.cos(a) * 30, my + Math.sin(a) * 30); g.lineTo(mx + Math.cos(a) * (i % 2 ? 38 : 44), my + Math.sin(a) * (i % 2 ? 38 : 44)); g.stroke(); }
+  g.fillStyle = C.card; g.beginPath(); g.arc(mx, my, 26, 0, Math.PI * 2); g.fill();
+  g.fillStyle = C.dusk; g.beginPath(); g.arc(mx + 11, my - 4, 22, 0, Math.PI * 2); g.fill();
+  g.fillStyle = C.void; g.beginPath(); g.arc(mx - 13, my - 4, 2, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = C.void; g.lineWidth = 1.5; g.beginPath(); g.arc(mx - 13, my + 6, 5, .2, Math.PI * .7); g.stroke();
+  // pines
+  const pine = (x, y, h, col) => { g.fillStyle = col; g.beginPath(); for (let k = 0; k < 4; k++) { const yy = y - h + k * h / 4.2, w = h * (.18 + k * .1); g.moveTo(x, yy); g.lineTo(x - w, yy + h * .36); g.lineTo(x + w, yy + h * .36); } g.fill(); g.fillRect(x - 3, y - 4, 6, 10); };
+  for (const [x, h] of [[40, 230], [96, 180], [150, 140], [610, 150], [668, 200], [726, 250]]) pine(x, 420, h, C.pine);
+  for (const [x, h] of [[70, 120], [124, 100], [646, 110], [700, 130]]) pine(x, 430, h, C.moss);
+  // the owl's branch
+  g.strokeStyle = C.void; g.lineWidth = 6; g.beginPath(); g.moveTo(735, 210); g.quadraticCurveTo(680, 200, 600, 214); g.stroke();
+  g.strokeStyle = C.clay; g.lineWidth = 3; g.stroke();
+  g.restore();
+}
+function groundDraw() {
+  g.save(); g.beginPath(); g.rect(18, 18, W - 36, H - 62); g.clip();
+  g.fillStyle = C.moss; g.beginPath(); g.moveTo(18, 440); g.quadraticCurveTo(200, 400, 400, 420); g.quadraticCurveTo(600, 440, W - 18, 410); g.lineTo(W - 18, H); g.lineTo(18, H); g.fill();
+  g.strokeStyle = C.void; g.lineWidth = 2; g.stroke();
+  g.fillStyle = C.leaf; for (let i = 0; i < 26; i++) { const x = 30 + (i * 53.7) % (W - 60), y = 462 + (i * 17.3) % 30; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 3, y - 9); g.lineTo(x + 6, y); g.fill(); }
+  g.restore();
+}
+function banner(text, num) {
+  g.fillStyle = C.card; g.fillRect(18, H - 44, W - 36, 26);
+  g.strokeStyle = C.rust; g.lineWidth = 2; g.strokeRect(18, H - 44, W - 36, 26);
+  g.fillStyle = C.void; g.font = '700 18px Almendra, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(text, W / 2, H - 30);
+  g.font = '400 14px Almendra, serif'; g.fillText(num, W / 2, 9 + 2); g.fillStyle = C.card;
+}
+function miniCard(x, y, w, h, rot, drawFace, lit) {
+  g.save(); g.translate(x, y); g.rotate(rot);
+  g.fillStyle = lit ? C.card : C.mist; g.strokeStyle = C.void; g.lineWidth = 1.5;
+  g.beginPath(); g.roundRect(-w / 2, 0, w, h, 3); g.fill(); g.stroke();
+  g.strokeStyle = C.rust; g.lineWidth = 1; g.strokeRect(-w / 2 + 3, 3, w - 6, h - 6);
+  drawFace(w, h);
+  g.restore();
+}
+function chainDraw() {
+  // the food chain: links from the top of the wood down to Clink, one card per creature threaded on it
+  const N = 30;
+  for (let i = 0; i < N; i++) {
+    const t = i / N, p = CHAIN(t), q = CHAIN(t + 1 / N), a = Math.atan2(q.y - p.y, q.x - p.x);
+    g.save(); g.translate(p.x, p.y); g.rotate(a + (i % 2 ? 0 : 0));
+    g.strokeStyle = C.void; g.lineWidth = 4.5; g.beginPath(); g.ellipse(0, 0, 7, i % 2 ? 2.4 : 4, 0, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = C.steel; g.lineWidth = 2.5; g.stroke(); g.restore();
+  }
+  CHAIN_ORDER.forEach((id, k) => {
+    const t = .1 + k * .14, p = CHAIN(t), lit = (S.up[id] || 0) > 0;
+    const sway = Math.sin(anim.t * 1.2 + k) * .05;
+    miniCard(p.x, p.y + 3, 30, 44, sway, (w, h) => {
+      const sp = SP[id + (lit ? 'Lit' : 'Dim')];
+      if (sp) g.drawImage(sp, -11, 9, 22, 22);
+      g.fillStyle = C.void; g.font = '400 7px Almendra, serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+      g.fillText(['XIV', 'XI', 'VI', 'IV', 'II', 'I'][k], 0, h - 6);
+    }, lit);
+  });
+}
+function cakeDraw(layers, given) {
+  const bx = 160, by = 470;
+  // the plate
+  g.fillStyle = C.steel; g.strokeStyle = C.void; g.lineWidth = 2;
+  g.beginPath(); g.ellipse(bx, by + 4, 98, 12, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+  g.fillStyle = C.frost; g.beginPath(); g.ellipse(bx, by + 1, 86, 8, 0, 0, Math.PI * 2); g.fill();
+  const tiers = given ? 0 : layers;
+  // the goal: seven tiers in dotted outline
+  g.setLineDash([3, 4]); g.strokeStyle = C.sage; g.lineWidth = 1.2;
+  if (!given) for (let k = tiers; k < E.LAYERS; k++) { const w = 150 - k * 17, y = by - 26 * (k + 1); g.strokeRect(bx - w / 2, y, w, 26); }
+  g.setLineDash([]);
+  for (let k = 0; k < tiers; k++) {
+    const w = 150 - k * 17, y = by - 26 * (k + 1);
+    g.fillStyle = k % 2 ? C.clay : C.sage; g.fillRect(bx - w / 2, y, w, 26);
+    g.fillStyle = C.rust; g.fillRect(bx - w / 2, y + 15, w, 4);
+    g.fillStyle = C.card; g.beginPath(); g.moveTo(bx - w / 2, y);
+    for (let i = 0; i <= 8; i++) { const x = bx - w / 2 + w * i / 8; g.lineTo(x, y + (i % 2 ? 9 : 4)); }
+    g.lineTo(bx + w / 2, y); g.fill();
+    g.strokeStyle = C.void; g.lineWidth = 2; g.strokeRect(bx - w / 2, y, w, 26);
+    // sprinkles, by level
+    const sp = S.up.sprinkle || 0;
+    for (let i = 0; i < sp * 2; i++) { g.fillStyle = [C.rust, C.frost, C.leaf][i % 3]; g.fillRect(bx - w / 2 + 6 + (i * 37 + k * 13) % (w - 12), y + 20 + (i % 2) * 2, 3, 2); }
+  }
+  if (tiers >= E.LAYERS) {
+    const y = by - 26 * E.LAYERS;
+    g.fillStyle = C.card; g.fillRect(bx - 3, y - 20, 6, 20); g.strokeStyle = C.void; g.lineWidth = 1.5; g.strokeRect(bx - 3, y - 20, 6, 20);
+    const fl = 1 + .15 * Math.sin(anim.t * 9);
+    g.fillStyle = C.sage; g.beginPath(); g.ellipse(bx, y - 27, 4 * fl, 7 * fl, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = C.card; g.beginPath(); g.ellipse(bx, y - 25, 2, 3.5, 0, 0, Math.PI * 2); g.fill();
+  }
+  if (given) { g.fillStyle = C.sage; for (let i = 0; i < 14; i++) g.fillRect(bx - 60 + (i * 23) % 120, by - 3 + (i % 3), 3, 3); }
+}
+function ovens() {
+  if (S.up.oven1) { // a toadstool oven, warm inside
+    const x = 48, y = 478;
+    g.fillStyle = C.card; g.strokeStyle = C.void; g.lineWidth = 2; g.beginPath(); g.roundRect(x - 13, y - 34, 26, 36, 4); g.fill(); g.stroke();
+    g.fillStyle = C.sage; g.globalAlpha = .6 + .3 * Math.sin(anim.t * 3); g.beginPath(); g.roundRect(x - 7, y - 20, 14, 16, [7, 7, 1, 1]); g.fill(); g.globalAlpha = 1;
+    g.fillStyle = C.rust; g.beginPath(); g.ellipse(x, y - 36, 26, 15, 0, Math.PI, 0); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = C.card; for (const [dx, dy] of [[-12, -42], [2, -46], [13, -40]]) { g.beginPath(); g.arc(x + dx, y + dy, 3, 0, Math.PI * 2); g.fill(); }
+  }
+  if (S.up.oven2) { // the ember oven, a stone dome
+    const x = 366, y = 486;
+    g.fillStyle = C.olive; g.strokeStyle = C.void; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 24, Math.PI, 0); g.closePath(); g.fill(); g.stroke();
+    g.strokeStyle = C.void; g.lineWidth = 1; for (let i = 1; i < 3; i++) { g.beginPath(); g.arc(x, y, 24 - i * 8, Math.PI, 0); g.stroke(); }
+    g.fillStyle = C.sage; g.globalAlpha = .7 + .3 * Math.sin(anim.t * 5); g.beginPath(); g.arc(x, y, 9, Math.PI, 0); g.fill(); g.globalAlpha = 1;
+    g.fillStyle = C.card; g.globalAlpha = .4; g.beginPath(); g.arc(x - 6 + Math.sin(anim.t) * 2, y - 34 - (anim.t * 10 % 12), 3, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1;
+  }
+}
+function creatures(ended) {
+  for (const id of ['beetle', 'shrew', 'fox', 'bear', 'owl']) {
+    const n = Math.min(S.up[id] || 0, SPOT[id].length), sp = SP[id];
+    if (!sp) continue;
+    for (let i = 0; i < n; i++) {
+      const [x, y] = SPOT[id][i], bob = Math.sin(anim.t * 3 + i * 1.7 + x) * 1.5;
+      const s = id === 'bear' && i ? .8 : 1;
+      g.drawImage(sp, x - sp.width * s / 2, y - sp.height * s + bob, sp.width * s, sp.height * s);
+      if (ended) slice(x + sp.width * .3, y - 6);
+    }
+    const extra = (S.up[id] || 0) - n;
+    if (extra > 0) { const [x, y] = SPOT[id][n - 1]; badge(`+${extra}`, x + 14, y - 8); }
+  }
+  // Lorna: in the bushes until she joins the circle, then beside Clink
+  const L = SP.lynx; if (!L) return;
+  if (S.up.lynx) {
+    const x = 530, y = 452 + Math.sin(anim.t * 2) * 1;
+    lynxBody(x, y);
+    g.drawImage(L, x - 26, y - 70, 52, 52); collar(x, y - 24);
+    if (ended) slice(x + 24, y - 4);
+  } else if (!anim.pounce) {
+    bush(610, 436);
+  }
+}
+// Lorna sitting up: haunches, front legs, a short tail, the head on top
+function lynxBody(x, y) {
+  g.fillStyle = C.sage; g.strokeStyle = C.void; g.lineWidth = 2;
+  g.beginPath(); g.ellipse(x + 8, y - 8, 22, 16, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(x - 12, y - 30); g.quadraticCurveTo(x - 16, y - 6, x - 12, y + 6); g.lineTo(x + 2, y + 6); g.quadraticCurveTo(x + 4, y - 14, x + 8, y - 30); g.closePath(); g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(x + 28, y - 10); g.quadraticCurveTo(x + 40, y - 14, x + 38, y - 24); g.stroke();
+  g.fillStyle = C.void; g.beginPath(); g.arc(x + 38, y - 24, 3, 0, Math.PI * 2); g.fill();
+  g.fillStyle = C.clay; for (const [dx, dy] of [[12, -14], [20, -6], [4, -2]]) { g.beginPath(); g.arc(x + dx, y + dy, 2, 0, Math.PI * 2); g.fill(); }
+}
+function bush(x, y) {
+  const P = anim.pounce;
+  g.fillStyle = C.pine; g.strokeStyle = C.void; g.lineWidth = 2;
+  g.beginPath(); for (const [dx, dy, r] of [[-22, 0, 16], [0, -8, 20], [22, 0, 16]]) { g.moveTo(x + dx + r, y + dy); g.arc(x + dx, y + dy, r, 0, Math.PI * 2); } g.fill();
+  g.fillStyle = C.leaf; for (const [dx, dy] of [[-18, -6], [6, -16], [20, -4]]) { g.beginPath(); g.arc(x + dx, y + dy, 5, 0, Math.PI * 2); g.fill(); }
+  // two eyes in the leaves; ears rise before a pounce
+  const warn = anim.warn || 0;
+  if (warn > 0 && SP.lynx) { g.save(); g.beginPath(); g.rect(x - 40, y - 60, 80, 48); g.clip(); g.drawImage(SP.lynx, x - 20, y - 26 - 20 * Math.min(1, warn * 1.5), 40, 40); g.restore(); collarTiny(x, y - 22 - 20 * Math.min(1, warn * 1.5) + 34); }
+  else { g.fillStyle = C.sage; const bl = (anim.t % 5) < .15 ? .5 : 2.2; g.fillRect(x - 6, y - 10, 3, bl); g.fillRect(x + 4, y - 10, 3, bl); collar(x, y - 1); }
+}
+function collar(x, y) { if (!S.up.bell) return; g.fillStyle = C.sage; g.strokeStyle = C.void; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, 5, 0, Math.PI * 2); g.fill(); g.stroke(); g.fillStyle = C.void; g.fillRect(x - 1, y + 1, 2, 3); }
+function collarTiny(x, y) { if (S.up.bell) collar(x, y); }
+function badge(t, x, y) { g.font = '700 12px Alegreya, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; const w = g.measureText(t).width + 8; g.fillStyle = C.card; g.strokeStyle = C.void; g.lineWidth = 1.5; g.beginPath(); g.roundRect(x - w / 2, y - 8, w, 16, 4); g.fill(); g.stroke(); g.fillStyle = C.void; g.fillText(t, x, y + 1); }
+function slice(x, y) { g.fillStyle = C.sage; g.strokeStyle = C.void; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x - 7, y); g.lineTo(x + 7, y); g.lineTo(x + 7, y - 7); g.closePath(); g.fill(); g.stroke(); g.fillStyle = C.card; g.fillRect(x - 1, y - 9, 8, 2); }
+function props(ended) {
+  // the bib fell straight through Clink; the fork stands in the moss where it landed
+  if (S.up.bib) { const x = CX + 6, y = 470; g.fillStyle = C.card; g.strokeStyle = C.void; g.lineWidth = 1.5; g.beginPath(); g.ellipse(x, y, 16, 5, .08, 0, Math.PI * 2); g.fill(); g.stroke(); g.strokeStyle = C.rust; g.beginPath(); g.ellipse(x, y, 10, 2.5, .08, 0, Math.PI * 2); g.stroke(); g.strokeStyle = C.card; g.lineWidth = 1; g.beginPath(); g.moveTo(x - 16, y); g.quadraticCurveTo(x - 24, y + 4, x - 30, y + 2); g.stroke(); }
+  if (S.up.fork) { const x = CX - 34, y = 470; g.fillStyle = C.frost; g.strokeStyle = C.void; g.lineWidth = 1.5; g.beginPath(); g.rect(x - 1.5, y - 30, 3, 30); g.fill(); g.stroke(); g.beginPath(); g.roundRect(x - 6, y - 44, 12, 14, 2); g.fill(); g.stroke(); g.fillStyle = C.void; for (const dx of [-3, 0, 3]) g.fillRect(x + dx - .5, y - 44, 1, 8); }
+  if (S.up.hide) { // the film crew's hide: a lens and a little monitor glow
+    const x = 728, y = 440;
+    g.fillStyle = C.olive; g.strokeStyle = C.void; g.lineWidth = 2; g.beginPath(); g.moveTo(x - 30, y + 14); g.quadraticCurveTo(x - 30, y - 30, x, y - 36); g.quadraticCurveTo(x + 30, y - 30, x + 30, y + 14); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = C.leaf; for (let i = 0; i < 7; i++) { g.beginPath(); g.arc(x - 22 + (i * 9), y - 18 + (i % 3) * 8, 5, 0, Math.PI * 2); g.fill(); }
+    g.fillStyle = C.void; g.beginPath(); g.arc(x - 8, y - 8, 7, 0, Math.PI * 2); g.fill(); g.fillStyle = C.frost; g.beginPath(); g.arc(x - 10, y - 10, 2, 0, Math.PI * 2); g.fill();
+    g.fillStyle = C.void; g.fillRect(x + 4, y - 2, 18, 12); g.fillStyle = C.mist; g.fillRect(x + 6, y, 14, 8);
+    if (S.up.square) { g.fillStyle = C.card; g.fillRect(x + 7, y + 2, 1, 4); g.fillRect(x + 18, y + 3, 1, 4); g.fillRect(x + 8 + (Math.sin(anim.t * 3) * .5 + .5) * 9, y + 3, 1.5, 1.5); }
+  }
+  if (S.up.square) { // two little paddles and a square cupcake volleyed between Clink and Lorna
+    const y = 432, x1 = 440, x2 = 508, u = (Math.sin(anim.t * 2.2) * .5 + .5);
+    g.fillStyle = C.card; g.strokeStyle = C.void; g.lineWidth = 1.5;
+    for (const [x, off] of [[x1, Math.sin(anim.t * 2.2 + 1) * 3], [x2, Math.sin(anim.t * 2.2 + 2) * 3]]) { g.beginPath(); g.rect(x - 2, y - 26 + off, 4, 16); g.fill(); g.stroke(); }
+    const bx = x1 + 6 + u * (x2 - x1 - 12), by = y - 20 - Math.sin(u * Math.PI) * 8;
+    g.fillStyle = C.sage; g.fillRect(bx - 4, by - 4, 8, 8); g.strokeRect(bx - 4, by - 4, 8, 8); g.fillStyle = C.card; g.fillRect(bx - 4, by - 6, 8, 2);
+  }
+}
+function spreadDraw() {
+  // the reading so far: six cards laid out in the sky, upright or reversed
+  E.CARDS.forEach((c, k) => {
+    const x = 584 + k * 26, y = 26, way = S.cards[c.id], dealt = k < S.layer;
+    if (!dealt) { g.strokeStyle = C.slate; g.setLineDash([2, 3]); g.lineWidth = 1; g.strokeRect(x - 10, y, 20, 32); g.setLineDash([]); return; }
+    g.save(); g.translate(x, y + 16); if (way === 'r') g.rotate(Math.PI);
+    g.fillStyle = way ? C.card : C.rust; g.strokeStyle = way ? C.void : C.sage; g.lineWidth = 1.5;
+    if (!way) { const p = .5 + .5 * Math.sin(anim.t * 4); g.shadowColor = C.sage; g.shadowBlur = 6 + p * 8; }
+    g.beginPath(); g.roundRect(-10, -16, 20, 32, 2); g.fill(); g.stroke(); g.shadowBlur = 0;
+    g.fillStyle = way ? C.rust : C.sage; g.font = '400 7px Almendra, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(way ? c.num : '?', 0, -8);
+    if (way) { g.fillStyle = C.sage; g.beginPath(); g.arc(0, 4, 5, 0, Math.PI * 2); g.fill(); g.strokeStyle = C.void; g.lineWidth = 1; g.stroke(); }
+    g.restore();
+  });
+}
+// Juggling: a cascade over Clink. The higher the toss level, the taller the arcs.
+function arcH() { return 80 + Math.min(20, S.up.toss || 0) * 3.5; }
+function cupPos(i, n, t) {
+  const th = ((t * .55 + i / n) % 1 + 1) % 1, h = arcH(), y0 = CY - 50;
+  if (th < .5) { const u = th / .5; return [CX - 46 + 92 * u, y0 - h * 4 * u * (1 - u)]; }
+  const u = (th - .5) / .5; return [CX + 46 - 92 * u, y0 - h * .62 * 4 * u * (1 - u)];
+}
+function juggle(ended) {
+  const n = ended ? 0 : Math.min(S.cup, 10);
+  if (n && (S.up.toss || 0) > 0) { // toss trail
+    g.strokeStyle = C.frost; g.globalAlpha = .18; g.setLineDash([2, 5]); g.lineWidth = 1.2; g.beginPath();
+    for (let k = 0; k <= 40; k++) { const [x, y] = cupPos(0, 1, k / 40 / .55); k ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
+  }
+  for (let i = 0; i < n; i++) {
+    if (anim.pounce && anim.pounce.cup === i && anim.pounce.has) continue;
+    const [x, y] = cupPos(i, n, anim.beat);
+    cupcake(x, y, (anim.beat * 3 + i) % 6.28);
+  }
+  if (S.cup > 10 && !ended) badge(`×${S.cup} up`, CX + 62, CY - 4);
+}
+function cupcake(x, y, rot, s = 1) {
+  if (!SP.cup) return;
+  g.save(); g.translate(x, y); g.rotate(Math.sin(rot) * .5); g.scale(s, s); g.drawImage(SP.cup, -13, -13);
+  const sp = S.up.sprinkle || 0;
+  for (let k = 0; k < Math.min(sp, 6); k++) { g.fillStyle = [C.rust, C.leaf, C.frost][k % 3]; g.fillRect(-6 + (k * 5) % 12, -9 + (k % 2) * 3, 2, 2); }
+  g.restore();
+}
+function particles(dt) {
+  for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.vy += 420 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+    if (p.y > p.floor) { p.y = p.floor; p.vy *= -.25; p.vx *= .6; }
+    if (p.life <= 0) { parts.splice(i, 1); continue; }
+    g.globalAlpha = Math.min(1, p.life * 2); g.fillStyle = p.c; g.fillRect(p.x, p.y, p.s, p.s); }
+  g.globalAlpha = 1;
+  g.font = '700 15px Alegreya, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (let i = floats.length - 1; i >= 0; i--) { const f = floats[i]; f.y -= 30 * dt; f.life -= dt; if (f.life <= 0) { floats.splice(i, 1); continue; }
+    g.globalAlpha = Math.min(1, f.life * 1.5); g.lineWidth = 3; g.strokeStyle = C.void; g.strokeText(f.t, f.x, f.y); g.fillStyle = f.c || C.card; g.fillText(f.t, f.x, f.y); }
+  g.globalAlpha = 1;
+}
+function crumbBurst(x, y, n) {
+  if (reduced) n = Math.min(n, 3);
+  for (let i = 0; i < n; i++) parts.push({ x: x + (Math.random() - .5) * 20, y, vx: (Math.random() - .5) * 120, vy: -Math.random() * 120, life: 1 + Math.random(), s: 2 + Math.random() * 2, c: [C.sage, C.clay, C.card][i % 3], floor: 476 + Math.random() * 20 });
+}
+function pounceDraw() {
+  const P = anim.pounce; if (!P || !SP.lynx) return;
+  const u = P.t / P.dur, sx = 610, sy = 424, [tx, ty] = P.target;
+  const k = u < .5 ? u / .5 : 1 - (u - .5) / .5;
+  const x = sx + (tx - sx) * k, y = sy + (ty - sy) * k - Math.sin(k * Math.PI) * 40;
+  g.drawImage(SP.lynx, x - 24, y - 24, 48, 48); collar(x, y + 18);
+  if (P.has) cupcake(x - 18, y - 6, 0);
+  bush(610, 436);
+}
+function giveDraw(dt) {
+  const G = anim.give; if (!G) return;
+  G.t += dt;
+  for (const s of anim.slices) { const u = Math.min(1, Math.max(0, (G.t - s.delay) / 1.4)); if (u <= 0) continue;
+    const x = s.x0 + (s.x1 - s.x0) * u, y = s.y0 + (s.y1 - s.y0) * u - Math.sin(u * Math.PI) * 120;
+    if (u < 1) slice(x, y); }
+}
+let lastFrame = performance.now(), idleAcc = 0;
+function frame(now) {
+  const dt = Math.min(.1, (now - lastFrame) / 1000); lastFrame = now;
+  step(dt);
+  const ended = S.ended || S.given;
+  anim.t += dt; anim.speed += (1 - anim.speed) * Math.min(1, dt * 2); anim.beat += dt * (reduced ? .6 : anim.speed);
+  anim.bump = Math.max(0, anim.bump - dt * 5); anim.startle = Math.max(0, anim.startle - dt);
+  g.clearRect(0, 0, W, H);
+  tarotFrame(); sky(ended); spreadDraw(); groundDraw(); chainDraw(); ovens();
+  cakeDraw(S.layer, ended);
+  props(ended); creatures(ended);
+  const mood = anim.startle > 0 ? 'startled' : ended || anim.give ? 'happy' : 'calm';
+  drawClink(g, CX, CY - anim.bump * 6, 1, mood, anim.t);
+  if (anim.startle > 0) { g.fillStyle = C.card; g.font = '700 26px Almendra, serif'; g.textAlign = 'center'; g.fillText('!', CX + 40, CY - 60); }
+  juggle(ended); pounceDraw(); giveDraw(dt); particles(dt);
+  banner(ended ? 'THE LINK, FED' : 'THE LINK', '0');
+  requestAnimationFrame(frame);
+}
+
+// ---------- The economy, live ----------
+let nextPounce = E.pounceEvery(S) * (0.7 + Math.random() * .6), saveAcc = 0, uiAcc = 0, tickSnd = 0, idleLog = 0;
+function step(dt) {
+  if (!S.started || S.ended || S.given) return;
+  const got = E.tick(S, dt);
+  if (got > 0) {
+    idleAcc += got; tickSnd += dt;
+    if (tickSnd > 2.2) { tickSnd = 0; if (A.ready) sfx.crumbs(); floats.push({ t: `+${E.fmt(idleAcc)}`, x: 300 + Math.random() * 220, y: 430, life: 1.2, c: C.frost }); crumbBurst(CX, CY - 60, 3); idleAcc = 0; }
+    idleLog += dt; if (idleLog > 45 && performance.now() - lastSay > 20000) { idleLog = 0; say('THE NARRATOR', pick(IDLE_LINES) + ` (${E.fmt(E.idleRate(S))} crumbs a second.)`); }
+  }
+  // Lorna, until she joins the circle
+  if (!S.up.lynx && S.cup > 0) {
+    nextPounce -= dt;
+    if (nextPounce < 2 && !anim.warn && !anim.pounce) { anim.warn = 0.001; if (S.up.bell) sfx.jingle(); }
+    if (anim.warn) anim.warn += dt;
+    if (nextPounce <= 0 && !anim.pounce) startPounce();
+  }
+  if (anim.pounce) {
+    const P = anim.pounce; P.t += dt;
+    if (!P.has && P.t > P.dur * .5) { P.has = true; const gain = E.pounce(S); floats.push({ t: `+${E.fmt(gain)}`, x: P.target[0], y: P.target[1] - 20, life: 1.6, c: C.sage }); crumbBurst(P.target[0], P.target[1], 14); if (S.pounces === 1) renderAll(); }
+    if (P.t >= P.dur) { anim.pounce = null; anim.warn = 0; }
+  }
+  saveAcc += dt; if (saveAcc > 5) { saveAcc = 0; save(); }
+  uiAcc += dt; if (uiAcc > .25) { uiAcc = 0; renderAll(); } else renderHud();
+}
+if (DEBUG) window.__game.pounceSoon = () => { nextPounce = 2.05; };
+function startPounce() {
+  const n = Math.min(S.cup, 10), i = Math.floor(Math.random() * n);
+  anim.pounce = { t: 0, dur: 1.4, cup: i, has: false, target: cupPos(i, n, anim.beat + .7 / .55 * .55) };
+  anim.warn = 0; anim.startle = 1.2;
+  nextPounce = E.pounceEvery(S) * (0.7 + Math.random() * .6);
+  sfx.pounce();
+  const first = S.pounces === 0;
+  say('THE NARRATOR', first ? 'There! A lynx, out of nowhere. Clink, who hates surprises, braces to be eaten. But she only takes a cupcake, and tosses it back. With extra crumbs.'
+    : pick(['Lorna again. Clink flinches. Lorna catches, tosses it back, and looks terribly pleased with herself.',
+      'Out of the bushes: the lynx. Clink cannot tell if this is a hunt. Neither, frankly, can the crew.',
+      'A pounce! In the wild, a snack thrown in the air is an invitation. Lorna knows this. Clink does not.',
+      'Lorna leaps, catches, returns the cupcake. Crumbs everywhere. Clink checks itself for bite marks. None.']));
+}
+function doCatch(x, y) {
+  if (S.ended || S.given) return;
+  if (!S.started) { S.started = true; say('THE NARRATOR', 'Here, at the very bottom of the food chain, lives Clink. Everything here eats the card below it. Nothing hangs below Clink. Clink is, therefore, hungry.'); }
+  const got = E.tap(S);
+  anim.speed = Math.min(2.6, anim.speed + .35); anim.bump = 1;
+  crumbBurst(CX, CY - 70, 6);
+  floats.push({ t: `+${E.fmt(got)}`, x: CX + (Math.random() - .5) * 60, y: CY - 90 - Math.random() * 30, life: 1 });
+  if (A.ready) sfx.catch();
+  if (S.taps === 3) say('THE NARRATOR', 'A ring cannot hold anything: it all falls through the middle. So Clink keeps its food in the air. Every catch knocks a few crumbs loose.');
+  if (S.taps === 12) say('THE NARRATOR', 'Crumbs, it turns out, bake into cupcakes. More cupcakes in the air, more crumbs per catch.');
+  renderAll();
+}
+cv.addEventListener('pointerdown', e => { e.preventDefault(); const r = cv.getBoundingClientRect(); doCatch((e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H); });
+cv.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) doCatch(CX, CY); } });
+
+// ---------- HUD ----------
+function renderHud() {
+  const done = E.cakeDone(S) || S.ended;
+  $('meterBar').style.width = `${E.progress(S) * 100}%`;
+  $('meterTxt').textContent = S.given ? 'The Last Layer Cake · given away, every slice' : done ? 'The Last Layer Cake · all seven layers' :
+    `The Last Layer Cake · layer ${S.layer + 1} of ${E.LAYERS} · ${S.cup} / ${E.stackCost(S)} cupcakes up`;
+  const st = [`<span>Crumbs <b>${E.fmt(S.crumbs)}</b></span>`];
+  if (S.started) st.push(`<span>Your catch <b>+${E.fmt(E.tapGain(S))}</b></span>`);
+  if (E.catchRate(S) > 0) st.push(`<span>The circle <b>${E.fmt(E.idleRate(S))}/s</b> <small>(${+E.catchRate(S).toFixed(1)} catches/s)</small></span>`);
+  if (S.cup) st.push(`<span>Cupcakes up <b>${S.cup}</b> <small>(×${+E.cupFactor(S).toFixed(1)})</small></span>`);
+  if (S.layer) st.push(`<span>Layers <b>×${+(E.LAYER_MULT ** S.layer).toFixed(1)}</b></span>`);
+  if (S.ended || S.given) st.length = 0;
+  const html = st.join('');
+  if ($('stats').innerHTML !== html) $('stats').innerHTML = html;
+}
+
+// ---------- Column: actions, the spread, the shop ----------
+const shop = $('shop');
+let shopSig = '', newUntil = {}, tipFor = null;
+function renderButtons() {
+  const fin = E.cakeDone(S) && !S.given && !S.ended;
+  const bake = $('bakeBtn'), stk = $('stackBtn');
+  const over = S.ended || S.given || E.cakeDone(S);
+  bake.hidden = !S.started || over || (S.total < 5 && S.baked === 0);
+  if (!bake.hidden) {
+    const can = E.canBake(S), n = E.bakeMakes(S);
+    bake.setAttribute('aria-disabled', String(!can));
+    bake.querySelector('span').textContent = n > 1 ? 'Bake two cupcakes' : 'Bake a cupcake';
+    bake.querySelector('small').textContent = `${E.fmt(E.bakeCost(S))} crumbs · ${S.cup} in the air`;
+  }
+  stk.hidden = S.baked === 0 || over;
+  if (!stk.hidden) {
+    const can = E.canStack(S);
+    stk.setAttribute('aria-disabled', String(!can)); stk.classList.toggle('ready', can && !reduced);
+    stk.querySelector('span').textContent = S.layer === E.LAYERS - 1 ? 'Stack the last layer' : `Stack layer ${S.layer + 1}`;
+    stk.querySelector('small').textContent = E.pendingCard(S) ? 'lay the dealt card first' : `${S.cup} / ${E.stackCost(S)} cupcakes`;
+  }
+  $('giveBtn').hidden = !fin;
+  if (tipFor === 'bake' || tipFor === 'stack' || tipFor === 'give') showTip($(tipFor + 'Btn'), actTip(tipFor));
+}
+function actTip(id) {
+  if (id === 'bake') return { id, hd: 'THE CRAFT', name: E.bakeMakes(S) > 1 ? 'Bake two cupcakes' : 'Bake a cupcake',
+    desc: 'Crumbs into a cupcake, straight up into the juggle. Each cupcake in the air adds to every catch, yours and the circle\'s.',
+    fx: `Catch +${E.fmt(E.tapGain(S))} → +${E.fmt(E.tapGain(Object.assign(E.load(JSON.parse(JSON.stringify(S))), { cup: S.cup + E.bakeMakes(S) })))}. The next one costs more.`,
+    foot: `${E.fmt(E.bakeCost(S))} crumbs` };
+  if (id === 'stack') { const X = E.load(JSON.parse(JSON.stringify(S))); X.cup = Math.max(0, S.cup - E.stackCost(S)); X.layer++;
+    return { id, hd: 'THE LAST LAYER CAKE', name: S.layer === E.LAYERS - 1 ? 'Stack the last layer' : `Stack layer ${S.layer + 1} of ${E.LAYERS}`,
+      desc: `${E.stackCost(S)} cupcakes come down out of the air and become one layer of the cake. ${S.layer < E.CARDS.length ? 'The layer deals a tarot card.' : 'It is the top layer.'}`,
+      fx: S.layer === E.LAYERS - 1 ? 'Finishes the cake.' : `Every crumb ×${E.LAYER_MULT} more · catch +${E.fmt(E.tapGain(S))} → +${E.fmt(E.tapGain(X))} (fewer cupcakes up) · cupcakes get cheaper again`,
+      joke: 'Many cupcakes, one layer. Clink does the sum twice before it lets go.', foot: `${E.stackCost(S)} cupcakes in the air` }; }
+  return { id, hd: 'THE ENDING', name: 'Give it all away', desc: 'Toss the whole Last Layer Cake to the whole food chain. Every card, every creature, a slice each.',
+    joke: 'You can\'t have your cake and eat it. Clink, it turns out, can do neither. It can do this.', foot: 'Ends the game.' };
+}
+function doBake() {
+  if (!E.bake(S)) { sfx.deny(); return; }
+  sfx.bake(); crumbBurst(CX, CY - 50, 4);
+  if (S.baked === 1) say('THE NARRATOR', 'A cupcake. The one food in this wood no card claims. Clink tosses it up immediately, because there is nowhere else to keep it.');
+  else if (S.baked === 3) say('THE NARRATOR', 'Three in the air. Watch how the crumbs come thicker with each one.');
+  renderAll(); save();
+}
+function doStack() {
+  if (!E.stack(S)) { sfx.deny(); return; }
+  sfx.stack(); crumbBurst(160, 470 - 26 * S.layer, 20);
+  const L = ['', 'Layer one. The crew, in the hide, hold their breath. A tarot card falls from the sky, as they do here.',
+    'Layer two. Clink sniffs the cake. Clink has no nose. The narrator moves on.',
+    'Layer three. The cake now ranks higher in the food chain than the Shrew.',
+    'Layer four. Something stirs at the top of the chain. The Fox and the Bear have smelled it.',
+    'Layer five. The cake casts a shadow over the Beetle, who takes it well.',
+    'Layer six. The wood falls quiet. Everything is looking at the cake.',
+    'The seventh layer. The Last Layer Cake is finished, taller than the Bear. Clink, hungry, looks at it for a long time.'][S.layer];
+  say('THE LAST LAYER CAKE', L);
+  renderAll(); refreshMusic(); save();
+}
+function doLay(id, way) {
+  const c = E.CARDS.find(c => c.id === id);
+  if (!E.lay(S, id, way)) return;
+  hideTip(true); sfx.card(way);
+  say(way === 'u' ? 'UPRIGHT' : 'REVERSED', `${c.name}: ${c[way].name}. ${c[way].joke}`);
+  renderAll(); save();
+}
+$('bakeBtn').addEventListener('click', () => { if (touchTip('bake')) return; doBake(); });
+$('stackBtn').addEventListener('click', () => { if (touchTip('stack')) return; if (E.canStack(S)) doStack(); else sfx.deny(); });
+$('giveBtn').addEventListener('click', () => { if (touchTip('give')) return; giveAway(); });
+for (const id of ['bake', 'stack', 'give']) hookHover($(id + 'Btn'), () => actTip(id));
+// Explain a column action on the first tap of the session on touch, then just do it.
+const tipSeen = {};
+function touchTip(id) { const b = $(id + 'Btn'); if (b.dataset.touch && !tipSeen[id]) { tipSeen[id] = 1; showTip(b, actTip(id)); return true; } return false; }
+
+function cardTip(c, way) {
+  const X = E.load(JSON.parse(JSON.stringify(S))); X.cards[c.id] = way;
+  const r = c[way];
+  return { id: `card:${c.id}:${way}`, hd: `${c.num} · ${c.name.toUpperCase()} · ${way === 'u' ? 'UPRIGHT' : 'REVERSED'}`, name: r.name, desc: r.desc, fx: cardFx(c.id, way, X), joke: r.joke,
+    foot: 'Free. Lay it one way or the other, never both: the other reading is gone for good.' };
+}
+function cardFx(id, way, X) {
+  switch (`${id}:${way}`) {
+    case 'magician:u': case 'star:r': case 'sun:u': return `Catch +${E.fmt(E.tapGain(S))} → +${E.fmt(E.tapGain(X))}`;
+    case 'magician:r': return `Cupcakes up ×${+E.cupFactor(S).toFixed(1)} → ×${+E.cupFactor(X).toFixed(1)}`;
+    case 'wheel:u': return `Next cupcake ${E.fmt(E.bakeCost(S))} → ${E.fmt(E.bakeCost(X))}, and the gap widens with every one`;
+    case 'wheel:r': return 'Each bake: 1 cupcake → 2';
+    case 'star:u': return `Time away ${E.offlineRate(S) * 100}% → ${E.offlineRate(X) * 100}% · the circle ${E.fmt(E.idleRate(S))}/s → ${E.fmt(E.idleRate(X))}/s`;
+    case 'strength:u': return S.up.lynx ? 'Lorna has joined the circle: no more pounces to speed up.' : `A pounce about every ${Math.round(E.pounceEvery(S))}s → ${Math.round(E.pounceEvery(X))}s`;
+    case 'strength:r': case 'sun:r': return `The circle ${E.fmt(E.idleRate(S))}/s → ${E.fmt(E.idleRate(X))}/s`;
+    case 'hermit:u': return `Layer ${S.layer + 1}: ${E.stackCost(S)} → ${E.stackCost(X)} cupcakes, and every layer after`;
+    case 'hermit:r': return `Catch +${E.fmt(E.tapGain(S))} → +${E.fmt(E.tapGain(X))} · the circle ${E.fmt(E.idleRate(S))}/s → ${E.fmt(E.idleRate(X))}/s`;
+  }
+  return '';
+}
+let spreadSig = '';
+function renderSpread() {
+  const c = S.ended ? null : E.pendingCard(S);
+  $('spread').hidden = !c;
+  const sig = c ? c.id : '';
+  if (sig === spreadSig) return;
+  spreadSig = sig;
+  if (!c) { $('spreadCells').innerHTML = ''; return; }
+  $('spreadTxt').textContent = `Dealt: ${c.num} · ${c.name}. Lay it:`;
+  $('spreadCells').replaceChildren(...['u', 'r'].map(way => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'up can card' + (way === 'r' ? ' rev' : '');
+    b.innerHTML = '<b></b><em></em>'; b.querySelector('b').textContent = c[way].name; b.querySelector('em').textContent = way === 'u' ? '▲ upright' : '▼ reversed';
+    b.setAttribute('aria-describedby', 'tip');
+    hookTip(b, () => cardTip(c, way), () => doLay(c.id, way));
+    return b;
+  }));
+}
+function cellCost(u) {
+  const c = `${E.fmt(E.cost(S, u.id))}`;
+  if (u.max && u.max > 1) return `${c} · ${S.up[u.id] || 0}${u.kind === 'lvl' ? `/${u.max}` : ' in'}`;
+  return c;
+}
+function renderShop() {
+  const fresh = S.ended ? [] : E.reveal(S);
+  for (const id of fresh) { if (S.started) sfx.unlock(); newUntil[id] = performance.now() + 9000; }
+  const all = S.ended || S.given || E.cakeDone(S) ? [] : E.visible(S);
+  const sig = all.map(u => `${u.id}:${cellCost(u)}`).join('|');
+  if (sig !== shopSig) {
+    shopSig = sig; shop.innerHTML = '';
+    const grid = document.createElement('div'); grid.className = 'grid2'; shop.append(grid);
+    for (const u of all) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'up' + (u.kind === 'odd' ? ' odd' : ''); b.dataset.id = u.id;
+      b.innerHTML = '<b></b><em></em>'; b.querySelector('b').textContent = u.name; b.querySelector('em').textContent = cellCost(u);
+      b.setAttribute('aria-describedby', 'tip');
+      hookTip(b, () => upTip(u.id), () => { if (b.getAttribute('aria-disabled') !== 'true') doBuy(u.id); else sfx.deny(); });
+      grid.append(b);
+    }
+  }
+  const tm = performance.now();
+  for (const b of shop.querySelectorAll('button.up')) {
+    const can = E.canBuy(S, b.dataset.id);
+    b.setAttribute('aria-disabled', String(!can)); b.classList.toggle('can', can);
+    const isNew = (newUntil[b.dataset.id] || 0) > tm;
+    b.classList.toggle('new', isNew && !reduced);
+    let tag = b.querySelector('.tag');
+    if (isNew && !tag) { tag = document.createElement('i'); tag.className = 'tag'; tag.textContent = 'new'; b.append(tag); }
+    if (!isNew && tag) tag.remove();
+  }
+  const n = all.filter(u => E.canBuy(S, u.id)).length;
+  $('afford').textContent = n ? `· ${n} affordable` : '';
+  $('shopHead').hidden = !all.length;
+  if (tipFor && !tipFor.includes(':')) { const b = shop.querySelector(`[data-id="${tipFor}"]`); if (b) showTip(b, upTip(tipFor)); }
+}
+const clone = () => E.load(JSON.parse(JSON.stringify(S)));
+function effect(id) {
+  const u = E.BY_ID[id], X = clone(); X.up[id] = (X.up[id] || 0) + 1;
+  if (u.kind === 'odd') return id === 'bell' ? 'Changes no numbers. Every pounce jingles first.' : 'Changes no numbers. Stays in the picture for good.';
+  if (u.kind === 'creature') return `The circle ${+E.catchRate(S).toFixed(1)} → ${+E.catchRate(X).toFixed(1)} catches/s · ${E.fmt(E.idleRate(S))}/s → ${E.fmt(E.idleRate(X))}/s` + (id === 'lynx' ? ' · no more pounces' : '');
+  if (id === 'toss') return `Catch +${E.fmt(E.tapGain(S))} → +${E.fmt(E.tapGain(X))}`;
+  if (id === 'sprinkle') return `Catch +${E.fmt(E.tapGain(S))} → +${E.fmt(E.tapGain(X))}` + (E.catchRate(S) ? ` · the circle ${E.fmt(E.idleRate(S))}/s → ${E.fmt(E.idleRate(X))}/s` : '');
+  if (id === 'oven1' || id === 'oven2') return `Next cupcake ${E.fmt(E.bakeCost(S))} → ${E.fmt(E.bakeCost(X))} crumbs`;
+  return '';
+}
+const HD = { lvl: 'FOR THE JUGGLE', up: 'FOR THE OVEN', odd: 'FOR THE PICTURE', creature: 'FOR THE CIRCLE' };
+function upTip(id) {
+  const u = E.BY_ID[id];
+  const owned = u.max && u.max > 1 ? ` · ${S.up[id] || 0} ${u.kind === 'lvl' ? `OF ${u.max}` : 'IN THE CIRCLE'}` : '';
+  return { id, hd: HD[u.kind] + owned, name: u.name, desc: u.desc, fx: effect(id), joke: u.joke, foot: `${E.fmt(E.cost(S, id))} crumbs` };
+}
+function hookHover(b, info) {
+  b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showTip(b, info()); });
+  b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
+  b.addEventListener('focus', () => { if (!b.dataset.touch) showTip(b, info()); });
+  b.addEventListener('blur', () => hideTip());
+  b.addEventListener('pointerdown', e => { b.dataset.touch = e.pointerType !== 'mouse' ? '1' : ''; });
+}
+function hookTip(b, info, act) {
+  hookHover(b, info);
+  b.addEventListener('click', () => { const it = info(); if (b.dataset.touch && tipFor !== it.id) { showTip(b, it); return; } act(); });
+}
+function showTip(b, it) {
+  const tip = $('tip'); tipFor = it.id;
+  tip.innerHTML = '<span class="hd"></span><div class="in"><b></b><span class="d"></span><span class="fx"></span><i></i><small></small></div>';
+  tip.querySelector('.hd').textContent = it.hd || '';
+  tip.querySelector('b').textContent = it.name;
+  tip.querySelector('.d').textContent = it.desc;
+  tip.querySelector('.fx').textContent = it.fx || ''; tip.querySelector('.fx').hidden = !it.fx;
+  tip.querySelector('i').textContent = it.joke || ''; tip.querySelector('i').hidden = !it.joke;
+  tip.querySelector('small').textContent = it.foot || ''; tip.querySelector('small').hidden = !it.foot;
+  const inline = !!it.inline || innerWidth <= 760;
+  tip.classList.toggle('inline', inline);
+  if (!it.inline) for (const o of document.querySelectorAll('.bought.on')) o.classList.remove('on');
+  if (inline) { const anchor = it.inline ? shelfEl : b.closest('#spread, #acts') || shop; if (tip.previousElementSibling !== anchor) anchor.after(tip); }
+  else if (tip.parentElement !== document.body) document.body.append(tip);
+  tip.hidden = false;
+  if (inline) { tip.style.left = tip.style.top = ''; if (it.inline) tip.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' }); return; }
+  const r = b.getBoundingClientRect(), tr = tip.getBoundingClientRect(), col = $('side').getBoundingClientRect();
+  tip.style.left = `${col.left - tr.width - 14}px`;
+  tip.style.top = `${Math.max(8, Math.min(innerHeight - tr.height - 8, r.top + r.height / 2 - tr.height / 2))}px`;
+}
+function hideTip(force) {
+  const tip = $('tip');
+  if (tip.classList.contains('inline') && tipFor && tipFor.startsWith('bought:') && force !== true) return;
+  tip.hidden = true; tipFor = null;
+  for (const b of document.querySelectorAll('.bought.on')) b.classList.remove('on');
+}
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.up, .bought, .act')) hideTip(true); });
+
+// ---------- The Bought shelf ----------
+const shelfEl = $('bought');
+shelfEl.open = !!S.boughtOpen;
+shelfEl.addEventListener('toggle', () => { if (!shelfEl.open) hideTip(true); if (!!S.boughtOpen === shelfEl.open) return; S.boughtOpen = shelfEl.open; save(); });
+let shelfSig = null;
+function boughtList() {
+  const list = E.bought(S).map(u => ({ id: u.id, name: u.name, kind: u.kind, desc: u.desc, joke: u.joke }));
+  for (const c of E.CARDS) { const w = S.cards[c.id]; if (w) list.push({ id: c.id, name: `${w === 'u' ? '▲' : '▼'} ${c[w].name}`, kind: 'card', desc: `${c.num} · ${c.name}, ${w === 'u' ? 'upright' : 'reversed'}: ${c[w].desc}`, joke: c[w].joke }); }
+  return list;
+}
+function renderShelf() {
+  const list = S.ended ? [] : boughtList();
+  const sig = list.map(i => i.id + i.name).join('|');
+  if (sig === shelfSig) return;
+  shelfSig = sig;
+  shelfEl.hidden = !list.length;
+  $('boughtN').textContent = list.length;
+  $('shelf').replaceChildren(...list.map(it => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'bought' + (it.kind === 'odd' ? ' odd' : it.kind === 'card' ? ' card' : '');
+    b.textContent = it.name; b.dataset.id = it.id; b.setAttribute('aria-describedby', 'tip');
+    const show = () => { hideTip(true); b.classList.add('on'); showTip(b, { id: 'bought:' + it.id, hd: it.kind === 'odd' ? 'IN THE PICTURE, FOR GOOD' : it.kind === 'card' ? 'IN THE SPREAD' : 'BOUGHT', name: it.name, desc: it.desc, joke: it.joke, foot: it.kind === 'odd' ? 'for the picture' : it.kind === 'card' ? 'laid' : 'bought', inline: true }); };
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
+    b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(true); });
+    b.addEventListener('focus', () => { if (!b.dataset.touch) show(); });
+    b.addEventListener('blur', () => hideTip(true));
+    b.addEventListener('pointerdown', e => { b.dataset.touch = e.pointerType !== 'mouse' ? '1' : ''; });
+    b.addEventListener('click', () => { if (tipFor === 'bought:' + it.id && b.dataset.touch) hideTip(true); else show(); });
+    return b;
+  }));
+}
+function doBuy(id) {
+  const u = E.BY_ID[id], first = !(S.up[id] > 0);
+  if (!E.buy(S, id)) { sfx.deny(); return; }
+  hideTip(true); sfx.buy();
+  if (u.kind === 'creature') say(id === 'lynx' ? 'THE CIRCLE' : first ? 'THE CIRCLE' : 'THE CIRCLE GROWS', first ? `${u.name}: ${u.joke}` : pick([`Another ${u.name.replace('The ', '').toLowerCase()} joins the circle. The ones already there make room.`, `One more ${u.name.replace('The ', '').toLowerCase()}. Nobody in the circle has eaten anybody in hours.`, `${S.up[id]} ${u.name.replace('The ', '').toLowerCase()}s now, catching and tossing. Here, a tossed snack means "share".`]));
+  else say(u.kind === 'odd' ? 'FOR THE PICTURE' : 'THE NARRATOR', `${u.name}: ${u.joke}`);
+  if (id === 'bell') sfx.jingle();
+  renderAll(); save();
+}
+
+// ---------- The ending: give it all away ----------
+function giveAway() {
+  if (!E.cakeDone(S) || S.given || S.ended) return;
+  S.given = true; save(); hideTip(true); refreshMusic(); sfx.finale();
+  anim.give = { t: 0 };
+  const targets = [];
+  for (const id of ['beetle', 'shrew', 'fox', 'bear', 'owl']) for (let i = 0; i < Math.min(S.up[id] || 0, SPOT[id].length); i++) targets.push(SPOT[id][i]);
+  if (S.up.lynx) targets.push([530, 444]);
+  CHAIN_ORDER.forEach((id, k) => { const p = CHAIN(.1 + k * .14); targets.push([p.x, p.y + 30]); });
+  anim.slices = targets.map(([x, y], i) => ({ x0: 160, y0: 300, x1: x, y1: y, delay: i * .12 }));
+  const lines = ['Clink looks at the Last Layer Cake for a long time. Then it does the only thing it has ever done with food: it throws it up in the air.',
+    'Slices fly to every creature in the circle, and up the chain, card by card, all the way to the Bear. Tonight nobody eats anybody.',
+    'And Clink? Clink, it turns out, never had a mouth. Only a hole. It was never the hungry one. The narrator apologises.'];
+  lines.forEach((l, i) => setTimeout(() => say('THE NARRATOR', l), i * 2600));
+  renderAll();
+  setTimeout(() => end(false), reduced ? 2000 : 8000);
+}
+function end(resumed) {
+  S.ended = true; S.given = true; anim.give = null; save();
+  $('ending').hidden = false;
+  const up = Object.values(S.cards).filter(w => w === 'u').length, rev = Object.values(S.cards).filter(w => w === 'r').length;
+  const mins = Math.floor(S.time / 60);
+  $('endTxt').textContent = `${S.baked ? `Seven layers, ${S.baked} cupcakes, ${E.fmt(S.total)} crumbs` : 'Seven layers'}, and not one bite. Everything in Lantern Wood had a slice, and nothing in the food chain had to eat anything else. Clink hung at the bottom of the chain, quite full of nothing, and was perfectly happy. No surprises.`;
+  if (!resumed && window.DailyGame) {
+    DailyGame.finish({ lines: [`⏱ ${mins >= 60 ? `${Math.floor(mins / 60)}h${String(mins % 60).padStart(2, '0')}m` : `${mins}m`}`, S.baked ? `🎂 7 layers, ${S.baked} cupcakes, 0 bites` : '🎂 7 layers, 0 bites', `🃏 ${up}▲ ${rev}▼`, '🕳️ a hole, not a mouth'] });
+  }
+  renderAll(); refreshMusic();
+  if (!resumed) $('ending').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+}
+$('shareBtn').addEventListener('click', () => window.DailyGame && DailyGame.share());
+
+function renderAll() { renderButtons(); renderSpread(); renderShop(); renderShelf(); renderHud(); $('side').hidden = S.ended; }
+
+// ---------- Start ----------
+(async () => {
+  await spritesReady;
+  if (Sprites.sheetRequested()) Sprites.showSheet();
+})();
+// A finished save opens on the finished world: everything bought, every card laid, the cake given away.
+if (S.ended) {
+  for (const u of E.SHOP) if (!S.up[u.id]) S.up[u.id] = u.max ? Math.min(u.max, u.kind === 'creature' ? 3 : u.max) : 1;
+  for (const c of E.CARDS) if (!S.cards[c.id]) S.cards[c.id] = 'u';
+  S.layer = E.LAYERS; S.started = true; S.given = true;
+  end(true);
+} else if (S.started && S.last) {
+  // Time away: the circle kept juggling, at a reduced rate, capped.
+  const away = (Date.now() - S.last) / 1000;
+  if (away > 60 && E.catchRate(S) > 0) {
+    const o = E.offline(S, away);
+    const m = Math.round(o.secs / 60);
+    say('WHILE YOU WERE AWAY', `The circle kept juggling for ${m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m} min`}${o.secs < away - 1 ? ' (as long as it can keep it up)' : ''}, at ${E.offlineRate(S) * 100}% pace: +${E.fmt(o.gain)} crumbs.`);
+  } else say('THE NARRATOR', 'We rejoin Clink, still juggling. Tap to catch.');
+  if (S.given) setTimeout(() => end(false), 500);
+} else {
+  say('THE NARRATOR', 'Lantern Wood, at dusk. One cupcake, one iron link. Tap to catch.');
+}
+save();
+renderAll();
+requestAnimationFrame(frame);
+addEventListener('pagehide', save);
+document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+</script>
+</body>
+</html>
