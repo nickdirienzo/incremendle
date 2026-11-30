@@ -1492,5 +1492,46 @@
       "topic": "the first arcade table-tennis video game, released 29 November 1972 (a square cupcake volleyed between two paddles)"
     },
     "palette": "steam-lords"
+  },
+  {
+    "n": 39,
+    "slug": "clean-getaway",
+    "date": "2026-11-30",
+    "title": "Clean Getaway",
+    "tagline": "Sunny, a homesick unicorn, owes Jarvis Tallow's soap mine a billion scrip, lift fares included. Its horn drills the seams, two wet slivers press into one bar, and Tallow keeps nine bits of every ten, so the tab counts down one level of the shaft at a time.",
+    "emoji": "🦄🧼",
+    "scale": "billions",
+    "minutes": "90–150",
+    "seed": 1842429196,
+    "subject": {
+      "text": "a homesick unicorn",
+      "emoji": "🦄",
+      "name": "unicorn",
+      "subgroup": "animal-mammal",
+      "trait": "homesick {}"
+    },
+    "verb": "mining",
+    "object": "soap",
+    "interaction": "merge two alike into one",
+    "arc": {
+      "drive": "escape",
+      "obstacle": "a tiny budget",
+      "turn": "the roles reverse",
+      "initial": "J"
+    },
+    "length": "short (1–3 hours)",
+    "structure": [
+      "the number goes down: an incremental in reverse"
+    ],
+    "twist": "chain reactions",
+    "ending": "a send-off parade",
+    "look": "soft clay",
+    "music": {
+      "style": "synthwave",
+      "scale": "major"
+    },
+    "tone": "noir",
+    "context": "none",
+    "palette": "ammo-8"
   }
 ]

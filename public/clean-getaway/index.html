@@ -1,0 +1,1140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clean Getaway · Incremendle</title>
+<meta name="description" content="Sunny, a homesick unicorn, owes the soap mine a billion. Press soap, pay the tab, ride the lift home. Incremendle.">
+<meta property="og:site_name" content="Incremendle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Clean Getaway">
+<meta property="og:description" content="Sunny, a homesick unicorn, owes Jarvis Tallow's soap mine a billion scrip, lift fares included. Its horn drills the seams, two wet slivers press into one bar, and Tallow keeps nine bits of every ten, so the tab counts down one level of the shaft at a time.">
+<meta property="og:url" content="https://incremendle.com/clean-getaway/">
+<meta property="og:image" content="https://incremendle.com/clean-getaway/og.png?v=ed5bb8e4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Clean Getaway: Sunny, a homesick unicorn, owes Jarvis Tallow's soap mine a billion scrip, lift fares included. Its horn drills the seams, two wet slivers press into one bar, and Tallow keeps nine bits of every ten, so the tab counts down one level of the shaft at a time.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared/fonts/limelight/font.css">
+<link rel="stylesheet" href="/shared/fonts/fredoka/font.css">
+<link rel="stylesheet" href="/shared/fonts/special-elite/font.css">
+<style>
+  /* Ammo-8 (Lospec), all eight: a soap mine in soft clay, green as a dollar bill. */
+  :root {
+    --ink: #040c06; --deep: #112318; --dark: #1e3a29; --moss: #305d42; --sea: #4d8061; --olive: #89a257; --lime: #bedc7f; --cream: #eeffcc;
+    --head: 'Limelight', Georgia, serif; --ui: 'Fredoka', system-ui, sans-serif; --type: 'Special Elite', 'Courier New', monospace;
+    color-scheme: dark;
+  }
+  html, body { background: var(--ink); color: var(--cream); }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; font: 16px/1.4 var(--ui);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: max(14px, env(safe-area-inset-top, 0px)) max(40px, env(safe-area-inset-bottom, 0px));
+    background: radial-gradient(ellipse at 40% 0%, var(--dark), var(--ink) 70%) fixed;
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; }
+  header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 2px 0 8px; }
+  h1 { font: 400 30px/1 var(--head); margin: 0; color: var(--lime); letter-spacing: 1px; text-shadow: 0 2px 0 var(--ink), 0 0 6px var(--ink), 0 0 12px var(--deep); }
+  header p { margin: 0; font: 15px var(--type); color: var(--olive); }
+  .game { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 20px; align-items: start; }
+  @media (max-width: 760px) { .game { grid-template-columns: 1fr; } }
+  main { min-width: 0; }
+  canvas#stage { display: block; width: 100%; height: auto; aspect-ratio: 760 / 600; max-height: calc(100vh - 175px); object-fit: contain; touch-action: none; cursor: grab; border-radius: 18px; outline: none; }
+  canvas#stage:focus-visible { box-shadow: 0 0 0 3px var(--lime); }
+  .meter { position: relative; height: 24px; margin: 8px 0 4px; background: var(--deep); border: 2px solid var(--moss); border-radius: 12px; overflow: hidden; }
+  .meter i { position: absolute; inset: 0 auto 0 0; width: 100%; background: linear-gradient(180deg, var(--olive), var(--sea)); border-radius: 10px; transition: width .3s; }
+  .meter span { position: relative; display: block; text-align: center; font: 600 14px/20px var(--ui); color: var(--cream); text-shadow: 0 1px 0 var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 8px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 14.5px; color: var(--olive); }
+  .stats b { color: var(--cream); font-weight: 600; }
+  #log { margin: 6px 0 0; min-height: 2.8em; font: 15.5px/1.4 var(--type); color: var(--cream); }
+  #log em { font: 600 11px/1 var(--ui); font-style: normal; letter-spacing: 1.5px; color: var(--ink); background: var(--olive); padding: 2px 6px; border-radius: 8px; margin-right: 7px; vertical-align: 1px; }
+  /* The column: the company store, a glass counter with a till. */
+  #side { position: sticky; top: 10px; max-height: calc(100vh - 20px); overflow: auto; scrollbar-width: thin; padding: 2px 2px 4px; }
+  #till { padding: 8px 10px 7px; background: var(--dark); border: 2px solid var(--moss); border-radius: 14px; }
+  #till .lbl { font: 600 12px/1 var(--ui); letter-spacing: 1.5px; color: var(--olive); }
+  #till .num { font: 600 26px/1.15 var(--ui); color: var(--lime); }
+  #till .split { display: flex; height: 8px; margin: 5px 0 3px; border-radius: 4px; overflow: hidden; }
+  #till .split i { background: var(--sea); } #till .split b { background: var(--lime); }
+  #till small { display: block; font-size: 13px; color: var(--olive); }
+  #side h2 { font: 400 18px/1.1 var(--head); margin: 12px 0 7px; color: var(--cream); letter-spacing: .5px; }
+  #side h2 span { font: 400 14px var(--ui); color: var(--olive); letter-spacing: 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .up { position: relative; min-width: 0; text-align: left; padding: 5px 9px 5px; cursor: pointer; border-radius: 12px;
+    background: var(--deep); color: var(--sea); border: 2px solid var(--dark); font: 14px/1.15 var(--ui); box-shadow: inset 0 -3px 0 var(--ink); }
+  .up b { display: block; font: 600 14.5px/1.15 var(--ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--olive); }
+  .up em { display: block; font-style: normal; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up.can { background: var(--lime); border-color: var(--cream); box-shadow: inset 0 -3px 0 var(--olive), 0 2px 0 var(--ink); }
+  .up.can b { color: var(--ink); } .up.can em { color: var(--moss); }
+  .up[aria-disabled="true"] { cursor: default; }
+  .up.odd b::before, .bought.odd::before { content: '✦ '; }
+  .up .tag { position: absolute; top: -7px; right: -4px; font: 600 11px/1 var(--ui); font-style: normal; padding: 2px 6px; background: var(--cream); color: var(--ink); border-radius: 8px; }
+  .up.new { animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 3px var(--lime), 0 0 12px var(--lime); } }
+  .up:focus-visible, .bought:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
+  #tip { position: fixed; z-index: 50; width: 262px; pointer-events: none; font: 15px/1.3 var(--ui); color: var(--ink);
+    background: var(--cream); border: 3px solid var(--olive); border-radius: 16px; box-shadow: 0 8px 20px #000a, inset 0 -4px 0 var(--lime); overflow: hidden; }
+  #tip .hd { display: block; text-align: center; font: 600 11px/1.6 var(--ui); letter-spacing: 2px; color: var(--cream); background: var(--moss); padding: 1px 6px; }
+  #tip .in { padding: 6px 11px 10px; }
+  #tip b { display: block; text-align: center; font: 400 20px/1.05 var(--head); margin-bottom: 5px; color: var(--dark); }
+  #tip .fx { display: block; margin-top: 6px; padding: 3px 7px; background: var(--lime); border-radius: 8px; font-weight: 600; font-size: 14px; }
+  #tip i { display: block; margin-top: 6px; padding-top: 5px; border-top: 1px dashed var(--olive); font: 14px/1.35 var(--type); font-style: normal; color: var(--moss); }
+  #tip small { display: block; margin-top: 5px; font-size: 14px; font-weight: 600; color: var(--moss); }
+  #tip.inline { position: static; width: auto; margin: 8px 0 0; }
+  #bought { margin: 10px 0 0; }
+  #bought summary { display: flex; align-items: center; gap: 6px; font: 400 16px/1 var(--head); cursor: pointer; list-style: none; padding: 3px 2px; color: var(--lime); }
+  #bought summary::-webkit-details-marker { display: none; }
+  #bought summary::before { content: '▸'; transition: transform .2s; }
+  #bought[open] summary::before { transform: rotate(90deg); }
+  #bought summary:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
+  .shelf { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .bought { max-width: 100%; font: 600 13px/1 var(--ui); color: var(--ink); background: var(--olive); border: 0; border-radius: 10px; padding: 5px 9px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: inset 0 -2px 0 var(--moss); }
+  .bought.odd { background: var(--lime); }
+  .bought:hover, .bought.on { background: var(--cream); }
+  #ending { margin: 16px auto 0; max-width: 640px; text-align: center; padding: 16px 20px 20px; background: var(--cream); color: var(--ink); border-radius: 22px; box-shadow: inset 0 -6px 0 var(--lime), 0 10px 30px #000a; }
+  #ending h2 { font: 400 30px/1.1 var(--head); margin: 0 0 8px; color: var(--moss); }
+  #ending p { margin: 6px 0; font: 15.5px/1.45 var(--type); }
+  #shareBtn, #againBtn { font: 600 17px var(--ui); padding: 9px 20px; margin: 10px 6px 0; cursor: pointer; background: var(--moss); color: var(--cream); border: 0; border-radius: 14px; box-shadow: inset 0 -3px 0 var(--dark); }
+  #againBtn.quiet { background: var(--olive); color: var(--ink); box-shadow: inset 0 -3px 0 var(--sea); }
+  @media (prefers-reduced-motion: reduce) { .up.new { animation: none; } #bought summary::before { transition: none; } .meter i { transition: none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "@strudel/web": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/core": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/webaudio": "/shared/lib/@strudel/web@1.3.0/index.mjs"
+} }
+</script>
+<script src="/shared/daily.js" data-day="39" data-credits data-why></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Clean Getaway</h1>
+    <p>Tallow &amp; Sons Soap Mine. Est. a long time ago.</p>
+  </header>
+  <div class="game">
+    <main>
+      <canvas id="stage" width="760" height="600" tabindex="0" aria-label="The sorting table. Drag a chunk of soap onto its twin to press them into the next grade, or onto an empty space to move it. Arrow keys and space work too."></canvas>
+      <div class="meter" id="meter"><i id="meterBar"></i><span id="meterTxt">Level 10</span></div>
+      <div class="stats" id="stats"></div>
+      <p id="log" aria-live="polite"></p>
+    </main>
+    <aside id="side">
+      <div id="till">
+        <div class="lbl">YOUR TENTH</div>
+        <div class="num" id="pocket">0</div>
+        <div class="split"><i id="splitT" style="flex:9"></i><b id="splitY" style="flex:1"></b></div>
+        <small id="splitTxt">Tallow takes 9 bits of every 10 for the tab. You keep 1.</small>
+      </div>
+      <h2 id="shopHead" hidden>Company Store <span id="afford"></span></h2>
+      <div id="shop"></div>
+      <details id="bought" hidden><summary>Bought · <span id="boughtN">0</span></summary><div class="shelf" id="shelf"></div></details>
+    </aside>
+  </div>
+  <div id="tip" role="tooltip" hidden></div>
+  <section id="ending" hidden>
+    <h2>Paid in full. And then some.</h2>
+    <p id="endTxt"></p>
+    <button id="shareBtn" type="button">Share result</button>
+  </section>
+</div>
+<script type="module">
+import { createAudio, scale } from '/shared/kit/audio.mjs';
+import { createMusic } from '/shared/kit/music.mjs';
+import * as Sprites from '/shared/kit/sprites.mjs';
+import * as FX from '/shared/kit/fx.mjs';
+import * as E from './economy.mjs';
+
+const $ = id => document.getElementById(id);
+const DEBUG = location.search.includes('debug');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const KEY = window.DailyGame ? DailyGame.storageKey('save') : 'di:39:save';
+let S = E.fresh();
+try { const raw = localStorage.getItem(KEY); if (raw) { const o = JSON.parse(raw); S = Object.assign(S, o); } } catch (e) {}
+S.up ||= {}; S.seen ||= {}; S.bought ||= [];
+if (!Array.isArray(S.grid) || S.grid.length < E.COLS * 5) S.grid = Array(E.COLS * 5).fill(0).map((_, i) => (S.grid && S.grid[i]) || 0);
+const save = () => { S.last = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const P = ['#040c06', '#112318', '#1e3a29', '#305d42', '#4d8061', '#89a257', '#bedc7f', '#eeffcc'];
+const [INK, DEEP, DARK, MOSS, SEA, OLIVE, LIME, CREAM] = P;
+const rgba = (hex, a) => `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)},${a})`;
+
+// ---------- Sound (D major, the music's key) ----------
+const A = createAudio({ sfxTrim: 2.2, musicTrim: 18.5 });
+const note = scale('major', 62);
+const T = o => A.tone(o);
+let gainNow = 1;
+// Per-effect levels, measured with npm run mix on a finished save, where the drill and moles aren't playing underneath
+// (effects peak near -10 dBFS; the drill, mole and move ticks sit a little under).
+const LV = { press: 1.6, chain: 1.56, ship: 0.42, drill: 3, move: 2.4, mole: 2.6, buy: 1, unlock: 2.07, lift: 0.56, deny: 1.9, bubble: 3, finale: 0.6 };
+const v = x => x * gainNow;
+const sfx = {
+  // Two wet slivers squished together: a soft pluck, higher for finer grades.
+  press(grade = 1) { T({ type: 'pluck', freq: note(grade + 1), dur: 0.12, vol: v(0.2), cutoff: 2600 }); T({ type: 'triangle', freq: note(grade - 6), dur: 0.05, vol: v(0.08), cutoff: 700 }); },
+  // Each link of a chain climbs the scale.
+  chain(link = 1) { T({ type: 'bell', freq: note(4 + link * 2), dur: 0.14, vol: v(0.1) }); T({ type: 'pluck', freq: note(link * 2), dur: 0.1, vol: v(0.12), cutoff: 3000 }); },
+  ship() { [0, 4, 7, 9].forEach((d, i) => T({ type: 'keys', freq: note(d + 7), dur: 0.22, vol: v(0.1), at: A.now + i * 0.07 })); T({ type: 'bell', freq: note(14), dur: 0.4, vol: v(0.07), at: A.now + 0.3 }); },
+  drill() { T({ type: 'pluck', freq: note(-7 + Math.floor(Math.random() * 3)), dur: 0.04, vol: v(0.09), cutoff: 1200 }); },
+  move() { T({ type: 'triangle', freq: note(2), dur: 0.03, vol: v(0.07), cutoff: 1500 }); },
+  mole() { T({ type: 'pluck', freq: note(-3), dur: 0.08, vol: v(0.09), cutoff: 1600 }); },
+  buy() { [0, 2, 4, 7].forEach((d, i) => T({ type: 'pluck', freq: note(d + 7), dur: 0.14, vol: v(0.14), at: A.now + i * 0.06, cutoff: 3000 })); },
+  unlock() { T({ type: 'bell', freq: note(11), dur: 0.2, vol: v(0.08) }); T({ type: 'bell', freq: note(14), dur: 0.35, vol: v(0.07), at: A.now + 0.11 }); },
+  lift() {
+    [0, 2, 4, 7, 9, 11, 14].forEach((d, i) => T({ type: 'keys', freq: note(d), dur: 0.2, vol: v(0.1), at: A.now + i * 0.08 }));
+    T({ type: 'pad', freq: note(-7), dur: 1.0, vol: v(0.06), attack: 0.2, at: A.now + 0.5, cutoff: 1400 });
+  },
+  deny() { T({ type: 'triangle', freq: note(-6), dur: 0.08, vol: v(0.12), cutoff: 900 }); },
+  bubble() { T({ type: 'bell', freq: note(7 + Math.floor(Math.random() * 8)), dur: 0.1, vol: v(0.07) }); },
+  finale() {
+    const t0 = A.now;
+    for (let i = 0; i < 15; i++) T({ type: 'pluck', freq: note(i), dur: 0.2, vol: v(0.09), at: t0 + i * 0.08, cutoff: 3200 });
+    [[0, 2, 4], [4, 6, 8], [5, 7, 9], [3, 5, 7], [0, 2, 4, 7]].forEach((ch, k) => ch.forEach(d => T({ type: 'keys', freq: note(d), dur: 0.9, vol: v(0.06), at: t0 + 1.4 + k * 0.9 })));
+    [7, 9, 11, 9, 7, 4, 7].forEach((d, i) => T({ type: 'bell', freq: note(d + 7), dur: 0.3, vol: v(0.07), at: t0 + 6 + i * 0.22 }));
+    T({ type: 'pad', freq: note(-7), dur: 2.4, vol: v(0.07), attack: 0.4, at: t0 + 7.4, cutoff: 1600 });
+  },
+};
+for (const [name, f] of Object.entries(sfx)) sfx[name] = (...a) => { gainNow = LV[name] ?? 1; try { f(...a); } finally { gainNow = 1; } };
+if (DEBUG) window.__game = { A, sfx, long: ['finale', 'lift'], S: () => S, E };
+
+// ---------- Music ----------
+let music = null, soundtrack = null, makeSoundtrack = null, lastPhase = null;
+function song() { return (soundtrack ??= makeSoundtrack(music.strudel))(E.phaseOf(S)); }
+import('./music.mjs').then(m => { makeSoundtrack = m.createSoundtrack; return createMusic(A, { song }); })
+  .then(m => { music = m; lastPhase = E.phaseOf(S); music.update(); if (DEBUG) window.__game.music = m; }).catch(e => console.warn('music', e));
+const refreshMusic = () => { const k = E.phaseOf(S); if (k !== lastPhase) { lastPhase = k; if (music) music.update(); } };
+
+// ---------- Log: the narrator, who has seen too many films ----------
+const logEl = $('log');
+let lastSay = 0;
+function say(tag, text) {
+  logEl.innerHTML = ''; const em = document.createElement('em'); em.textContent = tag; logEl.append(em, document.createTextNode(text));
+  lastSay = performance.now();
+}
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const IDLE = [
+  ['SUNNY', 'The drill hummed. The soap came. Somewhere up there, grass was growing without me.'],
+  ['SUNNY', 'A soap mine is the cleanest dirty business there is. I should know. I\'m in it to the horn.'],
+  ['TALLOW', '"Nine for me, one for you, kid. That\'s not greed. That\'s arithmetic."'],
+  ['SUNNY', 'Every pressing, Tallow licked his chalk and the number on the board got smaller. Not small. Smaller.'],
+  ['TALLOW', '"That harness on the hook? Fits anybody, kid. Remember that."'],
+  ['SUNNY', 'I dreamed of the meadow again. In the dream the grass was lime green. Down here everything is.'],
+  ['THE MOLES', 'The moles hummed something low. The moles don\'t talk about their tabs. Nobody does.'],
+];
+const DUCK = [
+  'The duck squeaked twice. Two squeaks means Tallow\'s been eating crackers for dinner.',
+  'The duck squeaked once. Once means yes. I hadn\'t asked anything. The duck knows things.',
+  'The duck says Tallow\'s been selling our soap upstairs for half what he tells us. The duck is a duck. I believed it.',
+  'The duck squeaked twice. He\'s broke, then. A toad in a bowler hat, broke, with a billion on the board.',
+];
+const RISE = {
+  9: 'Level Nine. Olive. Green as envy and twice as slippery. The lift groaned like it had heard about my tab.',
+  8: 'Level Eight. Oatmeal. Lumpy, honest soap. I didn\'t trust it.',
+  7: 'Level Seven. Pine tar. It smelled like a forest I\'d never get back to.',
+  6: 'Level Six. Mint. Cool as a cop who\'s already been paid.',
+  5: 'Level Five. Lavender, and lies. Tallow started counting his chalk twice.',
+  4: 'Level Four. Rose. Somebody up top sends roses. Down here, we press them.',
+  3: 'Level Three. Sandalwood. The air got warmer. So did Tallow\'s collar.',
+  2: 'Level Two. Honey. Sticky soap for a sticky situation. I could hear birds. Or a kettle.',
+  1: 'Level One. Buttermilk, the finest seam in the mine. Daylight leaked down the shaft like gossip.',
+};
+
+// ---------- Canvas ----------
+const cv = $('stage');
+let g = cv.getContext('2d');
+const W = 760, H = 600;
+function fit() { const d = Math.min(2, devicePixelRatio || 1); cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); }
+fit();
+// The sorting table.
+const TX = 110, TY = 180, CW = 86, CH = 70;
+const cellXY = i => [TX + (i % E.COLS) * CW + CW / 2, TY + Math.floor(i / E.COLS) * CH + CH / 2];
+const cellAt = (x, y) => {
+  const c = Math.floor((x - TX) / CW), r = Math.floor((y - TY) / CH);
+  if (c < 0 || c >= E.COLS || r < 0 || r >= E.rows(S)) return -1;
+  return r * E.COLS + c;
+};
+const HORN = [552, 168]; // where the horn meets the seam
+
+// Soft clay: every lump gets a drop shadow, a gradient from one palette step lighter to one darker, and a smudge of light.
+const step = (c, k) => P[Math.max(0, Math.min(7, P.indexOf(c) + k))];
+function lump(path, c, { x = 0, y = 0, r = 40, shadow = true, rim = true } = {}) {
+  g.save();
+  if (shadow) { g.save(); g.translate(2.5, 4); path(); g.fillStyle = rgba(INK, 0.4); g.fill(); g.restore(); }
+  path();
+  const gr = g.createRadialGradient(x - r * 0.35, y - r * 0.45, r * 0.1, x, y, r * 1.25);
+  gr.addColorStop(0, step(c, 1)); gr.addColorStop(0.45, c); gr.addColorStop(1, step(c, -1));
+  g.fillStyle = gr; g.fill();
+  if (rim) { g.lineWidth = 1.5; g.strokeStyle = rgba(step(c, -2), 0.7); g.stroke(); }
+  g.restore();
+}
+const ell = (x, y, rx, ry, rot = 0) => () => { g.beginPath(); g.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2); };
+const rr = (x, y, w, h, r) => () => { g.beginPath(); g.roundRect(x, y, w, h, r); };
+function smudge(x, y, rx, ry, a = 0.35) { g.fillStyle = rgba(CREAM, a); g.beginPath(); g.ellipse(x, y, rx, ry, -0.5, 0, Math.PI * 2); g.fill(); }
+function text(t, x, y, { size = 14, font = 'Fredoka', color = CREAM, align = 'center', weight = 600 } = {}) {
+  g.font = `${weight} ${size}px ${font}`; g.textAlign = align; g.textBaseline = 'middle'; g.fillStyle = color; g.fillText(t, x, y);
+}
+
+// Wall lumps, made once.
+let seedN = 11;
+const srnd = () => ((seedN = (seedN * 16807) % 2147483647) / 2147483647);
+const WALL = Array.from({ length: 70 }, () => ({ x: srnd() * W, y: srnd() * H, rx: 20 + srnd() * 50, ry: 14 + srnd() * 30, c: srnd() < 0.5 ? DEEP : DARK, rot: srnd() * 3 }));
+const BUBBLES = [];
+
+// ---------- Sprites: drawn by hand in clay, plus two restyled source shapes ----------
+const SP = {};
+function mk(name, w, h, draw) { const c = Sprites.canvas(w, h); const x = c.getContext('2d'); draw(x, w, h); SP[name] = c; Sprites.register(name, c); return c; }
+const svg = async (file, color, w, h) => Sprites.svgToCanvas(Sprites.recolor(await Sprites.loadSvg(`./art/${file}`), color), w, h);
+// Restyle an icon as clay: a darker copy underneath as its shadow, a lighter rim on top, a soft outline.
+async function clayIcon(name, file, base, w, h) {
+  const body = await svg(file, base, w, h), lo = await svg(file, step(base, -2), w, h), hi = await svg(file, step(base, 1), w, h);
+  const c = Sprites.canvas(w + 6, h + 6), x = c.getContext('2d');
+  x.globalAlpha = 0.5; x.drawImage(lo, 3, 5); x.globalAlpha = 1;
+  x.drawImage(body, 2, 2);
+  x.save(); x.globalAlpha = 0.6; x.beginPath(); x.ellipse(w * 0.35, h * 0.3, w * 0.4, h * 0.3, -0.4, 0, Math.PI * 2); x.clip(); x.drawImage(hi, 1, 1); x.restore();
+  SP[name] = Sprites.register(name, Sprites.outline(c, rgba(INK, 0.8), 1));
+}
+const spritesReady = (async () => {
+  await clayIcon('duck', 'mdi--duck.svg', LIME, 40, 40);
+  await clayIcon('crate', 'game-icons--wooden-crate.svg', OLIVE, 34, 34);
+  // Hand-made ones, registered for the ?sprites sheet.
+  mk('sunny', 230, 275, x => drawSunnyOn(x, 112, 196, 1, 0));
+  mk('tallow', 120, 140, x => drawTallowOn(x, 60, 90, 1, false));
+  mk('mole', 44, 50, x => drawMoleOn(x, 22, 30, 1, 0));
+  for (let k = 1; k <= 11; k++) mk('soap-' + k, 80, 66, x => soapOn(x, 40, 33, k, 1, false));
+})().catch(e => console.warn('sprites', e));
+
+// The scene's draw functions all draw on g; point g at a sprite's canvas to draw the same thing there.
+function withCtx(x, fn) { const old = g; g = x; try { fn(); } finally { g = old; } }
+function drawSunnyOn(x, px, py, s, t) { withCtx(x, () => sunny(px, py, s, t)); }
+function drawTallowOn(x, px, py, s, harness) { withCtx(x, () => tallow(px, py, s, harness, 0)); }
+function drawMoleOn(x, px, py, s, t) { withCtx(x, () => mole(px, py, s, t)); }
+function soapOn(x, px, py, k, s, wet) { withCtx(x, () => soap(px, py, k, s, wet)); }
+
+// ---------- The cast ----------
+const G = () => g;
+
+// Soap: a rounded bar, bigger and more banded the finer the grade, with the grade pressed into it.
+const GRADE_COL = [null, CREAM, LIME, OLIVE, SEA, MOSS, LIME, OLIVE, SEA, MOSS, CREAM, LIME];
+const GRADE_BAND = [null, null, null, null, null, null, OLIVE, CREAM, LIME, LIME, MOSS, MOSS];
+function soap(x, y, k, s = 1, wet = false) {
+  const c = G();
+  const w = (38 + Math.min(k, 11) * 3.2) * s, h = (26 + Math.min(k, 11) * 2.4) * s;
+  const col = GRADE_COL[Math.min(k, 11)], band = GRADE_BAND[Math.min(k, 11)];
+  c.save();
+  c.fillStyle = rgba(INK, 0.45); c.beginPath(); c.roundRect(x - w / 2 + 2, y - h / 2 + 5, w, h, h * 0.42); c.fill();
+  const gr = c.createLinearGradient(x - w / 2, y - h / 2, x + w / 3, y + h / 2);
+  gr.addColorStop(0, step(col, 1)); gr.addColorStop(0.5, col); gr.addColorStop(1, step(col, -1));
+  c.fillStyle = gr; c.beginPath(); c.roundRect(x - w / 2, y - h / 2, w, h, h * 0.42); c.fill();
+  if (band) { c.save(); c.clip(); c.fillStyle = band; c.fillRect(x - w * 0.12, y - h / 2, w * 0.24, h); c.restore(); }
+  c.lineWidth = 1.5; c.strokeStyle = rgba(step(col, -2), 0.8); c.stroke();
+  // Pressed-in grade, like a stamped bar.
+  c.font = `600 ${Math.round(15 * s)}px Fredoka`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillStyle = rgba(step(col, 1), 0.9); c.fillText(String(k), x + 0.8, y + 1.6);
+  c.fillStyle = step(col, col === MOSS || col === SEA ? 3 : -3); c.fillText(String(k), x, y + 0.5);
+  c.fillStyle = rgba(CREAM, 0.4); c.beginPath(); c.ellipse(x - w * 0.24, y - h * 0.22, w * 0.16, h * 0.12, -0.3, 0, Math.PI * 2); c.fill();
+  if (wet) { c.strokeStyle = rgba(CREAM, 0.9); c.lineWidth = 2; c.beginPath(); c.roundRect(x - w / 2 - 3, y - h / 2 - 3, w + 6, h + 6, h * 0.5); c.stroke(); }
+  c.restore();
+}
+
+// Sunny: a cream clay unicorn, facing left, horn up into the seam. Hand-made.
+function sunny(x, y, s = 1, t = 0, opts = {}) {
+  const c = G(); c.save(); c.translate(x, y); c.scale(s, s);
+  const bob = Math.sin(t * 2) * 1.5;
+  const L = (p, col, cx, cy, r) => { withShape(c, p, col, cx, cy, r); };
+  // tail
+  L(() => { c.beginPath(); c.moveTo(70, -10); c.quadraticCurveTo(108, -2, 96, 40); c.quadraticCurveTo(86, 14, 66, 8); c.closePath(); }, OLIVE, 88, 10, 30);
+  // back legs, body, front legs
+  for (const [lx, col] of [[44, LIME], [-30, LIME]]) L(() => { c.beginPath(); c.roundRect(lx - 9, 10, 18, 56, 8); }, col, lx, 36, 30);
+  L(() => { c.beginPath(); c.ellipse(10, 0 + bob * 0.3, 70, 38, 0, 0, Math.PI * 2); }, CREAM, 10, 0, 70);
+  for (const [lx, col] of [[56, CREAM], [-40, CREAM]]) L(() => { c.beginPath(); c.roundRect(lx - 10, 14, 20, 56, 9); }, col, lx, 40, 30);
+  for (const lx of [56, -40]) { c.fillStyle = MOSS; c.beginPath(); c.roundRect(lx - 11, 62, 22, 10, 4); c.fill(); }
+  // neck and head, tilted up toward the seam
+  L(() => { c.beginPath(); c.moveTo(-30, -16); c.quadraticCurveTo(-50, -60, -60, -88); c.lineTo(-24, -96); c.quadraticCurveTo(-8, -50, 6, -22); c.closePath(); }, CREAM, -30, -55, 40);
+  L(() => { c.beginPath(); c.ellipse(-56, -104 + bob, 30, 22, -0.5, 0, Math.PI * 2); }, CREAM, -56, -104, 30);
+  L(() => { c.beginPath(); c.ellipse(-80, -88 + bob, 16, 13, -0.4, 0, Math.PI * 2); }, LIME, -80, -88, 16);
+  c.fillStyle = MOSS; c.beginPath(); c.ellipse(-87, -86 + bob, 2.5, 2, 0, 0, Math.PI * 2); c.fill();
+  // mane: lumps down the neck
+  for (let i = 0; i < 6; i++) L(ell(-28 + i * 5, -112 + i * 17 + bob * (1 - i / 6), 11, 9), [SEA, OLIVE, SEA, OLIVE, SEA, OLIVE][i], -28 + i * 5, -112 + i * 17, 10);
+  // ear
+  L(() => { c.beginPath(); c.moveTo(-40, -120 + bob); c.lineTo(-30, -142 + bob); c.lineTo(-26, -116 + bob); c.closePath(); }, CREAM, -32, -126, 10);
+  // eye: half-lidded, the noir look
+  c.fillStyle = INK; c.beginPath(); c.ellipse(-60, -108 + bob, 4.5, 3.5, 0, 0, Math.PI * 2); c.fill();
+  c.fillStyle = LIME; c.fillRect(-66, -113 + bob, 12, 4.5);
+  c.strokeStyle = MOSS; c.lineWidth = 2; c.beginPath(); c.moveTo(-67, -109 + bob); c.lineTo(-53, -109 + bob); c.stroke();
+  // horn: a spiral cone up and to the left
+  const hx = -66, hy = -122 + bob, tx = -98, ty = -186;
+  c.save();
+  const hg = c.createLinearGradient(hx, hy, tx, ty); hg.addColorStop(0, OLIVE); hg.addColorStop(0.5, LIME); hg.addColorStop(1, CREAM);
+  c.fillStyle = hg; c.beginPath(); c.moveTo(hx - 9, hy + 4); c.lineTo(tx, ty); c.lineTo(hx + 9, hy - 4); c.closePath(); c.fill();
+  c.strokeStyle = rgba(MOSS, 0.8); c.lineWidth = 1.2; c.stroke();
+  const grooves = 3 + (opts.horn || 0);
+  for (let i = 1; i <= grooves; i++) { const f = i / (grooves + 1), gx = hx + (tx - hx) * f, gy = hy + (ty - hy) * f, wd = 9 * (1 - f);
+    c.beginPath(); c.moveTo(gx - wd * 0.8, gy + wd * 0.5); c.lineTo(gx + wd * 0.8, gy - wd * 0.7); c.stroke(); }
+  c.restore();
+  // polish: a sparkle per few tins
+  const sp = Math.min(6, Math.ceil((opts.polish || 0) / 3));
+  for (let i = 0; i < sp; i++) { const f = 0.25 + i * 0.12, px = hx + (tx - hx) * f + 6, py = hy + (ty - hy) * f, k = 3 + 2 * Math.sin(t * 4 + i * 1.7);
+    c.fillStyle = CREAM; c.beginPath(); c.moveTo(px, py - k); c.lineTo(px + 1.2, py - 1.2); c.lineTo(px + k, py); c.lineTo(px + 1.2, py + 1.2); c.lineTo(px, py + k); c.lineTo(px - 1.2, py + 1.2); c.lineTo(px - k, py); c.lineTo(px - 1.2, py - 1.2); c.closePath(); c.fill(); }
+  if (opts.bowler) { // the bowler, with a hole for the horn
+    c.save(); c.translate(-50, -126 + bob); c.rotate(-0.45);
+    c.fillStyle = INK; c.beginPath(); c.ellipse(0, 6, 26, 6, 0, 0, Math.PI * 2); c.fill();
+    const bg = c.createRadialGradient(-6, -8, 2, 0, 0, 22); bg.addColorStop(0, MOSS); bg.addColorStop(1, INK);
+    c.fillStyle = bg; c.beginPath(); c.ellipse(0, 0, 17, 15, 0, Math.PI, 0); c.lineTo(17, 5); c.lineTo(-17, 5); c.closePath(); c.fill();
+    c.fillStyle = OLIVE; c.fillRect(-17, 0, 34, 4);
+    c.restore();
+  }
+  c.restore();
+}
+function withShape(c, path, col, cx, cy, r) {
+  c.save(); c.save(); c.translate(2, 3.5); path(); c.fillStyle = rgba(INK, 0.35); c.fill(); c.restore();
+  path(); const gr = c.createRadialGradient(cx - r * 0.35, cy - r * 0.45, r * 0.1, cx, cy, r * 1.3);
+  gr.addColorStop(0, step(col, 1)); gr.addColorStop(0.5, col); gr.addColorStop(1, step(col, -1));
+  c.fillStyle = gr; c.fill(); c.lineWidth = 1.4; c.strokeStyle = rgba(step(col, -2), 0.6); c.stroke(); c.restore();
+}
+
+// Jarvis Tallow: a pale clay toad in a bowler hat. In harness at the end.
+function tallow(x, y, s = 1, harness = false, t = 0, mood = 0) {
+  const c = G(); c.save(); c.translate(x, y); c.scale(s, s);
+  const W2 = (p, col, cx, cy, r) => withShape(c, p, col, cx, cy, r);
+  W2(ell(0, 22, 40, 30), LIME, 0, 22, 40);                 // body
+  W2(ell(0, 30, 26, 18), CREAM, 0, 30, 26);                // belly
+  W2(ell(-30, 48, 16, 9), OLIVE, -30, 48, 14); W2(ell(30, 48, 16, 9), OLIVE, 30, 48, 14); // feet
+  W2(ell(0, -12, 34, 24), LIME, 0, -12, 34);               // head
+  for (const ex of [-15, 15]) { W2(ell(ex, -30, 10, 9), LIME, ex, -30, 10); c.fillStyle = INK; c.beginPath(); c.ellipse(ex, -30 + (mood > 0 ? -1 : 1), 4, mood > 0 ? 5 : 3, 0, 0, Math.PI * 2); c.fill(); }
+  // mouth: a flat line, or an O when the ledger flips
+  c.strokeStyle = MOSS; c.lineWidth = 2;
+  if (mood > 0) { c.fillStyle = MOSS; c.beginPath(); c.ellipse(0, -4, 6, 7, 0, 0, Math.PI * 2); c.fill(); }
+  else { c.beginPath(); c.moveTo(-16, -6); c.quadraticCurveTo(0, 0, 16, -6); c.stroke(); }
+  // bowler (it pops off in surprise)
+  const hy = mood > 0 ? -60 - Math.min(14, mood * 14) : -46;
+  c.fillStyle = INK; c.beginPath(); c.ellipse(0, hy + 10, 26, 6, 0, 0, Math.PI * 2); c.fill();
+  const bg = c.createRadialGradient(-6, hy - 6, 2, 0, hy, 22); bg.addColorStop(0, MOSS); bg.addColorStop(1, INK);
+  c.fillStyle = bg; c.beginPath(); c.ellipse(0, hy + 4, 17, 16, 0, Math.PI, 0); c.lineTo(17, hy + 9); c.lineTo(-17, hy + 9); c.closePath(); c.fill();
+  c.fillStyle = OLIVE; c.fillRect(-17, hy + 3, 34, 4);
+  if (harness) { // the spare harness, buckled on
+    c.strokeStyle = DARK; c.lineWidth = 6; c.beginPath(); c.ellipse(0, 18, 38, 14, 0, 0, Math.PI * 2); c.stroke();
+    c.beginPath(); c.moveTo(-26, 6); c.lineTo(26, 34); c.stroke();
+    c.fillStyle = OLIVE; c.fillRect(-4, 26, 8, 8);
+  } else { // chalk in hand
+    c.fillStyle = CREAM; c.save(); c.translate(36, 10); c.rotate(-0.5); c.fillRect(-2, -8, 5, 14); c.restore();
+    W2(ell(32, 16, 9, 7), LIME, 32, 16, 9);
+  }
+  c.restore();
+}
+
+function mole(x, y, s = 1, t = 0, hop = 0) {
+  const c = G(); c.save(); c.translate(x, y - hop * 10); c.scale(s, s);
+  withShape(c, ell(0, 4, 14, 15), MOSS, 0, 4, 14);
+  withShape(c, ell(0, -9, 10, 8), SEA, 0, -9, 10);
+  c.fillStyle = LIME; c.beginPath(); c.ellipse(0, -5, 4, 3, 0, 0, Math.PI * 2); c.fill(); // nose
+  c.fillStyle = INK; c.fillRect(-6, -12, 3, 1.5); c.fillRect(3, -12, 3, 1.5);            // squinting eyes
+  c.fillStyle = CREAM; c.beginPath(); c.ellipse(-12, 10, 5, 3, 0.4, 0, Math.PI * 2); c.ellipse(12, 10, 5, 3, -0.4, 0, Math.PI * 2); c.fill(); // paws
+  c.fillStyle = OLIVE; c.beginPath(); c.ellipse(0, -15, 10, 5, 0, Math.PI, 0); c.fill();  // a little hard hat
+  c.fillStyle = LIME; c.beginPath(); c.arc(0, -18, 2.2, 0, Math.PI * 2); c.fill();
+  c.restore();
+}
+
+// ---------- The scene ----------
+const anim = { fly: [], pops: [], floats: [], moleHop: {}, flip: 0, parade: null, lift: 0, crates: [] };
+let selected = -1, drag = null, cursor = 12, kbd = false;
+
+function backdrop() {
+  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, DARK); bg.addColorStop(1, DEEP);
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  for (const l of WALL) { g.fillStyle = rgba(l.c === DEEP ? INK : MOSS, 0.18); g.beginPath(); g.ellipse(l.x, l.y, l.rx, l.ry, l.rot, 0, Math.PI * 2); g.fill(); }
+}
+// The seam: a vein of the current soap across the rock, right where the horn goes in.
+function seam(t) {
+  const lv = E.L(S), i = S.level, col = [CREAM, LIME, OLIVE, SEA, LIME, OLIVE, CREAM, OLIVE, LIME, CREAM][i];
+  g.save();
+  g.beginPath(); g.moveTo(100, 150);
+  for (let x = 100; x <= 760; x += 20) g.lineTo(x, 146 + Math.sin(x * 0.03 + i) * 5);
+  for (let x = 760; x >= 100; x -= 20) g.lineTo(x, 172 + Math.sin(x * 0.05 + i * 2) * 4);
+  g.closePath();
+  const sg = g.createLinearGradient(0, 140, 0, 176); sg.addColorStop(0, step(col, 1)); sg.addColorStop(1, step(col, -1));
+  g.fillStyle = sg; g.fill(); g.strokeStyle = rgba(INK, 0.5); g.lineWidth = 1.5; g.stroke();
+  g.clip();
+  // each seam's own texture
+  g.fillStyle = rgba(step(col, -2), 0.5);
+  for (let k = 0; k < 40; k++) { const x = 100 + ((k * 97) % 660), y = 150 + ((k * 37) % 22);
+    if (i === 2) { g.beginPath(); g.arc(x, y, 1.6, 0, Math.PI * 2); g.fill(); }                        // oatmeal flecks
+    else if (i === 3) g.fillRect(x, y - 6, 3, 20);                                                     // pine tar streaks
+    else if (i === 5) { g.beginPath(); g.arc(x, y, 4, 0, Math.PI); g.strokeStyle = rgba(step(col, -2), 0.5); g.stroke(); } // lavender swirls
+    else if (k % 3 === 0) { g.beginPath(); g.ellipse(x, y, 6, 2, 0.3, 0, Math.PI * 2); g.fill(); }
+  }
+  g.restore();
+  // the drill hole and its spray
+  g.fillStyle = INK; g.beginPath(); g.ellipse(HORN[0], HORN[1] - 2, 9, 6, 0, 0, Math.PI * 2); g.fill();
+  if (!reduced && S.grid.slice(0, E.cells(S)).some(k => !k)) for (let k = 0; k < 3; k++) {
+    const a = t * 9 + k * 2.1; g.fillStyle = rgba(CREAM, 0.6); g.beginPath(); g.arc(HORN[0] + Math.cos(a) * 12, HORN[1] + Math.sin(a) * 6 - 4, 2, 0, Math.PI * 2); g.fill();
+  }
+  text(`${lv.seam.toUpperCase()} SEAM`, 640, 186, { size: 11, color: rgba(LIME, 0.8) });
+}
+// The shaft and the lift cage: ten levels and the surface.
+const levelY = i => 540 - i * 46; // i = level index (0 = level 10); i = 10 is the surface
+function shaft(t) {
+  lump(rr(12, 12, 80, 570, 14), DEEP, { x: 52, y: 300, r: 200, rim: false });
+  g.fillStyle = rgba(INK, 0.6); g.fillRect(28, 30, 48, 540);
+  g.strokeStyle = MOSS; g.lineWidth = 3; g.beginPath(); g.moveTo(32, 30); g.lineTo(32, 570); g.moveTo(72, 30); g.lineTo(72, 570); g.stroke();
+  // daylight at the top
+  const dl = g.createLinearGradient(0, 14, 0, 70); dl.addColorStop(0, rgba(CREAM, 0.85)); dl.addColorStop(1, rgba(LIME, 0));
+  g.fillStyle = dl; g.fillRect(28, 14, 48, 56);
+  text('UP', 52, 24, { size: 11, color: MOSS });
+  for (let i = 0; i < 10; i++) {
+    const y = levelY(i), done = i < S.level, here = i === S.level;
+    g.fillStyle = done ? MOSS : here ? LIME : SEA; g.fillRect(16, y - 1, 12, 3);
+    text(String(10 - i), 21, y - 9, { size: 10, color: here ? LIME : done ? MOSS : OLIVE });
+  }
+  // cable and cage, easing toward the current level
+  const target = levelY(S.ended || anim.parade ? 10 : S.level);
+  anim.liftY = anim.liftY ?? target; anim.liftY += (target - anim.liftY) * 0.05;
+  const y = anim.liftY;
+  g.strokeStyle = OLIVE; g.lineWidth = 2; g.beginPath(); g.moveTo(52, 30); g.lineTo(52, y - 18); g.stroke();
+  lump(rr(34, y - 18, 36, 30, 6), OLIVE, { x: 52, y: y - 3, r: 22 });
+  g.strokeStyle = MOSS; g.lineWidth = 2; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(40 + k * 12, y - 16); g.lineTo(40 + k * 12, y + 10); g.stroke(); }
+  // crates riding up the cable
+  for (const cr of anim.crates) { const yy = y - 30 - cr.t * 400; if (yy > 20 && SP.crate) g.drawImage(SP.crate, 38, yy - 16, 28, 28); }
+}
+// The tab: Tallow's chalkboard. The number on it only goes down.
+function board(t) {
+  lump(rr(300, 12, 230, 92, 16), MOSS, { x: 415, y: 50, r: 120 });
+  g.fillStyle = DEEP; g.beginPath(); g.roundRect(310, 20, 210, 76, 10); g.fill();
+  if (S.ended || anim.flip > 0) {
+    const a = Math.min(1, (S.ended ? 1 : anim.flip));
+    text('THE TAB', 415, 34, { size: 12, color: rgba(OLIVE, 1) });
+    text('0', 415, 56, { size: 24, color: rgba(CREAM, 0.6 * (1 - a) + 0.2) });
+    g.strokeStyle = LIME; g.lineWidth = 3; g.beginPath(); g.moveTo(350, 58); g.lineTo(350 + 130 * a, 52); g.stroke();
+    text('TALLOW OWES SUNNY', 415, 76, { size: 12, color: rgba(LIME, a) });
+    text(E.fmt(Math.max(1, S.owed)), 415, 90, { size: 13, color: rgba(CREAM, a) });
+    return;
+  }
+  text('THE TAB', 415, 32, { size: 12, color: OLIVE });
+  text(E.fmt(Math.ceil(S.tab)), 415, 58, { size: 24, font: 'Limelight', color: CREAM, weight: 400 });
+  text(`next lift at ${E.fmt(E.L(S).mark)}`, 415, 84, { size: 11, color: OLIVE });
+}
+// Wall props, the ones Sunny bought and the one nobody did.
+function wall(t) {
+  if (S.up.postcard) { // the meadow, slightly crooked
+    g.save(); g.translate(150, 46); g.rotate(-0.06);
+    lump(rr(-32, -24, 64, 46, 4), CREAM, { r: 40 });
+    g.fillStyle = LIME; g.fillRect(-27, -19, 54, 22); g.fillStyle = OLIVE; g.beginPath(); g.ellipse(-6, 8, 34, 10, 0, Math.PI, 0); g.fill();
+    g.fillStyle = SEA; g.fillRect(-27, 3, 54, 13);
+    for (let k = 0; k < 4; k++) { g.strokeStyle = [MOSS, SEA, OLIVE, CREAM][k]; g.lineWidth = 2.5; g.beginPath(); g.arc(12, 6, 22 - k * 3, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); }
+    g.fillStyle = MOSS; g.beginPath(); g.arc(0, -24, 3, 0, Math.PI * 2); g.fill();
+    g.restore();
+  }
+  if (S.up.union) { // a cracker with a name on it
+    g.save(); g.translate(150, 98); g.rotate(0.08);
+    lump(rr(-22, -12, 44, 24, 5), OLIVE, { r: 26 });
+    for (let k = 0; k < 6; k++) { g.fillStyle = rgba(MOSS, 0.7); g.beginPath(); g.arc(-15 + k * 6, k % 2 ? 4 : -4, 1.3, 0, Math.PI * 2); g.fill(); }
+    text('UNION', 0, 0, { size: 9, color: DEEP });
+    g.restore();
+  }
+  if (S.up.window) { // a painted window, with painted rain that never stops
+    lump(rr(198, 16, 86, 80, 8), OLIVE, { x: 241, y: 56, r: 60 });
+    g.fillStyle = SEA; g.fillRect(206, 24, 70, 64);
+    g.fillStyle = MOSS; g.fillRect(206, 62, 70, 26);
+    for (let k = 0; k < 5; k++) g.fillRect(212 + k * 13, 50 - (k % 3) * 8, 9, 40);
+    g.save(); g.beginPath(); g.rect(206, 24, 70, 64); g.clip();
+    g.strokeStyle = rgba(CREAM, 0.6); g.lineWidth = 1.2;
+    for (let k = 0; k < 14; k++) { const x = 206 + ((k * 23) % 70), y = 24 + ((t * 70 + k * 37) % 70); g.beginPath(); g.moveTo(x, y); g.lineTo(x - 3, y + 9); g.stroke(); }
+    g.restore();
+    g.fillStyle = OLIVE; g.fillRect(239, 24, 4, 64); g.fillRect(206, 54, 70, 4);
+  }
+  if (S.up.night) { // a clock with a painted moon, so the moles know when night is
+    lump(ell(250, 120, 16, 16), CREAM, { x: 250, y: 120, r: 16 });
+    g.fillStyle = MOSS; g.beginPath(); g.arc(250, 120, 9, 0.6, Math.PI * 2 - 0.6); g.fill();
+    g.fillStyle = CREAM; g.beginPath(); g.arc(254, 118, 7, 0, Math.PI * 2); g.fill();
+  }
+  // The spare harness on its hook: never for sale.
+  lump(ell(574, 22, 7, 7), OLIVE, { x: 574, y: 22, r: 7 });
+  g.lineCap = 'round';
+  for (const [col, w, dy] of [[INK, 9, 3], [SEA, 7, 0]]) {
+    g.strokeStyle = col; g.lineWidth = w;
+    g.beginPath(); g.moveTo(574, 24 + dy); g.quadraticCurveTo(548, 70 + dy, 560, 118 + dy); g.moveTo(574, 24 + dy); g.quadraticCurveTo(602, 70 + dy, 590, 118 + dy); g.stroke();
+    g.beginPath(); g.ellipse(575, 116 + dy, 18, 8, 0, 0, Math.PI * 2); g.stroke();
+  }
+  g.lineCap = 'butt';
+  for (const [bx, by] of [[556, 66], [586, 66], [567, 120]]) { g.fillStyle = LIME; g.fillRect(bx - 4, by - 4, 9, 9); g.fillStyle = SEA; g.fillRect(bx - 1.5, by - 1.5, 4, 4); }
+  if (performance.now() - lastSay < 9000 && logEl.textContent.includes('harness')) text('FITS ANYBODY', 575, 140, { size: 10, color: LIME });
+}
+// Tallow's office: frosted glass, his name on it, Tallow in the doorway with his chalk.
+function office(t) {
+  lump(rr(612, 8, 140, 132, 14), DARK, { x: 682, y: 70, r: 90 });
+  g.fillStyle = rgba(LIME, 0.22); g.beginPath(); g.roundRect(624, 18, 116, 50, 8); g.fill();
+  text('J. TALLOW', 682, 36, { size: 13, font: 'Limelight', color: rgba(CREAM, 0.8), weight: 400 });
+  text('PROPRIETOR', 682, 54, { size: 9, color: rgba(CREAM, 0.6) });
+  if (!S.ended && !anim.parade) {
+    const surprise = anim.flip > 0 ? Math.min(1, anim.flip * 2) : 0;
+    tallow(682, 112 + Math.sin(t * 1.5) * 1, 0.62, false, t, surprise);
+  }
+}
+function table(t) {
+  const rows = E.rows(S);
+  lump(rr(TX - 12, TY - 10, CW * E.COLS + 24, CH * 5 + 20, 18), OLIVE, { x: TX + 215, y: TY + 175, r: 260 });
+  // the felt
+  g.fillStyle = MOSS; g.beginPath(); g.roundRect(TX - 2, TY - 2, CW * E.COLS + 4, CH * rows + 4, 12); g.fill();
+  for (let i = 0; i < E.COLS * rows; i++) {
+    const [x, y] = cellXY(i);
+    g.fillStyle = rgba(DARK, 0.55); g.beginPath(); g.roundRect(x - CW / 2 + 4, y - CH / 2 + 4, CW - 8, CH - 8, 12); g.fill();
+    g.fillStyle = rgba(SEA, 0.35); g.beginPath(); g.roundRect(x - CW / 2 + 4, y + CH / 2 - 10, CW - 8, 6, 3); g.fill();
+  }
+  // rows not built yet: bare boards
+  if (rows < 5) {
+    const y0 = TY + CH * rows + 4;
+    g.fillStyle = DEEP; g.beginPath(); g.roundRect(TX - 2, y0, CW * E.COLS + 4, CH * (5 - rows) - 6, 10); g.fill();
+    g.strokeStyle = rgba(SEA, 0.4); g.lineWidth = 2;
+    for (let k = 0; k < (5 - rows) * 3; k++) { const yy = y0 + 12 + k * 22; if (yy < TY + CH * 5 - 6) { g.beginPath(); g.moveTo(TX + 10, yy); g.lineTo(TX + CW * E.COLS - 10, yy); g.stroke(); } }
+    text('MORE TABLE, SOMEDAY', TX + CW * E.COLS / 2, y0 + (CH * (5 - rows)) / 2 - 2, { size: 12, color: rgba(OLIVE, 0.7) });
+  }
+  // Sticky Corners: old lather pooled in the corners since 1931
+  if (S.up.corners) for (const [cx, cy] of [[TX + 2, TY + 2], [TX + CW * 5 - 2, TY + 2], [TX + 2, TY + CH * rows - 2], [TX + CW * 5 - 2, TY + CH * rows - 2]]) {
+    g.fillStyle = rgba(CREAM, 0.75); for (let k = 0; k < 4; k++) { g.beginPath(); g.arc(cx + Math.cos(k * 1.6) * 7, cy + Math.sin(k * 1.6) * 6, 5 - k * 0.7, 0, Math.PI * 2); g.fill(); }
+  }
+}
+function pieces(t) {
+  const n = E.cells(S), hidden = new Set(anim.fly.filter(f => f.t < 1).map(f => f.to));
+  for (let i = 0; i < n; i++) {
+    const k = S.grid[i]; if (!k) continue;
+    if (drag && drag.from === i && drag.moved) continue;
+    if (hidden.has(i)) continue;
+    const [x, y] = cellXY(i);
+    const pop = anim.pops[i] ? Math.max(0, anim.pops[i] - t) : 0;
+    const s = 1 + pop * 0.8;
+    soap(x, y, k, s, chainWet.has(i));
+    if (S.up.stamp && k >= 3) { g.strokeStyle = rgba(INK, 0.25); g.lineWidth = 1; g.beginPath(); g.arc(x + 18, y + 8, 4, 0, Math.PI * 2); g.stroke(); }
+  }
+  // highlights: the selection, the keyboard cursor, the twins of the held piece
+  const held = drag ? drag.from : selected;
+  if (held >= 0 && S.grid[held]) for (let i = 0; i < n; i++) if (i !== held && S.grid[i] === S.grid[held]) {
+    const [x, y] = cellXY(i); g.strokeStyle = rgba(LIME, 0.5 + 0.3 * Math.sin(t * 6)); g.lineWidth = 3; g.beginPath(); g.roundRect(x - CW / 2 + 5, y - CH / 2 + 5, CW - 10, CH - 10, 12); g.stroke();
+  }
+  if (selected >= 0) { const [x, y] = cellXY(selected); g.strokeStyle = CREAM; g.lineWidth = 3; g.setLineDash([6, 5]); g.beginPath(); g.roundRect(x - CW / 2 + 3, y - CH / 2 + 3, CW - 6, CH - 6, 13); g.stroke(); g.setLineDash([]); }
+  if (kbd && document.activeElement === cv) { const [x, y] = cellXY(cursor); g.strokeStyle = LIME; g.lineWidth = 2; g.beginPath(); g.roundRect(x - CW / 2 + 1, y - CH / 2 + 1, CW - 2, CH - 2, 14); g.stroke(); }
+  for (const f of anim.fly) {
+    const e = Math.min(1, f.t), x = f.x0 + (f.x1 - f.x0) * e, y = f.y0 + (f.y1 - f.y0) * e - Math.sin(e * Math.PI) * (f.arc || 0);
+    soap(x, y, f.k, f.s || 1);
+  }
+  if (drag && drag.moved && S.grid[drag.from]) soap(drag.x, drag.y, S.grid[drag.from], 1.1);
+}
+// The bench by Sunny's feet: polish tins, the stamp, the press's buckets, the book.
+function bench(t) {
+  lump(rr(566, 470, 186, 24, 8), SEA, { x: 660, y: 482, r: 100 });
+  const tins = Math.min(8, S.up.polish || 0);
+  for (let k = 0; k < tins; k++) { const x = 578 + (k % 4) * 15, y = 462 - Math.floor(k / 4) * 11; lump(rr(x - 6, y - 5, 13, 9, 3), LIME, { x, y, r: 8, shadow: false }); }
+  if ((S.up.polish || 0) > 8) text(`×${S.up.polish}`, 600, 436, { size: 10, color: LIME });
+  if (S.up.stamp) {
+    lump(rr(650, 444, 18, 22, 4), OLIVE, { x: 659, y: 455, r: 12 });
+    lump(ell(659, 440, 9, 7), MOSS, { x: 659, y: 440, r: 9 });
+    lump(rr(638, 462, 42, 8, 3), DARK, { x: 659, y: 466, r: 20, shadow: false });
+    text(`×${S.up.stamp}`, 659, 426, { size: 10, color: LIME });
+  }
+  if (S.up.press) {
+    const n = Math.min(6, S.up.press);
+    for (let k = 0; k < n; k++) { const x = 694 + (k % 3) * 18, y = 458 - Math.floor(k / 3) * 18; lump(rr(x - 7, y - 8, 14, 16, 3), SEA, { x, y, r: 10, shadow: false }); g.fillStyle = rgba(CREAM, 0.85); g.beginPath(); g.ellipse(x, y - 8, 6, 3, 0, 0, Math.PI * 2); g.fill(); }
+    if (S.up.press > 6) text(`×${S.up.press}`, 712, 422, { size: 10, color: LIME });
+  }
+  if (S.up.book) { lump(rr(726, 460, 22, 15, 2), INK, { x: 737, y: 467, r: 12 }); g.fillStyle = OLIVE; g.fillRect(744, 460, 3, 15); }
+}
+function sunnySpot(t) {
+  sunny(660, 360, 1, reduced ? 0 : t, { polish: S.up.polish || 0, horn: S.up.horn || 0, bowler: !!S.up.bowler });
+}
+function moles(t) {
+  const n = S.up.moles || 0;
+  for (let k = 0; k < n; k++) {
+    const x = TX + 14 + k * 29, y = 572, hop = anim.moleHop[k] ? Math.max(0, anim.moleHop[k] - t) * 2 : 0;
+    mole(x, y, 0.95, t, Math.sin(Math.min(1, hop) * Math.PI));
+  }
+  if (S.up.duck && SP.duck) { // the informant, perched on the table's corner
+    const bob = reduced ? 0 : Math.sin(t * 2.4) * 1.5; g.drawImage(SP.duck, TX - 26, TY - 44 + bob, 40, 40);
+  }
+}
+// The cart: Sunny's, parked at the foot of the shaft. Crates go in, crates go up. (At the end, Sunny rides in it.)
+function cart(t) {
+  const x = 590, y = 560;
+  if (S.up.wrap) { lump(ell(x - 14, y + 18, 10, 10), OLIVE, { x: x - 14, y: y + 18, r: 10 }); g.fillStyle = OLIVE; g.fillRect(x - 14, y + 8, 18, 4); }
+  lump(rr(x, y - 4, 130, 30, 8), SEA, { x: x + 65, y: y + 10, r: 70 });
+  for (const wx of [x + 22, x + 108]) lump(ell(wx, y + 28, 10, 10), DARK, { x: wx, y: y + 28, r: 10 });
+  const shown = Math.min(5, S.crates);
+  for (let k = 0; k < shown; k++) if (SP.crate) {
+    const cx = x + 6 + k * 24, cy = y - 26;
+    g.drawImage(SP.crate, cx, cy, 28, 28);
+    if (S.up.wrap) { g.strokeStyle = CREAM; g.lineWidth = 1.5; g.beginPath(); g.moveTo(cx + 15, cy + 3); g.lineTo(cx + 15, cy + 30); g.moveTo(cx + 3, cy + 17); g.lineTo(cx + 30, cy + 17); g.stroke(); }
+  }
+  text('SUNNY', x + 65, y + 11, { size: 11, color: rgba(CREAM, 0.7) });
+}
+function floats(t) {
+  anim.floats = anim.floats.filter(f => t - f.t0 < 1.4);
+  for (const f of anim.floats) {
+    const a = 1 - (t - f.t0) / 1.4, y = f.y - (t - f.t0) * 30;
+    g.globalAlpha = a; text(f.txt, f.x, y, { size: f.size || 14, color: f.col || CREAM }); g.globalAlpha = 1;
+  }
+}
+
+// ---------- The parade (the ending) ----------
+function paradeScene(t) {
+  // The meadow at the top of the shaft: sky, hills, a crooked rainbow, the same as the postcard.
+  const sky = g.createLinearGradient(0, 0, 0, 380); sky.addColorStop(0, CREAM); sky.addColorStop(1, LIME);
+  g.fillStyle = sky; g.fillRect(0, 0, W, H);
+  for (let k = 0; k < 5; k++) { g.strokeStyle = [MOSS, SEA, OLIVE, LIME, CREAM][k]; g.lineWidth = 14; g.beginPath(); g.arc(520, 330, 250 - k * 14, Math.PI * 1.08, Math.PI * 1.92); g.stroke(); }
+  lump(ell(200, 420, 360, 120), OLIVE, { x: 200, y: 420, r: 300, rim: false });
+  lump(ell(620, 440, 330, 110), SEA, { x: 620, y: 440, r: 300, rim: false });
+  g.fillStyle = MOSS; g.fillRect(0, 470, W, 130);
+  // the road
+  g.fillStyle = OLIVE; g.beginPath(); g.moveTo(0, 520); g.quadraticCurveTo(380, 490, W, 520); g.lineTo(W, 560); g.quadraticCurveTo(380, 530, 0, 560); g.closePath(); g.fill();
+  // the shaft head, left behind
+  lump(rr(20, 360, 90, 120, 10), DARK, { x: 65, y: 420, r: 70 });
+  g.fillStyle = INK; g.fillRect(38, 390, 54, 90);
+  text('TALLOW & SONS', 65, 374, { size: 9, color: LIME });
+  // moles line the road, blowing bubbles
+  const n = Math.max(6, S.up.moles || 0);
+  for (let k = 0; k < n; k++) mole(150 + k * (560 / n), 470 + (k % 2) * 8, 1, t, reduced ? 0 : Math.max(0, Math.sin(t * 3 + k)) * 0.4);
+  if (!reduced && Math.random() < 0.25) BUBBLES.push({ x: 150 + Math.random() * 560, y: 450, r: 4 + Math.random() * 10, vy: 20 + Math.random() * 30, ph: Math.random() * 6, t0: t });
+  // the float: Sunny in the cart, bowler on, Tallow in the harness up front
+  const p = anim.parade ? Math.min(1, (t - anim.parade.t0) / 10) : 1;
+  const cx = -200 + p * 560 + (S.ended && !anim.parade ? 0 : 0);
+  const bob = reduced ? 0 : Math.sin(t * 5) * 2;
+  g.strokeStyle = DARK; g.lineWidth = 4; g.beginPath(); g.moveTo(cx + 140, 512); g.lineTo(cx + 190, 500); g.stroke();
+  tallow(cx + 226, 486 + bob, 0.75, true, t, 0);
+  sunny(cx + 70, 418, 0.62, t, { polish: 8, horn: S.up.horn || 3, bowler: true });
+  lump(rr(cx, 496, 140, 34, 8), SEA, { x: cx + 70, y: 512, r: 70 });
+  for (const wx of [cx + 24, cx + 116]) lump(ell(wx, 532, 12, 12), DARK, { x: wx, y: 532, r: 12 });
+  text('SUNNY', cx + 70, 512, { size: 12, color: CREAM });
+  if (SP.duck) g.drawImage(SP.duck, cx + 104, 462 + bob, 34, 34);
+  // bubbles
+  for (const b of BUBBLES) {
+    const age = t - b.t0, y = b.y - age * b.vy, x = b.x + Math.sin(age * 2 + b.ph) * 10;
+    if (y < -20) { b.dead = true; continue; }
+    g.strokeStyle = rgba(CREAM, 0.9); g.lineWidth = 1.5; g.fillStyle = rgba(CREAM, 0.25);
+    g.beginPath(); g.arc(x, y, b.r, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.fillStyle = rgba(CREAM, 0.9); g.beginPath(); g.arc(x - b.r * 0.35, y - b.r * 0.35, b.r * 0.2, 0, Math.PI * 2); g.fill();
+  }
+  for (let k = BUBBLES.length - 1; k >= 0; k--) if (BUBBLES[k].dead) BUBBLES.splice(k, 1);
+  // the ledger, flipped
+  lump(rr(470, 26, 260, 70, 14), MOSS, { x: 600, y: 60, r: 130 });
+  text('TALLOW OWES SUNNY', 600, 46, { size: 13, color: LIME });
+  text(E.fmt(Math.max(1, S.owed)), 600, 74, { size: 22, font: 'Limelight', color: CREAM, weight: 400 });
+}
+
+// ---------- Frame ----------
+let grainCanvas = null;
+let lastT = performance.now();
+function frame(now) {
+  const dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
+  const t = now / 1000;
+  tick(dt, t);
+  g.clearRect(0, 0, W, H);
+  if (S.ended || anim.parade) paradeScene(t);
+  else {
+    backdrop(); seam(t); shaft(t); board(t); wall(t); office(t); table(t); bench(t); sunnySpot(t); cart(t); moles(t); pieces(t); floats(t);
+  }
+  FX.grain(g, W, H, { amount: 0.07 });
+  for (const f of anim.fly) f.t += dt / (f.dur || 0.18);
+  anim.fly = anim.fly.filter(f => f.t < 1);
+  for (const c of anim.crates) c.t += dt * 0.8;
+  anim.crates = anim.crates.filter(c => c.t < 1.3);
+  if (anim.flip > 0 && anim.flip < 1) anim.flip = Math.min(1, anim.flip + dt * 0.5);
+  requestAnimationFrame(frame);
+}
+
+// ---------- The economy, live ----------
+const rnd = Math.random;
+let idleAcc = 0, idleWin = 0, earnWin = 0, earnAcc = 0, earnRate = 0, lastDrillSound = 0, lastIdleLine = 0, lastRender = 0;
+const chainWet = new Set();
+function tick(dt, t) {
+  if (S.ended || anim.parade || S.finished) return;
+  S.time += dt;
+  // The horn drills while there's room on the table.
+  S.drillT += dt;
+  const every = E.drillEvery(S);
+  while (S.drillT >= every) {
+    S.drillT -= every;
+    const [i, k] = E.drillCell(S, rnd);
+    if (i < 0) { S.drillT = 0; break; }
+    S.grid[i] = k;
+    const [x, y] = cellXY(i);
+    anim.fly.push({ x0: HORN[0], y0: HORN[1], x1: x, y1: y, k, t: 0, to: i, dur: 0.35, arc: 40, s: 0.8 });
+    if (t - lastDrillSound > 0.35) { sfx.drill(); lastDrillSound = t; }
+  }
+  // The moles press pairs on their own.
+  if (S.up.moles) {
+    S.moleT += dt;
+    const me = E.moleEvery(S);
+    while (S.moleT >= me) {
+      S.moleT -= me;
+      const p = E.molePair(S);
+      if (!p) { S.moleT = 0; break; }
+      const k = Math.floor(rnd() * S.up.moles); anim.moleHop[k] = t + 0.5;
+      doPress(p[0], p[1], 'mole', t);
+    }
+  }
+  idleWin += dt; earnWin += dt;
+  if (idleWin >= 30) { S.idleRate = S.idleRate * 0.5 + 0.5 * idleAcc / idleWin; idleAcc = 0; idleWin = 0; }
+  if (earnWin >= 5) { earnRate = earnRate ? earnRate * 0.6 + 0.4 * earnAcc / earnWin : earnAcc / earnWin; earnAcc = 0; earnWin = 0; }
+  // A line now and then, so the mine feels lived in.
+  if (S.presses > 8 && performance.now() - lastSay > 26000 && t - lastIdleLine > 26) {
+    lastIdleLine = t;
+    if (S.up.duck && Math.random() < 0.35) say('THE DUCK', pick(DUCK));
+    else { const [tag, line] = pick(IDLE); say(tag, line); }
+  }
+  if (t - lastRender > 0.25) { lastRender = t; renderAll(); }
+}
+function earn(amount, who, x, y, t) {
+  const rose = E.pay(S, amount);
+  earnAcc += amount;
+  if (who === 'mole') idleAcc += amount;
+  anim.floats.push({ x, y: y - 20, t0: t, txt: '+' + E.short(amount), col: who === 'mole' ? LIME : CREAM, size: who === 'mole' ? 12 : 14 });
+  if (rose) onRise();
+  if (S.finished && !anim.flip) startFinale();
+}
+// Press `from` onto `to`. who: 'you' or 'mole'. Fresh pressings are wet: they fuse with a twin beside them.
+function doPress(from, to, who, t = performance.now() / 1000) {
+  const k = S.grid[to];
+  const [x0, y0] = cellXY(from), [x1, y1] = cellXY(to);
+  const r = E.press(S, from, to, 0);
+  if (!r) return false;
+  anim.fly.push({ x0, y0, x1, y1, k, t: 0, to, dur: 0.14 });
+  if (who === 'mole') sfx.mole(); else sfx.press(k);
+  if (r.shipped) shipped(to, t); else { anim.pops[to] = t + 0.25; }
+  earn(r.pay, who, x1, y1, t);
+  if (!r.shipped) scheduleChain(to, 1, who);
+  if (S.presses === 1 && who === 'you') say('SUNNY', 'Two wet slivers, squeezed together, make one bar. Grandma\'s trick. Tallow pays by the grade.');
+  if (S.presses === 6 && who === 'you') say('SUNNY', 'Fresh-pressed soap is wet, and wet soap sticks to its twin. Line them up 3-2-2 and see what happens.');
+  return true;
+}
+function shipped(i, t) {
+  const [x, y] = cellXY(i);
+  sfx.ship(); anim.crates.push({ t: 0 });
+  anim.floats.push({ x, y: y - 36, t0: t, txt: 'CRATE UP THE LIFT', col: LIME, size: 11 });
+  if (S.crates === 1) say('SUNNY', `Two of the top grade make a crate. Up the lift it goes, and the table's clear. Up here, ${E.L(S).seam.toLowerCase()} doesn't get finer than ${E.top(S)}.`);
+}
+function scheduleChain(i, link, who) {
+  if (E.twin(S, i) < 0) return;
+  chainWet.add(i);
+  setTimeout(() => {
+    chainWet.delete(i);
+    if (S.ended || anim.parade || S.finished) return;
+    const j = E.twin(S, i);
+    if (j < 0) return;
+    const k = S.grid[i], t = performance.now() / 1000;
+    const [x0, y0] = cellXY(j), [x1, y1] = cellXY(i);
+    const r = E.press(S, j, i, link);
+    if (!r) return;
+    anim.fly.push({ x0, y0, x1, y1, k, t: 0, to: i, dur: 0.14 });
+    sfx.chain(link);
+    anim.floats.push({ x: x1, y: y1 - 38, t0: t, txt: `CHAIN ×${link + 1}`, col: LIME, size: 12 });
+    if (r.shipped) shipped(i, t); else anim.pops[i] = t + 0.3;
+    earn(r.pay, who, x1, y1, t);
+    if (link === 2 && !S.saidChain) { S.saidChain = 1; say('SUNNY', 'Wet soap sticks to its twin, and the twin sticks to the next. Each link pays more than the last. I\'d call it luck if I believed in it.'); }
+    if (!r.shipped) scheduleChain(i, link + 1, who);
+    renderAll();
+  }, reduced ? 120 : 260);
+}
+function onRise() {
+  sfx.lift();
+  const n = E.L(S).n;
+  say('THE LIFT', RISE[n] || `Level ${n}.`);
+  refreshMusic(); renderAll(); save();
+}
+
+// ---------- Input: drag a piece onto its twin, or onto an empty space; or tap one, then the other ----------
+const toLocal = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
+function drop(from, to) {
+  if (from < 0 || to < 0 || from === to || !S.grid[from]) return false;
+  if (!S.grid[to]) { S.grid[to] = S.grid[from]; S.grid[from] = 0; sfx.move(); scheduleChain(to, 1, 'you'); return true; }
+  if (S.grid[to] === S.grid[from]) { doPress(from, to, 'you'); return true; }
+  sfx.deny(); return false;
+}
+cv.addEventListener('pointerdown', e => {
+  if (S.ended || anim.parade) { blowBubbles(e); return; }
+  e.preventDefault(); kbd = false;
+  const [x, y] = toLocal(e), i = cellAt(x, y);
+  if (selected >= 0 && i >= 0 && i !== selected) { const ok = drop(selected, i); selected = -1; if (ok) { renderAll(); save(); } return; }
+  if (i >= 0 && S.grid[i]) { drag = { from: i, x, y, x0: x, y0: y, moved: false }; cv.setPointerCapture(e.pointerId); }
+  else selected = -1;
+});
+cv.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const [x, y] = toLocal(e); drag.x = x; drag.y = y;
+  if (Math.hypot(x - drag.x0, y - drag.y0) > 8) drag.moved = true;
+});
+cv.addEventListener('pointerup', e => {
+  if (!drag) return;
+  const [x, y] = toLocal(e), i = cellAt(x, y), d = drag; drag = null;
+  if (!d.moved || i === d.from) { selected = selected === d.from ? -1 : d.from; return; }
+  if (i >= 0 && drop(d.from, i)) { selected = -1; renderAll(); save(); }
+});
+cv.addEventListener('pointercancel', () => { drag = null; });
+cv.addEventListener('keydown', e => {
+  if (S.ended || anim.parade) return;
+  const k = e.key, rows = E.rows(S);
+  const mv = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -E.COLS, ArrowDown: E.COLS }[k];
+  if (mv !== undefined) {
+    e.preventDefault(); kbd = true;
+    const c = cursor % E.COLS, r = Math.floor(cursor / E.COLS);
+    if ((k === 'ArrowLeft' && c > 0) || (k === 'ArrowRight' && c < E.COLS - 1) || (k === 'ArrowUp' && r > 0) || (k === 'ArrowDown' && r < rows - 1)) cursor += mv;
+    return;
+  }
+  if (k === ' ' || k === 'Enter') {
+    e.preventDefault(); kbd = true; if (e.repeat) return;
+    if (selected < 0) { if (S.grid[cursor]) selected = cursor; }
+    else if (selected === cursor) selected = -1;
+    else { if (drop(selected, cursor)) { renderAll(); save(); } selected = -1; }
+  }
+  if (k === 'Escape') selected = -1;
+});
+
+// ---------- HUD ----------
+function renderHud() {
+  const lv = E.L(S), fareLeft = Math.max(0, S.tab - lv.mark), frac = Math.min(1, fareLeft / lv.fare);
+  $('meterBar').style.width = `${(S.ended || S.finished ? 0 : frac) * 100}%`;
+  $('meterTxt').textContent = S.ended || S.finished ? 'The surface · paid in full, and then some'
+    : `Level ${lv.n} · ${lv.n === 1 ? 'the last fare, to the surface' : `lift to level ${lv.n - 1}`}: ${E.fmt(Math.ceil(fareLeft / (1 - E.share(S))))} more in pressings`;
+  const st = [];
+  if (!S.ended && !S.finished) {
+    st.push(`<span>Tab <b>${E.fmt(Math.ceil(S.tab))}</b></span>`);
+    if (earnRate > 0) st.push(`<span>Pressings <b>${E.short(earnRate * 60)}/min</b></span>`);
+    st.push(`<span>Drill <b>1 chunk / ${E.drillEvery(S).toFixed(2)}s</b></span>`);
+    if (S.up.moles) st.push(`<span>Moles <b>${S.up.moles}</b>, a pair every <b>${E.moleEvery(S).toFixed(1)}s</b></span>`);
+    if (S.presses > 5) st.push(`<span>Chain <b>+${Math.round(E.chainBonus(S) * 100)}%</b>/link</span>`);
+    if (S.up.horn) st.push(`<span>Horn <b>${Math.round(E.upChance(S) * 100)}%</b> a grade up</span>`);
+    if (S.up.stamp) st.push(`<span>Stamp <b>×${E.stampMult(S).toFixed(2)}</b></span>`);
+    st.push(`<span>Top grade <b>${E.top(S)}</b>${S.crates || S.up.wrap ? `, a crate pays <b>${E.short(E.crateValue(S))}</b>` : ''}</span>`);
+  }
+  const html = st.join('');
+  if ($('stats').innerHTML !== html) $('stats').innerHTML = html;
+  $('pocket').textContent = E.fmt(S.pocket);
+  const k = E.share(S);
+  $('splitT').style.flex = String(1 - k); $('splitY').style.flex = String(k);
+  $('splitTxt').textContent = k > 0.1 ? 'Tallow takes 85 of every 100 for the tab. You keep 15. Union rules.' : 'Tallow takes 9 bits of every 10 for the tab. You keep 1.';
+}
+
+// ---------- The company store ----------
+const shop = $('shop');
+let shopSig = '', newUntil = {}, tipFor = null;
+const isBought = u => u.kind === 'one' && !!S.up[u.id];
+function cellCost(u) {
+  if (u.kind === 'lvl') {
+    const n = E.lv(S, u.id);
+    if (n >= u.max) return `all ${n} bought`;
+    if (E.soldOut(S, u)) return `sold out · ${n}`;
+    return `${E.short(E.cost(S, u))} · ${n}`;
+  }
+  return E.short(E.cost(S, u));
+}
+const canBuy = u => !E.maxed(S, u) && S.pocket >= E.cost(S, u);
+function renderShop() {
+  if (!S.ended) for (const u of E.UPGRADES) if (!S.seen[u.id] && E.revealed(S, u)) {
+    S.seen[u.id] = 1; newUntil[u.id] = performance.now() + 9000; if (S.presses > 4) sfx.unlock();
+  }
+  const all = S.ended || S.finished ? [] : E.UPGRADES.filter(u => S.seen[u.id] && !isBought(u));
+  const sig = all.map(u => `${u.id}:${cellCost(u)}`).join('|');
+  if (sig !== shopSig) {
+    shopSig = sig; shop.innerHTML = '';
+    const grid = document.createElement('div'); grid.className = 'grid2'; shop.append(grid);
+    for (const u of all) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'up' + (u.silly ? ' odd' : ''); b.dataset.id = u.id;
+      b.innerHTML = '<b></b><em></em>'; b.querySelector('b').textContent = u.name; b.querySelector('em').textContent = cellCost(u);
+      b.setAttribute('aria-describedby', 'tip');
+      hookTip(b, () => upTip(u), () => { if (b.getAttribute('aria-disabled') !== 'true') doBuy(u); else sfx.deny(); });
+      grid.append(b);
+    }
+  }
+  const tm = performance.now();
+  for (const b of shop.querySelectorAll('button.up')) {
+    const u = E.byId[b.dataset.id], can = canBuy(u);
+    b.setAttribute('aria-disabled', String(!can)); b.classList.toggle('can', can);
+    const isNew = (newUntil[u.id] || 0) > tm;
+    b.classList.toggle('new', isNew && !reduced);
+    let tag = b.querySelector('.tag');
+    if (isNew && !tag) { tag = document.createElement('i'); tag.className = 'tag'; tag.textContent = 'new'; b.append(tag); }
+    if (!isNew && tag) tag.remove();
+  }
+  const n = all.filter(canBuy).length;
+  $('afford').textContent = n ? `· ${n} affordable` : '';
+  $('shopHead').hidden = !all.length;
+  if (tipFor && !tipFor.includes(':')) { const b = shop.querySelector(`[data-id="${tipFor}"]`); if (b) showTip(b, upTip(E.byId[tipFor])); }
+}
+const after = u => { const X = JSON.parse(JSON.stringify(S)); X.up[u.id] = (X.up[u.id] || 0) + 1; return X; };
+function effect(u) {
+  const X = after(u);
+  if (u.silly) return 'Changes no numbers. Stays in the picture for good.';
+  switch (u.id) {
+    case 'polish': return `Drill: a chunk every ${E.drillEvery(S).toFixed(2)}s → ${E.drillEvery(X).toFixed(2)}s`;
+    case 'moles': return S.up.moles ? `Moles press a pair every ${E.moleEvery(S).toFixed(1)}s → ${E.moleEvery(X).toFixed(1)}s` : 'Moles: none → a pair every 7.5s';
+    case 'table': return `Table: ${E.cells(S)} → ${E.cells(X)} spaces`;
+    case 'stamp': return `Every pressing pays ×${E.stampMult(S).toFixed(2)} → ×${E.stampMult(X).toFixed(2)} (a grade-3 pressing ${E.short(E.value(S, 3))} → ${E.short(E.value(X, 3))})`;
+    case 'press': return `Chain bonus +${Math.round(E.chainBonus(S) * 100)}% → +${Math.round(E.chainBonus(X) * 100)}% per link`;
+    case 'horn': return `Chunks drilled a grade up: ${Math.round(E.upChance(S) * 100)}% → ${Math.round(E.upChance(X) * 100)}%` + (E.lv(X, 'horn') === 4 ? ' (now and then two grades)' : '');
+    case 'corners': return 'Twins fuse on 4 sides → all 8 around';
+    case 'wrap': return `A crate pays ${E.short(E.crateValue(S))} → ${E.short(E.crateValue(X))}`;
+    case 'union': return 'Your share 10% → 15% (Tallow\'s 90% → 85%)';
+    case 'night': return 'While you\'re away, the moles work at 25% → 50% pace';
+  }
+  return '';
+}
+function upTip(u) {
+  const n = E.lv(S, u.id);
+  const hd = u.silly ? 'FOR THE PICTURE' : u.kind === 'lvl' ? `IN STOCK HERE: ${E.stocked(S, u)} OF ${u.max} · YOU HAVE ${n}` : 'ONE OF A KIND';
+  let foot = `${E.fmt(E.cost(S, u))} scrip from your tenth`;
+  if (u.kind === 'lvl' && n >= u.max) foot = 'All bought.';
+  else if (E.soldOut(S, u)) foot = 'Sold out on this level. The store up the shaft stocks more.';
+  return { id: u.id, hd, name: u.name, desc: u.what, fx: effect(u), joke: u.joke, foot };
+}
+function hookHover(b, info) {
+  b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showTip(b, info()); });
+  b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
+  b.addEventListener('focus', () => { if (!b.dataset.touch) showTip(b, info()); });
+  b.addEventListener('blur', () => hideTip());
+  b.addEventListener('pointerdown', e => { b.dataset.touch = e.pointerType !== 'mouse' ? '1' : ''; });
+}
+function hookTip(b, info, act) {
+  hookHover(b, info);
+  b.addEventListener('click', () => { const it = info(); if (b.dataset.touch && tipFor !== it.id) { showTip(b, it); return; } act(); });
+}
+function showTip(b, it) {
+  const tip = $('tip'); tipFor = it.id;
+  tip.innerHTML = '<span class="hd"></span><div class="in"><b></b><span class="d"></span><span class="fx"></span><i></i><small></small></div>';
+  tip.querySelector('.hd').textContent = it.hd || '';
+  tip.querySelector('b').textContent = it.name;
+  tip.querySelector('.d').textContent = it.desc;
+  tip.querySelector('.fx').textContent = it.fx || ''; tip.querySelector('.fx').hidden = !it.fx;
+  tip.querySelector('i').textContent = it.joke || ''; tip.querySelector('i').hidden = !it.joke;
+  tip.querySelector('small').textContent = it.foot || ''; tip.querySelector('small').hidden = !it.foot;
+  const inline = !!it.inline || innerWidth <= 760;
+  tip.classList.toggle('inline', inline);
+  if (!it.inline) for (const o of document.querySelectorAll('.bought.on')) o.classList.remove('on');
+  if (inline) { const anchor = it.inline ? shelfEl : shop; if (tip.previousElementSibling !== anchor) anchor.after(tip); }
+  else if (tip.parentElement !== document.body) document.body.append(tip);
+  tip.hidden = false;
+  if (inline) { tip.style.left = tip.style.top = ''; if (it.inline) tip.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' }); return; }
+  const r = b.getBoundingClientRect(), tr = tip.getBoundingClientRect(), col = $('side').getBoundingClientRect();
+  tip.style.left = `${col.left - tr.width - 14}px`;
+  tip.style.top = `${Math.max(8, Math.min(innerHeight - tr.height - 8, r.top + r.height / 2 - tr.height / 2))}px`;
+}
+function hideTip(force) {
+  const tip = $('tip');
+  if (tip.classList.contains('inline') && tipFor && tipFor.startsWith('bought:') && force !== true) return;
+  tip.hidden = true; tipFor = null;
+  for (const b of document.querySelectorAll('.bought.on')) b.classList.remove('on');
+}
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.up, .bought')) hideTip(true); });
+
+// ---------- The Bought shelf ----------
+const shelfEl = $('bought');
+shelfEl.open = !!S.boughtOpen;
+shelfEl.addEventListener('toggle', () => { if (!shelfEl.open) hideTip(true); if (!!S.boughtOpen === shelfEl.open) return; S.boughtOpen = shelfEl.open; save(); });
+let shelfSig = null;
+function renderShelf() {
+  const list = S.ended ? [] : E.UPGRADES.filter(isBought);
+  const sig = list.map(u => u.id).join('|');
+  if (sig === shelfSig) return;
+  shelfSig = sig;
+  shelfEl.hidden = !list.length;
+  $('boughtN').textContent = list.length;
+  $('shelf').replaceChildren(...list.map(u => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'bought' + (u.silly ? ' odd' : '');
+    b.textContent = u.name; b.dataset.id = u.id; b.setAttribute('aria-describedby', 'tip');
+    const show = () => { hideTip(true); b.classList.add('on'); showTip(b, { id: 'bought:' + u.id, hd: u.silly ? 'IN THE PICTURE, FOR GOOD' : 'BOUGHT', name: u.name, desc: u.what, joke: u.joke, foot: u.silly ? 'for the picture' : 'bought', inline: true }); };
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
+    b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(true); });
+    b.addEventListener('focus', () => { if (!b.dataset.touch) show(); });
+    b.addEventListener('blur', () => hideTip(true));
+    b.addEventListener('pointerdown', e => { b.dataset.touch = e.pointerType !== 'mouse' ? '1' : ''; });
+    b.addEventListener('click', () => { if (tipFor === 'bought:' + u.id && b.dataset.touch) hideTip(true); else show(); });
+    return b;
+  }));
+}
+function doBuy(u) {
+  const first = !S.up[u.id];
+  if (!E.buy(S, u)) { sfx.deny(); return; }
+  hideTip(true); sfx.buy();
+  if (u.id === 'moles') say('THE MOLES', first ? `A mole in a tin hat climbs up to the table. ${u.joke}` : pick([`Another mole. ${S.up.moles} of them now, pressing pairs, saying nothing.`, `${S.up.moles} moles. They work like they owe money. They do.`, 'One more mole on the bench. The others shuffle up without being asked.']));
+  else if (u.kind === 'lvl' && !first) say('THE STORE', `${u.name}, number ${S.up[u.id]}. Tallow rings it up and writes it in a smaller book.`);
+  else say(u.silly ? 'FOR THE PICTURE' : 'THE STORE', `${u.name}. ${u.joke}`);
+  renderAll(); save();
+}
+
+// ---------- The ending: the ledger flips, then the parade ----------
+function startFinale() {
+  if (anim.flip) return;
+  anim.flip = 0.01; selected = -1; drag = null; hideTip(true);
+  sfx.lift();
+  say('THE TAB', 'The last crate went up and the chalk came down to zero. Then past it. Tallow stared at the board like it had owed him money.');
+  setTimeout(() => say('TALLOW', `"Kid... I owe you ${E.fmt(Math.max(1, S.owed))}. I haven't got ${E.fmt(Math.max(1, S.owed))}. I haven't got a cracker." He looked at the harness on the hook. "Fits anybody," he said.`), reduced ? 800 : 3400);
+  setTimeout(startParade, reduced ? 1600 : 7000);
+  save(); renderAll();
+}
+function startParade() {
+  if (anim.parade || S.ended) return;
+  anim.parade = { t0: performance.now() / 1000 };
+  S.parade = true; save();
+  refreshMusic();
+  sfx.finale();
+  const lines = [
+    ['THE PARADE', 'The lift went up with all of us in it. At the top: grass. Real grass. It was exactly the green on the postcard.'],
+    ['THE PARADE', 'The moles lined the road and blew bubbles from the last of the buttermilk. Tallow pulled. I rode. The duck rode with me. Nobody talked about the tab.'],
+    ['SUNNY', 'I tore up the moles\' tabs on the way past. Tallow\'s, I kept, in the little black book. A unicorn has to have something to read.'],
+  ];
+  lines.forEach((l, i) => setTimeout(() => say(...l), (reduced ? 600 : 3200) * i));
+  renderAll();
+  setTimeout(() => end(false), reduced ? 2000 : 10500);
+}
+function blowBubbles(e) {
+  const [x, y] = toLocal(e);
+  for (let k = 0; k < 5; k++) BUBBLES.push({ x: x + (Math.random() - 0.5) * 30, y: y + (Math.random() - 0.5) * 20, r: 4 + Math.random() * 9, vy: 25 + Math.random() * 30, ph: Math.random() * 6, t0: performance.now() / 1000 });
+  sfx.bubble();
+}
+function end(resumed) {
+  S.ended = true; S.finished = true; save();
+  $('ending').hidden = false;
+  const mins = Math.floor(S.time / 60);
+  $('endTxt').textContent = `${S.presses ? `${E.fmt(S.presses)} pressings, ${E.fmt(S.crates)} crates up the lift, a chain ${S.bestChain + 1} long at best. ` : ''}A billion scrip, paid to the last bit, and then some: now Tallow owes Sunny ${E.fmt(Math.max(1, S.owed))}, and he's working it off in the harness, one meadow at a time. Tap the parade to blow bubbles.`;
+  if (!resumed && window.DailyGame) {
+    DailyGame.finish({ lines: [`⏱ ${mins >= 60 ? `${Math.floor(mins / 60)}h${String(mins % 60).padStart(2, '0')}m` : `${mins}m`}`, '🧼 1,000,000,000 scrip paid', `🦄 Tallow owes me ${E.short(Math.max(1, S.owed))}`, '🐸 in the harness now'] });
+  }
+  renderAll(); refreshMusic();
+  if (!resumed) $('ending').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+}
+$('shareBtn').addEventListener('click', () => window.DailyGame && DailyGame.share());
+
+function renderAll() { renderShop(); renderShelf(); renderHud(); $('side').hidden = S.ended || !!anim.parade; }
+
+// ---------- Start ----------
+(async () => {
+  await spritesReady;
+  if (Sprites.sheetRequested()) Sprites.showSheet();
+})();
+if (S.ended) {
+  // A finished save opens on the finished world: everything bought, the parade going by.
+  for (const u of E.UPGRADES) if (!S.up[u.id]) S.up[u.id] = u.kind === 'lvl' ? Math.min(u.max, 8) : 1;
+  S.level = E.LEVELS.length - 1; S.tab = Math.min(S.tab, 0); S.finished = true;
+  if (!S.owed) S.owed = 4120;
+  say('THE PARADE', 'Up top, the parade goes round again. Tap it to blow bubbles.');
+  end(true);
+} else if (S.parade || S.finished) {
+  // Closed mid-finale: pick up the parade.
+  say('THE TAB', 'Zero, and then some. Tallow had the harness on before you got back.');
+  setTimeout(startParade, 400);
+} else if (S.last && S.presses) {
+  const away = (Date.now() - S.last) / 1000;
+  if (away > 60 && S.up.moles && S.idleRate > 0) {
+    const o = E.offline(S, away);
+    E.pay(S, o.amount);
+    const m = Math.round(o.t / 60);
+    say('WHILE YOU WERE AWAY', `The moles kept pressing for ${m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m} min`}${o.t < away - 1 ? ' (that\'s all the night shift they\'d do)' : ''}, at ${E.offlineRate(S) * 100}% pace: +${E.fmt(o.amount)} in pressings, ${E.fmt(o.amount * E.share(S))} of it yours. The lift won't go up without you, though.`);
+  } else say('SUNNY', `Back at the table. Level ${E.L(S).n}, ${E.L(S).seam.toLowerCase()} seam. The tab hadn't moved. Tabs don't.`);
+} else {
+  say('SUNNY', 'Level Ten. They said it was clean work for a clean animal. They didn\'t say for how long. Drag a chunk of soap onto its twin to press them.');
+}
+save();
+renderAll();
+requestAnimationFrame(frame);
+addEventListener('pagehide', save);
+document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+setInterval(() => { if (!S.ended) save(); }, 5000);
+</script>
+</body>
+</html>
