@@ -1,0 +1,1046 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>No Stone Unturned · Incremendle</title>
+<meta name="description" content="Beryl, a flamingo with a rival and one free foot, traces runes in the sand to rescue a pebble beach, one pane of the chapel window at a time. Incremendle.">
+<meta property="og:site_name" content="Incremendle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="No Stone Unturned">
+<meta property="og:description" content="Beryl the flamingo stands on one leg all day, which leaves a foot free, so she traces an old rune in the wet sand and the pebbles walk back out of the sea. Whoever holds the most on Tally Day goes in the chapel window for ever, and Portia the pelican has never once put a pebble down.">
+<meta property="og:url" content="https://incremendle.com/no-stone-unturned/">
+<meta property="og:image" content="https://incremendle.com/no-stone-unturned/og.png?v=5539672e">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="No Stone Unturned: Beryl the flamingo stands on one leg all day, which leaves a foot free, so she traces an old rune in the wet sand and the pebbles walk back out of the sea. Whoever holds the most on Tally Day goes in the chapel window for ever, and Portia the pelican has never once put a pebble down.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared/fonts/grenze-gotisch/font.css">
+<link rel="stylesheet" href="/shared/fonts/alegreya/font.css">
+<link rel="stylesheet" href="/shared/fonts/alegreya-sans/font.css">
+<style>
+  /* Nyx8 (Lospec), all eight: night sea blues for the lead and the fret, candle-warm glass for everything lit. */
+  :root {
+    --ink: #08141e; --navy: #0f2a3f; --steel: #20394f; --cream: #f6d6bd; --tan: #c3a38a; --rose: #997577; --mauve: #816271; --slate: #4e495f;
+    --head: 'Grenze Gotisch', Georgia, serif; --text: 'Alegreya', Georgia, serif; --ui: 'Alegreya Sans', system-ui, sans-serif;
+    color-scheme: dark;
+  }
+  html, body { background: var(--ink); color: var(--cream); }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; font: 16px/1.4 var(--ui);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: max(14px, env(safe-area-inset-top, 0px)) max(40px, env(safe-area-inset-bottom, 0px));
+    background: radial-gradient(ellipse at 35% 0%, var(--navy), var(--ink) 65%) fixed;
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; }
+  header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 0 0 6px; }
+  h1 { font: 700 34px/1 var(--head); margin: 0; color: var(--cream); letter-spacing: .5px; -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; text-shadow: 0 0 10px var(--ink); }
+  header p { margin: 0; font: italic 16px var(--text); color: var(--tan); }
+  .game { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 20px; align-items: start; }
+  @media (max-width: 760px) { .game { grid-template-columns: 1fr; } }
+  main { min-width: 0; }
+  canvas#stage { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 650; max-width: calc((100vh - 215px) * 1000 / 650); margin: 0 auto; touch-action: none; cursor: pointer; border-radius: 10px; outline: none; background: var(--ink); }
+  @media (max-width: 760px) { canvas#stage { max-width: none; } }
+  canvas#stage:focus-visible { box-shadow: 0 0 0 3px var(--tan); }
+  .meter { position: relative; height: 24px; margin: 8px 0 4px; background: var(--navy); border: 2px solid var(--steel); border-radius: 4px; overflow: hidden; }
+  .meter i { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, var(--mauve), var(--rose) 60%, var(--tan)); transition: width .4s; }
+  .meter span { position: relative; display: block; text-align: center; font: 700 14.5px/20px var(--ui); color: var(--cream); text-shadow: 0 1px 2px var(--ink), 0 0 4px var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 8px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 1px 16px; font-size: 14.5px; color: var(--tan); }
+  .stats b { color: var(--cream); font-weight: 700; }
+  #log { margin: 6px 0 0; min-height: 2.9em; font: italic 17px/1.4 var(--text); color: var(--cream); }
+  #log em { font: 700 11.5px/1 var(--ui); font-style: normal; letter-spacing: 1.5px; color: var(--ink); background: var(--tan); padding: 2px 6px; border-radius: 2px; margin-right: 8px; vertical-align: 2px; white-space: nowrap; }
+  /* The column: leaded panels. */
+  #side { position: sticky; top: 10px; max-height: calc(100vh - 20px); overflow: auto; scrollbar-width: thin; padding: 2px; }
+  .box { padding: 7px 10px; background: var(--navy); border: 2px solid var(--steel); border-radius: 4px; box-shadow: 0 0 0 2px var(--ink) inset; margin-bottom: 8px; }
+  .box .lbl { font: 700 11.5px/1.2 var(--ui); letter-spacing: 1.5px; color: var(--tan); text-transform: uppercase; }
+  #peb { font: 700 32px/1 var(--head); color: var(--cream); }
+  #strand .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  #strand small { display: block; font-size: 14px; color: var(--tan); }
+  #strand small b { color: var(--cream); }
+  #handBtn { display: block; width: 100%; margin: 0 0 8px; padding: 10px 8px; font: 700 21px/1.1 var(--head); color: var(--ink); background: var(--cream); border: 3px solid var(--tan); border-radius: 4px; cursor: pointer; box-shadow: 0 0 14px var(--rose); }
+  #paneName { font: 700 19px/1.1 var(--head); color: var(--cream); margin: 1px 0 2px; }
+  #paneTxt { font-size: 14.5px; line-height: 1.3; color: var(--tan); }
+  #paneTxt b { color: var(--cream); }
+  .acts { display: flex; gap: 6px; margin-top: 6px; }
+  .acts:empty { margin: 0; }
+  .act { flex: 1; min-width: 0; padding: 5px 6px; font: 700 14px/1.15 var(--ui); color: var(--tan); background: var(--ink); border: 2px solid var(--steel); border-radius: 3px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .act.can { background: var(--cream); color: var(--ink); border-color: var(--tan); }
+  .act[aria-disabled="true"] { cursor: default; }
+  #side h2 { font: 700 20px/1.1 var(--head); margin: 8px 0 5px; color: var(--cream); }
+  #side h2 span { font: 400 14px var(--ui); color: var(--tan); }
+  #rota { list-style: none; margin: 0; padding: 0; }
+  #rota li { display: flex; align-items: center; gap: 3px; margin-bottom: 3px; background: var(--navy); border: 2px solid var(--steel); border-radius: 3px; padding: 1px 2px 1px 0; }
+  #rota li.work { border-color: var(--tan); }
+  #rota .ln { flex: 1; min-width: 0; text-align: left; background: none; border: 0; color: var(--cream); font: 500 14.5px/1.5 var(--ui); padding: 0 4px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #rota .ln i { font-style: normal; font: 700 15px var(--head); color: var(--tan); margin-right: 5px; }
+  #rota .ln small { color: var(--tan); font-size: 13px; }
+  #rota .mv { width: 24px; height: 24px; padding: 0; background: var(--ink); color: var(--tan); border: 1px solid var(--steel); border-radius: 3px; font: 13px/1 var(--ui); cursor: pointer; }
+  #rota .mv:hover { color: var(--cream); border-color: var(--tan); }
+  #rotaNote { font-size: 13.5px; color: var(--tan); margin: 2px 0 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .up { position: relative; min-width: 0; text-align: left; padding: 4px 8px 5px; cursor: pointer; border-radius: 3px;
+    background: var(--navy); color: var(--rose); border: 2px solid var(--steel); font: 14px/1.15 var(--ui); }
+  .up b { display: block; font: 700 14.5px/1.2 var(--ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--tan); }
+  .up em { display: block; font-style: normal; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up.can { background: var(--cream); border-color: var(--tan); }
+  .up.can b { color: var(--ink); } .up.can em { color: var(--slate); }
+  .up[aria-disabled="true"] { cursor: default; }
+  .up.odd b::before, .bought.odd::before { content: '✥ '; }
+  .up .tag { position: absolute; top: -7px; right: -3px; font: 700 11px/1 var(--ui); font-style: normal; padding: 2px 5px; background: var(--rose); color: var(--ink); border-radius: 2px; }
+  .up.new { animation: pulse 1.3s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 2px var(--cream), 0 0 12px var(--tan); } }
+  .up:focus-visible, .bought:focus-visible, .act:focus-visible, #handBtn:focus-visible, #rota button:focus-visible { outline: 3px solid var(--cream); outline-offset: 1px; }
+  /* The tooltip: a small leaded light. */
+  #tip { position: fixed; z-index: 50; width: 266px; pointer-events: none; font: 15px/1.3 var(--ui); color: var(--ink);
+    background: var(--cream); border: 4px solid var(--ink); outline: 2px solid var(--tan); border-radius: 4px; box-shadow: 0 8px 22px #000c; overflow: hidden; }
+  #tip .hd { display: block; text-align: center; font: 700 11px/1.7 var(--ui); letter-spacing: 2px; color: var(--cream); background: var(--steel); border-bottom: 3px solid var(--ink); padding: 0 6px; }
+  #tip .in { padding: 6px 11px 9px; }
+  #tip b { display: block; text-align: center; font: 700 22px/1.05 var(--head); margin-bottom: 4px; color: var(--navy); }
+  #tip .fx { display: block; margin-top: 6px; padding: 3px 7px; background: var(--tan); border: 2px solid var(--ink); font-weight: 700; font-size: 14px; }
+  #tip i { display: block; margin-top: 6px; padding-top: 5px; border-top: 2px solid var(--tan); font: italic 15px/1.3 var(--text); color: var(--slate); }
+  #tip small { display: block; margin-top: 5px; font-size: 14px; font-weight: 700; color: var(--mauve); }
+  #tip.inline { position: static; width: auto; margin: 8px 0 0; }
+  #bought { margin: 8px 0 0; }
+  #bought summary { display: flex; align-items: center; gap: 6px; font: 700 17px/1 var(--head); cursor: pointer; list-style: none; padding: 3px 2px; color: var(--tan); }
+  #bought summary::-webkit-details-marker { display: none; }
+  #bought summary::before { content: '▸'; transition: transform .2s; }
+  #bought[open] summary::before { transform: rotate(90deg); }
+  #bought summary:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
+  .shelf { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .bought { max-width: 100%; font: 700 13px/1 var(--ui); color: var(--ink); background: var(--tan); border: 2px solid var(--ink); border-radius: 2px; padding: 4px 8px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bought.odd { background: var(--rose); }
+  .bought:hover, .bought.on { background: var(--cream); }
+  #ending { margin: 16px auto 0; max-width: 660px; text-align: center; padding: 16px 22px 20px; background: var(--cream); color: var(--ink); border: 5px solid var(--ink); outline: 3px solid var(--tan); border-radius: 4px; }
+  #ending h2 { font: 700 32px/1.1 var(--head); margin: 0 0 8px; color: var(--navy); }
+  #ending p { margin: 6px 0; font: italic 17px/1.45 var(--text); }
+  #shareBtn, #againBtn { font: 700 20px var(--head); padding: 8px 20px; margin: 10px 6px 0; cursor: pointer; background: var(--navy); color: var(--cream); border: 3px solid var(--ink); border-radius: 3px; }
+  #againBtn.quiet { background: var(--tan); color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) { .up.new { animation: none; } #bought summary::before, .meter i { transition: none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "@strudel/web": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/core": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/webaudio": "/shared/lib/@strudel/web@1.3.0/index.mjs"
+} }
+</script>
+<script src="/shared/daily.js" data-day="40" data-credits data-why></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>No Stone Unturned</h1>
+    <p>As whispered in the fourth pew at Pebblewick.</p>
+  </header>
+  <div class="game">
+    <main>
+      <canvas id="stage" width="1000" height="650" tabindex="0" aria-label="The chapel window. Tap a pane of coast to send Beryl there, then trace the rune in the round patch of sand by dragging through its dots in order. Arrow keys pick a pane; space traces the next dot."></canvas>
+      <div class="meter"><i id="meterBar"></i><span id="meterTxt"></span></div>
+      <div class="stats" id="stats"></div>
+      <p id="log" aria-live="polite"></p>
+    </main>
+    <aside id="side">
+      <button id="handBtn" type="button" hidden aria-describedby="tip">Hand it all over to Pip</button>
+      <div class="box" id="strand">
+        <div class="row"><span class="lbl">Pebbles on the strand</span><span class="lbl" id="tallyLbl"></span></div>
+        <div class="row"><span id="peb">0</span><small id="tideTxt"></small></div>
+      </div>
+      <div class="box" id="pane">
+        <div class="lbl" id="paneLbl">Beryl is at</div>
+        <div id="paneName"></div>
+        <div id="paneTxt"></div>
+        <div class="acts"><button class="act" id="cairnBtn" type="button" hidden aria-describedby="tip"></button><button class="act" id="rotaBtn" type="button" hidden aria-describedby="tip"></button></div>
+      </div>
+      <div id="rotaBox" hidden>
+        <h2>The Rota <span id="rotaHead"></span></h2>
+        <ol id="rota"></ol>
+        <p id="rotaNote"></p>
+      </div>
+      <h2 id="shopHead" hidden>For the Strand <span id="afford"></span></h2>
+      <div id="shop"></div>
+      <details id="bought" hidden><summary>Bought · <span id="boughtN">0</span></summary><div class="shelf" id="shelf"></div></details>
+    </aside>
+  </div>
+  <div id="tip" role="tooltip" hidden></div>
+  <section id="ending" hidden>
+    <h2>Beryl lost. She did not mind.</h2>
+    <p id="endTxt"></p>
+    <button id="shareBtn" type="button">Share result</button>
+  </section>
+</div>
+<script type="module">
+import { createAudio, scale } from '/shared/kit/audio.mjs';
+import { createMusic } from '/shared/kit/music.mjs';
+import * as Sprites from '/shared/kit/sprites.mjs';
+import * as FX from '/shared/kit/fx.mjs';
+import * as E from './economy.mjs';
+
+const $ = id => document.getElementById(id);
+const DEBUG = location.search.includes('debug');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const KEY = window.DailyGame ? DailyGame.storageKey('save') : 'di:40:save';
+let S = E.fresh();
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+for (const k of ['rev', 'fret', 'cairn', 'stock']) if (!Array.isArray(S[k]) || S[k].length !== E.N) S[k] = E.fresh()[k];
+S.up ||= {}; S.seen ||= {}; S.found ||= {}; S.rota ||= []; S.birds ||= [];
+while (S.birds.length < E.lv(S, 'bird')) S.birds.push({ p: E.START, to: -1, t: 0, line: -1, act: 'idle' });
+const save = () => { S.last = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const [INK, NAVY, STEEL, CREAM, TAN, ROSE, MAUVE, SLATE] = ['#08141e', '#0f2a3f', '#20394f', '#f6d6bd', '#c3a38a', '#997577', '#816271', '#4e495f'];
+const rgba = (hex, a) => `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)},${a})`;
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const lerp = (a, b, f) => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+
+// ---------- Sound (D lydian, the shanty's key) ----------
+const A = createAudio({ sfxTrim: 2.2, musicTrim: 14.9 });
+const note = scale('lydian', 62);
+const T = o => A.tone(o);
+let gainNow = 1;
+// Per-effect levels, set from npm run mix so every effect peaks near -10 dBFS.
+const LV = { node: 1.7, fetch: 2.9, fret: 1.55, reveal: 0.55, bird: 2, tide: 4.6, buy: 1.0, unlock: 2.05, deny: 1.9, select: 3.4, rota: 1.75, pip: 2.6, finale: 0.49 };
+const v = x => x * gainNow;
+const sfx = {
+  // Each dot of the rune steps up the scale; the raised fourth is the third dot.
+  node(k = 1) { T({ type: 'pluck', freq: note(k + 1), dur: 0.1, vol: v(0.16), cutoff: 2800 }); },
+  // Pebbles walking out of the sea: one clink each, up to four.
+  fetch(n = 1) { for (let i = 0; i < Math.min(4, Math.max(1, n)); i++) T({ type: 'bell', freq: note(7 + [0, 2, 4, 3][i]), dur: 0.12, vol: v(0.09), at: A.now + i * 0.055 }); T({ type: 'pluck', freq: note(0), dur: 0.12, vol: v(0.1), cutoff: 1800 }); },
+  fret() { A.noiseHit('whoosh', { vol: v(0.05), dur: 0.3 }); T({ type: 'pluck', freq: note(-3), dur: 0.14, vol: v(0.14), cutoff: 1400 }); },
+  reveal() { [0, 2, 3, 4, 7].forEach((d, i) => T({ type: 'keys', freq: note(d + 7), dur: 0.24, vol: v(0.1), at: A.now + i * 0.08 })); T({ type: 'bell', freq: note(17), dur: 0.5, vol: v(0.06), at: A.now + 0.42 }); },
+  bird() { T({ type: 'pluck', freq: note(7 + Math.floor(Math.random() * 5)), dur: 0.05, vol: v(0.07), cutoff: 2200 }); },
+  tide(bell = false) {
+    A.noiseHit('whoosh', { vol: v(0.07), dur: 0.9 }); T({ type: 'pad', freq: note(-7), dur: 0.5, vol: v(0.05), attack: 0.2, cutoff: 900 });
+    if (bell) { T({ type: 'bell', freq: note(4), dur: 0.5, vol: v(0.09), at: A.now + 0.15 }); T({ type: 'bell', freq: note(0), dur: 0.7, vol: v(0.08), at: A.now + 0.5 }); }
+  },
+  buy() { [0, 3, 4, 7].forEach((d, i) => T({ type: 'pluck', freq: note(d + 7), dur: 0.14, vol: v(0.14), at: A.now + i * 0.06, cutoff: 3000 })); },
+  unlock() { T({ type: 'bell', freq: note(10), dur: 0.2, vol: v(0.08) }); T({ type: 'bell', freq: note(14), dur: 0.35, vol: v(0.07), at: A.now + 0.11 }); },
+  deny() { T({ type: 'triangle', freq: note(-6), dur: 0.08, vol: v(0.12), cutoff: 900 }); },
+  select() { T({ type: 'triangle', freq: note(4), dur: 0.035, vol: v(0.08), cutoff: 1600 }); },
+  rota() { T({ type: 'pluck', freq: note(4), dur: 0.06, vol: v(0.1), cutoff: 2000 }); T({ type: 'pluck', freq: note(6), dur: 0.06, vol: v(0.1), at: A.now + 0.07, cutoff: 2000 }); },
+  pip(k = 0) { T({ type: 'pluck', freq: note(8 + k), dur: 0.12, vol: v(0.13), cutoff: 3200 }); },
+  finale() {
+    const t0 = A.now;
+    [[0, 2, 4], [1, 3, 5], [5, 7, 9], [4, 6, 8], [0, 2, 4, 7]].forEach((ch, k) => ch.forEach(d => T({ type: 'keys', freq: note(d), dur: 1.0, vol: v(0.06), at: t0 + k * 1.0 })));
+    [7, 9, 10, 11, 9, 7, 4, 7].forEach((d, i) => T({ type: 'bell', freq: note(d + 7), dur: 0.32, vol: v(0.07), at: t0 + 0.4 + i * 0.5 }));
+    T({ type: 'pad', freq: note(-7), dur: 2.6, vol: v(0.07), attack: 0.5, at: t0 + 4.4, cutoff: 1500 });
+  },
+};
+for (const [name, f] of Object.entries(sfx)) sfx[name] = (...a) => { gainNow = LV[name] ?? 1; try { f(...a); } finally { gainNow = 1; } };
+if (DEBUG) window.__game = { A, sfx, long: ['finale', 'tide', 'reveal'], S: () => S, E, set: o => { Object.assign(S, o); renderAll(); } };
+
+// ---------- Music ----------
+let music = null, soundtrack = null, makeSoundtrack = null, lastPhase = null;
+function song() { return (soundtrack ??= makeSoundtrack(music.strudel))(E.phaseOf(S)); }
+import('./music.mjs').then(m => { makeSoundtrack = m.createSoundtrack; return createMusic(A, { song }); })
+  .then(m => { music = m; lastPhase = E.phaseOf(S); music.update(); if (DEBUG) window.__game.music = m; }).catch(e => console.warn('music', e));
+const refreshMusic = () => { const k = E.phaseOf(S); if (k !== lastPhase) { lastPhase = k; if (music) music.update(); } };
+
+// ---------- Log: the fourth pew ----------
+const logEl = $('log');
+let lastSay = 0;
+function say(tag, text) {
+  logEl.innerHTML = ''; const em = document.createElement('em'); em.textContent = tag; logEl.append(em, document.createTextNode(text));
+  lastSay = performance.now();
+}
+const IDLE = [
+  ['WELL.', 'You did not hear this from me, but that flamingo has been stood at the breakwater since six.'],
+  ['PEW FOUR', 'One leg. All day. I asked was the other one all right and she said it was “resting its case.”'],
+  ['I AM NOT ONE TO TALK', 'But Portia has not put a single pebble down. Not one. She talks round them.'],
+  ['APPARENTLY', 'Flamingos live to fifty. She is forty-nine. I am only saying what the verger said.'],
+  ['BETWEEN US', 'The round pane has been empty since the window went in. Whoever has the most pebbles on Tally Day goes in it. For EVER, Doreen.'],
+  ['SO I SAID', '“Beryl, what do you want with a window?” And she said, “So somebody knows I was stood here.” Well. I had to sit down.'],
+  ['MIND YOU', 'Every tide takes a bit more off her, now the beach is longer. And who is always in the shallows with her mouth open? I name no names. It is Portia.'],
+  ['DON’T LOOK NOW', 'She is doing the foot again. In the sand. And the pebbles just WALK out, Doreen, like they were asked nicely.'],
+  ['I HEARD', 'She blew in on a gale years back and says she is “between lagoons.” Between lagoons! In Pebblewick!'],
+];
+const IDLE_BIRD = [
+  ['DON’T LOOK NOW', 'The turnstones have started bowing to her. Or pecking. It is hard to tell with turnstones.'],
+  ['THE ROTA', 'They work down that list like it was scripture. Top line first, and when that cove is picked clean, the next.'],
+  ['MARK MY WORDS', 'A turnstone with nothing on the Rota just picks over whatever is nearest. Like my Gerald at a buffet.'],
+];
+const IDLE_PIP = [
+  ['BLESS IT', 'Pip did the rune again. Backwards again. A crab came out, looked at it, and went back in.'],
+  ['AND ANOTHER THING', 'Pip sleeps in the bucket now. Beryl puts a wing over it when it rains. She thinks nobody has seen.'],
+  ['I SAW IT MYSELF', 'Beryl moved her foot very slowly today. So the little one could follow. She would deny it.'],
+];
+const REVEAL = [
+  n => `The fret has lifted off ${n}. The glazier has been told. He sighed.`,
+  n => `${cap1(n)} is in the window now. Another yard of beach, and another yard for the tide to pick at.`,
+  n => `They have lit ${n}. I went and looked. It is mostly pebbles. But they are OURS.`,
+  n => `${cap1(n)}, clear as day. Bigger pebbles the further out you go, I am told, and more for the sea to take back.`,
+];
+const FIND = {
+  post2: 'The Short Post! There is a longer rune cut in it. Everyone thought that was where the boats tied up.',
+  post3: 'The Long Post, and a deeper rune on it. The vicar says it is “probably a hymn number.” It is not a hymn number.',
+  roost: 'A turnstone roost, in the fret all this time. Two more of them will come and work now. They have a waiting list, apparently.',
+  deckchair: 'A deckchair! In the fret! Still has a towel on it. Somebody was SAVING it.',
+  wreck: 'The wreck of the Mavis. The bell is still on her. Nobody tell the harbourmaster.',
+};
+const cap1 = s => s[0].toUpperCase() + s.slice(1);
+
+// ---------- Canvas and layout ----------
+const cv = $('stage');
+let g = cv.getContext('2d');
+const mq = matchMedia('(max-width: 760px)');
+let W = 1000, H = 650, L = null;
+function layout() {
+  if (mq.matches) { W = 600; H = 960; L = { M: { x: 8, y: 8, w: 584, h: 440 }, B: { x: 8, y: 458, w: 136, h: 300 }, P: { x: 152, y: 458, w: 296, h: 300 }, Q: { x: 456, y: 458, w: 136, h: 300 }, R: { x: 8, y: 766, w: 584, h: 186 } }; }
+  else { W = 1000; H = 650; L = { M: { x: 12, y: 12, w: 976, h: 404 }, B: { x: 12, y: 426, w: 268, h: 212 }, P: { x: 290, y: 426, w: 212, h: 212 }, R: { x: 512, y: 426, w: 212, h: 212 }, Q: { x: 734, y: 426, w: 254, h: 212 } }; }
+  cv.style.aspectRatio = `${W} / ${H}`;
+  const d = Math.min(2, devicePixelRatio || 1); cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+}
+layout(); mq.addEventListener('change', layout);
+
+// The leading: a jittered 8×4 grid, the same every time.
+let seedN = 40;
+const srnd = () => ((seedN = (seedN * 16807) % 2147483647) / 2147483647);
+const VERT = [];
+for (let r = 0; r <= E.ROWS; r++) for (let c = 0; c <= E.COLS; c++) {
+  const jx = c > 0 && c < E.COLS ? (srnd() - 0.5) * 0.34 : 0, jy = r > 0 && r < E.ROWS ? (srnd() - 0.5) * 0.3 : 0;
+  VERT.push([(c + jx) / E.COLS, (r + jy) / E.ROWS]);
+}
+const PI = E.PANES.map((p, i) => ({ sl: 0.36 + srnd() * 0.16, sr: 0.36 + srnd() * 0.16, sx: 0.3 + srnd() * 0.4, bx: 0.3 + srnd() * 0.4,
+  sea: (E.colOf(i) + E.rowOf(i)) % 2 ? STEEL : SLATE, s1: [TAN, CREAM, ROSE][Math.floor(srnd() * 3)], s2: [CREAM, TAN, TAN, MAUVE][Math.floor(srnd() * 4)], ph: srnd() * 6, jit: Array.from({ length: 20 }, () => srnd()) }));
+const mp = ([x, y]) => [L.M.x + x * L.M.w, L.M.y + y * L.M.h];
+const quad = i => { const c = E.colOf(i), r = E.rowOf(i), k = r * (E.COLS + 1) + c; return [VERT[k], VERT[k + 1], VERT[k + E.COLS + 2], VERT[k + E.COLS + 1]].map(mp); };
+const centre = i => { const q = quad(i); return [(q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4, (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4]; };
+const unit = () => Math.min(L.M.w / E.COLS / 122, L.M.h / E.ROWS / 100);
+function inPoly(pts, x, y) {
+  let inside = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [xi, yi] = pts[i], [xj, yj] = pts[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+const paneAt = (x, y) => { for (let i = 0; i < E.N; i++) if (inPoly(quad(i), x, y)) return i; return -1; };
+const inRect = (R, x, y) => x >= R.x && x <= R.x + R.w && y >= R.y && y <= R.y + R.h;
+
+// ---------- Stained glass: flat colour, a sheen across it, and a fat line of lead ----------
+function poly(pts) { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let k = 1; k < pts.length; k++) g.lineTo(pts[k][0], pts[k][1]); g.closePath(); }
+function sheenFill(x0, y0, x1, y1, sheen) {
+  const gr = g.createLinearGradient(x0, y0, x1, y1);
+  gr.addColorStop(0, rgba(CREAM, sheen)); gr.addColorStop(0.5, rgba(CREAM, 0)); gr.addColorStop(1, rgba(INK, sheen * 1.5));
+  g.fillStyle = gr; g.fill();
+}
+function glass(pts, col, { lead = 3, sheen = 0.16 } = {}) {
+  poly(pts); g.fillStyle = col; g.fill();
+  if (sheen) { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const [x, y] of pts) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); } sheenFill(x0, y0, x1, y1, sheen); }
+  if (lead) { g.lineJoin = 'round'; g.strokeStyle = INK; g.lineWidth = lead; g.stroke(); }
+}
+function blob(x, y, rx, ry, col, { rot = 0, lead = 2, sheen = 0.2 } = {}) {
+  g.beginPath(); g.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), rot, 0, Math.PI * 2); g.fillStyle = col; g.fill();
+  if (sheen) sheenFill(x - rx, y - ry, x + rx, y + ry, sheen);
+  if (lead) { g.strokeStyle = INK; g.lineWidth = lead; g.stroke(); }
+}
+function rectG(x, y, w, h, col, o) { glass([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], col, o); }
+function line(pts, col, w, cap = 'round') { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let k = 1; k < pts.length; k++) g.lineTo(pts[k][0], pts[k][1]); g.lineCap = cap; g.lineJoin = 'round'; g.strokeStyle = col; g.lineWidth = w; g.stroke(); g.lineCap = 'butt'; }
+function leaded(pts, col, w) { line(pts, INK, w + 4); line(pts, col, w); }
+function text(t, x, y, { size = 14, font = 'Grenze Gotisch', color = CREAM, align = 'center', weight = 700, halo = true } = {}) {
+  g.font = `${weight} ${size}px "${font}", Georgia, serif`; g.textAlign = align; g.textBaseline = 'middle';
+  if (halo) { g.lineJoin = 'round'; g.strokeStyle = INK; g.lineWidth = Math.max(3, size / 4); g.strokeText(t, x, y); }
+  g.fillStyle = color; g.fillText(t, x, y);
+}
+
+// ---------- The cast, hand-leaded ----------
+// Beryl: a flamingo gone a dusty rose with the salt, on one leg, the other foot free. x, y is where she stands.
+function beryl(x, y, s, t, o = {}) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  const sway = reduced ? 0 : Math.sin(t * 1.3) * 1.5, kick = o.kick || 0;
+  // the standing leg, and the foot
+  leaded([[0, -4], [-1, -40], [2, -76]], ROSE, 4);
+  leaded([[-9, -2], [0, -4], [8, -2]], ROSE, 3);
+  if (o.warmer) for (let k = 0; k < 6; k++) rectG(-5.5, -46 + k * 6, 11, 6, k % 2 ? CREAM : MAUVE, { lead: 1.5, sheen: 0.1 });
+  // the free leg: tucked, shin swung out in front, foot in the sand when she casts
+  const knee = [26, -58], foot = [44 + kick * 8, -22 + kick * 16];
+  leaded([[10, -78], knee, foot], ROSE, 4);
+  leaded([foot, [foot[0] + 9, foot[1] + 3]], ROSE, 3);
+  for (let k = 0; k < (o.anklets || 0); k++) { const p = lerp(knee, foot, 0.3 + k * 0.13); blob(p[0], p[1], 5, 2.6, CREAM, { rot: 1.1, lead: 1.5, sheen: 0 }); }
+  // tail, body, wing
+  glass([[30, -100], [56, -92], [36, -84]], MAUVE, { lead: 2.5 });
+  blob(6, -92 + sway * 0.3, 34, 22, ROSE, { rot: -0.1, lead: 3 });
+  glass([[-6, -104 + sway * 0.3], [34, -100], [22, -82], [-2, -86]], MAUVE, { lead: 2.5 });
+  // neck: an S, then the head and the bent bill
+  const hx = -30 + sway, hy = -158;
+  g.beginPath(); g.moveTo(-18, -98); g.bezierCurveTo(-44, -108, -4, -134, hx + 2, hy + 6);
+  g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 14; g.stroke(); g.strokeStyle = ROSE; g.lineWidth = 9; g.stroke(); g.lineCap = 'butt';
+  blob(hx, hy, 10, 9, ROSE, { lead: 2.5 });
+  glass([[hx - 8, hy - 5], [hx - 24, hy - 1], [hx - 30, hy + 10], [hx - 27, hy + 20], [hx - 19, hy + 10], [hx - 7, hy + 6]], CREAM, { lead: 2, sheen: 0 });
+  glass([[hx - 28, hy + 5], [hx - 30, hy + 10], [hx - 27, hy + 20], [hx - 21, hy + 12]], INK, { lead: 1, sheen: 0 });
+  g.fillStyle = INK; g.beginPath(); g.arc(hx - 2, hy - 2, 1.8, 0, Math.PI * 2); g.fill();
+  g.restore();
+}
+// A turnstone: tan back, cream belly, a black bib. Boots once the catalogue comes.
+function turnstone(x, y, s, t, o = {}) {
+  g.save(); g.translate(x, y - (o.hop || 0) * 4 * s); g.scale(s * (o.flip ? -1 : 1), s);
+  const boots = o.boots;
+  line([[-3, 6], [-3, 12]], boots ? ROSE : MAUVE, boots ? 3.2 : 1.8); line([[3, 6], [3, 12]], boots ? ROSE : MAUVE, boots ? 3.2 : 1.8);
+  if (boots) { blob(-4, 12, 3.2, 1.8, ROSE, { lead: 1, sheen: 0 }); blob(2, 12, 3.2, 1.8, ROSE, { lead: 1, sheen: 0 }); }
+  blob(0, 0, 11, 7.5, o.col || TAN, { lead: 2 });
+  blob(-1, 3, 7, 4, CREAM, { lead: 0, sheen: 0 });
+  glass([[-11, -4], [-6, -7], [-5, 1], [-9, 3]], INK, { lead: 0, sheen: 0 });
+  blob(-10, -6, 5, 4.6, CREAM, { lead: 2, sheen: 0 });
+  glass([[-14, -6], [-20, -4.5 + (o.peck ? 5 : 0)], [-14, -4]], INK, { lead: 0, sheen: 0 });
+  g.fillStyle = INK; g.beginPath(); g.arc(-11, -7, 1.1, 0, Math.PI * 2); g.fill();
+  g.restore();
+}
+// Portia: a pelican, cream, with a pouch she never empties. full: 0..1.
+function portia(x, y, s, t, o = {}) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  const f = Math.max(0, Math.min(1, o.full || 0)), bob = reduced ? 0 : Math.sin(t * 0.9) * 1;
+  leaded([[-8, -2], [-8, -12]], ROSE, 3); leaded([[8, -2], [8, -12]], ROSE, 3);
+  blob(0, -36 + bob, 32, 26, CREAM, { lead: 3 });
+  glass([[-2, -52 + bob], [34, -44 + bob], [26, -22 + bob], [2, -26 + bob]], TAN, { lead: 2.5 });
+  g.beginPath(); g.moveTo(-18, -50 + bob); g.quadraticCurveTo(-34, -70, -22, -92);
+  g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 17; g.stroke(); g.strokeStyle = CREAM; g.lineWidth = 12; g.stroke(); g.lineCap = 'butt';
+  const hx = -22, hy = -96;
+  // the pouch, under a long bill
+  const px = hx - 34, py = hy + 16;
+  g.beginPath(); g.moveTo(hx - 8, hy + 6); g.quadraticCurveTo(px - 8 - 10 * f, py + 14 + 34 * f, hx - 64, hy + 14); g.closePath();
+  g.fillStyle = TAN; g.fill(); sheenFill(px - 30, py - 10, px + 30, py + 40, 0.2); g.strokeStyle = INK; g.lineWidth = 2.5; g.lineJoin = 'round'; g.stroke();
+  for (let k = 0; k < Math.round(f * 7); k++) blob(px + 6 - (k % 4) * 8, py + 4 + Math.floor(k / 4) * 9 + f * 6, 3, 2.4, MAUVE, { lead: 1, sheen: 0 });
+  glass([[hx - 6, hy - 2], [hx - 66, hy + 10], [hx - 64, hy + 15], [hx - 6, hy + 7]], CREAM, { lead: 2.5, sheen: 0.1 });
+  blob(hx, hy, 11, 10, CREAM, { lead: 2.5 });
+  g.fillStyle = INK; g.beginPath(); g.arc(hx - 3, hy - 2, 2, 0, Math.PI * 2); g.fill();
+  if (o.hat) {
+    glass([[hx - 18, hy - 8], [hx + 16, hy - 12], [hx + 18, hy - 7], [hx - 17, hy - 3]], MAUVE, { lead: 2 });
+    glass([[hx - 9, hy - 9], [hx - 7, hy - 22], [hx + 9, hy - 24], [hx + 10, hy - 11]], ROSE, { lead: 2 });
+    rectG(hx - 9, hy - 13, 19, 3.5, CREAM, { lead: 1, sheen: 0 });
+    blob(hx + 9, hy - 16, 3.6, 3.6, CREAM, { lead: 1.5, sheen: 0 }); g.fillStyle = MAUVE; g.beginPath(); g.arc(hx + 9, hy - 16, 1.3, 0, Math.PI * 2); g.fill();
+  }
+  g.restore();
+}
+function pebbleAt(x, y, r, col = CREAM, rot = 0) { blob(x, y, r * 1.25, r * 0.85, col, { rot, lead: Math.max(1, r * 0.35), sheen: 0.25 }); }
+function cairnAt(x, y, n, u) { for (let k = 0; k < n; k++) blob(x, y - k * 5.2 * u, (8 - k * 1.2) * u, 3.3 * u, [TAN, CREAM, ROSE, CREAM, TAN][k], { lead: 1.6, sheen: 0.2 }); }
+function postAt(x, y, u, carved, lit) {
+  glass([[x - 5 * u, y], [x - 4 * u, y - 30 * u], [x + 4 * u, y - 31 * u], [x + 5 * u, y]], MAUVE, { lead: 2 });
+  if (carved) line(carved.map(([a, b]) => [x + a * u, y - 16 * u + b * u]), lit ? CREAM : INK, lit ? 1.8 : 1.4);
+}
+function roostAt(x, y, u) {
+  glass([[x - 14 * u, y], [x - 10 * u, y - 12 * u], [x + 10 * u, y - 12 * u], [x + 14 * u, y]], MAUVE, { lead: 2 });
+  glass([[x - 14 * u, y - 12 * u], [x, y - 24 * u], [x + 14 * u, y - 12 * u]], ROSE, { lead: 2 });
+  g.fillStyle = INK; g.beginPath(); g.arc(x, y - 6 * u, 3.4 * u, 0, Math.PI * 2); g.fill();
+}
+function groyneAt(a, b, u) { for (let k = 0; k < 4; k++) { const p = lerp(a, b, k / 3); rectG(p[0] - 2.2 * u, p[1] - 9 * u, 4.4 * u, 12 * u, k % 2 ? MAUVE : ROSE, { lead: 1.4, sheen: 0.1 }); } line([[a[0], a[1] - 4 * u], [b[0], b[1] - 4 * u]], INK, 1.6); }
+
+// ---------- Sprites: restyled source shapes (painted on glass: one flat colour, leaded round) and the hand-made cast ----------
+const SP = {};
+function mk(name, w, h, draw) { const c = Sprites.canvas(w, h); const x = c.getContext('2d'); const old = g; g = x; try { draw(); } finally { g = old; } SP[name] = c; Sprites.register(name, c); return c; }
+async function painted(name, file, col, size) {
+  const c = await Sprites.svgToCanvas(Sprites.recolor(await Sprites.loadSvg(`./art/${file}`), col), size, size);
+  const pad = Sprites.canvas(size + 8, size + 8); pad.getContext('2d').drawImage(c, 4, 4);
+  SP[name] = Sprites.register(name, Sprites.outline(Sprites.outline(pad, INK, 2), rgba(INK, 0.5), 1));
+}
+const spritesReady = (async () => {
+  mk('beryl', 130, 190, () => beryl(66, 182, 1, 0, { warmer: 1, anklets: 3 }));
+  mk('portia', 130, 140, () => portia(96, 136, 1, 0, { full: 0.6, hat: 1 }));
+  mk('turnstone', 52, 36, () => turnstone(30, 18, 1.4, 0, {}));
+  mk('turnstone-boots', 52, 36, () => turnstone(30, 18, 1.4, 0, { boots: 1 }));
+  mk('pip', 40, 30, () => turnstone(24, 14, 1, 0, { col: CREAM }));
+  mk('cairn', 40, 44, () => cairnAt(20, 38, 5, 1.6));
+  mk('pebbles', 60, 24, () => { pebbleAt(10, 14, 3); pebbleAt(28, 13, 4.4, TAN, 0.3); pebbleAt(48, 12, 5.8, ROSE, -0.2); });
+  mk('post', 30, 60, () => postAt(15, 56, 1.6, [[2, -8], [-3, 0], [3, 8]], true));
+  mk('roost', 56, 48, () => roostAt(28, 44, 1.6));
+  mk('groyne', 70, 34, () => groyneAt([8, 26], [62, 22], 1.6));
+  await Promise.all([
+    painted('deckchair', 'iconoven--deck-chair.svg', CREAM, 44), painted('anchor', 'material-symbols--anchor.svg', TAN, 36),
+    painted('bell', 'mdi--bell.svg', TAN, 34), painted('lantern', 'iconoven--lantern.svg', CREAM, 34),
+    painted('bucket', 'mdi--bucket.svg', ROSE, 22), painted('wreck', 'pinhead--shipwreck-in-water.svg', TAN, 44),
+  ]);
+})().catch(e => console.warn('sprites', e));
+const spr = (name, x, y, w) => { const c = SP[name]; if (c) g.drawImage(c, x - w / 2, y - w * c.height / c.width / 2, w, w * c.height / c.width); };
+
+// ---------- The window ----------
+const anim = { floats: [], wash: 0, kick: 0, flash: {}, hop: {}, pip: null, glaze: 0 };
+const tr = { k: 0, down: false, last: 0, done: 0, px: 0, py: 0 };
+const curRune = () => (S.handing || S.ended ? E.KEEPER_RUNE : E.rune(S));
+const padGeo = () => { const P = L.P, r = Math.min(P.w, P.h) * 0.43; return { cx: P.x + P.w / 2, cy: P.y + P.h / 2 + 4, r }; };
+const nodeXY = n => { const { cx, cy, r } = padGeo(), d = r * 0.56; return [cx + ((n % 3) - 1) * d, cy + (Math.floor(n / 3) - 1) * d]; };
+const groyned = () => { const n = Math.min(E.N, E.lv(S, 'groyne') * 4), out = new Set(); for (const p of [...E.PANES].sort((a, b) => a.ring - b.ring || a.i - b.i)) { if (out.size >= n) break; if (S.rev[p.i]) out.add(p.i); } return out; };
+
+function paneLit(i, t, u, gset) {
+  const q = quad(i), P = PI[i], [a, b, c, d] = q;
+  const ml = lerp(a, d, P.sl), mr = lerp(b, c, P.sr), mm = lerp(ml, mr, P.sx), bm = lerp(d, c, P.bx);
+  glass([a, b, mr, ml], P.sea, { sheen: 0.22 });
+  glass([ml, mm, bm, d], P.s1, { sheen: 0.2 }); glass([mm, mr, c, bm], P.s2, { sheen: 0.2 });
+  // the surf: two painted lines, and the wash when the tide turns
+  g.save(); poly([a, b, mr, ml]); g.clip();
+  for (let k = 0; k < 2; k++) { const f = 0.45 + k * 0.3, p0 = lerp(a, ml, f), p1 = lerp(b, mr, f), wob = reduced ? 0 : Math.sin(t * 1.2 + P.ph + k) * 2 * u;
+    g.beginPath(); g.moveTo(p0[0], p0[1] + wob); g.quadraticCurveTo((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2 - 6 * u - wob, p1[0], p1[1] + wob); g.strokeStyle = rgba(CREAM, 0.28); g.lineWidth = 1.4 * u; g.stroke(); }
+  if (anim.wash > 0) { g.fillStyle = rgba(CREAM, 0.3 * anim.wash); g.fill(); }
+  g.restore();
+  // what the tide left: one pebble for each still in the surf
+  const n = Math.min(S.stock[i], 20), rich = E.rich(i), pr = (1.9 + rich * 0.9) * u;
+  for (let k = 0; k < n; k++) { const f = (k + 0.5) / Math.max(n, 6), p = lerp(ml, mr, 0.06 + f * 0.88); pebbleAt(p[0], p[1] - (2 + P.jit[k] * 13) * u, pr, [CREAM, TAN, CREAM, ROSE][k % 4], P.jit[(k + 5) % 20]); }
+  const [cx, cy] = centre(i), sy = (ml[1] + mr[1] + d[1] + c[1]) / 4;
+  if (gset.has(i)) groyneAt(lerp(ml, d, 0.5), lerp(ml, mm, 0.6), u);
+  const find = E.PANES[i].find;
+  if (i === E.START) postAt(cx - 30 * u, sy + 16 * u, u, [[2, -8], [-3, 0], [3, 8]], true);
+  else if (find === 'post2') postAt(cx - 28 * u, sy + 16 * u, u * 0.9, [[-3, 8], [-3, -8], [0, 0], [3, -8]], !!S.up.rune2);
+  else if (find === 'post3') postAt(cx - 28 * u, sy + 18 * u, u * 1.25, [[-3, -8], [-3, 8], [3, -8], [3, 8]], !!S.up.rune3);
+  else if (find === 'roost') roostAt(cx - 26 * u, sy + 16 * u, u);
+  else if (find === 'deckchair' && !S.up.deckchair) spr('deckchair', cx - 26 * u, sy + 4 * u, 34 * u);
+  else if (find === 'wreck') spr('wreck', cx - 22 * u, sy - 2 * u, 44 * u);
+  else if (i === 11) spr('anchor', cx - 28 * u, sy + 4 * u, 28 * u);
+  if (S.cairn[i]) cairnAt(cx + 36 * u, sy + 18 * u, S.cairn[i], u);
+  if (anim.flash[i] > t) { poly(q); g.fillStyle = rgba(CREAM, 0.5 * (anim.flash[i] - t)); g.fill(); }
+}
+function paneDark(i, t, u) {
+  const q = quad(i), front = E.frontier(S, i), f = front ? S.fret[i] / E.fretOf(i) : 0, P = PI[i];
+  glass(q, front ? NAVY : INK, { sheen: front ? 0.1 : 0.04 });
+  g.save(); poly(q); g.clip();
+  if (front) { g.fillStyle = rgba(SLATE, 0.25 + 0.5 * f); g.fill(); }
+  const [cx, cy] = centre(i);
+  g.strokeStyle = rgba(front ? TAN : STEEL, front ? 0.35 : 0.5); g.lineWidth = 1.6 * u;
+  for (let k = 0; k < 3; k++) { const dx = reduced ? 0 : Math.sin(t * 0.5 + P.ph + k * 2) * 6 * u; g.beginPath(); g.arc(cx + (k - 1) * 26 * u + dx, cy + (P.jit[k] - 0.5) * 50 * u, (14 + P.jit[k + 3] * 12) * u, Math.PI * (1 + P.jit[k + 6] * 0.4), Math.PI * (1.9 + P.jit[k + 9] * 0.3)); g.stroke(); }
+  g.restore();
+  if (front) {
+    g.beginPath(); g.arc(cx, cy, 15 * u, 0, Math.PI * 2); g.strokeStyle = INK; g.lineWidth = 6 * u; g.stroke();
+    g.beginPath(); g.arc(cx, cy, 15 * u, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * f); g.strokeStyle = CREAM; g.lineWidth = 3 * u; g.stroke();
+    text(S.sel === i ? `${S.fret[i]}/${E.fretOf(i)}` : '?', cx, cy + 1, { size: (S.sel === i ? 11 : 17) * Math.max(1, u), color: rgba(CREAM, 0.9) });
+  }
+}
+function birdXY(k, i) { const [cx, cy] = centre(i), u = unit(), q = quad(i); const sy = (q[2][1] + q[3][1]) / 2 - 16 * u; return [cx + ((k % 4) - 1.5) * 15 * u, sy - Math.floor(k / 4) * 13 * u]; }
+function drawMap(t) {
+  const u = unit(), gset = groyned();
+  for (let i = 0; i < E.N; i++) if (S.rev[i]) paneLit(i, t, u, gset); else paneDark(i, t, u);
+  // Rota numbers
+  const nl = Math.min(S.rota.length, E.lines(S));
+  for (let l = nl - 1; l >= 0; l--) { const q = quad(S.rota[l]), x = q[0][0] + 13 * u + (S.rota.indexOf(S.rota[l]) !== l ? 20 * u : 0), y = q[0][1] + 13 * u; blob(x, y, 9 * u, 9 * u, CREAM, { lead: 2, sheen: 0 }); text(String(l + 1), x, y + 1, { size: 13 * u, color: INK, halo: false }); }
+  // turnstones
+  S.birds.forEach((b, k) => {
+    let p = birdXY(k, b.p), flip = false, hop = 0, peck = false;
+    if (b.act === 'walk' && b.T) { const from = birdXY(k, b.from ?? b.p), to = birdXY(k, b.to), f = 1 - b.t / b.T; p = lerp(from, to, f); flip = to[0] > from[0]; hop = reduced ? 0 : Math.abs(Math.sin(t * 14 + k)); }
+    else if (b.act === 'cast') peck = !reduced && Math.sin(t * 9 + k * 2) > 0.2;
+    turnstone(p[0], p[1], 1.05 * Math.max(0.8, u), t, { flip, hop, peck, boots: E.lv(S, 'shoes') > 0 });
+  });
+  // where Beryl is casting
+  if (!S.ended) { const q = quad(S.sel); poly(q); g.lineJoin = 'round'; g.strokeStyle = CREAM; g.lineWidth = 3.5; g.setLineDash([9, 6]); g.lineDashOffset = reduced ? 0 : -t * 14; g.stroke(); g.setLineDash([]);
+    const [cx] = centre(S.sel); beryl(cx + 8 * u, (q[2][1] + q[3][1]) / 2 - 6 * u, 0.3 * Math.max(0.9, u), t, { kick: anim.kick }); }
+  g.strokeStyle = INK; g.lineWidth = 7; g.strokeRect(L.M.x, L.M.y, L.M.w, L.M.h);
+}
+// A predella panel: sky, sea (rising and falling with the tide), sand.
+function panelBg(R, t, { sea = true } = {}) {
+  const ph = S.tide / E.TIDE, lvl = sea ? Math.sin(ph * Math.PI) * 0.05 : 0, y1 = R.y + R.h * (0.44 - lvl), y2 = R.y + R.h * 0.7;
+  glass([[R.x, R.y], [R.x + R.w, R.y], [R.x + R.w, y1 + 6], [R.x, y1 - 6]], SLATE, { sheen: 0.2 });
+  glass([[R.x, y1 - 6], [R.x + R.w, y1 + 6], [R.x + R.w, y2 - 8], [R.x, y2 + 4]], STEEL, { sheen: 0.22 });
+  glass([[R.x, y2 + 4], [R.x + R.w * 0.55, y2 - 3], [R.x + R.w * 0.45, R.y + R.h], [R.x, R.y + R.h]], TAN, { sheen: 0.2 });
+  glass([[R.x + R.w * 0.55, y2 - 3], [R.x + R.w, y2 - 8], [R.x + R.w, R.y + R.h], [R.x + R.w * 0.45, R.y + R.h]], CREAM, { sheen: 0.25 });
+  if (anim.wash > 0) { g.fillStyle = rgba(CREAM, 0.25 * anim.wash); g.fillRect(R.x, y1, R.w, y2 - y1); }
+  return { y1, y2 };
+}
+function frame4(R) { g.strokeStyle = INK; g.lineWidth = 6; g.strokeRect(R.x, R.y, R.w, R.h); }
+function berylPanel(t) {
+  const R = L.B; panelBg(R, t);
+  const s = Math.min(R.h / 222, R.w / 150), gx = R.x + R.w * (mq.matches ? 0.5 : 0.4), gy = R.y + R.h * 0.9;
+  if (S.up.table) { rectG(R.x + 8, R.y + 8, 30 * s, 38 * s, CREAM, { lead: 2, sheen: 0.1 }); for (let k = 0; k < 4; k++) line([[R.x + 12, R.y + 16 + k * 7 * s], [R.x + 4 + 30 * s, R.y + 16 + k * 7 * s]], MAUVE, 1.2); text('TIDES', R.x + 8 + 15 * s, R.y + 8 + 5 * s, { size: 7 * s, color: INK, halo: false }); }
+  if (S.up.lantern) { const ly = R.y + 28 * s; line([[R.x + R.w - 22 * s, R.y], [R.x + R.w - 22 * s, ly + 12 * s]], INK, 2); g.fillStyle = rgba(CREAM, 0.22 + (reduced ? 0 : 0.06 * Math.sin(t * 3))); g.beginPath(); g.arc(R.x + R.w - 22 * s, ly + 30 * s, 26 * s, 0, Math.PI * 2); g.fill(); spr('lantern', R.x + R.w - 22 * s, ly + 28 * s, 34 * s); }
+  // the strand: a pile that grows with the count
+  const pile = Math.min(36, Math.ceil(S.peb / 14));
+  for (let k = 0, row = 0, col = 0; k < pile; k++) { pebbleAt(R.x + R.w - 12 * s - col * 9 * s - row * 4.5 * s, R.y + R.h - 8 * s - row * 5.5 * s, 3.6 * s, [CREAM, TAN, ROSE][k % 3], k); if (++col >= 8 - row) { col = 0; row++; } }
+  const sh = E.lv(S, 'shoes'); for (let k = 0; k < sh; k++) { const x = R.x + 12 * s + (k % 3) * 15 * s, y = R.y + R.h - 8 * s - Math.floor(k / 3) * 10 * s; blob(x, y, 4.4 * s, 2.6 * s, ROSE, { lead: 1.4, sheen: 0 }); blob(x + 6 * s, y, 4.4 * s, 2.6 * s, ROSE, { lead: 1.4, sheen: 0 }); }
+  beryl(gx, gy, s, t, { warmer: S.up.warmer, anklets: E.lv(S, 'anklet'), kick: anim.kick });
+  if (S.up.bucket || S.handing || S.ended) {
+    const px = gx - 34 * s, py = gy - 6 * s, tracing = anim.pip && t < anim.pip.t1;
+    if (S.up.bucket) spr('bucket', px - 16 * s, py - 2 * s, 20 * s);
+    turnstone(px, py, 0.9 * s, t, { col: CREAM, flip: true, hop: tracing ? Math.abs(Math.sin(t * 10)) : 0, peck: tracing || (!reduced && Math.sin(t * 2.2) > 0.9) });
+  }
+  text(S.ended || S.handing ? 'BERYL · 0' : `BERYL · ${E.fmt(S.peb)}`, R.x + R.w * (mq.matches ? 0.5 : 0.72), R.y + (mq.matches ? 62 : 14) * s, { size: 15 * Math.max(0.9, s) });
+  frame4(R);
+}
+function portiaPanel(t) {
+  const R = L.Q; panelBg(R, t);
+  const s = Math.min(R.h / 212, R.w / 150), px = R.x + R.w * (mq.matches ? 0.66 : 0.62), base = R.y + R.h * 0.96;
+  if (S.up.bell) { line([[R.x + 20 * s, R.y], [R.x + 20 * s, R.y + 10 * s]], INK, 2); g.save(); g.translate(R.x + 20 * s, R.y + 10 * s); g.rotate(reduced ? 0 : Math.sin(t * 6) * 0.35 * anim.wash); spr('bell', 0, 17 * s, 32 * s); g.restore(); }
+  if (S.up.deckchair) spr('deckchair', R.x + 30 * s, R.y + R.h * 0.84, 46 * s);
+  glass([[px - 9 * s, base], [px - 7 * s, base - 58 * s], [px + 7 * s, base - 60 * s], [px + 9 * s, base]], MAUVE, { lead: 2.5 });
+  portia(px + 2 * s, base - 58 * s, s * 0.86, t, { full: S.portia / 800, hat: S.up.hat });
+  text(`PORTIA · ${E.fmt(S.portia)}`, R.x + R.w / 2, R.y + 14 * s + (S.up.bell && !mq.matches ? 0 : 0), { size: 15 * Math.max(0.9, s) });
+  frame4(R);
+}
+function roundelPanel(t) {
+  const R = L.R, tall = !mq.matches;
+  rectG(R.x, R.y, R.w, R.h, NAVY, { sheen: 0.12 });
+  const r = tall ? R.w * 0.36 : R.h * 0.4, cx = R.x + R.w / 2, cy = tall ? R.y + r + 12 : R.y + R.h / 2;
+  const lit = S.ended ? 1 : anim.glaze;
+  // spandrels
+  for (const [sx, sy] of [[R.x, R.y], [R.x + R.w, R.y], [R.x, R.y + R.h], [R.x + R.w, R.y + R.h]]) line([[sx, sy], [cx + (sx < cx ? -1 : 1) * r * 0.72, cy + (sy < cy ? -1 : 1) * r * 0.72]], INK, 3);
+  // the round pane: eight rays, dark until Tally Day
+  for (let k = 0; k < 8; k++) {
+    const a0 = k * Math.PI / 4 + Math.PI / 8, a1 = a0 + Math.PI / 4;
+    g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, r, a0, a1); g.closePath();
+    g.fillStyle = lit ? (k % 2 ? TAN : CREAM) : (k % 2 ? STEEL : NAVY); g.globalAlpha = lit ? 0.35 + 0.65 * lit : 1; g.fill(); g.globalAlpha = 1;
+    g.strokeStyle = INK; g.lineWidth = 2.5; g.stroke();
+  }
+  if (lit > 0.3) {
+    g.save(); g.beginPath(); g.arc(cx, cy, r - 2, 0, Math.PI * 2); g.clip(); g.globalAlpha = Math.min(1, (lit - 0.3) / 0.5);
+    glass([[cx - r, cy + r * 0.45], [cx + r, cy + r * 0.3], [cx + r, cy + r], [cx - r, cy + r]], STEEL, { lead: 2 });
+    portia(cx + r * 0.3, cy + r * 0.86, r / 78, t, { full: 0.8, hat: 1 });
+    // the glazier's pink, bottom corner: one leg, and a very small bird drawing in the sand
+    leaded([[cx - r * 0.56, cy + r * 0.86], [cx - r * 0.57, cy + r * 0.3]], ROSE, 3.5); leaded([[cx - r * 0.66, cy + r * 0.86], [cx - r * 0.46, cy + r * 0.86]], ROSE, 2.5);
+    turnstone(cx - r * 0.28, cy + r * 0.74, r / 110, t, { col: CREAM, flip: true, peck: !reduced && Math.sin(t * 3) > 0 });
+    g.restore();
+  } else text('?', cx, cy + 2, { size: r * 0.7, color: rgba(CREAM, 0.45) });
+  g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.strokeStyle = INK; g.lineWidth = 6; g.stroke();
+  g.beginPath(); g.arc(cx, cy, r + 5, 0, Math.PI * 2); g.strokeStyle = rgba(TAN, 0.5); g.lineWidth = 1.5; g.stroke();
+  // the plaque, in advance
+  const plaque = S.up.plaque || S.ended, pw = tall ? R.w - 14 : 172, pxx = tall ? cx - pw / 2 : R.x + R.w * 0.79 - pw / 2, pyy = tall ? R.y + R.h - 34 : cy - 17;
+  if (plaque) { rectG(pxx, pyy, pw, 28, TAN, { lead: 2.5, sheen: 0.3 }); text('KEEPER OF THE STRAND · P.', pxx + pw / 2, pyy + 15, { size: 11, font: 'Alegreya Sans', color: INK, halo: false }); for (const dx of [5, pw - 5]) { g.fillStyle = INK; g.beginPath(); g.arc(pxx + dx, pyy + 14, 1.6, 0, Math.PI * 2); g.fill(); } }
+  else text('THE ROUND PANE', tall ? cx : R.x + R.w * 0.79, tall ? R.y + R.h - 20 : cy, { size: 13, color: rgba(TAN, 0.8) });
+  // the hymn board for the Rota
+  if (S.up.hymns) { const bx = tall ? R.x + 8 : R.x + R.w * 0.14, by = tall ? R.y + 8 : cy - 34; rectG(bx, by, 34, 50, MAUVE, { lead: 2.5 }); ['374', '82', '6'].forEach((n, k) => { rectG(bx + 4, by + 5 + k * 15, 26, 11, CREAM, { lead: 1, sheen: 0 }); text(n, bx + 17, by + 11 + k * 15, { size: 10, font: 'Alegreya Sans', color: INK, halo: false }); }); }
+  // the glazier's only pink, put by
+  if (S.up.pink && !S.ended && lit < 0.3) { const gx = tall ? R.x + R.w - 22 : R.x + R.w * 0.2 + 60, gy = tall ? R.y + 34 : cy + 10; glass([[gx - 9, gy + 22], [gx - 5, gy - 20], [gx + 8, gy - 14], [gx + 11, gy + 22]], ROSE, { lead: 2.5, sheen: 0.4 }); }
+  frame4(R);
+}
+function padPanel(t) {
+  const R = L.P, { cx, cy, r } = padGeo(), rune = curRune();
+  rectG(R.x, R.y, R.w, R.h, STEEL, { sheen: 0.15 });
+  for (const [sx, sy] of [[R.x, R.y], [R.x + R.w, R.y], [R.x, R.y + R.h], [R.x + R.w, R.y + R.h]]) line([[sx, sy], [cx + (sx < cx ? -1 : 1) * r * 0.72, cy + (sy < cy ? -1 : 1) * r * 0.72]], INK, 3);
+  // wet sand
+  g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); const sg = g.createRadialGradient(cx - r * 0.3, cy - r * 0.4, r * 0.1, cx, cy, r); sg.addColorStop(0, CREAM); sg.addColorStop(1, TAN); g.fillStyle = sg; g.fill();
+  if (performance.now() - tr.done < 350) { g.fillStyle = rgba('#ffffff', 0.35 * (1 - (performance.now() - tr.done) / 350)); g.fill(); }
+  g.strokeStyle = INK; g.lineWidth = 6; g.stroke();
+  // the tide, coming round
+  if (!S.handing && !S.ended) { g.beginPath(); g.arc(cx, cy, r + 6, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (S.tide / E.TIDE)); g.strokeStyle = CREAM; g.lineWidth = 3; g.stroke(); }
+  const pts = rune.nodes.map(nodeXY);
+  // the rune to copy, faint; what's traced, in ink
+  g.setLineDash([3, 7]); line(pts, rgba(MAUVE, 0.75), 3); g.setLineDash([]);
+  for (let n = 0; n < 9; n++) { const [x, y] = nodeXY(n); g.fillStyle = rgba(MAUVE, 0.55); g.beginPath(); g.arc(x, y, 3, 0, Math.PI * 2); g.fill(); }
+  const ended = S.ended;
+  const done = ended ? pts : pts.slice(0, tr.k);
+  if (done.length > 1) line(done, INK, 7);
+  if (tr.k > 0 && tr.down && !ended) line([pts[tr.k - 1], [tr.px, tr.py]], rgba(INK, 0.7), 6);
+  if (anim.pip) { const f = Math.max(0, Math.min(1, (t - anim.pip.t0) / (anim.pip.t1 - anim.pip.t0))), m = f * (pts.length - 1), k = Math.floor(m); const pp = pts.slice(0, k + 1); if (k < pts.length - 1) pp.push(lerp(pts[k], pts[k + 1], m - k)); if (pp.length > 1) line(pp, ROSE, 4); }
+  if (!ended && !anim.pip) {
+    pts.forEach((p, k) => { if (k < tr.k) { g.fillStyle = INK; g.beginPath(); g.arc(p[0], p[1], 6, 0, Math.PI * 2); g.fill(); } });
+    const [nx, ny] = pts[tr.k], pulse = reduced ? 0.5 : 0.5 + 0.5 * Math.sin(t * 6);
+    g.beginPath(); g.arc(nx, ny, 10 + pulse * 5, 0, Math.PI * 2); g.strokeStyle = INK; g.lineWidth = 3; g.stroke();
+    g.beginPath(); g.arc(nx, ny, 6, 0, Math.PI * 2); g.fillStyle = tr.k ? INK : ROSE; g.fill();
+    if (tr.k === 0) text('1', nx, ny + 1, { size: 10, font: 'Alegreya Sans', color: CREAM, halo: false });
+  }
+  const label = S.ended ? 'Pip’s rune now' : S.handing ? (anim.pip ? 'Pip’s turn' : 'Show Pip: trace it') : S.casts < 3 ? 'Trace the rune' : rune.name;
+  text(label, cx, R.y + 13, { size: 15 });
+  frame4(R);
+}
+function floats(t) {
+  for (const f of anim.floats) { const a = (t - f.t0) / 1.1; if (a < 0 || a > 1) continue; text(f.txt, f.x, f.y - a * 26, { size: f.size || 15, color: rgba(f.col || CREAM, 1 - a * a) }); }
+  anim.floats = anim.floats.filter(f => t - f.t0 < 1.1);
+}
+
+// ---------- Frame ----------
+let lastT = performance.now();
+function frame(now) {
+  const dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
+  const t = now / 1000;
+  tick(dt, t);
+  g.fillStyle = INK; g.fillRect(0, 0, W, H);
+  drawMap(t); berylPanel(t); padPanel(t); roundelPanel(t); portiaPanel(t); floats(t);
+  FX.grain(g, W, H, { amount: 0.05 });
+  anim.wash = Math.max(0, anim.wash - dt * 0.7); anim.kick = Math.max(0, anim.kick - dt * 3.5);
+  if (anim.glaze > 0 && anim.glaze < 1) anim.glaze = Math.min(1, anim.glaze + dt * 0.3);
+  requestAnimationFrame(frame);
+}
+
+// ---------- The economy, live ----------
+let lastBirdSound = 0, lastIdleLine = 0, lastRender = 0, inTide = 0, lastIn = -1, lastTake = 0, tideLines = 0;
+function tick(dt, t) {
+  if (S.ended || S.handing) { if (t - lastRender > 0.5) { lastRender = t; renderAll(); } return; }
+  const ev = [];
+  E.step(S, dt, ev);
+  for (const e of ev) handle(e, t);
+  if (tr.k > 0 && !tr.down && performance.now() - tr.last > 3500) tr.k = 0;
+  if (S.casts > 6 && performance.now() - lastSay > 30000 && t - lastIdleLine > 30) {
+    lastIdleLine = t;
+    const pool = [...IDLE, ...(S.birds.length ? IDLE_BIRD : []), ...(S.up.bucket ? IDLE_PIP : [])];
+    say(...pick(pool));
+  }
+  if (t - lastRender > 0.25) { lastRender = t; renderAll(); }
+}
+function handle(e, t) {
+  if (e.type === 'cast') {
+    const [x, y] = birdXY(e.bird, e.i);
+    if (e.kind === 'fetch' && e.n) { inTide += e.n; anim.floats.push({ x, y: y - 14, t0: t, txt: '+' + e.n, col: TAN, size: 12 }); }
+    if (t - lastBirdSound > 0.45 && e.n) { sfx.bird(); lastBirdSound = t; }
+    if (e.revealed) onReveal(e.i, 'bird');
+  } else if (e.type === 'tide') {
+    lastIn = inTide; inTide = 0; lastTake = e.take; anim.wash = 1;
+    sfx.tide(!!S.up.bell);
+    if (e.take) anim.floats.push({ x: L.B.x + L.B.w * 0.72, y: L.B.y + L.B.h * 0.66, t0: t, txt: '−' + e.take, col: ROSE, size: 16 });
+    if (e.take && (S.tides < 8 || S.tides % 6 === 0) && performance.now() - lastSay > 7000) {
+      say('THE TIDE', pick([
+        `The tide turned and took ${e.take} off the strand. Portia was in the shallows with her mouth open. I make no comment.`,
+        `That is ${e.take} off the strand this turn, and I would not like to say whose pouch some of them are in.`,
+        `In it came, ${e.take} went, and every cove was left full again. It gives with one hand, the sea.`,
+      ]));
+    } else if (S.tides === 1) say('THE TIDE', 'There, the tide has turned. Every cove gets its pebbles back in the surf, and the sea helps itself off the strand: more, the more coast is lit.');
+    save();
+  }
+}
+function onReveal(i, who) {
+  const p = E.PANES[i], t = performance.now() / 1000;
+  anim.flash[i] = t + 1; sfx.reveal();
+  if (S.tally) { say('WELL!', 'That is the last pane. The window is full, the beach is whole, and Tally Day is tomorrow at noon. And tonight, wouldn’t you know it, is the spring tide.'); }
+  else say(who === 'bird' ? 'THE TURNSTONES' : 'NEWS', p.find ? FIND[p.find] : pick(REVEAL)(p.name));
+  refreshMusic(); renderAll(); save();
+}
+function doCast() {
+  const t = performance.now() / 1000;
+  tr.done = performance.now(); anim.kick = 1;
+  if (S.handing) { pipTurn(); return; }
+  if (S.ended) return;
+  const r = E.berylCast(S), [cx, cy] = centre(S.sel);
+  if (r.kind === 'fetch') { sfx.fetch(r.n); inTide += r.n; anim.floats.push({ x: cx, y: cy - 10, t0: t, txt: r.n ? '+' + r.n : 'strand full', col: CREAM, size: 17 }); }
+  else if (r.kind === 'fret') { sfx.fret(); anim.floats.push({ x: cx, y: cy - 22, t0: t, txt: `fret −${r.n}`, col: TAN, size: 14 }); if (r.revealed) onReveal(r.i, 'beryl'); }
+  else sfx.deny();
+  if (S.casts === 1) say('WELL.', 'Did you SEE that? She drew in the sand with her foot and a pebble walked out of the sea. Walked, Doreen.');
+  if (S.casts === 4) say('PSST', 'The dark panes are sea fret. Tap the one next door (the one with the ?) and trace the rune there: it parts the fret instead.');
+  renderAll();
+}
+
+// ---------- Input: tap a pane to send Beryl there; drag through the dots to cast ----------
+const toLocal = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
+function advance() {
+  tr.k++; tr.last = performance.now(); sfx.node(tr.k);
+  if (tr.k >= curRune().nodes.length) { tr.k = 0; doCast(); }
+}
+function traceAt(x, y) {
+  if (S.ended || anim.pip) return false;
+  const [nx, ny] = nodeXY(curRune().nodes[tr.k]);
+  if (Math.hypot(x - nx, y - ny) < padGeo().r * 0.27) { advance(); return true; }
+  return false;
+}
+function selectPane(i) {
+  if (S.ended || S.handing) return;
+  if (i === S.sel) return;
+  if (!S.rev[i] && !E.frontier(S, i)) { sfx.deny(); say('PSST', 'The fret is too thick out there. Part the pane next to one that is already lit.'); return; }
+  S.sel = i; sfx.select(); renderAll();
+}
+cv.addEventListener('pointerdown', e => {
+  const [x, y] = toLocal(e);
+  if (inRect(L.P, x, y)) { e.preventDefault(); tr.down = true; tr.px = x; tr.py = y; try { cv.setPointerCapture(e.pointerId); } catch (err) {} traceAt(x, y); return; }
+  if (inRect(L.M, x, y)) { const i = paneAt(x, y); if (i >= 0) selectPane(i); }
+});
+cv.addEventListener('pointermove', e => {
+  if (!tr.down) return;
+  const [x, y] = toLocal(e), n = Math.max(1, Math.ceil(Math.hypot(x - tr.px, y - tr.py) / 6)), x0 = tr.px, y0 = tr.py;
+  for (let k = 1; k <= n; k++) traceAt(x0 + (x - x0) * k / n, y0 + (y - y0) * k / n);
+  tr.px = x; tr.py = y;
+});
+const lift = () => { tr.down = false; };
+cv.addEventListener('pointerup', lift); cv.addEventListener('pointercancel', lift);
+cv.addEventListener('keydown', e => {
+  const mv = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -E.COLS, ArrowDown: E.COLS }[e.key];
+  if (mv !== undefined) { e.preventDefault(); const c = E.colOf(S.sel), j = S.sel + mv; if (j >= 0 && j < E.N && !(e.key === 'ArrowLeft' && c === 0) && !(e.key === 'ArrowRight' && c === E.COLS - 1)) selectPane(j); return; }
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat && !S.ended && !anim.pip) advance(); }
+});
+
+// ---------- HUD ----------
+const sumCaps = () => E.PANES.reduce((a, p) => a + (S.rev[p.i] ? E.cap(S, p.i) : 0), 0);
+function renderHud() {
+  const n = E.revealed(S);
+  $('meterBar').style.width = `${n / E.N * 100}%`;
+  $('meterTxt').textContent = S.ended ? 'The window is full, and Portia is in the round pane' : S.tally ? 'The window is full · Tally Day is tomorrow, and tonight is the spring tide' : `The window · ${n} of ${E.N} panes lit · the round pane goes to whoever holds most on Tally Day`;
+  const st = [];
+  if (!S.ended && !S.handing) {
+    st.push(`<span>Beryl’s cast pulls <b>${E.berylPull(S)}</b>${E.rich(S.sel) > 1 && S.rev[S.sel] ? ` <b>×${E.rich(S.sel)}</b> here` : ''}</span>`);
+    if (S.birds.length) st.push(`<span>Turnstones <b>${S.birds.length}</b>, a cast every <b>${E.castTime(S).toFixed(1)}s</b>, pulling <b>${E.pull(S)}</b></span>`);
+    if (n > 1) st.push(`<span>Coves hold <b>${sumCaps()}</b> a tide</span>`);
+    if (lastIn >= 0) st.push(`<span>Last tide: <b>+${lastIn}</b> in, <b>−${lastTake}</b> out</span>`);
+    if (S.birds.length) st.push(`<span>Away: <b>${E.offlineRate(S) * 100}%</b> pace, up to <b>${E.offlineCap(S) / 3600}h</b></span>`);
+  }
+  const html = st.join('');
+  if ($('stats').innerHTML !== html) $('stats').innerHTML = html;
+  $('peb').textContent = E.fmt(S.peb);
+  $('tallyLbl').textContent = S.portia >= 1 ? `Portia ${E.fmt(S.portia)}` : '';
+  const take = E.tideTake(S);
+  $('tideTxt').innerHTML = S.handing || S.ended ? '' : `tide turns in <b>${Math.ceil(E.TIDE - S.tide)}s</b>${take ? ` · takes <b>${Math.min(take, 999)}</b>` : ''}`;
+  $('handBtn').hidden = !(S.tally && !S.handing && !S.ended);
+}
+// The pane Beryl is at.
+function renderPane() {
+  const i = S.sel, p = E.PANES[i], lit = !!S.rev[i];
+  $('paneLbl').textContent = lit ? 'Beryl is casting at' : 'Beryl is parting the fret at';
+  $('paneName').textContent = lit ? cap1(p.name) : 'Sea fret';
+  let html;
+  if (lit) html = `<b>${S.stock[i]}</b> of <b>${E.cap(S, i)}</b> pebbles left in the surf till the tide turns${E.rich(i) > 1 ? ` · big pebbles: a cast pulls <b>×${E.rich(i)}</b>` : ''}${S.cairn[i] ? ` · cairn <b>${S.cairn[i]}</b> of ${E.CAIRN_MAX}` : ''}`;
+  else html = `<b>${S.fret[i]}</b> of <b>${E.fretOf(i)}</b> parted. Trace the rune to part more; a pane of coast is under it.`;
+  if ($('paneTxt').innerHTML !== html) $('paneTxt').innerHTML = html;
+  const cb = $('cairnBtn'), rb = $('rotaBtn');
+  const showCairn = lit && E.revealed(S) >= 2 && S.cairn[i] < E.CAIRN_MAX && !S.handing && !S.ended;
+  cb.hidden = !showCairn;
+  if (showCairn) { const c = E.cairnCost(S, i), can = S.peb >= c; cb.textContent = `Raise cairn · ${c}`; cb.classList.toggle('can', can); cb.setAttribute('aria-disabled', String(!can)); }
+  const showRota = S.birds.length > 0 && !S.handing && !S.ended;
+  rb.hidden = !showRota;
+  if (showRota) { const full = S.rota.length >= E.lines(S); rb.textContent = full ? 'Rota is full' : 'Put on the Rota'; rb.classList.toggle('can', !full); rb.setAttribute('aria-disabled', String(full)); }
+}
+// The Rota: a ranked list. One bird to a line, top line first.
+let rotaSig = '';
+const lineName = i => (S.rev[i] ? `Fetch · ${E.PANES[i].name}` : 'Part the fret');
+function renderRota() {
+  const show = S.birds.length > 0 && !S.handing && !S.ended;
+  $('rotaBox').hidden = !show;
+  if (!show) return;
+  const sig = S.rota.map(i => `${i}${S.rev[i]}`).join(',');
+  const ol = $('rota');
+  if (sig !== rotaSig) {
+    rotaSig = sig; ol.innerHTML = '';
+    S.rota.forEach((i, l) => {
+      const li = document.createElement('li');
+      const ln = document.createElement('button'); ln.type = 'button'; ln.className = 'ln'; ln.innerHTML = '<i></i><span></span> <small></small>';
+      ln.querySelector('i').textContent = l + 1; ln.querySelector('span').textContent = lineName(i); ln.title = 'Send Beryl here';
+      ln.addEventListener('click', () => selectPane(i));
+      li.append(ln);
+      for (const [sym, label, fn] of [['▲', 'Move up', () => E.rotaMove(S, l, -1)], ['▼', 'Move down', () => E.rotaMove(S, l, 1)], ['✕', 'Take off the Rota', () => E.rotaRemove(S, l)]]) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'mv'; b.textContent = sym; b.setAttribute('aria-label', `${label}: line ${l + 1}`);
+        b.addEventListener('click', () => { if (fn()) { sfx.rota(); renderAll(); save(); } else sfx.deny(); });
+        li.append(b);
+      }
+      ol.append(li);
+    });
+  }
+  [...ol.children].forEach((li, l) => {
+    const i = S.rota[l], working = S.birds.some(b => b.line === l), open = E.lineOpen(S, i);
+    li.classList.toggle('work', working);
+    li.querySelector('small').textContent = !S.rev[i] ? `${S.fret[i]}/${E.fretOf(i)}` : open ? `${S.stock[i]} left` : 'picked clean';
+  });
+  $('rotaHead').textContent = `· ${S.rota.length} of ${E.lines(S)} lines`;
+  const off = S.birds.filter(b => b.line < 0).length;
+  $('rotaNote').textContent = !S.rota.length ? 'Nothing on the Rota. Tap a pane, then “Put on the Rota”.' : off ? `${off} off the Rota, picking over the nearest cove.` : 'Each bird takes the highest line with work left.';
+}
+
+// ---------- The stall ----------
+const shop = $('shop');
+let shopSig = '', newUntil = {}, tipFor = null;
+const isBought = u => u.kind === 'one' && !!S.up[u.id];
+function cellCost(u) {
+  if (u.kind !== 'lvl') return String(E.cost(S, u));
+  const n = E.lv(S, u.id);
+  if (n >= u.max) return `all ${n} bought`;
+  if (E.maxed(S, u)) return `find a roost · ${n}`;
+  return `${E.cost(S, u)} · ${n}`;
+}
+const canBuy = u => !E.maxed(S, u) && S.peb >= E.cost(S, u);
+function renderShop() {
+  const live = !S.ended && !S.handing;
+  if (live) for (const u of E.UPGRADES) if (!S.seen[u.id] && E.shown(S, u)) { S.seen[u.id] = 1; newUntil[u.id] = performance.now() + 9000; if (S.casts > 3) sfx.unlock(); }
+  const all = live ? E.UPGRADES.filter(u => S.seen[u.id] && !isBought(u) && !(u.kind === 'lvl' && E.lv(S, u.id) >= u.max)) : [];
+  const sig = all.map(u => `${u.id}:${cellCost(u)}`).join('|');
+  if (sig !== shopSig) {
+    shopSig = sig; shop.innerHTML = '';
+    const grid = document.createElement('div'); grid.className = 'grid2'; shop.append(grid);
+    for (const u of all) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'up' + (u.silly ? ' odd' : ''); b.dataset.id = u.id;
+      b.innerHTML = '<b></b><em></em>'; b.querySelector('b').textContent = u.name; b.querySelector('em').textContent = cellCost(u);
+      b.setAttribute('aria-describedby', 'tip');
+      hookTip(b, () => upTip(u), () => { if (b.getAttribute('aria-disabled') !== 'true') doBuy(u); else sfx.deny(); });
+      grid.append(b);
+    }
+  }
+  const tm = performance.now();
+  for (const b of shop.querySelectorAll('button.up')) {
+    const u = E.byId[b.dataset.id], can = canBuy(u);
+    b.setAttribute('aria-disabled', String(!can)); b.classList.toggle('can', can);
+    const isNew = (newUntil[u.id] || 0) > tm;
+    b.classList.toggle('new', isNew && !reduced);
+    let tag = b.querySelector('.tag');
+    if (isNew && !tag) { tag = document.createElement('i'); tag.className = 'tag'; tag.textContent = 'new'; b.append(tag); }
+    if (!isNew && tag) tag.remove();
+  }
+  const n = all.filter(canBuy).length;
+  $('afford').textContent = n ? `· ${n} affordable` : '';
+  $('shopHead').hidden = !all.length;
+  if (tipFor && !tipFor.includes(':')) { const b = shop.querySelector(`[data-id="${tipFor}"]`); if (b) showTip(b, upTip(E.byId[tipFor])); }
+}
+const after = u => { const X = JSON.parse(JSON.stringify(S)); X.up[u.id] = (X.up[u.id] || 0) + 1; return X; };
+function effect(u) {
+  const X = after(u);
+  if (u.silly) return 'Changes no numbers. Goes in the window for good.';
+  switch (u.id) {
+    case 'bird': return E.maxed(S, u) ? `Turnstones ${S.birds.length} of ${E.maxBirds(S)}. Each roost you find in the fret makes room for two more.` : `Turnstones ${S.birds.length} → ${S.birds.length + 1} · Rota lines ${E.lines(S)} → ${E.lines(X)}`;
+    case 'shoes': return `A turnstone cast every ${E.castTime(S).toFixed(1)}s → ${E.castTime(X).toFixed(1)}s`;
+    case 'anklet': return `Beryl’s cast pulls ${E.berylPull(S)} → ${E.berylPull(X)}`;
+    case 'groyne': return `The tide takes ${E.tideTake(S)} → ${E.tideTake(X)} a turn`;
+    case 'rune2': case 'rune3': return `A turnstone’s cast pulls ${E.pull(S)} → ${E.pull(X)}, Beryl’s ${E.berylPull(S)} → ${E.berylPull(X)}. A new rune to trace: ${E.rune(X).nodes.length} dots.`;
+    case 'table': return 'Pace while you are away: 25% → 50%';
+    case 'lantern': return 'They keep at it while you are away for up to 3h → 8h';
+  }
+  return '';
+}
+function upTip(u) {
+  const n = E.lv(S, u.id);
+  const hd = u.silly ? 'FOR THE WINDOW' : u.kind === 'lvl' ? `YOU HAVE ${n} OF ${u.max}` : 'ONE OF A KIND';
+  return { id: u.id, hd, name: u.name, desc: u.what, fx: effect(u), joke: u.joke, foot: E.maxed(S, u) ? 'No room yet.' : `${E.cost(S, u)} pebbles off the strand` };
+}
+function hookHover(b, info) {
+  b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showTip(b, info()); });
+  b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
+  b.addEventListener('focus', () => { if (!b.dataset.touch) showTip(b, info()); });
+  b.addEventListener('blur', () => hideTip());
+  b.addEventListener('pointerdown', e => { b.dataset.touch = e.pointerType !== 'mouse' ? '1' : ''; });
+}
+// Upgrades: on touch the first tap explains and the second buys.
+function hookTip(b, info, act) {
+  hookHover(b, info);
+  b.addEventListener('click', () => { const it = info(); if (b.dataset.touch && tipFor !== it.id) { showTip(b, it); return; } act(); });
+}
+// Buttons you press again and again: on touch they explain once a session, then just work.
+const explained = new Set();
+function hookAct(b, info, act, always = false) {
+  hookHover(b, info);
+  b.addEventListener('click', () => { const it = info(); if (b.dataset.touch && tipFor !== it.id && (always || !explained.has(it.id))) { explained.add(it.id); showTip(b, it); return; } act(); });
+}
+function showTip(b, it) {
+  const tip = $('tip'); tipFor = it.id;
+  tip.innerHTML = '<span class="hd"></span><div class="in"><b></b><span class="d"></span><span class="fx"></span><i></i><small></small></div>';
+  tip.querySelector('.hd').textContent = it.hd || '';
+  tip.querySelector('b').textContent = it.name;
+  tip.querySelector('.d').textContent = it.desc;
+  tip.querySelector('.fx').textContent = it.fx || ''; tip.querySelector('.fx').hidden = !it.fx;
+  tip.querySelector('i').textContent = it.joke || ''; tip.querySelector('i').hidden = !it.joke;
+  tip.querySelector('small').textContent = it.foot || ''; tip.querySelector('small').hidden = !it.foot;
+  const inline = !!it.inline || innerWidth <= 760;
+  tip.classList.toggle('inline', inline);
+  if (!it.inline) for (const o of document.querySelectorAll('.bought.on')) o.classList.remove('on');
+  if (inline) { const anchor = it.inline ? shelfEl : it.after ? $(it.after) : shop; if (tip.previousElementSibling !== anchor) anchor.after(tip); }
+  else if (tip.parentElement !== document.body) document.body.append(tip);
+  tip.hidden = false;
+  if (inline) { tip.style.left = tip.style.top = ''; if (it.inline) tip.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' }); return; }
+  const r = b.getBoundingClientRect(), trc = tip.getBoundingClientRect(), col = $('side').getBoundingClientRect();
+  tip.style.left = `${col.left - trc.width - 14}px`;
+  tip.style.top = `${Math.max(8, Math.min(innerHeight - trc.height - 8, r.top + r.height / 2 - trc.height / 2))}px`;
+}
+function hideTip(force) {
+  const tip = $('tip');
+  if (tip.classList.contains('inline') && tipFor && tipFor.startsWith('bought:') && force !== true) return;
+  tip.hidden = true; tipFor = null;
+  for (const b of document.querySelectorAll('.bought.on')) b.classList.remove('on');
+}
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.up, .bought, .act, #handBtn')) hideTip(true); });
+
+// The pane's two buttons, and the last one.
+hookAct($('cairnBtn'), () => { const i = S.sel, X = { ...S, cairn: S.cairn.map((c, k) => (k === i ? c + 1 : c)) };
+  return { id: 'act:cairn', after: 'pane', hd: `CAIRN ${S.cairn[i]} OF ${E.CAIRN_MAX}`, name: 'Raise the Cairn', desc: `Stack a cairn at ${E.PANES[i].name}, so the tide knows where to leave them.`, fx: `This cove holds ${E.cap(S, i)} → ${E.cap(X, i)} pebbles a tide`, joke: 'She balances them with her FACE, Doreen. Upside down. I had to look away.', foot: `${E.cairnCost(S, i)} pebbles off the strand` }; },
+() => { const i = S.sel; if (E.buyCairn(S, i)) { hideTip(true); sfx.buy(); S.stock[i] = Math.min(E.cap(S, i), S.stock[i] + 1); if (S.cairn[i] === 1 && !S.saidCairn) { S.saidCairn = 1; say('NEWS', `A cairn at ${E.PANES[i].name}. The tide leaves more where there is a cairn. Do not ask me how the tide knows.`); } renderAll(); save(); } else sfx.deny(); });
+hookAct($('rotaBtn'), () => ({ id: 'act:rota', after: 'pane', hd: `THE ROTA · ${S.rota.length} OF ${E.lines(S)} LINES`, name: 'Put on the Rota', desc: 'Adds this pane to the bottom of the Rota. Each turnstone takes the highest line that still has work: pebbles left in that cove, or fret to part. One bird to a line. Rank the lines with ▲ and ▼.', fx: S.rev[S.sel] ? `New line: Fetch · ${E.PANES[S.sel].name}` : 'New line: Part the fret here', joke: 'A cove picked clean is no use till the tide turns, so they drop to the next line. A bird with no line picks over whatever is nearest.', foot: S.rota.length >= E.lines(S) ? 'The Rota is full. Take a line off with ✕, or find another turnstone.' : '' }),
+() => { if (E.rotaAdd(S, S.sel)) { hideTip(true); sfx.rota(); renderAll(); save(); } else sfx.deny(); });
+hookAct($('handBtn'), () => ({ id: 'act:hand', after: 'handBtn', hd: 'THE NIGHT BEFORE TALLY DAY', name: 'Hand It All Over to Pip', desc: 'Tonight is the spring tide, the biggest of the year, and Tally Day is tomorrow at noon. One foot cannot hold a beach this size through it. Thirty-odd feet can, if somebody keeps the Rota.', fx: `Pip gets all ${E.fmt(S.peb)} pebbles on the strand, the turnstones, the Rota and the rune. Beryl keeps nothing to count. Portia has ${E.fmt(S.portia)}.`, joke: 'Portia has been told. Portia has had her hat steamed.', foot: 'This ends the game.' }),
+() => startHandover(), true);
+
+// ---------- The Bought shelf ----------
+const shelfEl = $('bought');
+shelfEl.open = !!S.boughtOpen;
+shelfEl.addEventListener('toggle', () => { if (!shelfEl.open) hideTip(true); if (!!S.boughtOpen === shelfEl.open) return; S.boughtOpen = shelfEl.open; save(); });
+let shelfSig = null;
+function renderShelf() {
+  const list = S.ended ? [] : E.UPGRADES.filter(isBought);
+  const sig = list.map(u => u.id).join('|');
+  if (sig === shelfSig) return;
+  shelfSig = sig;
+  shelfEl.hidden = !list.length;
+  $('boughtN').textContent = list.length;
+  $('shelf').replaceChildren(...list.map(u => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'bought' + (u.silly ? ' odd' : '');
+    b.textContent = u.name; b.dataset.id = u.id; b.setAttribute('aria-describedby', 'tip');
+    const show = () => { hideTip(true); b.classList.add('on'); showTip(b, { id: 'bought:' + u.id, hd: u.silly ? 'IN THE WINDOW, FOR GOOD' : 'BOUGHT', name: u.name, desc: u.what, joke: u.joke, foot: u.silly ? 'for the window' : 'bought', inline: true }); };
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
+    b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(true); });
+    b.addEventListener('focus', () => { if (!b.dataset.touch) show(); });
+    b.addEventListener('blur', () => hideTip(true));
+    b.addEventListener('pointerdown', e => { b.dataset.touch = e.pointerType !== 'mouse' ? '1' : ''; });
+    b.addEventListener('click', () => { if (tipFor === 'bought:' + u.id && b.dataset.touch) hideTip(true); else show(); });
+    return b;
+  }));
+}
+function doBuy(u) {
+  const first = !S.up[u.id];
+  if (!E.buy(S, u)) { sfx.deny(); return; }
+  hideTip(true); sfx.buy(); tr.k = 0;
+  if (u.id === 'bird' && first) say('NEWS', `A turnstone has started copying her foot. ${u.joke} It works down the Rota, there on the right: tap a pane, then “Put on the Rota”.`);
+  else if (u.id === 'bird') say('THE TURNSTONES', pick([`Another turnstone. ${S.birds.length} of them now, and another line on the Rota.`, `${S.birds.length} turnstones. They queue for the good coves. QUEUE, Doreen. Better than the post office.`]));
+  else if (u.kind === 'lvl' && !first) say('I SEE', pick([`${u.name}, number ${S.up[u.id]}. She does not stop, that one.`, `Another ${u.name.toLowerCase()}. That makes ${S.up[u.id]}. I have been counting. Somebody has to.`]));
+  else say(u.silly ? 'FOR THE WINDOW' : 'WELL NOW', `${u.name}. ${u.joke}`);
+  refreshMusic(); renderAll(); save();
+}
+
+// ---------- The ending: hand it all over ----------
+const after2 = (ms, fn) => setTimeout(fn, reduced ? Math.min(ms, 700) : ms);
+function startHandover() {
+  if (!E.handOver(S)) return;
+  hideTip(true); tr.k = 0; sfx.reveal(); refreshMusic();
+  say('TONIGHT', `She gave it all to Pip. All ${E.fmt(S.given || 0)}, every last pebble, and the Rota with them. I counted along from behind the lifeboat. Then she said, “Now watch my foot.” Trace the Keeper’s rune.`);
+  renderAll(); save();
+}
+function pipTurn() {
+  if (anim.pip) return;
+  const t = performance.now() / 1000, n = E.KEEPER_RUNE.nodes.length, dur = reduced ? 0.8 : 3.2;
+  anim.pip = { t0: t + 0.5, t1: t + 0.5 + dur };
+  for (let k = 0; k < n; k++) setTimeout(() => sfx.pip(k), (0.5 + dur * k / (n - 1)) * 1000);
+  say('AND THEN', 'Pip watched the whole thing with its head on one side. Then it put its own foot in the sand.');
+  after2(4300, () => { say('BLESS IT', 'And Pip did it. The right way round. First go. Every turnstone on the strand looked up.'); sfx.finale(); anim.glaze = 0.01; });
+  after2(8600, () => say('TALLY DAY', `Noon. Portia: ${E.fmt(S.portia)}. Beryl: none. NONE, Doreen. So it is Portia in the round pane, for ever, in the hat.`));
+  after2(13000, () => say('THE PLAQUE', 'And the plaque did not need changing. “P.” Suits Pip just as well, I thought. I am told Beryl thought so first.'));
+  after2(16500, () => end(false));
+}
+function end(resumed) {
+  S.ended = true; S.handing = false; anim.pip = null; anim.glaze = 1; save();
+  $('ending').hidden = false;
+  $('endTxt').textContent = `Portia won the Tally by ${E.fmt(Math.max(1, S.portia))} to nothing, and she is in the round pane for ever, in the hat. Look in the bottom corner of it, though: the glazier used his pink after all. One leg, and a very small bird, drawing in the sand. The spring tide came in that night and thirty-odd feet were ready for it. Beryl was seen on the strand the morning after, on one leg, doing nothing whatever. I am told she was laughing. You did not hear it from me.`;
+  if (!resumed && window.DailyGame) {
+    const mins = Math.floor(S.time / 60);
+    DailyGame.finish({ lines: [`⏱ ${mins >= 60 ? `${Math.floor(mins / 60)}h${String(mins % 60).padStart(2, '0')}m` : `${mins}m`}`, `🦩 Beryl 0 · Portia ${E.fmt(Math.max(1, S.portia))}`, `🪨 ${E.N} panes lit, all handed over`, '🐦 “P.” suits Pip just as well'] });
+  }
+  renderAll(); refreshMusic();
+  if (!resumed) $('ending').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+}
+$('shareBtn').addEventListener('click', () => window.DailyGame && DailyGame.share());
+
+function renderAll() {
+  renderShop(); renderShelf(); renderHud(); renderPane(); renderRota();
+  $('pane').hidden = S.ended || S.handing; $('strand').hidden = S.ended;
+}
+
+// ---------- Start ----------
+(async () => { await spritesReady; if (Sprites.sheetRequested()) Sprites.showSheet(); })();
+if (S.ended) {
+  // A finished save opens on the finished window: every pane lit, everything bought, Portia in the round pane.
+  S.rev.fill(1); S.cairn.fill(E.CAIRN_MAX);
+  for (const u of E.UPGRADES) S.up[u.id] = u.kind === 'lvl' ? u.max : 1;
+  for (let i = 0; i < E.N; i++) { S.fret[i] = E.fretOf(i); S.stock[i] = E.cap(S, i); }
+  S.birds = Array.from({ length: 8 }, (_, k) => ({ p: [2, 5, 9, 14, 20, 23, 26, 30][k], to: -1, t: 0, line: -1, act: 'idle' }));
+  S.rota = []; S.peb = 0; S.tally = true; if (!S.portia) S.portia = 612; S.sel = E.START;
+  say('THE WINDOW', 'It is all in the window now. Portia in the round pane, in the hat. And in the bottom corner, if you look: one leg, and a very small bird.');
+  end(true);
+} else if (S.handing) {
+  say('TONIGHT', 'She gave it all to Pip, every pebble. “Now watch my foot,” she said. Trace the Keeper’s rune.');
+} else if (S.last && S.casts) {
+  const away = (Date.now() - S.last) / 1000;
+  if (away > 60 && S.birds.length) {
+    awayReport(away);
+  } else say('WELL.', `She is still there. ${cap1(E.PANES[S.sel].name)}, one leg, foot in the sand. I do not know where she gets the energy.`);
+} else {
+  say('PEW FOUR', 'That flamingo is at the breakwater again, on one leg, with the other foot in the wet sand. Trace the rune: drag through the three dots.');
+}
+// A tab left in the background stops drawing: credit that time like any other time away.
+let hiddenAt = 0;
+function awayReport(away) {
+  const o = E.offline(S, away), m = Math.round(o.away / 60), dur = m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m} min`;
+  say('WHILE YOU WERE AWAY', `The turnstones kept the Rota for ${dur}${o.away < away - 1 ? ' (as long as they will without you)' : ''}, at ${E.offlineRate(S) * 100}% pace. They fetched ${o.fetched}, the tide took ${o.lost} back, and the strand is ${o.net >= 0 ? 'up' : 'down'} ${Math.abs(o.net)}${o.panes.length ? `. And they parted the fret off ${o.panes.map(i => E.PANES[i].name).join(' and ')}` : ''}.`);
+  refreshMusic(); renderAll();
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  const away = hiddenAt ? (Date.now() - hiddenAt) / 1000 : 0; hiddenAt = 0;
+  if (away > 60 && S.birds.length && !S.ended && !S.handing) { awayReport(away); save(); }
+});
+save();
+renderAll();
+requestAnimationFrame(frame);
+addEventListener('pagehide', save);
+document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+setInterval(() => { if (!S.ended) save(); }, 5000);
+</script>
+</body>
+</html>

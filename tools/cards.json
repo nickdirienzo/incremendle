@@ -3689,5 +3689,6 @@
     "seen": { "polish": 1, "moles": 1, "table": 1, "stamp": 1, "press": 1, "horn": 1, "postcard": 1, "window": 1, "night": 1, "corners": 1, "duck": 1, "wrap": 1, "union": 1, "bowler": 1 },
     "bought": ["postcard", "window", "night", "corners", "duck", "wrap"],
     "presses": 5200, "crates": 23, "bestChain": 4, "idleRate": 2000
-  }
+  },
+ "no-stone-unturned": {"peb":287,"time":5400,"tide":9,"tides":180,"casts":2600,"fetched":9000,"lost":5200,"portia":231,"rev":[1,1,1,1,0,0,0,0,1,1,1,1,1,0,0,0,1,1,1,1,1,1,0,0,1,1,1,1,1,1,0,0],"fret":[130,276,492,791,0,0,0,0,45,130,276,492,791,0,0,0,8,45,130,276,492,791,0,0,0,8,45,130,276,492,435,0],"cairn":[3,2,2,1,0,0,0,0,3,3,2,2,1,0,0,0,4,3,3,2,2,1,0,0,4,4,3,3,2,2,0,0],"stock":[5,4,5,5,0,0,0,0,4,5,4,5,5,0,0,0,4,4,5,4,5,5,0,0,3,4,4,5,4,5,0,0],"sel":30,"rota":[2,11,20,29,3,12,21,30],"birds":[{"p":2,"to":2,"t":1,"line":0,"act":"cast"},{"p":11,"to":11,"t":1,"line":1,"act":"cast"},{"p":20,"to":20,"t":1,"line":2,"act":"cast"},{"p":29,"to":29,"t":1,"line":3,"act":"cast"},{"p":3,"to":3,"t":1,"line":4,"act":"cast"},{"p":12,"to":12,"t":1,"line":5,"act":"cast"}],"up":{"bird":6,"shoes":3,"anklet":4,"groyne":4,"rune2":1,"rune3":1,"table":1,"warmer":1,"bucket":1,"hat":1,"deckchair":1,"hymns":1,"plaque":1},"seen":{"bird":1,"shoes":1,"anklet":1,"groyne":1,"rune2":1,"rune3":1,"table":1,"lantern":1,"warmer":1,"bucket":1,"hat":1,"deckchair":1,"hymns":1,"plaque":1},"found":{},"idle":0,"tally":false,"handing":false,"ended":false}
 }
