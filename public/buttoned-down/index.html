@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buttoned Down · Incremendle</title>
+<meta name="description" content="Trundle, a roller skate who only speaks in rhyme, wants a smoother ride across Felt Hall, so it melts the buttons that hold the floor down, one four-second permit at a time. Incremendle.">
+<meta property="og:site_name" content="Incremendle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Buttoned Down">
+<meta property="og:description" content="Felt Hall's floor is felt, fastened down with thousands of buttons, and Trundle the courier skate (who only speaks in rhyme) feels every one. Hot wheels melt a button into a patch of glossy floor, so it draws its routes through them, a few permitted seconds at a time, while Deputy Dial counts aloud.">
+<meta property="og:url" content="https://incremendle.com/buttoned-down/">
+<meta property="og:image" content="https://incremendle.com/buttoned-down/og.png?v=3b08b4db">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Buttoned Down: Felt Hall's floor is felt, fastened down with thousands of buttons, and Trundle the courier skate (who only speaks in rhyme) feels every one. Hot wheels melt a button into a patch of glossy floor, so it draws its routes through them, a few permitted seconds at a time, while Deputy Dial counts aloud.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared/fonts/nunito/font.css">
+<link rel="stylesheet" href="/shared/fonts/special-elite/font.css">
+<style>
+  :root { --w: #ffffff; --p1: #fe6c90; --p2: #d03791; --p3: #87286a; --p4: #452459; --p5: #260d34;
+    --head: 'Special Elite', 'Courier New', monospace; --ui: 'Nunito', system-ui, sans-serif; color-scheme: dark; }
+  html, body { background: var(--p5); color: var(--w); }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; font: 15px/1.4 var(--ui);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: max(10px, env(safe-area-inset-top, 0px)) max(40px, env(safe-area-inset-bottom, 0px));
+    background-image: radial-gradient(#45245955 1px, transparent 1.4px); background-size: 7px 7px;
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; }
+  header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 2px 0 8px; }
+  h1 { margin: 0; font: 400 34px/1 var(--head); color: var(--p1); letter-spacing: 1px; text-shadow: 2px 2px 0 var(--p4); }
+  header p { margin: 0; font: 400 12px/1.2 var(--head); color: #ffffffaa; letter-spacing: 1.5px; }
+  .game { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 18px; align-items: start; }
+  @media (max-width: 760px) { .game { grid-template-columns: 1fr; } }
+  /* Felt patches: a flat colour with a running stitch just inside the edge. */
+  .felt { background: var(--p4); border-radius: 10px; outline: 2px dashed #fe6c9088; outline-offset: -6px; box-shadow: 0 3px 0 #00000055; }
+  .play { padding: 12px 12px 12px; }
+  .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 4px 8px; }
+  .res { font: 400 15px/1 var(--head); white-space: nowrap; }
+  .res b { font: 400 28px/1 var(--head); color: var(--p1); }
+  .res small { font: 12px/1 var(--head); color: #ffffffbb; }
+  #rate { margin-left: 6px; font: 700 13px/1 var(--ui); color: var(--w); background: var(--p3); padding: 3px 7px; border-radius: 9px; }
+  .goal { flex: 1 1 260px; display: flex; align-items: center; gap: 8px; font: 400 12px/1 var(--head); letter-spacing: 1px; min-width: 0; }
+  .goal .end { white-space: nowrap; font: 700 13px/1 var(--ui); letter-spacing: 0; }
+  .meter { position: relative; flex: 1; height: 16px; min-width: 70px; background: var(--p5); border-radius: 8px; box-shadow: inset 0 0 0 2px var(--p3); }
+  .meter i { position: absolute; inset: 2px auto 2px 2px; width: 0; max-width: calc(100% - 4px); border-radius: 6px; background: repeating-linear-gradient(115deg, var(--p1) 0 9px, #ff9db5 9px 12px); }
+  .meter b { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 2px dashed var(--w); }
+  .meter b::after { content: 'Lobby'; position: absolute; left: 4px; top: -9px; font: 400 10px/1 var(--head); color: var(--w); letter-spacing: 0; }
+  .rooms { display: flex; gap: 6px; }
+  .tab { font: 400 14px/1 var(--head); color: var(--w); background: var(--p3); border: 0; border-radius: 8px 8px 2px 2px; padding: 8px 12px 6px; cursor: pointer; outline: 2px dashed transparent; outline-offset: -4px; }
+  .tab.on { background: var(--p1); color: var(--p5); outline-color: #260d3466; }
+  .tab em { font: 800 12px/1 var(--ui); font-style: normal; margin-left: 4px; }
+  .tab.dot::after { content: ''; display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 50%; background: var(--w); box-shadow: 0 0 0 2px var(--p2); }
+  canvas#stage { display: block; width: 100%; max-width: calc((100vh - 250px) * 760 / 540); min-width: min(100%, 420px); margin: 0 auto; aspect-ratio: 760 / 540;
+    touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; border-radius: 6px; cursor: crosshair; }
+  @media (max-width: 760px) { canvas#stage { min-width: 0; max-width: none; } }
+  canvas#stage:focus-visible, .tab:focus-visible, .up:focus-visible, .bought:focus-visible, #shareBtn:focus-visible, #againBtn:focus-visible { outline: 3px solid var(--w); outline-offset: 2px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 2px 0; padding: 0; list-style: none; }
+  .stats li { font: 700 12px/1 var(--ui); background: var(--p5); border-radius: 9px; padding: 4px 8px; color: #ffffffdd; }
+  .stats li b { color: var(--p1); font-weight: 800; }
+  .log { margin: 8px 2px 0; min-height: 3.1em; padding: 8px 12px; font: 15px/1.35 var(--ui); background: var(--w); color: var(--p5); border-radius: 3px; box-shadow: 2px 3px 0 #00000055; }
+  .log b { font: 400 11px/1 var(--head); color: var(--w); background: var(--p2); padding: 3px 6px 2px; margin-right: 7px; letter-spacing: 1px; vertical-align: 1px; }
+  .log q { font-style: italic; quotes: '“' '”'; }
+
+  aside { position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow: auto; scrollbar-width: thin; }
+  @media (max-width: 760px) { aside { position: static; max-height: none; overflow: visible; } }
+  .col { padding: 14px 13px 13px; }
+  .col h2 { margin: 0 0 9px; font: 400 19px/1 var(--head); color: var(--p1); }
+  #afford { font: 700 13px/1 var(--ui); color: var(--w); }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  @media (max-width: 760px) and (min-width: 520px) { .grid2 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .up { position: relative; display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; font: 700 12px/1.1 var(--ui); color: #ffffff99; background: var(--p3);
+    border: 0; border-radius: 4px; padding: 6px 8px 6px; cursor: pointer; }
+  .up b { font: 400 13px/1.1 var(--head); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up em { font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up.can { color: var(--p5); background: var(--w); box-shadow: 0 3px 0 var(--p1); }
+  .up.can em { color: var(--p2); }
+  .up[aria-disabled="true"] { cursor: default; }
+  .up.odd b::before, .bought.odd::before { content: '✂ '; }
+  .up .tag { position: absolute; top: -7px; right: 4px; font: 400 10px/1 var(--head); font-style: normal; color: var(--p5); background: var(--p1); padding: 3px 5px 1px; border-radius: 2px; transform: rotate(4deg); }
+  .up.new { animation: glow 1.1s ease-in-out 7; }
+  @keyframes glow { 50% { box-shadow: 0 0 0 3px var(--p1); } }
+  #tip { position: fixed; z-index: 50; width: 270px; pointer-events: none; font: 14px/1.3 var(--ui); color: var(--p5); background: var(--w); border-radius: 2px; box-shadow: 4px 5px 0 #000000aa; }
+  #tip .hd { display: block; font: 400 11px/1.3 var(--head); color: var(--w); background: var(--p2); padding: 4px 9px 2px; letter-spacing: 1px; }
+  #tip .in { padding: 7px 10px 9px; }
+  #tip b { display: block; font: 400 17px/1.1 var(--head); margin-bottom: 4px; }
+  #tip .fx { display: block; margin-top: 6px; padding: 4px 7px; background: #fe6c9044; font-weight: 700; }
+  #tip i { display: block; margin-top: 6px; padding-top: 5px; border-top: 2px dashed var(--p1); font-style: normal; color: var(--p3); }
+  #tip small { display: block; margin-top: 5px; font: 800 12px/1.1 var(--ui); color: var(--p2); }
+  #tip.inline { position: static; width: auto; margin: 8px 0 0; }
+  #bought { margin: 10px 0 0; }
+  #bought summary { display: flex; align-items: center; gap: 6px; font: 400 14px/1 var(--head); cursor: pointer; list-style: none; padding: 3px 2px; }
+  #bought summary::-webkit-details-marker { display: none; }
+  #bought summary::before { content: '▸'; transition: transform .2s; }
+  #bought[open] summary::before { transform: rotate(90deg); }
+  .shelf { display: flex; flex-wrap: wrap; gap: 5px; padding: 6px 2px 2px; }
+  .bought { max-width: 100%; font: 400 12px/1 var(--head); color: var(--p5); background: var(--w); border: 0; border-radius: 2px; padding: 5px 7px 3px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bought.odd { background: var(--p1); }
+  .bought:hover, .bought.on { background: var(--p2); color: var(--w); }
+
+  #ending { margin: 16px 0 0; max-width: 760px; padding: 18px 24px 20px; background: var(--w); color: var(--p5); border-radius: 3px; box-shadow: 3px 4px 0 #00000066; }
+  #ending h2 { font: 400 24px/1.15 var(--head); color: var(--p2); margin: 0 0 8px; }
+  #ending p { margin: 8px 0; font: 15px/1.45 var(--ui); }
+  #ending q { font-style: italic; }
+  #shareBtn, #againBtn { margin: 10px 12px 0 0; font: 400 16px/1 var(--head); color: var(--w); background: var(--p2); border: 0; border-radius: 4px; padding: 11px 16px 8px; cursor: pointer; box-shadow: 0 3px 0 var(--p5); }
+  #againBtn { background: var(--p3); }
+  @media (prefers-reduced-motion: reduce) { .up.new { animation: none; } #bought summary::before { transition: none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "@strudel/web": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/core": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/webaudio": "/shared/lib/@strudel/web@1.3.0/index.mjs"
+} }
+</script>
+<script src="/shared/daily.js" data-day="41" data-credits data-why></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Buttoned Down</h1>
+    <p>FELT HALL · ROLLING BY PERMIT ONLY</p>
+  </header>
+  <div class="game">
+    <main>
+      <div class="felt play">
+        <div class="hud">
+          <div class="res" title="Dribble: the run-off from every melted button. Fees on forms are payable in it."><b id="drib">0</b> <small>ml dribble</small><span id="rate" hidden></span></div>
+          <div class="goal" title="Glossy floor: every melted button pours a little more of it. Buttons are the only source of plastic in the building."><span>GLOSSY FLOOR</span><div class="meter"><i id="bar"></i><b id="lobMark"></b></div><span class="end" id="goalTxt"></span></div>
+          <div class="rooms" id="rooms" hidden><button id="tabHall" class="tab on" type="button" aria-describedby="tip">The Hall</button><button id="tabLobby" class="tab" type="button" aria-describedby="tip">The Lobby<em id="ripe"></em></button></div>
+        </div>
+        <canvas id="stage" tabindex="0" aria-label="The floor of Felt Hall, fastened down with buttons. Draw a route across it and the roller skate rolls along it, melting the buttons it passes. Press Enter to roll a route across the middle."></canvas>
+        <ul class="stats" id="stats"></ul>
+        <p class="log" id="log" aria-live="polite"></p>
+      </div>
+    </main>
+    <aside id="side">
+      <div class="felt col" id="col" hidden>
+        <h2 id="shopHead">Forms <span id="afford"></span></h2>
+        <div id="shop"></div>
+        <details id="bought" hidden><summary>Bought · <span id="boughtN">0</span></summary><div class="shelf" id="shelf"></div></details>
+      </div>
+      <div id="tip" role="tooltip" hidden></div>
+    </aside>
+  </div>
+  <section id="ending" hidden>
+    <h2>MEMO: The floor is finished.</h2>
+    <div id="endTxt"></div>
+    <button id="shareBtn" type="button">Share result</button>
+  </section>
+</div>
+<script type="module">
+import { createAudio, scale } from '/shared/kit/audio.mjs';
+import { createMusic } from '/shared/kit/music.mjs';
+import * as Sprites from '/shared/kit/sprites.mjs';
+import * as E from './economy.mjs';
+
+const $ = id => document.getElementById(id);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DEBUG = location.search.includes('debug');
+const C = { w: '#ffffff', p1: '#fe6c90', p2: '#d03791', p3: '#87286a', p4: '#452459', p5: '#260d34' };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+// ---------- Save ----------
+const KEY = window.DailyGame ? DailyGame.storageKey('save') : 'di:41:save';
+let raw = null;
+try { raw = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+let S = E.load(raw);
+if (S.ended) S.gloss = E.TARGET;
+function save() {
+  S.last = Date.now();
+  const { run, queue, cool, ...keep } = S;
+  try { localStorage.setItem(KEY, JSON.stringify(keep)); } catch (e) {}
+}
+// In the finished world everything has been bought.
+const L = id => S.ended ? E.BY_ID[id].max : E.lvl(S, id);
+
+// ---------- Sound: A hirajoshi (A B C E F), the music's scale ----------
+const A = createAudio({ sfxTrim: 1, musicTrim: 24.6 });
+const N = scale('hirajoshi', 57);
+const sfx = {
+  draw(i = 0) { A.tone({ type: 'triangle', freq: N(5 + (i % 8)), dur: 0.03, vol: 0.5, release: 0.05 }); },
+  file() { A.tone({ type: 'pulse', freq: N(5), dur: 0.05, vol: 0.54 }); A.tone({ type: 'pulse', freq: N(8), dur: 0.07, vol: 0.54, at: A.now + 0.07 }); },
+  limit() { A.tone({ type: 'square', freq: N(-2), dur: 0.06, vol: 0.42, cutoff: 900 }); },
+  melt(combo = 1) { A.tone({ type: 'pulse', freq: N(5 + ((combo - 1) % 11)), dur: 0.07, vol: 0.53, glide: 0.94, release: 0.09 }); },
+  big(combo = 1) { const d = 5 + ((combo - 1) % 11); A.tone({ type: 'pulse', freq: N(d), dur: 0.08, vol: 0.2, glide: 0.94 }); A.tone({ type: 'triangle', freq: N(d - 5), dur: 0.14, vol: 0.3 }); },
+  autoMelt(combo = 1) { A.tone({ type: 'triangle', freq: N(((combo - 1) % 8)), dur: 0.06, vol: 0.5, release: 0.1 }); },
+  tick(i = 0) { const cosy = L('cosy'); A.tone({ type: cosy ? 'triangle' : 'square', freq: N(i % 2 ? 12 : 13), dur: 0.035, vol: cosy ? 0.3 : 0.36, attack: 0.002, release: 0.03, cutoff: cosy ? 2000 : 0 }); },
+  stamp() { A.noiseHit('kick', { vol: 0.26 }); A.tone({ type: 'square', freq: N(-5), dur: 0.05, vol: 0.26, cutoff: 700 }); },
+  grow() { A.tone({ type: 'bell', freq: N(8), dur: 0.12, vol: 0.45 }); },
+  sew() { A.tone({ type: 'pluck', freq: N(3), dur: 0.06, vol: 0.5 }); },
+  deny() { A.tone({ type: 'square', freq: N(-3), dur: 0.08, vol: 0.42, cutoff: 800 }); },
+  unlock() { A.tone({ type: 'pulse', freq: N(7), dur: 0.08, vol: 0.56 }); A.tone({ type: 'pulse', freq: N(10), dur: 0.14, vol: 0.56, at: A.now + 0.09 }); },
+  buy() { [5, 7, 8, 10].forEach((d, i) => A.tone({ type: 'pulse', freq: N(d), dur: 0.07, vol: 0.42, at: A.now + i * 0.07 })); },
+  room() { A.tone({ type: 'triangle', freq: N(3), dur: 0.06, vol: 0.42 }); A.tone({ type: 'triangle', freq: N(5), dur: 0.08, vol: 0.42, at: A.now + 0.06 }); },
+  lobby() { [0, 2, 3, 5, 7, 8, 10].forEach((d, i) => A.tone({ type: 'pulse', freq: N(d), dur: 0.09, vol: 0.2, at: A.now + i * 0.08 })); A.tone({ type: 'triangle', freq: N(-5), dur: 0.6, vol: 0.3 }); },
+  finale() {
+    [0, 2, 3, 5, 7, 8, 10, 12, 13, 15].forEach((d, i) => A.tone({ type: 'pulse', freq: N(d), dur: 0.12, vol: 0.2, at: A.now + i * 0.11 }));
+    [15, 13, 12, 10].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 0.5, vol: 0.2, at: A.now + 1.2 + i * 0.3 }));
+    A.tone({ type: 'triangle', freq: N(-5), dur: 2.2, vol: 0.3, at: A.now + 1.1 });
+    A.noiseHit('whoosh', { vol: 0.14, at: A.now + 1.1, dur: 1.4 });
+  },
+};
+if (DEBUG) window.__game = { A, sfx, long: ['finale', 'lobby'], E, get S() { return S; } };
+const play = (name, ...a) => { if (!document.hidden) sfx[name](...a); };
+
+let music = null, soundtrack = null, makeSoundtrack = null, lastPhase = null;
+function song() { return (soundtrack ??= makeSoundtrack(music.strudel))(E.phaseOf(S)); }
+import('./music.mjs').then(m => { makeSoundtrack = m.createSoundtrack; return createMusic(A, { song }); })
+  .then(m => { music = m; lastPhase = E.phaseOf(S); music.update(); if (DEBUG) window.__game.music = m; }).catch(e => console.warn('music', e));
+const refreshMusic = () => { const k = E.phaseOf(S); if (k !== lastPhase) { lastPhase = k; if (music) music.update(); } };
+
+// ---------- Felt sprites, all cut by hand ----------
+const SC = 2;
+function mk(name, w, h, draw) {
+  const c = Sprites.canvas(w * SC, h * SC), x = c.getContext('2d');
+  x.scale(SC, SC); x.lineJoin = x.lineCap = 'round';
+  draw(x); fuzz(x, w, h);
+  c.lw = w; c.lh = h;
+  return Sprites.register(name, c);
+}
+// Felt fibres: short pale and dark hairs over whatever is already drawn.
+function fuzz(x, w, h, n = w * h / 14) {
+  x.save(); x.globalCompositeOperation = 'source-atop'; x.lineWidth = 0.6;
+  for (let i = 0; i < n; i++) {
+    const px = Math.random() * w, py = Math.random() * h, a = Math.random() * 6.3;
+    x.strokeStyle = i % 2 ? 'rgba(255,255,255,.13)' : 'rgba(38,13,52,.13)';
+    x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(a) * 3, py + Math.sin(a) * 3); x.stroke();
+  }
+  x.restore();
+}
+// A felt piece: a cut shape, a soft dark edge and a running stitch just inside it.
+function piece(x, path, fill, stitch = C.w, edge = C.p5) {
+  x.save();
+  x.fillStyle = edge; x.translate(0, 1.5); path(x); x.fill(); x.translate(0, -1.5);
+  x.fillStyle = fill; path(x); x.fill();
+  if (stitch) { x.clip(); x.strokeStyle = stitch; x.globalAlpha = 0.75; x.lineWidth = 1.1; x.setLineDash([3, 2.6]); x.translate(0, 0); path(x, -2.6); x.lineWidth = 5.4; x.strokeStyle = 'rgba(0,0,0,0)'; x.stroke(); x.lineWidth = 1.1; x.strokeStyle = stitch; insetStroke(x, path); }
+  x.restore();
+}
+function insetStroke(x, path) { // stroke the shape scaled slightly toward its middle
+  x.save(); const b = path.box; x.translate(b[0], b[1]); x.scale(b[2], b[2]); x.translate(-b[0], -b[1]); path(x); x.restore(); x.stroke();
+}
+const shape = (fn, cx, cy, k = 0.86) => { fn.box = [cx, cy, k]; return fn; };
+const rr = (x0, y0, w, h, r) => shape(x => { x.beginPath(); x.roundRect(x0, y0, w, h, r); }, x0 + w / 2, y0 + h / 2, Math.min(0.9, 1 - 5 / Math.min(w, h)));
+const circ = (cx, cy, r) => shape(x => { x.beginPath(); x.arc(cx, cy, r, 0, 6.3); }, cx, cy, 1 - 3 / r);
+
+function skate(name, boot, cuff) {
+  return mk(name, 58, 46, x => {
+    const body = shape(x => { x.beginPath(); x.moveTo(9, 7); x.lineTo(26, 5); x.quadraticCurveTo(28, 17, 34, 19); x.quadraticCurveTo(50, 20, 53, 27); x.quadraticCurveTo(54, 32, 50, 33); x.lineTo(9, 33); x.quadraticCurveTo(6, 20, 9, 7); x.closePath(); }, 29, 22, 0.84);
+    piece(x, body, boot);
+    piece(x, rr(7, 3, 21, 7, 3), cuff, null);
+    x.strokeStyle = C.w; x.lineWidth = 1.6;
+    for (let i = 0; i < 3; i++) { x.beginPath(); x.moveTo(27 + i * 4, 12 + i * 3); x.lineTo(22 + i * 4, 16 + i * 3); x.stroke(); }
+    piece(x, rr(6, 32, 48, 5, 2), C.p5, null, C.p5);
+    for (const wx of [16, 44]) {
+      piece(x, circ(wx, 39, 6), C.w, null);
+      x.fillStyle = C.p2; x.beginPath(); x.arc(wx, 39, 2.2, 0, 6.3); x.fill();
+    }
+    x.fillStyle = C.p5; x.beginPath(); x.arc(40, 25, 1.9, 0, 6.3); x.arc(47, 26, 1.9, 0, 6.3); x.fill();
+    x.fillStyle = C.w; x.beginPath(); x.arc(40.6, 24.4, 0.7, 0, 6.3); x.arc(47.6, 25.4, 0.7, 0, 6.3); x.fill();
+    x.strokeStyle = C.p5; x.lineWidth = 1.2; x.beginPath(); x.arc(43.5, 28.5, 2, 0.3, 2.8); x.stroke();
+  });
+}
+const SPR = {};
+SPR.left = skate('Trundle (left skate)', C.p1, C.w);
+SPR.right = skate('the right skate', C.p2, C.p1);
+SPR.dial = mk('Deputy Dial', 62, 70, x => {
+  piece(x, rr(16, 62, 9, 6, 2), C.p5, null); piece(x, rr(37, 62, 9, 6, 2), C.p5, null);
+  piece(x, shape(x => { x.beginPath(); x.arc(15, 15, 9, 3.5, 6.1); x.closePath(); }, 15, 12, 0.7), C.p1, null);
+  piece(x, shape(x => { x.beginPath(); x.arc(47, 15, 9, 3.3, 5.9); x.closePath(); }, 47, 12, 0.7), C.p1, null);
+  x.strokeStyle = C.p5; x.lineWidth = 2; x.beginPath(); x.moveTo(31, 6); x.lineTo(31, 14); x.stroke();
+  x.fillStyle = C.p5; x.beginPath(); x.arc(31, 5, 3, 0, 6.3); x.fill();
+  piece(x, circ(31, 38, 26), C.p2);
+  piece(x, circ(31, 38, 19), C.w, null);
+  x.strokeStyle = C.p3; x.lineWidth = 1.4;
+  for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; x.beginPath(); x.moveTo(31 + Math.cos(a) * 15.5, 38 + Math.sin(a) * 15.5); x.lineTo(31 + Math.cos(a) * 18, 38 + Math.sin(a) * 18); x.stroke(); }
+  x.fillStyle = C.p5; x.beginPath(); x.arc(24, 33, 2.2, 0, 6.3); x.arc(38, 33, 2.2, 0, 6.3); x.fill();
+  x.strokeStyle = C.p5; x.lineWidth = 1.6; x.beginPath(); x.moveTo(26, 46); x.lineTo(36, 46); x.stroke();
+  x.beginPath(); x.moveTo(20, 28.5); x.lineTo(27, 29.5); x.moveTo(42, 28.5); x.lineTo(35, 29.5); x.stroke();
+});
+SPR.cosy = mk('tea cosy', 62, 40, x => {
+  const dome = shape(x => { x.beginPath(); x.moveTo(2, 38); x.quadraticCurveTo(2, 6, 31, 6); x.quadraticCurveTo(60, 6, 60, 38); x.quadraticCurveTo(46, 30, 31, 30); x.quadraticCurveTo(16, 30, 2, 38); x.closePath(); }, 31, 22, 0.86);
+  piece(x, dome, C.p1);
+  x.save(); dome(x); x.clip(); x.strokeStyle = C.w; x.lineWidth = 3;
+  for (let i = 0; i < 4; i++) { x.beginPath(); x.arc(31, 44, 20 + i * 8, 3.3, 6.1); x.globalAlpha = i % 2 ? 0.9 : 0; x.stroke(); }
+  x.restore();
+  piece(x, circ(31, 6, 5), C.w, null);
+});
+const BTN_R = [10, 11.5, 13, 14.5, 16, 18], LOB_R = [0, 11, 14, 17, 20, 23];
+function button(name, r, face, thread, holes, fancy) {
+  const s = Math.ceil(r * 2 + 6);
+  return mk(name, s, s, x => {
+    const c = s / 2;
+    x.fillStyle = 'rgba(38,13,52,.55)'; x.beginPath(); x.arc(c + 1, c + 2, r + 1, 0, 6.3); x.fill();
+    if (fancy) { x.fillStyle = C.p5; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; x.beginPath(); x.arc(c + Math.cos(a) * r, c + Math.sin(a) * r, r * 0.3, 0, 6.3); x.fill(); } }
+    x.fillStyle = C.p5; x.beginPath(); x.arc(c, c, r + 1.2, 0, 6.3); x.fill();
+    x.fillStyle = face; x.beginPath(); x.arc(c, c, r, 0, 6.3); x.fill();
+    x.strokeStyle = 'rgba(38,13,52,.35)'; x.lineWidth = 1.2; x.beginPath(); x.arc(c, c, r * 0.68, 0, 6.3); x.stroke();
+    x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = 1.3; x.beginPath(); x.arc(c, c, r - 1.6, 3.6, 4.9); x.stroke();
+    const h = r * 0.27, pts = holes === 2 ? [[-h, 0], [h, 0]] : [[-h, -h], [h, -h], [h, h], [-h, h]];
+    x.strokeStyle = thread; x.lineWidth = Math.max(1.3, r * 0.14);
+    x.beginPath();
+    if (holes === 2) { x.moveTo(c - h, c); x.lineTo(c + h, c); } else { x.moveTo(c - h, c - h); x.lineTo(c + h, c + h); x.moveTo(c + h, c - h); x.lineTo(c - h, c + h); }
+    x.stroke();
+    x.fillStyle = C.p5; for (const [dx, dy] of pts) { x.beginPath(); x.arc(c + dx, c + dy, Math.max(1, r * 0.12), 0, 6.3); x.fill(); }
+  });
+}
+SPR.btn = [
+  button('shirt button', BTN_R[0], C.w, C.p2, 2), button('cuff button', BTN_R[1], C.p1, C.w, 2), button('cardigan button', BTN_R[2], C.w, C.p2, 4),
+  button('coat button', BTN_R[3], C.p2, C.w, 4), button('duffel button', BTN_R[4], C.w, C.p1, 4), button('greatcoat button', BTN_R[5], C.p1, C.p5, 4),
+];
+SPR.lob = [null,
+  button('Lobby button, size 1', LOB_R[1], C.w, C.p2, 2), button('Lobby button, size 2', LOB_R[2], C.p1, C.w, 4), button('Lobby button, size 3', LOB_R[3], C.w, C.p2, 4),
+  button('Lobby button, ceremonial', LOB_R[4], C.p1, C.w, 4, true), button('Lobby button, grand ceremonial', LOB_R[5], C.w, C.p2, 4, true),
+];
+SPR.needle = mk('needle', 8, 30, x => {
+  x.strokeStyle = C.p5; x.lineWidth = 3.4; x.beginPath(); x.moveTo(4, 3); x.lineTo(4, 28); x.stroke();
+  x.strokeStyle = C.w; x.lineWidth = 2; x.beginPath(); x.moveTo(4, 3); x.lineTo(4, 28); x.stroke();
+  x.fillStyle = C.p5; x.beginPath(); x.ellipse(4, 6, 0.8, 2.2, 0, 0, 6.3); x.fill();
+});
+SPR.form = mk('Form 9, denied', 46, 56, x => {
+  piece(x, rr(2, 2, 42, 52, 2), C.w, null);
+  x.fillStyle = C.p4; for (let i = 0; i < 6; i++) x.fillRect(7, 10 + i * 6, i % 3 === 2 ? 20 : 32, 1.6);
+  x.fillStyle = C.p2; x.fillRect(7, 5, 14, 2.4);
+  x.save(); x.translate(23, 34); x.rotate(-0.42); x.strokeStyle = C.p2; x.lineWidth = 2; x.strokeRect(-19, -8, 38, 15);
+  x.fillStyle = C.p2; x.font = '700 10px "Courier New", monospace'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('DENIED', 0, 0); x.restore();
+  x.fillStyle = C.p1; x.beginPath(); x.arc(23, 5, 3, 0, 6.3); x.fill();
+});
+SPR.letter = mk('complaint letter', 22, 16, x => {
+  piece(x, rr(1, 1, 20, 13, 1.5), C.w, null);
+  x.strokeStyle = C.p3; x.lineWidth = 1.2; x.beginPath(); x.moveTo(2, 2.5); x.lineTo(11, 9); x.lineTo(20, 2.5); x.stroke();
+  x.fillStyle = C.p2; x.beginPath(); x.arc(11, 9.5, 2.2, 0, 6.3); x.fill();
+});
+SPR.urgent = mk('URGENT sticker', 30, 14, x => {
+  piece(x, rr(1, 1, 28, 11, 2), C.p1, null);
+  x.fillStyle = C.p5; x.font = '700 7px "Courier New", monospace'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('URGENT', 15, 7);
+});
+SPR.sachet = mk('grease sachet', 13, 18, x => {
+  piece(x, rr(1, 2, 11, 14, 1.5), C.p1, null);
+  x.fillStyle = C.w; x.fillRect(1, 2, 11, 3); x.fillStyle = C.p5; x.beginPath(); x.arc(6.5, 11, 2, 0, 6.3); x.fill();
+});
+SPR.tin = mk('tin of polish', 34, 24, x => {
+  piece(x, rr(2, 7, 30, 15, 3), C.p2);
+  piece(x, rr(1, 3, 32, 7, 3), C.w, null);
+  x.fillStyle = C.w; x.beginPath(); x.ellipse(17, 15, 9, 4, 0, 0, 6.3); x.fill();
+  x.fillStyle = C.p2; x.font = '700 5px "Courier New", monospace'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('POLISH', 17, 15.3);
+});
+SPR.book = mk('rhyming dictionary', 30, 38, x => {
+  piece(x, rr(2, 2, 26, 34, 2), C.p1);
+  x.fillStyle = C.w; x.fillRect(24, 4, 3, 30);
+  x.fillStyle = C.p5; x.fillRect(7, 9, 13, 2); x.fillRect(7, 13, 9, 2);
+  x.save(); x.translate(13, 25); x.rotate(-0.2); x.fillStyle = C.w; x.fillRect(-9, -4, 18, 8); x.fillStyle = C.p2; x.font = '700 4.2px "Courier New", monospace'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('DEPT.', 0, -1.6); x.fillText('PROP.', 0, 2.2); x.restore();
+});
+SPR.pad = mk('ink pad', 22, 11, x => { piece(x, rr(1, 2, 20, 8, 2), C.p5, null, C.p5); x.fillStyle = C.p2; x.beginPath(); x.roundRect(3, 3.5, 16, 4.5, 1.5); x.fill(); });
+SPR.card = mk('stamped permit', 24, 9, x => { piece(x, rr(1, 1, 22, 6, 1), C.w, null); x.fillStyle = C.p2; x.beginPath(); x.arc(17, 4, 2, 0, 6.3); x.fill(); x.fillStyle = C.p4; x.fillRect(3, 3, 9, 1.4); });
+SPR.stamp = mk('the Deputy\'s stamp', 16, 22, x => { piece(x, rr(5, 1, 6, 12, 3), C.p1, null); piece(x, rr(1, 12, 14, 8, 2), C.p5, null, C.p5); x.fillStyle = C.p2; x.fillRect(2, 18, 12, 2); });
+SPR.cushion = mk('pincushion', 34, 22, x => {
+  piece(x, shape(x => { x.beginPath(); x.ellipse(17, 13, 15, 8, 0, 0, 6.3); }, 17, 13, 0.8), C.p1);
+});
+SPR.drawer = mk('filing drawers', 92, 66, x => {
+  piece(x, rr(2, 2, 88, 62, 4), C.p3);
+  piece(x, rr(9, 9, 74, 22, 3), C.p4, C.p1);
+  piece(x, rr(9, 36, 74, 22, 3), C.p4, C.p1);
+  x.fillStyle = C.w; x.beginPath(); x.roundRect(38, 17, 16, 5, 2); x.roundRect(38, 44, 16, 5, 2); x.fill();
+});
+SPR.drawerOpen = mk('the open drawer', 80, 22, x => {
+  piece(x, rr(1, 1, 78, 19, 3), C.p4, C.p1);
+  x.fillStyle = C.p5; x.beginPath(); x.roundRect(6, 3, 68, 9, 2); x.fill();
+  x.fillStyle = C.w; x.beginPath(); x.roundRect(32, 14, 16, 4, 2); x.fill();
+});
+SPR.desk = mk('the Deputy\'s desk', 150, 30, x => {
+  piece(x, rr(1, 1, 148, 12, 3), C.p3);
+  piece(x, rr(8, 12, 12, 17, 2), C.p3, null); piece(x, rr(130, 12, 12, 17, 2), C.p3, null);
+});
+SPR.pennant = mk('ceremonial pennant', 16, 18, x => {
+  piece(x, shape(x => { x.beginPath(); x.moveTo(1, 1); x.lineTo(15, 1); x.lineTo(8, 17); x.closePath(); }, 8, 6, 0.7), C.p1, C.w);
+});
+SPR.thermo = mk('wheel thermometer', 14, 46, x => {
+  piece(x, rr(3, 1, 8, 36, 4), C.w, null); piece(x, circ(7, 38, 6.5), C.w, null);
+  x.fillStyle = C.p2; x.beginPath(); x.arc(7, 38, 4, 0, 6.3); x.fill();
+});
+if (Sprites.sheetRequested()) Sprites.showSheet({ zoom: 2 });
+const put = (x, s, cx, cy, k = 1, rot = 0, flip = false) => {
+  x.save(); x.translate(cx, cy); if (rot) x.rotate(rot); if (flip) x.scale(-1, 1);
+  x.drawImage(s, -s.lw * k / 2, -s.lh * k / 2, s.lw * k, s.lh * k); x.restore();
+};
+
+// ---------- Stage ----------
+const cv = $('stage'), g = cv.getContext('2d');
+const { W, H, FLOOR } = E;
+let dpr = 1;
+function resize() {
+  dpr = Math.min(2.5, (devicePixelRatio || 1) * Math.max(1, cv.clientWidth / W));
+  const w = Math.round(W * dpr), h = Math.round(H * dpr);
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; floorKey = ''; }
+}
+addEventListener('resize', resize);
+const HEAD = (px, w = 400) => `${w} ${px}px "Special Elite", "Courier New", monospace`;
+
+// The floor: felt, a border stitch, and glossy tiles in the order they were poured.
+const COLS = 20, ROWS = 11, CW = (FLOOR.x1 - FLOOR.x0) / COLS, CH = (FLOOR.y1 - FLOOR.y0) / ROWS;
+const ORDER = (() => { let s = 41; const r = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; const a = Array.from({ length: COLS * ROWS }, (_, i) => i); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; })();
+const floorCv = document.createElement('canvas'); let floorKey = '';
+const glossCells = () => Math.floor(Math.min(1, S.gloss / E.TARGET) * COLS * ROWS);
+function drawFloor() {
+  const n = glossCells(), key = `${S.room}:${n}:${cv.width}`;
+  if (key === floorKey) return;
+  floorKey = key; floorCv.width = cv.width; floorCv.height = cv.height;
+  const x = floorCv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const lobby = S.room === 'lobby';
+  x.fillStyle = C.p5; x.fillRect(0, 0, W, H);
+  x.fillStyle = lobby ? C.p3 : C.p4; x.beginPath(); x.roundRect(FLOOR.x0 - 16, FLOOR.y0 - 14, FLOOR.x1 - FLOOR.x0 + 32, FLOOR.y1 - FLOOR.y0 + 28, 14); x.fill();
+  if (lobby) { x.strokeStyle = 'rgba(38,13,52,.22)'; x.lineWidth = 10; for (let i = -6; i < 30; i++) { x.beginPath(); x.moveTo(i * 44, FLOOR.y0 - 14); x.lineTo(i * 44 + 220, FLOOR.y1 + 14); x.stroke(); } x.fillStyle = C.p5; x.fillRect(0, 0, W, FLOOR.y0 - 14); x.fillRect(0, FLOOR.y1 + 14, W, 30); }
+  for (let i = 0; i < n; i++) {
+    const c = ORDER[i], cx = FLOOR.x0 + (c % COLS) * CW, cy = FLOOR.y0 + Math.floor(c / COLS) * CH;
+    x.fillStyle = C.p1; x.beginPath(); x.roundRect(cx + 1, cy + 1, CW - 2, CH - 2, 5); x.fill();
+    x.strokeStyle = 'rgba(255,255,255,.6)'; x.lineWidth = 2.4; x.lineCap = 'round';
+    x.beginPath(); x.moveTo(cx + 7, cy + CH - 12); x.lineTo(cx + 17, cy + 7); x.stroke();
+    x.lineWidth = 1.2; x.beginPath(); x.moveTo(cx + 15, cy + CH - 9); x.lineTo(cx + 22, cy + 10); x.stroke();
+  }
+  x.save(); x.beginPath(); x.roundRect(FLOOR.x0 - 16, FLOOR.y0 - 14, FLOOR.x1 - FLOOR.x0 + 32, FLOOR.y1 - FLOOR.y0 + 28, 14); x.clip();
+  x.lineWidth = 0.7;
+  let s = 7; const r = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
+  for (let i = 0; i < 2600; i++) { // felt fibres (not on the glossy tiles)
+    const px = FLOOR.x0 - 16 + r() * (FLOOR.x1 - FLOOR.x0 + 32), py = FLOOR.y0 - 14 + r() * (FLOOR.y1 - FLOOR.y0 + 28), a = r() * 6.3;
+    const col = Math.floor((px - FLOOR.x0) / CW), row = Math.floor((py - FLOOR.y0) / CH), idx = row * COLS + col;
+    if (col >= 0 && col < COLS && row >= 0 && row < ROWS && ORDER.indexOf(idx) < n) continue;
+    x.strokeStyle = i % 2 ? 'rgba(255,255,255,.09)' : 'rgba(38,13,52,.2)';
+    x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(a) * 4, py + Math.sin(a) * 4); x.stroke();
+  }
+  x.restore();
+  x.strokeStyle = n >= COLS * ROWS ? 'rgba(255,255,255,.8)' : C.p1; x.globalAlpha = 0.8; x.lineWidth = 1.6; x.setLineDash([6, 5]);
+  x.beginPath(); x.roundRect(FLOOR.x0 - 9, FLOOR.y0 - 7, FLOOR.x1 - FLOOR.x0 + 18, FLOOR.y1 - FLOOR.y0 + 14, 10); x.stroke();
+}
+
+// The back wall: everything bought goes up here and stays.
+let stampAnim = 0, dialHand = 0, clockT = 0;
+function drawWall(t, drift) {
+  g.fillStyle = C.p5; g.fillRect(0, 0, W, FLOOR.y0 - 14);
+  // sign
+  g.save(); g.translate(84, 24); g.rotate(-0.02);
+  g.fillStyle = C.p2; g.beginPath(); g.roundRect(-70, -15, 140, 30, 4); g.fill();
+  g.strokeStyle = C.w; g.globalAlpha = 0.8; g.lineWidth = 1.2; g.setLineDash([4, 3]); g.beginPath(); g.roundRect(-66, -11, 132, 22, 3); g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
+  g.fillStyle = C.w; g.font = HEAD(15); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(S.room === 'lobby' && !S.ended ? 'THE LOBBY' : 'FELT HALL', 0, 2); g.restore();
+  // drawers, and the right skate once it's been found in one
+  if (!drift) {
+    put(g, SPR.drawer, 70, 78);
+    if (L('pair')) { put(g, SPR.drawerOpen, 80, 96); const busy = S.run.hall && S.run.hall.auto; if (!busy || S.room !== 'hall') put(g, SPR.right, 128, 94, 0.72); }
+  }
+  // notice board
+  g.fillStyle = C.p3; g.beginPath(); g.roundRect(150, 12, 180, 96, 6); g.fill();
+  g.strokeStyle = C.p1; g.lineWidth = 1.4; g.setLineDash([5, 4]); g.beginPath(); g.roundRect(155, 17, 170, 86, 4); g.stroke(); g.setLineDash([]);
+  g.fillStyle = '#ffffff88'; g.font = HEAD(9); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillText('NOTICES', 162, 30);
+  if (L('brake')) put(g, SPR.form, 186, 66, 1, -0.05);
+  for (let i = 0; i < L('complaint'); i++) put(g, SPR.letter, 232 + (i % 3) * 30, 46 + Math.floor(i / 3) * 22, 1, (i % 2 ? 0.08 : -0.1));
+  for (let i = 0; i < L('expedite'); i++) put(g, SPR.urgent, 236 + i * 31, 92, 1, (i - 1) * 0.07);
+  // shelf
+  g.fillStyle = C.p3; g.beginPath(); g.roundRect(344, 100, 232, 8, 3); g.fill();
+  g.strokeStyle = C.p1; g.lineWidth = 1; g.setLineDash([4, 3]); g.beginPath(); g.moveTo(350, 104); g.lineTo(570, 104); g.stroke(); g.setLineDash([]);
+  for (let i = 0; i < L('bearings'); i++) put(g, SPR.sachet, 354 + i * 12, 91, 1, (i % 2 ? 0.06 : -0.06));
+  if (L('dict')) put(g, SPR.book, 438, 81, 1, 0.04);
+  if (L('polish') && !drift) put(g, SPR.tin, 484, 88);
+  if (L('needle')) { put(g, SPR.cushion, 536, 90); for (let i = 0; i <= L('needle'); i++) put(g, SPR.needle, 524 + i * 8, 76, 1, (i - 1.5) * 0.18); }
+  // bunting
+  if (L('ceremonial')) {
+    g.strokeStyle = C.w; g.lineWidth = 1.4; g.beginPath(); g.moveTo(344, 14); g.quadraticCurveTo(460, 34, 576, 14); g.stroke();
+    const n = L('ceremonial') * 5;
+    for (let i = 0; i < n; i++) { const k = (i + 0.5) / n, bx = 344 + 232 * k, by = 14 + 20 * (1 - (2 * k - 1) ** 2) * 0.5 * 2 * 0.5 + 9; put(g, SPR.pennant, bx, by + 2); }
+  }
+  // wheel thermometer
+  put(g, SPR.thermo, 588, 60);
+  g.fillStyle = C.p2; g.fillRect(586.4, 60 + 15 - 6 - L('heat') * 6.5, 3.2, 6 + L('heat') * 6.5);
+  if (drift) return;
+  drawDeputy(672, 62, t);
+}
+function drawDeputy(cx, cy, t) {
+  put(g, SPR.desk, cx, cy + 43);
+  for (let i = 0; i < L('permit'); i++) put(g, SPR.card, cx - 56, cy + 39 - i * 3.2, 1, (i % 2 ? 0.05 : -0.05));
+  for (let i = 0; i < L('stamp'); i++) put(g, SPR.pad, cx + 46 + (i % 2) * 6, cy + 38 - i * 6);
+  const bob = stampAnim > 0 ? Math.sin(stampAnim * 9) * 2.5 : 0;
+  put(g, SPR.dial, cx - 4, cy + 2 + bob, 0.94);
+  // the hand: one sweep per permit
+  g.save(); g.translate(cx - 4, cy + 4.5 + bob); g.rotate(dialHand * Math.PI * 2 - Math.PI / 2);
+  g.strokeStyle = C.p2; g.lineWidth = 2.2; g.lineCap = 'round'; g.beginPath(); g.moveTo(-2, 0); g.lineTo(13, 0); g.stroke(); g.restore();
+  g.fillStyle = C.p5; g.beginPath(); g.arc(cx - 4, cy + 4.5 + bob, 2, 0, 6.3); g.fill();
+  if (L('cosy')) put(g, SPR.cosy, cx - 4, cy - 19 + bob, 0.94);
+  const cool = S.cool[S.room] > 0 && !S.ended;
+  put(g, SPR.stamp, cx + 32, cy + 22 - (cool ? Math.abs(Math.sin(clockT * 8)) * 9 : 0), 1, cool ? -0.2 : 0);
+  g.fillStyle = C.w; g.font = HEAD(10); g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  if (!S.ended) g.fillText(cool ? 'STAMPING…' : `PERMIT: ${E.permit(S)} s`, cx, cy + 59);
+}
+
+// Yarn: a white strand with a pink twist.
+function yarn(pts, from = 0, alpha = 1, dashed = false) {
+  if (pts.length < 2) return;
+  g.save(); g.globalAlpha = alpha; g.lineCap = g.lineJoin = 'round';
+  const trace = () => { g.beginPath(); g.moveTo(pts[from][0], pts[from][1]); for (let i = from + 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]); };
+  if (dashed) { g.setLineDash([3, 7]); g.strokeStyle = C.w; g.lineWidth = 2.4; trace(); g.stroke(); g.restore(); return; }
+  g.strokeStyle = C.p5; g.lineWidth = 6.5; trace(); g.stroke();
+  g.strokeStyle = C.w; g.lineWidth = 4; trace(); g.stroke();
+  g.strokeStyle = C.p1; g.lineWidth = 1.6; g.setLineDash([2, 6]); trace(); g.stroke();
+  g.restore();
+}
+function band(pts, width, style) {
+  if (pts.length < 2) return;
+  g.save(); g.lineCap = g.lineJoin = 'round'; g.strokeStyle = style; g.lineWidth = width;
+  g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]); g.stroke(); g.restore();
+}
+
+const pos = { hall: [150, 330, false], lobby: [130, 320, false] };
+const autoPos = [128, 94];
+let drawing = null, parts = [], trails = [], seenRun = { hall: null, lobby: null }, hintT = 0;
+function drawSkate(spr, x, y, flip, moving, t) {
+  const R = E.radius(S);
+  if (moving) { const gr = g.createRadialGradient(x, y + 12, 2, x, y + 12, R + 4); gr.addColorStop(0, 'rgba(254,108,144,.55)'); gr.addColorStop(1, 'rgba(254,108,144,0)'); g.fillStyle = gr; g.beginPath(); g.arc(x, y + 12, R + 4, 0, 6.3); g.fill(); }
+  g.fillStyle = 'rgba(38,13,52,.4)'; g.beginPath(); g.ellipse(x, y + 16, 22, 5, 0, 0, 6.3); g.fill();
+  put(g, spr, x, y - 6 + (moving && !reduced ? Math.sin(t * 22) * 1 : 0), 1, 0, flip);
+  // go-faster stitches, one per bearings form
+  if (moving) { g.strokeStyle = C.w; g.lineWidth = 1.6; g.setLineDash([4, 3]); for (let i = 0; i < Math.min(5, 1 + L('bearings')); i++) { const yy = y - 14 + i * 6, d = flip ? 1 : -1; g.beginPath(); g.moveTo(x + d * 30, yy); g.lineTo(x + d * (40 + i % 2 * 6), yy); g.stroke(); } g.setLineDash([]); }
+}
+function render(t) {
+  resize(); drawFloor();
+  g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(floorCv, 0, 0);
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.lineCap = g.lineJoin = 'round';
+  if (S.ended) return renderEnd(t);
+  drawWall(t, false);
+  const room = S.room, run = S.run[room], R = E.radius(S);
+  // scorch marks from finished routes
+  for (const tr of trails) if (tr.room === room) band(tr.pts, R * 2, `rgba(38,13,52,${0.28 * tr.life})`);
+  // the right skate's standing route
+  if (room === 'hall' && L('pair') && S.route && !(run && !run.auto)) yarn(S.route, 0, 0.3, true);
+  if (run) {
+    const done = [run.pts[0]]; for (let i = 1; i <= run.i; i++) done.push(run.pts[i]); done.push([run.x, run.y]);
+    band(done, R * 2, 'rgba(38,13,52,.3)');
+    const rest = [[run.x, run.y], ...run.pts.slice(run.i + 1)];
+    if (run.auto) yarn(rest, 0, 0.55, true); else yarn(rest);
+  }
+  if (S.queue[room]) yarn(S.queue[room], 0, 0.75, true);
+  // buttons
+  if (room === 'hall') {
+    for (const b of S.btn) if (b.w <= 0) put(g, SPR.btn[b.g], b.x, b.y, 1, b.rot || 0);
+  } else {
+    const T = E.sewSecs(S), M = E.maxStage(S);
+    for (const s of S.sites) {
+      const st = E.stageOf(S, s), k = st >= M ? 1 : (s.age % T) / T;
+      if (st < 1) {
+        g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1.4; g.setLineDash([3, 3]); g.beginPath(); g.arc(s.x, s.y, 11, 0, 6.3); g.stroke(); g.setLineDash([]);
+        g.strokeStyle = C.w; g.lineWidth = 2.4; g.beginPath(); g.arc(s.x, s.y, 11, -1.57, -1.57 + 6.283 * k); g.stroke();
+        put(g, SPR.needle, s.x + 10, s.y - 12 + (reduced ? 0 : Math.sin(t * 7 + s.x) * 3), 0.8, 0.5);
+      } else {
+        put(g, SPR.lob[st], s.x, s.y, 1, (s.x % 7) * 0.2);
+        if (st < M) { g.strokeStyle = C.w; g.lineWidth = 2; g.beginPath(); g.arc(s.x, s.y, LOB_R[st] + 4, -1.57, -1.57 + 6.283 * k); g.stroke(); }
+        else if (!reduced) { g.strokeStyle = `rgba(255,255,255,${0.35 + 0.3 * Math.sin(t * 3 + s.y)})`; g.lineWidth = 1.6; g.beginPath(); g.arc(s.x, s.y, LOB_R[st] + 5, 0, 6.3); g.stroke(); }
+      }
+    }
+    if (!S.sites.length && !run && !drawing) hint('Bare felt. Roll anywhere:', 'scorched felt gets a heavy button sewn on.');
+  }
+  // the route being drawn, with the strip it will melt
+  if (drawing) {
+    band(drawing.pts, R * 2, 'rgba(254,108,144,.22)');
+    yarn(drawing.pts);
+    const e = drawing.pts[drawing.pts.length - 1], secs = drawing.len / E.speed(S), full = drawing.len >= E.reach(S) - 0.5;
+    g.fillStyle = full ? C.p2 : C.w; g.strokeStyle = C.p5; g.lineWidth = 2; g.beginPath(); g.arc(e[0], e[1], 6, 0, 6.3); g.fill(); g.stroke();
+    label(`${secs.toFixed(1)} of ${E.permit(S)} s${full ? ' · permit ends' : ''}`, e[0], e[1] - 18, full ? C.p2 : C.p5);
+  }
+  // skates
+  const mine = run && !run.auto;
+  drawSkate(SPR.left, pos[room][0], pos[room][1], pos[room][2], !!mine, t);
+  if (run && run.auto) drawSkate(SPR.right, autoPos[0], autoPos[1], autoPos[2], true, t);
+  // particles
+  for (const p of parts) {
+    const k = p.age / p.life;
+    if (p.kind === 'puddle') { g.fillStyle = `rgba(254,108,144,${0.8 * (1 - k)})`; g.beginPath(); g.ellipse(p.x, p.y, p.r * (0.6 + k * 1.3), p.r * (0.45 + k), 0, 0, 6.3); g.fill(); g.strokeStyle = `rgba(255,255,255,${0.9 * (1 - k)})`; g.lineWidth = 1.5; g.beginPath(); g.ellipse(p.x, p.y, p.r * (0.6 + k * 1.3), p.r * (0.45 + k), 0, 3.6, 5); g.stroke(); }
+    else if (p.kind === 'ring') { g.strokeStyle = `rgba(255,255,255,${1 - k})`; g.lineWidth = 2; g.beginPath(); g.arc(p.x, p.y, p.r + k * 12, 0, 6.3); g.stroke(); }
+    else if (p.kind === 'num') { g.globalAlpha = Math.min(1, 2 - 2 * k); label(p.txt, p.x, p.y - 12 - k * 22, C.p5, p.big ? 13 : 11); g.globalAlpha = 1; }
+  }
+  if (!S.started && !drawing) hint('Draw a route through the buttons.', 'The skate rolls it and melts what it passes.');
+}
+function label(txt, x, y, bg = C.p5, px = 11) {
+  g.font = `800 ${px}px Nunito, system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const w = g.measureText(txt).width + 12; x = Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, x)); y = Math.max(FLOOR.y0, y);
+  g.fillStyle = bg; g.beginPath(); g.roundRect(x - w / 2, y - px * 0.8, w, px * 1.6, px * 0.8); g.fill();
+  g.fillStyle = C.w; g.fillText(txt, x, y + 0.5);
+}
+function hint(a, b) {
+  const cy = (FLOOR.y0 + FLOOR.y1) / 2 + 60;
+  g.save(); g.fillStyle = 'rgba(38,13,52,.82)'; g.beginPath(); g.roundRect(W / 2 - 210, cy - 34, 420, 62, 8); g.fill();
+  g.strokeStyle = C.p1; g.lineWidth = 1.4; g.setLineDash([5, 4]); g.beginPath(); g.roundRect(W / 2 - 204, cy - 28, 408, 50, 6); g.stroke(); g.setLineDash([]);
+  g.fillStyle = C.w; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = HEAD(17); g.fillText(a, W / 2, cy - 11);
+  g.font = '700 13px Nunito, system-ui, sans-serif'; g.fillStyle = '#ffffffcc'; g.fillText(b, W / 2, cy + 11); g.restore();
+  if (!S.started && !reduced) { // a ghost route, drawn over and over
+    const k = (hintT % 3) / 3, pts = []; for (let i = 0; i <= 30 * Math.min(1, k * 1.5); i++) pts.push([170 + i * 14, 240 + Math.sin(i / 4.5) * 46]);
+    yarn(pts, 0, 0.6);
+  }
+}
+// The finished world: no felt, no friction. Everything drifts.
+function renderEnd(t) {
+  drawWall(t, true);
+  const tt = reduced ? 1.2 : t;
+  const fl = (cx, cy, ax, ay, wx, wy, ph) => [cx + ax * Math.sin(tt * wx + ph), cy + ay * Math.sin(tt * wy + ph * 1.7)];
+  const streak = (x, y, vx) => { g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 1.6; g.setLineDash([5, 4]); for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(x - vx * 34, y - 8 + i * 8); g.lineTo(x - vx * (48 + i * 5), y - 8 + i * 8); g.stroke(); } g.setLineDash([]); };
+  const sh = (x, y, w) => { g.fillStyle = 'rgba(38,13,52,.3)'; g.beginPath(); g.ellipse(x, y, w, 5, 0, 0, 6.3); g.fill(); };
+  let [x, y] = fl(190, 430, 90, 40, 0.13, 0.19, 1); sh(x, y + 34, 44); put(g, SPR.drawer, x, y, 1, Math.sin(tt * 0.2) * 0.06);
+  [x, y] = fl(400, 215, 250, 40, 0.17, 0.23, 2.2); sh(x, y + 14, 18); put(g, SPR.tin, x, y, 1.1, Math.sin(tt * 0.5) * 0.3);
+  [x, y] = fl(545, 370, 110, 60, 0.11, 0.16, 4); sh(x, y + 62, 70);
+  dialHand = (tt * 0.25) % 1; drawDeputy(x, y, t);
+  label('position: approximate', x, y - 44, C.p2, 11);
+  const fig = (ph, sx, sy) => { const a = tt * 0.55 + ph; return [W / 2 + sx * Math.sin(a), 320 + sy * Math.sin(a * 2), Math.cos(a) < 0]; };
+  let f = fig(Math.PI, 250, 90); sh(f[0], f[1] + 16, 22); streak(f[0], f[1], f[2] ? -1 : 1); put(g, SPR.right, f[0], f[1] - 6, 1, 0, f[2]);
+  f = fig(0, 250, 90); sh(f[0], f[1] + 16, 22); streak(f[0], f[1], f[2] ? -1 : 1); put(g, SPR.left, f[0], f[1] - 6, 1, 0, f[2]);
+}
+
+// ---------- Drawing a route ----------
+const toStage = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
+let drawTicks = 0;
+cv.addEventListener('pointerdown', e => {
+  if (S.ended || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  const p = toStage(e);
+  if (p[1] < FLOOR.y0 - 14) return;
+  try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+  drawing = { pts: [E.clampFloor(p)], len: 0, id: e.pointerId, capped: false }; drawTicks = 0;
+  e.preventDefault();
+});
+cv.addEventListener('pointermove', e => {
+  if (!drawing || e.pointerId !== drawing.id) return;
+  const p = E.clampFloor(toStage(e)), last = drawing.pts[drawing.pts.length - 1], d = Math.hypot(p[0] - last[0], p[1] - last[1]);
+  if (d < 5 || drawing.capped) return;
+  const c = E.clip([...drawing.pts, p], E.reach(S));
+  drawing.pts = c.pts; drawing.len = c.len;
+  if (Math.floor(c.len / 45) > drawTicks) { drawTicks = Math.floor(c.len / 45); play('draw', drawTicks); }
+  if (c.len >= E.reach(S) - 0.5) { drawing.capped = true; play('limit'); }
+});
+function endDraw(e) {
+  if (!drawing || (e && e.pointerId !== drawing.id)) return;
+  const d = drawing; drawing = null;
+  if (d.len < 16) return;
+  sendRoute(d.pts);
+}
+cv.addEventListener('pointerup', endDraw);
+cv.addEventListener('pointercancel', endDraw);
+function sendRoute(pts) {
+  const first = !S.started;
+  if (!E.submit(S, S.room, pts)) return;
+  play('file');
+  if (first) say('MEMO', 'Permit issued: one (1) skate, five (5) seconds. Deputy Dial will be counting. He counts aloud.');
+}
+cv.addEventListener('keydown', e => {
+  if (S.ended || (e.key !== 'Enter' && e.key !== ' ')) return;
+  e.preventDefault();
+  const y = FLOOR.y0 + 30 + Math.random() * (FLOOR.y1 - FLOOR.y0 - 60), pts = [];
+  for (let i = 0; i <= 40; i++) pts.push([FLOOR.x0 + 20 + i * 17, y + Math.sin(i / 3) * 40]);
+  sendRoute(Math.random() < 0.5 ? pts : pts.reverse());
+});
+
+// ---------- The log ----------
+const logEl = $('log');
+let lastSay = 0;
+function say(tag, text, quote) {
+  logEl.replaceChildren();
+  const b = document.createElement('b'); b.textContent = tag; logEl.append(b, text);
+  if (quote) { const q = document.createElement('q'); q.textContent = quote; logEl.append(' ', q); }
+  lastSay = S.time;
+}
+// The skate's statements are entered into the record. Without its dictionary the second line gives up.
+const rhyme = (a, good, bad) => say('ON RECORD', 'The skate stated, in rhyme:', `${a} / ${E.lvl(S, 'dict') ? bad : good}`);
+const MEMOS = [
+  'Reminder: rolling on the premises without a permit is not permitted. Rolling with a permit is, for the duration of the permit.',
+  'Fastenings reports button losses in the Hall "within tolerance". The tolerance was raised this morning.',
+  'Deputy Dial wishes it known that he is not timing you. He is timing the permit. You happen to be on it.',
+  'A glossy patch has been reported near the east wall. It has been classified as "floor, other".',
+  'The suggestion that the floor be made of floor has been received and will be read annually.',
+  'Staff are advised that the pink areas are not wet. They are finished.',
+  'Fastenings has replaced 100% of missing buttons, per policy. Nobody has asked where the old ones go.',
+  'The Deputy took his lunch at his desk. It lasted four seconds.',
+  'Felt remains the approved surface of Felt Hall. The Hall\'s name is not under review.',
+  'A chair in Records moved slightly on its own this morning. It has been asked to fill in a form.',
+  'Note for the file: the skate\'s wheels are warm. Warmth is not, at present, a controlled substance.',
+  'The glossy area is described by staff as "quick". Staff are reminded not to describe the floor.',
+];
+const RHYMES = [
+  ['The felt is thick, the felt is slow.', 'A button is a bump, you know.', 'A button is a... lump. Although.'],
+  ['My wheels run warm, my heart runs glad.', 'A melted button\'s not so bad.', 'A melted button is quite... good.'],
+  ['The Deputy ticks, the Deputy tocks.', 'He keeps his seconds in a box.', 'He keeps his seconds in a... drawer.'],
+  ['I roll the route, I roll it true.', 'The floor turns pink. I like the view.', 'The floor turns pink. I like the... pink.'],
+  ['They sew one on, I melt one off.', 'It is a system. Do not scoff.', 'It is a system. Do not... laugh.'],
+];
+let memoI = Math.floor(Math.random() * MEMOS.length), rhymeI = 0, autoGot = 0, autoRuns = 0, flavor = 0;
+function chatter() {
+  if (S.ended || !S.started || S.time - lastSay < 38) return;
+  if (autoRuns >= 3) { say('RIGHT SKATE', `Standing route rolled ${autoRuns} more times without comment: +${E.fmt(autoGot)} ml. It did not rhyme.`); autoRuns = 0; autoGot = 0; return; }
+  if (flavor++ % 3 === 2) { const r = RHYMES[rhymeI++ % RHYMES.length]; rhyme(r[0], r[1], r[2]); }
+  else say('MEMO', MEMOS[memoI++ % MEMOS.length]);
+}
+const MARKS = [
+  [1, () => rhyme('A button gone, a glossy spot.', 'I like that rather quite a lot.', 'I like that rather quite a... bit.')],
+  [0.25 * E.TARGET, () => say('MEMO', 'A quarter of the Hall floor is now glossy. Facilities has been asked whether this is allowed and has replied "which floor".')],
+  [0.5 * E.TARGET, () => rhyme('Half the Hall is smooth as glass.', 'The other half is felt. Alas.', 'The other half is felt. Too bad.')],
+  [0.75 * E.TARGET, () => say('MEMO', 'Three quarters glossy. The coat stand was found at the far end of the corridor this morning. Nobody moved it.')],
+  [0.92 * E.TARGET, () => rhyme('The felt is nearly gone, I think.', 'The Hall has turned a pleasant pink.', 'The Hall has turned a pleasant... red.')],
+];
+S.marks = S.marks || 0;
+
+// ---------- The world's events ----------
+const gains = []; // [time, amount] over the last half minute
+function handle(ev) {
+  for (const e of ev) {
+    if (e.t === 'melt') {
+      gains.push([S.time, e.v]);
+      if (e.room === S.room) {
+        const big = e.room === 'lobby' || e.g >= 3;
+        parts.push({ kind: 'puddle', x: e.x, y: e.y, r: e.room === 'lobby' ? LOB_R[e.g] : BTN_R[e.g], age: 0, life: 0.9 });
+        parts.push({ kind: 'num', x: e.x, y: e.y, txt: `+${e.v}`, big, age: 0, life: 0.9 });
+        play(e.auto ? 'autoMelt' : big ? 'big' : 'melt', e.combo);
+      }
+    } else if (e.t === 'done') {
+      const r = seenRun[e.room]; if (r) trails.push({ room: e.room, pts: r.pts, life: 1 });
+      if (e.auto) { autoRuns++; autoGot += e.got; }
+      if (e.room === S.room) { stampAnim = 0.7; if (!e.auto) play('stamp'); }
+      if (e.room === 'lobby' && e.got >= 60) say('FASTENINGS', `Lobby losses this permit: ${E.fmt(e.got)} ml of button. Replacement and reinforcement have begun, per policy.`);
+    } else if (e.t === 'grow') {
+      if (S.room === 'lobby') { parts.push({ kind: 'ring', x: e.x, y: e.y, r: LOB_R[e.stage], age: 0, life: 0.6 }); if (e.stage >= E.maxStage(S)) play('grow'); }
+    } else if (e.t === 'sew') {
+      if (S.room === 'lobby') { parts.push({ kind: 'ring', x: e.x, y: e.y, r: 6, age: 0, life: 0.5 }); play('sew'); }
+    } else if (e.t === 'lobby') openLobby();
+    else if (e.t === 'win') end(false);
+  }
+}
+function openLobby() {
+  play('lobby'); $('rooms').hidden = false; $('tabLobby').classList.add('dot'); refreshMusic(); save();
+  say('FASTENINGS', 'Losses in the Hall have been noticed. As a precaution the Lobby floor will be reinforced: wherever its felt is scorched, a heavy button will be sewn on, properly, which takes minutes. The Lobby is open.', 'A second room, with buttons fat. / I\'ll have a little roll on that.');
+}
+function setRoom(room) {
+  if (S.room === room || !S.lobbyOpen) return;
+  S.room = room; drawing = null; floorKey = ''; play('room'); hideTip(true);
+  $('tabLobby').classList.remove('dot');
+  if (room === 'lobby' && !S.lobbySeen) { S.lobbySeen = 1; say('MEMO', 'The Lobby. Scorched felt gets a button; a button left alone gets bigger, one size at a time. Standing routes are not valid here: carpeted areas are excluded.'); }
+  save(); renderHud(true);
+}
+
+// ---------- HUD ----------
+let hudSig = '';
+function renderHud(force) {
+  $('drib').textContent = E.fmt(S.drib);
+  const cut = S.time - 30; while (gains.length && gains[0][0] < cut) gains.shift();
+  const perMin = gains.reduce((a, b) => a + b[1], 0) * (60 / Math.max(5, Math.min(30, S.time)));
+  $('rate').hidden = !S.started || S.ended; $('rate').textContent = `${E.fmt(perMin)} / min`;
+  $('bar').style.width = `${Math.min(100, S.gloss / E.TARGET * 100)}%`;
+  $('goalTxt').textContent = `${E.fmt(S.gloss)} / ${E.fmt(E.TARGET)} tiles`;
+  $('lobMark').hidden = S.lobbyOpen || S.ended; $('lobMark').style.left = `${E.LOBBY_AT / E.TARGET * 100}%`;
+  $('rooms').hidden = !S.lobbyOpen || S.ended;
+  $('tabHall').classList.toggle('on', S.room === 'hall'); $('tabLobby').classList.toggle('on', S.room === 'lobby');
+  const rp = E.ripe(S); $('ripe').textContent = rp ? ` · ${rp} full size` : '';
+  if (S.room === 'hall' && rp >= Math.max(6, S.sites.length * 0.6)) $('tabLobby').classList.add('dot');
+  const [lo, hi] = E.hallGrades(S), M = E.maxStage(S);
+  const chips = S.ended ? [] : [
+    ['Permit', `${E.permit(S)} s`], ['Speed', `${E.speed(S)} cm/s`], ['Route', `up to ${E.fmt(E.reach(S))} cm`], ['Melt strip', `${E.radius(S) * 2} cm`], ['Stamping', `${E.stampSecs(S)} s`],
+    ['Hall buttons', `${lo === hi ? E.GRADE_VAL[lo] : `${E.GRADE_VAL[lo]}–${E.GRADE_VAL[hi]}`} ml, back in ~${E.respawnSecs(S)} s`],
+    ...(E.lvl(S, 'pair') ? [['Right skate', `repeats after ${E.IDLE} s idle`]] : []),
+    ...(S.lobbyOpen ? [['Lobby buttons', `a size every ${E.sewSecs(S)} s, up to ${E.LOBBY_VAL[M]} ml`]] : []),
+  ];
+  const sig = chips.map(c => c.join(':')).join('|');
+  if (sig !== hudSig || force) { hudSig = sig; $('stats').replaceChildren(...chips.map(([k, v]) => { const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = v; li.append(`${k} `, b); return li; })); $('stats').hidden = !S.started || S.ended; }
+}
+
+// ---------- Forms (the shop) ----------
+const shop = $('shop');
+let shopSig = '', newUntil = {}, tipFor = null;
+const cellCost = u => `${E.fmt(E.cost(S, u.id))} ml${u.max > 1 ? ` · ${E.lvl(S, u.id)}/${u.max}` : ''}`;
+function renderShop() {
+  const freshIds = S.ended ? [] : E.reveal(S);
+  for (const id of freshIds) { if (S.started) play('unlock'); newUntil[id] = performance.now() + 8000; }
+  const all = S.ended ? [] : E.visible(S);
+  const sig = all.map(u => `${u.id}:${cellCost(u)}`).join('|');
+  if (sig !== shopSig) {
+    shopSig = sig; shop.innerHTML = '';
+    const grid = document.createElement('div'); grid.className = 'grid2'; shop.append(grid);
+    for (const u of all) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'up' + (u.kind === 'odd' ? ' odd' : ''); b.dataset.id = u.id;
+      b.innerHTML = '<b></b><em></em>';
+      b.querySelector('b').textContent = u.name; b.querySelector('em').textContent = cellCost(u);
+      b.setAttribute('aria-describedby', 'tip');
+      hookTip(b, () => upTip(u.id), () => { if (b.getAttribute('aria-disabled') !== 'true') doBuy(u.id); else play('deny'); });
+      grid.append(b);
+    }
+  }
+  const tm = performance.now();
+  for (const b of shop.querySelectorAll('button.up')) {
+    const can = E.canBuy(S, b.dataset.id);
+    b.setAttribute('aria-disabled', String(!can)); b.classList.toggle('can', can);
+    const isNew = (newUntil[b.dataset.id] || 0) > tm;
+    b.classList.toggle('new', isNew && !reduced);
+    let tag = b.querySelector('.tag');
+    if (isNew && !tag) { tag = document.createElement('i'); tag.className = 'tag'; tag.textContent = 'new'; b.append(tag); }
+    if (!isNew && tag) tag.remove();
+  }
+  const n = all.filter(u => E.canBuy(S, u.id)).length;
+  $('afford').textContent = n ? `· ${n} affordable` : '';
+  $('shopHead').hidden = !all.length;
+  if (tipFor && !tipFor.startsWith('bought:') && !tipFor.startsWith('tab')) { const b = shop.querySelector(`[data-id="${tipFor}"]`); if (b) showTip(b, upTip(tipFor)); }
+  renderShelf();
+  $('col').hidden = S.ended || (!all.length && shelfEl.hidden);
+}
+function hookTip(b, info, act, onceKey) {
+  b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showTip(b, info()); });
+  b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
+  b.addEventListener('focus', () => { if (!b.dataset.touch) showTip(b, info()); });
+  b.addEventListener('blur', () => hideTip());
+  b.addEventListener('pointerdown', e => { b.dataset.touch = e.pointerType !== 'mouse' ? '1' : ''; });
+  b.addEventListener('click', () => {
+    const it = info();
+    if (b.dataset.touch && tipFor !== it.id && !(onceKey && tipSeen[onceKey])) { showTip(b, it); if (onceKey) tipSeen[onceKey] = 1; return; }
+    act();
+  });
+}
+const tipSeen = {};
+const clone = () => E.load(JSON.parse(JSON.stringify({ ...S, run: null, queue: null, cool: null })));
+function effect(id) {
+  const u = E.BY_ID[id], T = clone(); T.drib = 1e9; E.buy(T, id);
+  if (u.kind === 'odd') return id === 'cosy' ? 'Changes no numbers. The ticking gets quieter.' : id === 'dict' ? 'Changes no numbers. Changes the rhymes.' : 'Changes no numbers. Goes on the wall for good.';
+  const val = X => { const [a, b] = E.hallGrades(X); return a === b ? `${E.GRADE_VAL[a]}` : `${E.GRADE_VAL[a]}–${E.GRADE_VAL[b]}`; };
+  switch (id) {
+    case 'permit': return `Permit ${E.permit(S)} s → ${E.permit(T)} s · route up to ${E.fmt(E.reach(S))} → ${E.fmt(E.reach(T))} cm`;
+    case 'bearings': return `Speed ${E.speed(S)} → ${E.speed(T)} cm/s · route up to ${E.fmt(E.reach(S))} → ${E.fmt(E.reach(T))} cm`;
+    case 'heat': return `Melt strip ${E.radius(S) * 2} → ${E.radius(T) * 2} cm wide`;
+    case 'stamp': return `Stamping between routes: ${E.stampSecs(S)} s → ${E.stampSecs(T)} s`;
+    case 'complaint': return `Replacement Hall buttons: ${val(S)} ml → ${val(T)} ml each`;
+    case 'expedite': return `A missing Hall button is back in about ${E.respawnSecs(S)} s → ${E.respawnSecs(T)} s`;
+    case 'pair': return `Hall when you're idle: nothing → your last route again, ${E.IDLE} s after it ends`;
+    case 'needle': return `Lobby buttons grow a size every ${E.sewSecs(S)} s → ${E.sewSecs(T)} s`;
+    case 'ceremonial': return `Largest Lobby button: ${E.LOBBY_VAL[E.maxStage(S)]} ml → ${E.LOBBY_VAL[E.maxStage(T)]} ml (after ${E.maxStage(T)} sizes)`;
+  }
+  return '';
+}
+function upTip(id) {
+  const u = E.BY_ID[id];
+  return { id, hd: `${u.form.toUpperCase()}${u.max > 1 ? ` · FILED ${E.lvl(S, id)} OF ${u.max}` : u.kind === 'odd' ? ' · FOR THE WALL' : ''}`, name: u.name, desc: u.desc, fx: effect(id), joke: u.joke,
+    foot: `Fee: ${E.fmt(E.cost(S, id))} ml of dribble.` };
+}
+function showTip(b, it) {
+  const tip = $('tip'); tipFor = it.id;
+  tip.innerHTML = '<span class="hd"></span><div class="in"><b></b><span class="d"></span><span class="fx"></span><i></i><small></small></div>';
+  tip.querySelector('.hd').textContent = it.hd || '';
+  tip.querySelector('b').textContent = it.name;
+  tip.querySelector('.d').textContent = it.desc;
+  tip.querySelector('.fx').textContent = it.fx || ''; tip.querySelector('.fx').hidden = !it.fx;
+  tip.querySelector('i').textContent = it.joke || ''; tip.querySelector('i').hidden = !it.joke;
+  tip.querySelector('small').textContent = it.foot || ''; tip.querySelector('small').hidden = !it.foot;
+  const isTab = it.id.startsWith('tab');
+  const inline = !isTab && (!!it.inline || innerWidth <= 760);
+  tip.classList.toggle('inline', inline);
+  if (!it.inline) for (const o of document.querySelectorAll('.bought.on')) o.classList.remove('on');
+  if (inline) { const anchor = it.inline ? shelfEl : shop; if (tip.previousElementSibling !== anchor) anchor.after(tip); }
+  else if (tip.parentElement !== document.body) document.body.append(tip);
+  tip.hidden = false;
+  if (inline) { tip.style.left = tip.style.top = ''; if (it.inline) tip.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' }); return; }
+  const r = b.getBoundingClientRect(), tr = tip.getBoundingClientRect(), col = $('side').getBoundingClientRect();
+  if (isTab) { tip.style.left = `${Math.max(8, Math.min(innerWidth - tr.width - 8, r.right - tr.width))}px`; tip.style.top = `${r.bottom + 8}px`; return; }
+  tip.style.left = `${col.left - tr.width - 14}px`;
+  tip.style.top = `${Math.max(8, Math.min(innerHeight - tr.height - 8, r.top + r.height / 2 - tr.height / 2))}px`;
+}
+function hideTip(force) {
+  const tip = $('tip');
+  if (tip.classList.contains('inline') && tipFor && tipFor.startsWith('bought:') && force !== true) return;
+  tip.hidden = true; tipFor = null;
+  for (const b of document.querySelectorAll('.bought.on')) b.classList.remove('on');
+}
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.up, .bought, .tab')) hideTip(true); });
+hookTip($('tabHall'), () => ({ id: 'tabHall', hd: 'ROOM 1', name: 'The Hall', desc: 'Quick work. Missing buttons are replaced within seconds, somewhere new each time, so every route is a fresh one.', fx: E.lvl(S, 'pair') ? 'The right skate keeps rolling your last route here while you are elsewhere.' : 'Nothing happens here while you are in the Lobby (yet).' }), () => setRoom('hall'), 'hall');
+hookTip($('tabLobby'), () => ({ id: 'tabLobby', hd: 'ROOM 2', name: 'The Lobby', desc: 'Slow work. Wherever the skate scorches the felt, Fastenings sews on a heavy button. Left alone it grows a size at a time, and it waits for you at full size.', fx: `A size every ${E.sewSecs(S)} s: ${E.LOBBY_VAL.slice(1, E.maxStage(S) + 1).join(' → ')} ml · ${E.ripe(S)} of ${S.sites.length} at full size` }), () => setRoom('lobby'), 'lobby');
+
+// ---------- The Bought shelf ----------
+const shelfEl = $('bought');
+shelfEl.open = !!S.boughtOpen;
+shelfEl.addEventListener('toggle', () => { if (!shelfEl.open) hideTip(true); if (!!S.boughtOpen === shelfEl.open) return; S.boughtOpen = shelfEl.open; save(); });
+let shelfSig = null;
+function renderShelf() {
+  const list = S.ended ? [] : E.bought(S);
+  const sig = list.map(u => u.id).join('|');
+  if (sig === shelfSig) return;
+  shelfSig = sig; shelfEl.hidden = !list.length; $('boughtN').textContent = list.length;
+  $('shelf').replaceChildren(...list.map(u => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'bought' + (u.kind === 'odd' ? ' odd' : ''); b.textContent = u.name; b.dataset.id = u.id;
+    b.setAttribute('aria-describedby', 'tip');
+    const show = () => { hideTip(true); b.classList.add('on'); showTip(b, { id: 'bought:' + u.id, hd: `${u.form.toUpperCase()} · ${u.kind === 'odd' ? 'ON THE WALL, FOR GOOD' : 'FILED'}`, name: u.name, desc: u.desc, joke: u.joke, foot: u.kind === 'odd' ? 'for the wall' : 'filed', inline: true }); };
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
+    b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(true); });
+    b.addEventListener('focus', () => { if (!b.dataset.touch) show(); });
+    b.addEventListener('blur', () => hideTip(true));
+    b.addEventListener('pointerdown', e => { b.dataset.touch = e.pointerType !== 'mouse' ? '1' : ''; });
+    b.addEventListener('click', () => { if (tipFor === 'bought:' + u.id && b.dataset.touch) hideTip(true); else show(); });
+    return b;
+  }));
+}
+function doBuy(id) {
+  const u = E.BY_ID[id];
+  if (!E.buy(S, id)) { play('deny'); return; }
+  hideTip(true); play('buy'); floorKey = '';
+  if (id === 'brake') say(u.form.toUpperCase(), u.joke, 'I asked them for a brake today. / They said the felt is in the way.');
+  else if (id === 'pair') say(u.form.toUpperCase(), u.joke, 'My other half, from out a drawer! / It will not rhyme. It is a bore.');
+  else say(u.form.toUpperCase(), u.joke);
+  save(); renderShop(); renderHud(true);
+}
+
+// ---------- Ending ----------
+function end(resumed) {
+  S.ended = true; S.gloss = E.TARGET; drawing = null; floorKey = '';
+  const dict = E.lvl(S, 'dict') > 0, m = Math.floor(S.time / 60), s = String(Math.floor(S.time % 60)).padStart(2, '0');
+  const paras = [
+    ['Glossy floor: 9,000 of 9,000 tiles. There is no felt left in Felt Hall. The Department notes, for the record, that the felt was the brake.'],
+    ['The skate cannot stop. Neither can the filing drawers, the tin of polish, the Deputy\'s desk, or the Deputy, who is still ticking and has asked that his position be recorded as "approximate".'],
+    ['The skate stated, in rhyme:', dict ? 'I wished for smooth. I got my wish. / I cannot stop. This is... a problem.' : 'I wished for smooth. I got my wish. / I cannot stop. Oh. Swish, swish, swish.'],
+    [(dict ? 'The Department regrets confiscating the dictionary. ' : '') + 'Form 9 (Request for a Brake) has been re-opened. Please allow 6–8 weeks. Please also allow for drift.'],
+    ...(resumed && !S.passes ? [] : [[`Filed in ${m}m${s}s: ${E.fmt(S.passes)} routes, ${E.fmt(S.melted)} buttons melted. Fastenings would like them back.`]]),
+  ];
+  $('endTxt').replaceChildren(...paras.map(([t, q]) => { const p = document.createElement('p'); p.append(t); if (q) { const e = document.createElement('q'); e.textContent = q; p.append(' ', e); } return p; }));
+  $('ending').hidden = false; $('col').hidden = true; hideTip(true);
+  renderHud(true); renderShop(); refreshMusic();
+  if (!resumed) {
+    save(); play('finale');
+    say('MEMO', 'The floor is finished. All permits are hereby extended indefinitely, as nobody can stop.');
+    if (window.DailyGame) DailyGame.finish({ lines: [`⏱ ${m}m${s}s`, `🛼 ${E.fmt(E.TARGET)} tiles glossy`, `🧵 ${E.fmt(S.melted)} buttons melted`, '🛑 brake request: pending'] });
+    if (!reduced) $('ending').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  } else say('MEMO', 'The floor is finished. Everything is still drifting. Form 9 remains under review.');
+}
+$('shareBtn').addEventListener('click', () => window.DailyGame && DailyGame.share());
+
+// ---------- Main loop ----------
+let lastT = performance.now(), tickN = 0, hudT = 0, saveT = 0, chatT = 0;
+function advance() {
+  const now = performance.now(); let dt = Math.min(20, (now - lastT) / 1000); lastT = now;
+  if (S.ended) return;
+  while (dt > 0.0005) {
+    const d = Math.min(0.1, dt); dt -= d;
+    for (const r of ['hall', 'lobby']) if (S.run[r]) seenRun[r] = S.run[r];
+    handle(E.tick(S, d));
+    if (S.ended) return;
+    for (const r of ['hall', 'lobby']) { const run = S.run[r]; if (!run) continue; const dx = run.pts[Math.min(run.i + 1, run.pts.length - 1)][0] - run.pts[run.i][0]; const p = run.auto ? autoPos : pos[r]; p[0] = run.x; p[1] = run.y; if (Math.abs(dx) > 0.5) p[2] = dx < 0; }
+    // the Deputy counts the visible room's permit aloud
+    const run = S.run[S.room];
+    if (run) { dialHand = run.d / Math.max(1, E.reach(S)); clockT += d; if (clockT >= 0.5) { clockT -= 0.5; play('tick', tickN++); } } else { clockT += d; if (S.cool[S.room] <= 0) dialHand *= 0.9; }
+    stampAnim = Math.max(0, stampAnim - d);
+    for (const p of parts) p.age += d; parts = parts.filter(p => p.age < p.life);
+    for (const tr of trails) tr.life -= d / 6; trails = trails.filter(tr => tr.life > 0);
+    while (S.marks < MARKS.length && S.gloss >= MARKS[S.marks][0]) { MARKS[S.marks][1](); S.marks++; }
+  }
+}
+function frame(now) {
+  advance(); hintT = now / 1000;
+  render(now / 1000);
+  if (now - hudT > 200) { hudT = now; renderHud(); renderShop(); refreshMusic(); }
+  if (now - chatT > 3000) { chatT = now; chatter(); }
+  if (now - saveT > 5000) { saveT = now; if (!S.ended && S.started) save(); }
+  requestAnimationFrame(frame);
+}
+// Keep the Hall and the Lobby going in a background tab (rAF stops there).
+setInterval(() => { if (document.hidden) { advance(); if (!S.ended && S.started) save(); } }, 1000);
+document.addEventListener('visibilitychange', () => { if (document.hidden && !S.ended && S.started) save(); });
+addEventListener('pagehide', () => { if (!S.ended && S.started) save(); });
+
+// ---------- Start ----------
+if (S.ended) end(true);
+else {
+  const gone = S.last ? (Date.now() - S.last) / 1000 : 0;
+  if (S.lobbyOpen && gone > 20) {
+    E.away(S, Math.min(gone, 3600)); const rp = E.ripe(S);
+    if (S.sites.length) say('WHILE YOU WERE AWAY', `Fastenings kept sewing in the Lobby for ${gone >= 120 ? `${Math.round(Math.min(gone, 3600) / 60)} minutes` : `${Math.round(gone)} seconds`}. ${rp} of ${S.sites.length} buttons there are now full size. The Hall waited for a permit.`);
+  } else if (S.started) say('MEMO', 'Welcome back. Your permit lapsed while you were out. A new one has been stamped.');
+  else say('MEMO', 'Felt Hall. The floor is felt, fastened down with buttons. The courier skate finds it bumpy and has been told that this is noted.');
+  S.marks = Math.min(S.marks, MARKS.length);
+}
+renderHud(true); renderShop();
+document.fonts && document.fonts.ready.then(() => { floorKey = ''; });
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

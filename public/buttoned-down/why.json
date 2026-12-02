@@ -1,0 +1,24 @@
+{
+  "intro": "Every day a pair of dice rolls a pile of unrelated words, and the game has to use all of them. Today: a roller skate who only speaks in rhyme, melting, buttons, comfort, a ticking clock, felt and yarn, chiptune. Here is how they ended up in one very pink building. Today's roll was seed 2505385751.",
+  "rolls": [
+    { "roll": "Subject", "value": "a roller skate who only speaks in rhyme", "became": "Trundle, Felt Hall's courier skate. It only speaks in couplets, which the Department dutifully enters into the record (\"The skate stated, in rhyme: ...\"). Register its rhyming dictionary as departmental property and it gets confiscated, and the second line of every couplet stops landing." },
+    { "roll": "Look", "value": "felt and yarn", "became": "The reason for everything. If a building is made of felt, the floor is felt too, and felt has to be fastened down with something. Every piece has a running stitch round its edge, and the route you draw is a strand of yarn." },
+    { "roll": "Object", "value": "buttons", "became": "What a felt floor is fastened down with: thousands of them. To a skate, each one is a bump. They are also the only plastic in the building." },
+    { "roll": "Drive", "value": "comfort", "became": "Trundle just wants a smooth ride. Felt drags, buttons rattle, and it does the rounds on that floor every day." },
+    { "roll": "Verb", "value": "melting", "became": "Felt drags, so the wheels run hot, and a plastic button under a hot wheel melts into a flat glossy patch. So the bumps are also the supply of smooth floor, and a bigger button is a bigger pour. That is why Trundle files complaints that the floor is loose: Fastenings replaces every missing button, per policy, and heavier ones if asked." },
+    { "roll": "Interaction", "value": "draw a path", "became": "You draw the route in yarn and the skate rolls it, melting whatever lies in the strip either side." },
+    { "roll": "Obstacle", "value": "a ticking clock", "became": "Rolling on the premises needs a permit, and permits are measured in seconds. So every route has a length limit, and the stamping between routes takes a moment too." },
+    { "roll": "Initial", "value": "D", "became": "Deputy Dial, a felt alarm clock, who issues the permits, counts them aloud, and stamps each one personally. He is not timing you. He is timing the permit." },
+    { "roll": "Tone", "value": "deadpan bureaucratic", "became": "Every upgrade is a form with a number. Every joke is a memo. A request for a brake is denied on the grounds that the floor is felt, and felt is the brake." },
+    { "roll": "Structure", "value": "a second, parallel game that opens midway", "became": "The Lobby. Fastenings notices the losses and reinforces a second room, which runs alongside the Hall. The Hall is quick routing over buttons that come back in seconds. The Lobby is slow: nothing is there until you scorch the felt." },
+    { "roll": "Twist", "value": "slow things that ripen in real minutes", "became": "Lobby buttons are sewn on properly, which takes real minutes, and a button left alone gets reinforced a size at a time. So you pop in every few minutes for one big pass while the right skate (found in a drawer; it does not rhyme) keeps rolling your last route in the Hall." },
+    { "roll": "Scale", "value": "thousands", "became": "9,000 glossy tiles, a few millilitres of dribble at a time. The dearest form costs about 1,300." },
+    { "roll": "Length", "value": "mini (10–60 min)", "became": "About half an hour: the Lobby opens roughly halfway." },
+    { "roll": "Palette", "value": "INKPINK", "became": "Six colours from white to ink: the two purples are felt, the pinks are glossy floor and buttons, and white is thread, yarn and paperwork." },
+    { "roll": "Music", "value": "8-bit chiptune, hirajoshi", "became": "A tidy little march for pulse lead, square arpeggio and triangle bass on five notes (A B C E F), opening with two staccato ticks for the Deputy. Drums join when the Lobby opens, and every blip, stamp and melted button is on the same five notes. The tea cosy really does muffle the ticking." },
+    { "roll": "Ending", "value": "hit a target", "became": "The meter was the whole game: 9,000 tiles, and it stops there.", "spoiler": true },
+    { "roll": "Turn", "value": "it works far too well", "became": "With no felt left there is no friction left either, and the brake was denied back at the start. Trundle cannot stop. Neither can the filing drawers, the tin of polish (for glossy surfaces only), or the Deputy, who asks that his position be recorded as \"approximate\". Form 9 is re-opened. Allow 6 to 8 weeks.", "spoiler": true },
+    { "roll": "Context", "value": "none", "became": "No calendar nod today. Just felt, buttons and paperwork." }
+  ],
+  "outro": "Nobody chose any of this. The dice did. We just took it seriously."
+}

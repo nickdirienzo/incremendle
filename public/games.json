@@ -1575,5 +1575,46 @@
     "tone": "breathless gossip",
     "context": "none",
     "palette": "nyx8"
+  },
+  {
+    "n": 41,
+    "slug": "buttoned-down",
+    "date": "2026-12-02",
+    "title": "Buttoned Down",
+    "tagline": "Felt Hall's floor is felt, fastened down with thousands of buttons, and Trundle the courier skate (who only speaks in rhyme) feels every one. Hot wheels melt a button into a patch of glossy floor, so it draws its routes through them, a few permitted seconds at a time, while Deputy Dial counts aloud.",
+    "emoji": "🛼🧵",
+    "scale": "thousands",
+    "minutes": "25–40",
+    "seed": 2505385751,
+    "subject": {
+      "text": "a roller skate who only speaks in rhyme",
+      "emoji": "🛼",
+      "name": "roller skate",
+      "subgroup": "transport-ground",
+      "trait": "{} who only speaks in rhyme"
+    },
+    "verb": "melting",
+    "object": "buttons",
+    "interaction": "draw a path",
+    "arc": {
+      "drive": "comfort",
+      "obstacle": "a ticking clock",
+      "turn": "it works far too well",
+      "initial": "D"
+    },
+    "length": "mini (10–60 min)",
+    "structure": [
+      "a second, parallel game that opens midway"
+    ],
+    "twist": "slow things that ripen in real minutes",
+    "ending": "hit a target",
+    "look": "felt and yarn",
+    "music": {
+      "style": "8-bit chiptune",
+      "scale": "hirajoshi"
+    },
+    "tone": "deadpan bureaucratic",
+    "context": "none",
+    "palette": "inkpink"
   }
 ]
