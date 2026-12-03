@@ -1616,5 +1616,46 @@
     "tone": "deadpan bureaucratic",
     "context": "none",
     "palette": "inkpink"
+  },
+  {
+    "n": 42,
+    "slug": "nothing-to-write-home-about",
+    "date": "2026-12-03",
+    "title": "Nothing to Write Home About",
+    "tagline": "Gino, a garlic in witness protection, was promised an island and got the Tedbury ring-road roundabout. Too proud to say so, he rubs postcards until home will know the smell and plants them in the flowerbed, while Tansy Thwaite of Tedbury in Bloom decides whether any of it is worth writing home about.",
+    "emoji": "🧄📮",
+    "scale": "millions",
+    "minutes": "75–120",
+    "seed": 1333908629,
+    "subject": {
+      "text": "a garlic in witness protection",
+      "emoji": "🧄",
+      "name": "garlic",
+      "subgroup": "food-vegetable",
+      "trait": "{} in witness protection"
+    },
+    "verb": "planting",
+    "object": "postcards",
+    "interaction": "rub",
+    "arc": {
+      "drive": "pride",
+      "obstacle": "a critic",
+      "turn": "a quiet, smaller win",
+      "initial": "T"
+    },
+    "length": "short (1–3 hours)",
+    "structure": [
+      "producers that make producers (tier 2 makes tier 1)"
+    ],
+    "twist": "combos and streaks",
+    "ending": "choose between two endings",
+    "look": "pixel art",
+    "music": {
+      "style": "steel drum calypso",
+      "scale": "dorian"
+    },
+    "tone": "sports commentary",
+    "context": "none",
+    "palette": "cl8uds"
   }
 ]

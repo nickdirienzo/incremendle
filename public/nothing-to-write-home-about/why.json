@@ -1,0 +1,98 @@
+{
+ "intro": "Every day a pair of dice rolls a pile of unrelated words, and the game has to use all of them. Today: a garlic in witness protection, planting, postcards, pride, a critic, steel drums and sports commentary. Here is how they all ended up on one roundabout. Today's roll was seed 1333908629.",
+ "rolls": [
+  {
+   "roll": "Subject",
+   "value": "a garlic in witness protection",
+   "became": "Gino testified against the Count and told the whole courtroom he was being sent to an island. The Program kept its word: a traffic island, the ring-road roundabout in Tedbury, chosen because nobody has ever looked twice at a roundabout. His papers say \"Allium, ornamental\"."
+  },
+  {
+   "roll": "Drive",
+   "value": "pride",
+   "became": "He said island, in front of everyone, and he would rather grow a visitor centre than admit it's a roundabout. So home is getting postcards."
+  },
+  {
+   "roll": "Object",
+   "value": "postcards",
+   "became": "A postcard is bragging in its purest form: wish you were here means look where I am. He can't sign one (no names, no return address), which is where the rubbing comes in."
+  },
+  {
+   "roll": "Interaction",
+   "value": "rub",
+   "became": "You rub garlic on bread to leave the flavour behind, so Gino rubs himself on every card. No signature needed: anyone back home knows that smell."
+  },
+  {
+   "roll": "Verb",
+   "value": "planting",
+   "became": "There is no postbox on a roundabout and the traffic never stops. But a roundabout is a council flowerbed and he is a bulb, and in a bulb's experience you plant one thing and get more of it. The drivers going round take the ripe ones."
+  },
+  {
+   "roll": "Structure",
+   "value": "producers that make producers",
+   "became": "Card sprouts grow postcards, spinner racks drop cards that root into sprouts, kiosks put racks outside, gift shops open kiosks and a visitor centre builds gift shops. It is the least discreet thing ever done in witness protection."
+  },
+  {
+   "roll": "Obstacle",
+   "value": "a critic",
+   "became": "Tansy Thwaite, judge of Tedbury in Bloom, whose report on the roundabout last year was four words long and gave the game its title. She amends it in pen, one rosette at a time."
+  },
+  {
+   "roll": "Initial",
+   "value": "T",
+   "became": "Tansy Thwaite, Tedbury, and Tedbury in Bloom. The dice asked for one."
+  },
+  {
+   "roll": "Twist",
+   "value": "combos and streaks",
+   "became": "Rub without a pause and every card is worth more; every tenth is a lap of honour. Tansy only hands over a rosette for an unbroken run, because a gap in the rubbing is a bare patch in the bed."
+  },
+  {
+   "roll": "Tone",
+   "value": "sports commentary",
+   "became": "Two pigeons in the bus shelter across the road have headsets and call the whole thing like a cup final. One of them is Clive."
+  },
+  {
+   "roll": "Look",
+   "value": "pixel art",
+   "became": "A 320 by 208 pixel roundabout with a Kerb Cam close-up underneath, like a replay inset. Every word inside the picture is a three by five pixel alphabet."
+  },
+  {
+   "roll": "Palette",
+   "value": "CL8UDS",
+   "became": "Eight sunset-cloud colours, peach down to slate blue, so the grass is lavender and it is always just after tea."
+  },
+  {
+   "roll": "Music",
+   "value": "steel drum calypso, dorian",
+   "became": "They said island, so he committed. A steel pan in D dorian that picks up strummed chops, drums and a second pan as the roundabout fills. Buy the oil drum and your rubs ring like one too."
+  },
+  {
+   "roll": "Scale",
+   "value": "millions",
+   "became": "Commended at 1,500 postcards out, Gold at 900 million. A million is a lot of postcards for a town with one chemist."
+  },
+  {
+   "roll": "Length",
+   "value": "short (1–3 hours)",
+   "became": "About an hour and a half over a couple of sittings. The bed ticks over slowly while you're away, and the pigeons give you the highlights."
+  },
+  {
+   "roll": "Ending",
+   "value": "choose between two endings",
+   "became": "At Gold, Tansy needs a name for the plaque. You can sign it, and be right about the island in brass and on the front page. Or you can leave it blank and hand her the one card that has sat in a jam jar on the kerb since the start: the first he ever rubbed, addressed to his Nonna.",
+   "spoiler": true
+  },
+  {
+   "roll": "Turn",
+   "value": "a quiet, smaller win",
+   "became": "Sign it and the Program moves him by dawn, to a kitchen island in a showroom. Send the card and nobody ever knows who won the Gold, except one fridge a long way away. The pigeons think he'll take that.",
+   "spoiler": true
+  },
+  {
+   "roll": "Context",
+   "value": "none",
+   "became": "No calendar nod today. Roundabouts are for all seasons."
+  }
+ ],
+ "outro": "Nobody chose any of this. The dice did. We just took it seriously."
+}

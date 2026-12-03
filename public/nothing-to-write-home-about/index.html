@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nothing to Write Home About · Incremendle</title>
+<meta name="description" content="A garlic in witness protection was promised an island and got a roundabout. He rubs postcards, plants them in the flowerbed, and takes on the judge of Tedbury in Bloom. Incremendle.">
+<meta property="og:site_name" content="Incremendle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nothing to Write Home About">
+<meta property="og:description" content="Gino, a garlic in witness protection, was promised an island and got the Tedbury ring-road roundabout. Too proud to say so, he rubs postcards until home will know the smell and plants them in the flowerbed, while Tansy Thwaite of Tedbury in Bloom decides whether any of it is worth writing home about.">
+<meta property="og:url" content="https://incremendle.com/nothing-to-write-home-about/">
+<meta property="og:image" content="https://incremendle.com/nothing-to-write-home-about/og.png?v=cdb3dfd1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nothing to Write Home About: Gino, a garlic in witness protection, was promised an island and got the Tedbury ring-road roundabout. Too proud to say so, he rubs postcards until home will know the smell and plants them in the flowerbed, while Tansy Thwaite of Tedbury in Bloom decides whether any of it is worth writing home about.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared/fonts/pixelify-sans/font.css">
+<link rel="stylesheet" href="/shared/fonts/silkscreen/font.css">
+<link rel="stylesheet" href="/shared/fonts/vt323/font.css">
+<style>
+  /* CL8UDS by _Nicola, plus one ink and one paper mixed from it for text. */
+  :root { --c1: #fcb08c; --c2: #ef9d7f; --c3: #d6938a; --c4: #b48d92; --c5: #a597a1; --c6: #8fa0bf; --c7: #9aabc9; --c8: #a5b7d4;
+    --ink: #2c2f4a; --paper: #fff3e6; --head: 'Pixelify Sans', system-ui, sans-serif; --ui: 'VT323', 'Pixelify Sans', monospace; --tiny: 'Silkscreen', 'Pixelify Sans', monospace; color-scheme: dark; }
+  html, body { background: var(--ink); color: var(--paper); }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; font: 400 20px/1.15 var(--ui);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: max(10px, env(safe-area-inset-top, 0px)) max(40px, env(safe-area-inset-bottom, 0px));
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; }
+  header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 2px 0 10px; }
+  h1 { margin: 0; font: 700 27px/1 var(--head); color: var(--ink); background: var(--c1); padding: 6px 10px 7px; box-shadow: 4px 4px 0 var(--c3); }
+  header p { margin: 0; font: 400 11px/1.2 var(--tiny); color: var(--c8); letter-spacing: 1px; }
+  .game { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 18px; align-items: start; }
+  @media (max-width: 760px) { .game { grid-template-columns: 1fr; } }
+  .box { background: var(--paper); color: var(--ink); box-shadow: 0 0 0 3px var(--c6), 5px 5px 0 3px #00000055; }
+  .play { padding: 10px; }
+  .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 8px; }
+  .res { font: 400 19px/1 var(--ui); white-space: nowrap; }
+  .res b { font: 400 36px/1 var(--ui); }
+  .chip { font: 400 11px/1 var(--tiny); color: var(--paper); background: var(--ink); padding: 4px 6px 5px; white-space: nowrap; }
+  .chip.hot { background: var(--c2); color: var(--ink); }
+  .goal { flex: 1 1 300px; display: flex; align-items: center; gap: 8px; min-width: 0; font: 400 11px/1 var(--tiny); }
+  .goal .end { font: 400 18px/1 var(--ui); white-space: nowrap; }
+  .meter { position: relative; flex: 1; height: 14px; min-width: 60px; background: var(--c8); box-shadow: 0 0 0 2px var(--ink); }
+  .meter i { position: absolute; inset: 0 auto 0 0; width: 0; background: repeating-linear-gradient(90deg, var(--c1) 0 6px, var(--c2) 6px 8px); }
+  .act { font: 400 19px/1 var(--ui); color: var(--ink); background: var(--c1); border: 0; padding: 8px 12px 9px; cursor: pointer; box-shadow: 0 0 0 2px var(--ink), 3px 3px 0 2px var(--c3); }
+  .act.pulse { animation: glow 1s steps(2) infinite; }
+  #choice { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 10px; padding: 8px 10px; background: var(--c8); box-shadow: 0 0 0 2px var(--ink); }
+  #choice p { margin: 0; flex: 1 1 240px; font: 400 19px/1.25 var(--ui); }
+  #nonnaBtn { background: var(--paper); }
+  .verdict { margin: -2px 0 8px; font: 400 18px/1.2 var(--ui); color: #2c2f4acc; }
+  .verdict q { font-style: italic; quotes: '“' '”'; color: var(--ink); }
+  canvas#stage { display: block; width: 100%; max-width: calc((100vh - 300px) * 320 / 208); min-width: min(100%, 420px); margin: 0 auto; aspect-ratio: 320 / 208;
+    image-rendering: pixelated; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; cursor: ew-resize; box-shadow: 0 0 0 2px var(--ink); }
+  @media (max-width: 760px) { canvas#stage { min-width: 0; max-width: none; } }
+  canvas#stage:focus-visible, .act:focus-visible, .up:focus-visible, .bought:focus-visible, #shareBtn:focus-visible, #againBtn:focus-visible, #bought summary:focus-visible { outline: 3px solid var(--c2); outline-offset: 2px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 5px; margin: 9px 0 0; padding: 0; list-style: none; }
+  .stats li { font: 400 17px/1 var(--ui); color: #2c2f4abb; background: var(--c8); padding: 4px 7px 5px; }
+  .stats li b { font-weight: 400; color: #2c2f4a; }
+  .log { margin: 9px 0 0; min-height: 3.2em; padding: 7px 10px 8px; font: 400 20px/1.3 var(--ui); background: var(--ink); color: var(--paper); }
+  .log b { font: 400 10px/1 var(--tiny); color: var(--ink); background: var(--c1); padding: 3px 5px 4px; margin-right: 7px; letter-spacing: 1px; vertical-align: 2px; }
+
+  aside { position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow: auto; scrollbar-width: thin; }
+  @media (max-width: 760px) { aside { position: static; max-height: none; overflow: visible; } }
+  .col { padding: 11px 11px 12px; }
+  .col h2 { margin: 0 0 8px; font: 700 19px/1 var(--head); }
+  .col h3 { margin: 10px 0 6px; font: 400 11px/1 var(--tiny); letter-spacing: 1px; color: #2c2f4acc; }
+  #afford { font: 400 11px/1 var(--tiny); }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  @media (max-width: 760px) and (min-width: 520px) { .grid2 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .up { position: relative; display: flex; flex-direction: column; gap: 3px; min-width: 0; text-align: left; font: 400 17px/1.05 var(--ui); color: #2c2f4aaa; background: var(--c8);
+    border: 0; padding: 6px 7px 7px; cursor: pointer; box-shadow: 0 0 0 2px var(--c5); }
+  .up b { font: 400 18px/1.05 var(--ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up em { font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up.can { color: var(--ink); background: var(--c1); box-shadow: 0 0 0 2px var(--ink), 3px 3px 0 2px var(--c3); }
+  .up[aria-disabled="true"] { cursor: default; }
+  .up.odd b::before, .bought.odd::before { content: '♪ '; }
+  .up .tag { position: absolute; top: -6px; right: 3px; font: 400 9px/1 var(--tiny); font-style: normal; color: var(--paper); background: var(--ink); padding: 2px 4px 3px; }
+  .up.new { animation: glow 1s steps(2) 8; }
+  @keyframes glow { 50% { box-shadow: 0 0 0 2px var(--ink), 0 0 0 5px var(--c2); } }
+  #tip { position: fixed; z-index: 50; width: 270px; pointer-events: none; font: 400 19px/1.25 var(--ui); color: var(--ink); background: var(--paper); box-shadow: 0 0 0 3px var(--ink), 6px 6px 0 3px #00000066; }
+  #tip .hd { display: block; font: 400 10px/1.3 var(--tiny); color: var(--paper); background: var(--ink); padding: 4px 8px 5px; letter-spacing: 1px; }
+  #tip .in { padding: 7px 9px 9px; }
+  #tip b { display: block; font: 400 23px/1.1 var(--ui); margin-bottom: 4px; }
+  #tip .fx { display: block; margin-top: 6px; padding: 4px 6px 5px; background: var(--c1); }
+  #tip i { display: block; margin-top: 6px; padding-top: 5px; border-top: 2px dotted var(--c5); font-style: normal; color: #2c2f4acc; }
+  #tip small { display: block; margin-top: 5px; font: 400 10px/1.2 var(--tiny); }
+  #tip.inline { position: static; width: auto; margin: 10px 0 0; box-shadow: 0 0 0 2px var(--ink); }
+  #bought { margin: 11px 0 0; }
+  #bought summary { display: flex; align-items: center; gap: 6px; font: 400 18px/1 var(--ui); cursor: pointer; list-style: none; padding: 3px 2px; }
+  #bought summary::-webkit-details-marker { display: none; }
+  #bought summary::before { content: '▸'; }
+  #bought[open] summary::before { content: '▾'; }
+  .shelf { display: flex; flex-wrap: wrap; gap: 5px; padding: 6px 2px 2px; }
+  .bought { max-width: 100%; font: 400 15px/1 var(--ui); color: var(--ink); background: var(--c8); border: 0; padding: 4px 6px 5px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bought.odd { background: var(--c1); }
+  .bought:hover, .bought.on { background: var(--ink); color: var(--paper); }
+
+  #ending { margin: 18px 0 0; max-width: 760px; padding: 16px 20px 18px; }
+  #ending h2 { font: 700 24px/1.15 var(--head); margin: 0 0 8px; }
+  #ending p { margin: 8px 0; font: 400 20px/1.4 var(--ui); }
+  #shareBtn, #againBtn { margin: 10px 14px 0 0; font: 400 20px/1 var(--ui); color: var(--ink); background: var(--c1); border: 0; padding: 10px 14px 11px; cursor: pointer; box-shadow: 0 0 0 2px var(--ink), 3px 3px 0 2px var(--c3); }
+  #againBtn { background: var(--c8); }
+  @media (prefers-reduced-motion: reduce) { .up.new, .act.pulse { animation: none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "@strudel/web": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/core": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/webaudio": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/soundfonts": "/shared/lib/@strudel/soundfonts@1.3.0/index.mjs"
+} }
+</script>
+<script src="/shared/daily.js" data-day="42" data-credits data-why></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Nothing to Write Home About</h1>
+    <p>LIVE FROM THE TEDBURY RING ROAD ROUNDABOUT</p>
+  </header>
+  <div class="game">
+    <main>
+      <div class="box play">
+        <div class="hud">
+          <div class="res" title="Postcards: rubbed, planted and grown. You plant them to grow more."><b id="cards">0</b> postcards <span class="chip" id="rate" hidden></span> <span class="chip" id="streak" hidden></span></div>
+          <div class="goal" title="Tedbury in Bloom: postcards out so far, against what the judge wants to see before she'll come."><span>IN BLOOM</span><div class="meter"><i id="bar"></i></div><span class="end" id="goalTxt"></span></div>
+          <button id="judgeBtn" class="act pulse" type="button" aria-describedby="tip" hidden>Call the judge</button>
+        </div>
+        <p class="verdict" id="verdict"></p>
+        <div id="choice" hidden>
+          <p>Gold. Tansy has her pen out: <q>And the gardener's name, for the plaque?</q></p>
+          <button id="signBtn" class="act" type="button" aria-describedby="tip">Sign the plaque</button>
+          <button id="nonnaBtn" class="act" type="button" aria-describedby="tip">Send Nonna's card</button>
+        </div>
+        <canvas id="stage" width="320" height="208" tabindex="0" aria-label="A roundabout at sunset, and a close-up of the kerb where a garlic stands on a postcard. Drag back and forth across it to rub the postcard, or press Space."></canvas>
+        <ul class="stats" id="stats" hidden></ul>
+        <p class="log" id="log" aria-live="polite"></p>
+      </div>
+    </main>
+    <aside id="side">
+      <div class="box col" id="col" hidden>
+        <h2 id="shopHead">Plant <span id="afford"></span></h2>
+        <div id="shop"><div class="grid2" id="plantGrid"></div><h3 id="kitHead" hidden>KIT</h3><div class="grid2" id="kitGrid"></div></div>
+        <details id="bought" hidden><summary>Bought · <span id="boughtN">0</span></summary><div class="shelf" id="shelf"></div></details>
+      </div>
+      <div id="tip" role="tooltip" hidden></div>
+    </aside>
+  </div>
+  <section id="ending" class="box" hidden>
+    <h2 id="endHead">FULL TIME</h2>
+    <div id="endTxt"></div>
+    <button id="shareBtn" type="button">Share result</button>
+  </section>
+</div>
+<script type="module">
+import { createAudio, scale } from '/shared/kit/audio.mjs';
+import { createMusic } from '/shared/kit/music.mjs';
+import * as Sprites from '/shared/kit/sprites.mjs';
+import * as E from './economy.mjs';
+
+const $ = id => document.getElementById(id);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DEBUG = location.search.includes('debug');
+const C = { a: '#fcb08c', b: '#ef9d7f', c: '#d6938a', d: '#b48d92', e: '#a597a1', f: '#8fa0bf', g: '#9aabc9', h: '#a5b7d4', k: '#2c2f4a', w: '#fff3e6' };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+// ---------- Save ----------
+const KEY = window.DailyGame ? DailyGame.storageKey('save') : 'di:42:save';
+let raw = null;
+try { raw = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+let S = E.load(raw);
+if (S.ended) { S.rosettes = E.ROSETTES.length; S.choosing = false; if (!S.endKind) S.endKind = 'quiet'; }
+function save() {
+  S.last = Date.now();
+  const { insp, streak, lastRub, ...keep } = S;
+  try { localStorage.setItem(KEY, JSON.stringify(keep)); } catch (e) {}
+}
+// In the finished world everything has been bought and planted.
+const L = id => S.ended ? E.BY_ID[id].max : E.lvl(S, id);
+const SHOWN = [48, 14, 8, 4, 2];
+const shown = i => S.ended ? SHOWN[i] : Math.min(SHOWN[i], Math.floor(S.have[i] + 1e-6));
+
+// ---------- Sound: D dorian (D E F G A B C), the music's scale ----------
+const A = createAudio({ sfxTrim: 1, musicTrim: 18.7 });
+const N = scale('dorian', 62);
+const sfx = {
+  rub(i = 0) { A.tone({ type: 'triangle', freq: N(i % 6), dur: 0.03, vol: 0.4, release: 0.04 }); },
+  done(n = 1) {
+    const d = 7 + ((n - 1) % 8);
+    if (L('drum')) { A.tone({ type: 'bell', freq: N(d), dur: 0.16, vol: 0.34 }); A.tone({ type: 'triangle', freq: N(d), dur: 0.1, vol: 0.2 }); }
+    else A.tone({ type: 'pluck', freq: N(d), dur: 0.11, vol: 0.52 });
+  },
+  lap() { [7, 9, 11, 14].forEach((d, i) => A.tone({ type: 'pluck', freq: N(d), dur: 0.1, vol: 0.34, at: A.now + i * 0.07 })); },
+  lost() { A.tone({ type: 'triangle', freq: N(2), dur: 0.09, vol: 0.4 }); A.tone({ type: 'triangle', freq: N(0), dur: 0.14, vol: 0.4, at: A.now + 0.1 }); },
+  wipe() { A.tone({ type: 'triangle', freq: N(4), dur: 0.05, vol: 0.5, cutoff: 1400 }); },
+  take() { A.tone({ type: 'sine', freq: N(9), dur: 0.05, vol: 0.48 }); },
+  deny() { A.tone({ type: 'triangle', freq: N(-3), dur: 0.08, vol: 0.44, cutoff: 900 }); },
+  unlock() { A.tone({ type: 'pluck', freq: N(9), dur: 0.1, vol: 0.4 }); A.tone({ type: 'pluck', freq: N(11), dur: 0.16, vol: 0.4, at: A.now + 0.1 }); },
+  buy() { [4, 7, 9].forEach((d, i) => A.tone({ type: 'pluck', freq: N(d), dur: 0.09, vol: 0.38, at: A.now + i * 0.07 })); },
+  plant() { A.tone({ type: 'triangle', freq: N(0), dur: 0.05, vol: 0.42 }); A.tone({ type: 'pluck', freq: N(4), dur: 0.09, vol: 0.34, at: A.now + 0.05 }); },
+  whistle() { A.tone({ type: 'sine', freq: N(18), dur: 0.09, vol: 0.48 }); A.tone({ type: 'sine', freq: N(18), dur: 0.22, vol: 0.48, at: A.now + 0.14 }); },
+  fail() { [4, 2, 0].forEach((d, i) => A.tone({ type: 'triangle', freq: N(d), dur: 0.12, vol: 0.4, at: A.now + i * 0.12 })); },
+  rosette() {
+    [0, 2, 4, 7, 9, 11, 14].forEach((d, i) => A.tone({ type: 'pluck', freq: N(d), dur: 0.12, vol: 0.22, at: A.now + i * 0.08 }));
+    A.tone({ type: 'bell', freq: N(14), dur: 0.5, vol: 0.26, at: A.now + 0.6 }); A.tone({ type: 'triangle', freq: N(-7), dur: 0.7, vol: 0.3, at: A.now + 0.6 });
+  },
+  finale() {
+    [0, 2, 4, 7, 9, 11, 14, 16, 18].forEach((d, i) => A.tone({ type: 'pluck', freq: N(d), dur: 0.14, vol: 0.28, at: A.now + i * 0.1 }));
+    [21, 18, 16, 14].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 0.5, vol: 0.22, at: A.now + 1 + i * 0.28 }));
+    A.tone({ type: 'triangle', freq: N(-7), dur: 2, vol: 0.3, at: A.now + 1 });
+  },
+  quiet() {
+    [14, 11, 9, 7].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 0.6, vol: 0.26, at: A.now + i * 0.42 }));
+    A.tone({ type: 'triangle', freq: N(-7), dur: 2.4, vol: 0.3, at: A.now + 1.3 }); A.tone({ type: 'bell', freq: N(14), dur: 0.9, vol: 0.2, at: A.now + 1.9 });
+  },
+};
+if (DEBUG) window.__game = { A, sfx, long: ['finale', 'quiet', 'rosette'], E, get S() { return S; } };
+const play = (name, ...a) => { if (!document.hidden) sfx[name](...a); };
+
+let music = null, soundtrack = null, makeSoundtrack = null, lastPhase = null;
+function song() { return (soundtrack ??= makeSoundtrack(music.strudel))(E.phaseOf(S)); }
+import('./music.mjs').then(m => { makeSoundtrack = m.createSoundtrack; return createMusic(A, { soundfonts: true, song }); })
+  .then(m => { music = m; lastPhase = E.phaseOf(S); music.update(); if (DEBUG) window.__game.music = m; }).catch(e => console.warn('music', e));
+const refreshMusic = () => { const k = E.phaseOf(S); if (k !== lastPhase) { lastPhase = k; if (music) music.update(); } };
+
+// ---------- Pixel sprites, all drawn here by hand ----------
+function mk(name, w, h, draw, edge) {
+  let c = Sprites.canvas(w, h); const x = c.getContext('2d');
+  const R = (px, py, pw, ph, col) => { x.fillStyle = C[col] || col; x.fillRect(px, py, pw, ph); };
+  draw(R, x);
+  if (edge) c = Sprites.outline(c, C[edge] || edge, 1);
+  return Sprites.register(name, c);
+}
+function ell(R, cx, cy, rx, ry, col) { for (let y = -ry; y <= ry; y++) { const hw = Math.round(rx * Math.sqrt(1 - (y / ry) ** 2)); R(cx - hw, cy + y, hw * 2, 1, col); } }
+// A 3x5 bitmap alphabet for everything written inside the picture.
+const GLYPH = { A: '010101111101101', B: '110101110101110', C: '011100100100011', D: '110101101101110', E: '111100110100111', F: '111100110100100', G: '011100101101011', H: '101101111101101', I: '111010010010111',
+  J: '001001001101010', K: '101101110101101', L: '100100100100111', M: '101111111101101', N: '111101101101101', O: '010101101101010', P: '110101110100100', Q: '010101101110011', R: '110101110101101',
+  S: '011100010001110', T: '111010010010010', U: '101101101101111', V: '101101101101010', W: '101101111111101', X: '101101010101101', Y: '101101010010010', Z: '111001010100111',
+  0: '111101101101111', 1: '010110010010111', 2: '110001010100111', 3: '110001010001110', 4: '101101111001001', 5: '111100110001110', 6: '011100111101111', 7: '111001010010010', 8: '111101111101111', 9: '111101111001110',
+  '.': '000000000000010', ',': '000000000010100', '!': '010010010000010', ':': '000010000010000', x: '000101010101000', '+': '000010111010000', '-': '000000111000000', '/': '001001010100100', '\'': '010010000000000', '?': '110001010000010' };
+function text(x, str, px, py, col = C.k) {
+  x.fillStyle = col;
+  for (const ch0 of String(str)) {
+    const ch = GLYPH[ch0] ? ch0 : ch0.toUpperCase(), gl = GLYPH[ch];
+    if (gl) for (let i = 0; i < 15; i++) if (gl[i] === '1') x.fillRect(px + i % 3, py + Math.floor(i / 3), 1, 1);
+    px += 4;
+  }
+  return px;
+}
+const textW = s => String(s).length * 4 - 1;
+function label(x, str, cx, y, col = C.k, bg = C.w) { const w = textW(str), px = Math.round(cx - w / 2); if (bg) { x.fillStyle = bg; x.fillRect(px - 2, y - 2, w + 4, 9); } text(x, str, px, y, col); }
+
+const SPR = {};
+SPR.garlic = mk('Gino', 28, 30, (R) => {
+  ell(R, 14, 19, 12, 10, 'w');
+  for (let y = 3; y <= 11; y++) { const hw = Math.round(1 + (y - 3) * 0.6); R(14 - hw, y, hw * 2, 1, 'w'); }
+  R(13, 0, 2, 4, 'e'); R(12, 0, 1, 1, 'e');
+  for (let y = 11; y <= 28; y++) { const k = Math.round(2.5 * Math.sin((y - 11) / 17 * Math.PI)); R(8 - k, y, 1, 1, 'h'); R(19 + k, y, 1, 1, 'h'); }
+  for (let y = 13; y <= 26; y++) R(23, y, 2, 1, 'h');
+  R(11, 29, 1, 1, 'e'); R(14, 29, 1, 1, 'e'); R(17, 29, 1, 1, 'e');
+  R(10, 17, 2, 3, 'k'); R(17, 17, 2, 3, 'k'); R(10, 17, 1, 1, 'w'); R(17, 17, 1, 1, 'w');
+  R(6, 21, 2, 1, 'a'); R(21, 21, 2, 1, 'a');
+  R(12, 24, 1, 1, 'k'); R(13, 25, 3, 1, 'k'); R(16, 24, 1, 1, 'k');
+}, 'k');
+SPR.tache = mk('false moustache', 14, 4, (R) => { R(1, 0, 5, 2, 'k'); R(8, 0, 5, 2, 'k'); R(6, 0, 2, 1, 'k'); R(0, 1, 2, 2, 'k'); R(12, 1, 2, 2, 'k'); R(0, 3, 1, 1, 'k'); R(13, 3, 1, 1, 'k'); });
+SPR.shades = mk('sunglasses', 18, 5, (R) => { R(0, 0, 18, 1, 'k'); R(1, 1, 7, 3, 'k'); R(10, 1, 7, 3, 'k'); R(2, 4, 5, 1, 'k'); R(11, 4, 5, 1, 'k'); R(2, 2, 2, 1, 'h'); R(11, 2, 2, 1, 'h'); });
+SPR.mini = mk('Gino, from across the road', 9, 11, (R) => { ell(R, 4, 7, 4, 3, 'w'); R(3, 2, 3, 3, 'w'); R(4, 0, 1, 2, 'e'); R(3, 6, 1, 2, 'k'); R(6, 6, 1, 2, 'k'); R(8, 6, 1, 3, 'h'); }, 'k');
+SPR.sprout = ['a', 'h', 'c'].map((col, i) => mk(`card sprout ${i + 1}`, 5, 8, (R) => { R(0, 0, 5, 4, 'k'); R(1, 1, 3, 2, 'w'); R(1, 1, 2, 1, col); R(2, 4, 1, 4, 'f'); R(3, 5, 1, 1, 'f'); R(1, 6, 1, 1, 'f'); }));
+SPR.rack = mk('spinner rack', 7, 14, (R) => { R(3, 0, 1, 13, 'k'); R(1, 13, 5, 1, 'k'); R(2, 0, 3, 1, 'a'); for (const [px, py, col] of [[0, 2, 'w'], [4, 2, 'a'], [0, 6, 'h'], [4, 6, 'w'], [0, 10, 'c'], [4, 10, 'w']]) { R(px, py, 3, 3, col); R(px, py + 3, 3, 1, 'k'); } });
+SPR.kiosk = mk('kiosk', 13, 14, (R) => { R(1, 5, 11, 9, 'h'); for (let i = 0; i < 13; i++) R(i, 2, 1, 3, i % 4 < 2 ? 'b' : 'w'); R(0, 1, 13, 1, 'k'); R(0, 5, 1, 9, 'k'); R(12, 5, 1, 9, 'k'); R(3, 6, 7, 4, 'k'); R(4, 7, 2, 2, 'w'); R(7, 7, 2, 2, 'a'); R(2, 10, 9, 1, 'w'); R(0, 13, 13, 1, 'k'); });
+SPR.shop = mk('gift shop', 20, 17, (R) => { R(1, 7, 18, 10, 'w'); R(0, 4, 20, 3, 'c'); R(0, 3, 20, 1, 'k'); R(4, 0, 12, 5, 'k'); R(5, 1, 10, 3, 'a'); R(7, 2, 1, 1, 'k'); R(9, 2, 1, 1, 'k'); R(11, 2, 1, 1, 'k'); R(8, 11, 4, 6, 'd'); R(11, 14, 1, 1, 'w'); R(2, 9, 5, 4, 'g'); R(13, 9, 5, 4, 'g'); R(3, 10, 1, 2, 'w'); R(5, 10, 1, 2, 'a'); R(14, 10, 1, 2, 'a'); R(16, 10, 1, 2, 'w'); R(0, 7, 1, 10, 'k'); R(19, 7, 1, 10, 'k'); R(0, 16, 20, 1, 'k'); });
+SPR.centre = mk('visitor centre', 30, 24, (R) => { R(1, 10, 28, 14, 'g'); R(3, 7, 24, 3, 'f'); R(7, 5, 16, 2, 'f'); R(3, 6, 24, 1, 'k'); R(7, 4, 16, 1, 'k'); R(15, 0, 1, 5, 'k'); R(16, 0, 4, 3, 'a'); for (const px of [4, 9, 20, 25]) R(px, 11, 1, 13, 'w'); R(12, 15, 6, 9, 'h'); R(11, 14, 8, 1, 'k'); R(11, 14, 1, 10, 'k'); R(18, 14, 1, 10, 'k'); R(15, 15, 1, 9, 'k'); R(21, 12, 4, 4, 'a'); R(23, 13, 1, 2, 'k'); R(5, 12, 4, 3, 'w'); R(0, 10, 1, 14, 'k'); R(29, 10, 1, 14, 'k'); R(0, 23, 30, 1, 'k'); R(1, 10, 28, 1, 'k'); });
+SPR.car = ['a', 'g', 'c', 'w'].map((col, i) => mk(`car ${i + 1}`, 13, 7, (R) => { R(0, 3, 13, 3, col); R(3, 0, 7, 3, col); R(4, 1, 2, 2, 'h'); R(7, 1, 2, 2, 'h'); R(2, 6, 2, 1, 'k'); R(9, 6, 2, 1, 'k'); R(12, 4, 1, 1, 'w'); }, 'k'));
+SPR.pigeon = mk('a commentator', 8, 8, (R) => { R(1, 3, 5, 4, 'w'); R(4, 1, 3, 3, 'w'); R(5, 2, 1, 1, 'k'); R(7, 2, 1, 1, 'a'); R(1, 4, 3, 2, 'd'); R(0, 5, 1, 1, 'd'); R(2, 7, 1, 1, 'a'); R(4, 7, 1, 1, 'a'); R(4, 0, 3, 1, 'k'); R(3, 1, 1, 2, 'k'); R(6, 3, 1, 1, 'k'); });
+SPR.shelter = mk('the commentary box', 36, 20, (R, x) => { x.globalAlpha = 0.55; R(2, 2, 32, 13, 'h'); x.globalAlpha = 1; R(0, 0, 36, 2, 'k'); R(1, 2, 1, 18, 'k'); R(34, 2, 1, 18, 'k'); R(4, 14, 28, 2, 'd'); R(6, 16, 1, 4, 'k'); R(29, 16, 1, 4, 'k'); R(19, 3, 14, 7, 'k'); text(x, 'LIVE', 21, 4, C.a); });
+SPR.judge = mk('Tansy Thwaite', 12, 20, (R) => { R(3, 0, 5, 2, 'c'); R(1, 2, 9, 1, 'c'); R(5, 1, 2, 1, 'a'); R(3, 3, 5, 4, 'a'); R(4, 4, 1, 1, 'k'); R(6, 4, 1, 1, 'k'); R(4, 6, 3, 1, 'c'); R(2, 7, 7, 9, 'f'); R(2, 7, 7, 1, 'g'); R(5, 8, 1, 6, 'w'); R(8, 9, 4, 5, 'w'); R(9, 10, 2, 1, 'k'); R(9, 12, 2, 1, 'k'); R(3, 16, 2, 4, 'k'); R(6, 16, 2, 4, 'k'); }, 'k');
+SPR.jar = mk('the card for Nonna, in a jam jar', 10, 17, (R) => { R(2, 0, 7, 9, 'k'); R(3, 1, 5, 8, 'w'); R(4, 3, 1, 1, 'a'); R(6, 3, 1, 1, 'a'); R(4, 4, 3, 1, 'a'); R(5, 5, 1, 1, 'a'); R(1, 8, 8, 1, 'd'); R(1, 9, 8, 8, 'h'); R(2, 10, 1, 5, 'w'); R(0, 9, 1, 8, 'k'); R(9, 9, 1, 8, 'k'); R(1, 16, 8, 1, 'k'); });
+SPR.jarEmpty = mk('the jam jar, empty', 10, 17, (R) => { R(1, 8, 8, 1, 'd'); R(1, 9, 8, 8, 'h'); R(2, 10, 1, 5, 'w'); R(0, 9, 1, 8, 'k'); R(9, 9, 1, 8, 'k'); R(1, 16, 8, 1, 'k'); });
+SPR.tin = mk('tin of elbow grease', 9, 7, (R) => { R(0, 1, 9, 6, 'd'); R(0, 0, 9, 2, 'e'); R(2, 3, 5, 2, 'w'); R(3, 4, 3, 1, 'k'); }, 'k');
+SPR.bottle = mk('water bottle', 5, 13, (R) => { R(1, 0, 3, 2, 'k'); R(1, 2, 3, 1, 'h'); R(0, 3, 5, 10, 'g'); R(1, 4, 1, 7, 'w'); R(0, 7, 5, 2, 'a'); }, 'k');
+SPR.cup = mk('cup of orange squash', 6, 8, (R) => { R(4, 0, 1, 3, 'k'); R(0, 2, 6, 1, 'w'); R(0, 3, 6, 3, 'a'); R(1, 6, 4, 2, 'a'); R(1, 4, 1, 2, 'w'); }, 'k');
+SPR.cone = mk('training cone', 7, 8, (R) => { R(3, 0, 1, 2, 'b'); R(2, 2, 3, 2, 'w'); R(1, 4, 5, 2, 'b'); R(0, 6, 7, 2, 'k'); });
+SPR.drum = mk('oil drum, tuned', 15, 14, (R) => { R(0, 3, 15, 11, 'f'); R(0, 6, 15, 1, 'k'); R(0, 10, 15, 1, 'k'); R(1, 0, 13, 4, 'k'); R(2, 1, 11, 2, 'g'); R(4, 1, 2, 1, 'w'); R(8, 2, 2, 1, 'w'); R(11, 1, 1, 1, 'w'); R(2, 4, 2, 1, 'h'); }, 'k');
+SPR.compost = mk('bag of compost', 11, 9, (R) => { R(0, 1, 11, 8, 'd'); R(3, 0, 5, 1, 'k'); R(2, 3, 7, 4, 'w'); R(4, 4, 2, 2, 'f'); R(6, 4, 1, 1, 'a'); }, 'k');
+SPR.palm = mk('inflatable palm', 18, 27, (R) => { R(8, 8, 3, 19, 'c'); for (let y = 10; y < 27; y += 3) R(8, y, 3, 1, 'd'); R(5, 1, 8, 3, 'g'); R(2, 3, 6, 2, 'f'); R(0, 5, 4, 2, 'f'); R(0, 7, 2, 2, 'f'); R(10, 3, 6, 2, 'f'); R(14, 5, 4, 2, 'f'); R(16, 7, 2, 2, 'f'); R(7, 4, 5, 4, 'g'); R(11, 20, 2, 1, 'w'); R(6, 26, 7, 1, 'd'); }, 'k');
+SPR.chair = mk('deckchair', 13, 11, (R) => { for (let i = 0; i < 8; i++) R(1 + i, 1 + i, 4, 1, i % 2 ? 'a' : 'w'); R(0, 0, 2, 1, 'k'); R(2, 5, 1, 6, 'k'); R(10, 2, 1, 9, 'k'); R(0, 10, 13, 1, 'k'); R(6, 8, 6, 1, 'k'); });
+SPR.flag = mk('chequered flag', 10, 13, (R) => { R(0, 0, 1, 13, 'k'); for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) R(1 + i * 2, j * 2, 2, 2, (i + j) % 2 ? 'k' : 'w'); R(9, 0, 1, 6, 'k'); });
+SPR.sign = mk('brown tourist sign', 27, 14, (R, x) => { R(0, 0, 27, 9, 'k'); R(1, 1, 25, 7, 'c'); text(x, 'ISLE', 2, 2, C.w); R(19, 4, 4, 1, 'w'); R(22, 3, 1, 3, 'w'); R(23, 4, 1, 1, 'w'); R(12, 9, 2, 5, 'k'); });
+SPR.buoy = mk('lifebuoy', 11, 16, (R, x) => { ell(R, 5, 5, 5, 5, 'w'); R(4, 0, 3, 3, 'a'); R(4, 8, 3, 3, 'a'); R(0, 4, 3, 3, 'a'); R(8, 4, 3, 3, 'a'); x.clearRect(4, 4, 3, 3); x.clearRect(3, 5, 5, 1); x.clearRect(5, 3, 1, 5); R(5, 11, 1, 5, 'k'); }, 'k');
+SPR.lamp = mk('lamp post', 7, 30, (R) => { R(3, 4, 1, 26, 'k'); R(1, 2, 5, 2, 'k'); R(2, 4, 3, 1, 'a'); R(2, 29, 3, 1, 'k'); });
+SPR.rosette = mk('rosette', 7, 11, (R) => { R(1, 6, 2, 5, 'c'); R(4, 6, 2, 5, 'c'); ell(R, 3, 3, 3, 3, 'a'); R(2, 2, 3, 3, 'w'); R(3, 3, 1, 1, 'b'); }, 'k');
+SPR.cloud = mk('cloud', 34, 10, (R) => { ell(R, 9, 6, 8, 3, 'a'); ell(R, 19, 4, 9, 4, 'w'); ell(R, 27, 7, 6, 2, 'a'); R(4, 8, 26, 2, 'b'); });
+SPR.postcard = mk('a postcard of the roundabout', 92, 56, (R, x) => {
+  R(0, 0, 92, 56, 'k'); R(1, 1, 90, 54, 'w');
+  text(x, 'WISH YOU WERE HERE', 5, 4, C.k);
+  R(4, 12, 42, 40, 'k'); R(5, 13, 40, 12, 'h'); R(5, 25, 40, 6, 'a'); R(5, 31, 40, 20, 'e');
+  ell(R, 25, 39, 16, 7, 'w'); ell(R, 25, 39, 14, 5, 'f'); R(24, 30, 2, 8, 'c'); R(20, 28, 10, 2, 'g'); R(18, 30, 4, 2, 'g'); R(28, 30, 4, 2, 'g');
+  R(34, 15, 6, 6, 'a'); R(49, 12, 1, 40, 'e');
+  R(74, 12, 12, 13, 'k'); R(75, 13, 10, 11, 'a'); R(78, 16, 4, 5, 'w');
+  for (const y of [32, 38, 44]) R(54, y, 32, 1, 'd');
+  R(54, 50, 14, 1, 'd');
+});
+SPR.houses = mk('Tedbury, in the distance', 320, 22, (R) => {
+  let s = 42; const r = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
+  for (let px = -4; px < 320;) {
+    const w = 16 + Math.floor(r() * 12), h = 9 + Math.floor(r() * 6), col = r() < 0.5 ? 'e' : 'd';
+    R(px, 22 - h, w, h, col);
+    for (let i = 0; i < 4; i++) R(px + i, 22 - h - 4 + i, w - i * 2 > 0 ? w - i * 2 : 1, 1, 'c');
+    R(px + 3, 22 - h - 6, 2, 4, 'd');
+    for (let wx = px + 3; wx < px + w - 3; wx += 5) R(wx, 22 - h + 3, 2, 3, r() < 0.6 ? 'a' : 'f');
+    px += w + 1;
+  }
+});
+if (Sprites.sheetRequested()) Sprites.showSheet({ zoom: 4 });
+
+// ---------- The picture: 320 x 208 pixels ----------
+const cv = $('stage'), g = cv.getContext('2d');
+g.imageSmoothingEnabled = false;
+const W = 320, H = 208, IX = 160, IY = 100, CAM = 142;
+const CARD = { x: 114, y: 148, w: 92, h: 56 };
+const R = (px, py, pw, ph, col) => { g.fillStyle = C[col] || col; g.fillRect(Math.round(px), Math.round(py), pw, ph); };
+// Sprites stand on their bottom-centre.
+const put = (s, cx, by, flip) => { const x0 = Math.round(cx - s.width / 2), y0 = Math.round(by - s.height); if (flip) { g.save(); g.translate(x0 + s.width, y0); g.scale(-1, 1); g.drawImage(s, 0, 0); g.restore(); } else g.drawImage(s, x0, y0); };
+const inIsle = (x, y, rx = 112, ry = 26) => ((x - IX) / rx) ** 2 + ((y - IY) / ry) ** 2 <= 1;
+const SLOT = [
+  (() => { const a = []; for (const y of [127, 123, 119]) for (let x = 62; x <= 258; x += 6) if (inIsle(x, y - 2, 108, 26) && !(Math.abs(x - IX) < 9 && y < 124)) a.push([x + (y === 123 ? 3 : 0), y]); return a.sort((p, q) => Math.abs(p[0] - IX) - Math.abs(q[0] - IX)).slice(0, 48); })(),
+  [106, 116, 126, 136, 184, 194, 204, 214, 96, 224, 146, 174, 234, 244].map(x => [x, 115]),
+  [121, 199, 106, 214, 136, 184, 229, 244].map(x => [x, 108]),
+  [[104, 98], [218, 98], [160, 90], [248, 102]],
+  [[132, 93], [189, 93]],
+];
+const TSPR = [null, SPR.rack, SPR.kiosk, SPR.shop, SPR.centre];
+let floats = [], parts = [], pigeonT = 0, judgeX = -30, garlicX = 160, prog = 0, swapT = 0, rubbing = false, wiperA = 0, clock = 0, hop = 0;
+const cars = Array.from({ length: 7 }, (_, i) => ({ a: i * 0.9 + 0.3, v: 0.32 + (i % 3) * 0.05, s: i % 4 }));
+const float = (str, x, y, col = C.k) => { floats.push({ str, x, y, age: 0, col }); if (floats.length > 14) floats.shift(); };
+
+function drawSky(t) {
+  R(0, 0, W, 10, 'f'); R(0, 10, W, 10, 'g'); R(0, 20, W, 9, 'h'); R(0, 29, W, 8, 'a'); R(0, 37, W, 13, 'b');
+  for (let i = 0; i < 20; i++) { R((i * 37) % W, 9 + (i % 2), 9, 1, 'g'); R((i * 53 + 11) % W, 19 + (i % 2), 11, 1, 'h'); R((i * 29 + 5) % W, 28 + (i % 2), 13, 1, 'a'); }
+  const drift = reduced ? 0 : t * 1.6;
+  for (const [x0, y, k] of [[20, 9, 1], [150, 4, 0.6], [250, 15, 1.3]]) g.drawImage(SPR.cloud, Math.round(((x0 + drift * k) % (W + 40)) - 36), y);
+  g.drawImage(SPR.houses, 0, 30);
+  R(0, 52, W, 7, 'd'); R(0, 59, W, CAM - 59, 'e');
+}
+function drawRoundabout(t) {
+  // far side: lamp posts, the commentary box, bunting, the far lane
+  put(SPR.lamp, 30, 62); put(SPR.lamp, 290, 62);
+  put(SPR.shelter, 250, 58);
+  const talk = pigeonT > 0 && !reduced ? Math.round(Math.abs(Math.sin(t * 14))) : 0;
+  put(SPR.pigeon, 240, 52 - talk); put(SPR.pigeon, 258, 52 - (pigeonT > 0 && !reduced ? Math.round(Math.abs(Math.cos(t * 11))) : 0), true);
+  if (L('bunting')) for (let i = 0; i <= 26; i++) { const k = i / 26, bx = 31 + 258 * k, by = 35 + Math.round(9 * (1 - (2 * k - 1) ** 2)); R(bx, by, 10, 1, 'k'); if (i < 26) { const col = 'awhc'[i % 4]; R(bx + 2, by + 1, 5, 1, col); R(bx + 3, by + 2, 3, 1, col); R(bx + 4, by + 3, 1, 1, col); } }
+  for (let a = 0; a < 6.28; a += 0.21) R(IX + Math.cos(a) * 147 - 2, IY + Math.sin(a) * 40, 4, 1, 'w');
+  const nCars = Math.min(cars.length, 2 + S.rosettes);
+  const drawCars = near => { for (let i = 0; i < nCars; i++) { const c = cars[i], sn = Math.sin(c.a); if ((sn >= 0) !== near) continue; put(SPR.car[c.s], IX + Math.cos(c.a) * 147, IY + sn * 40 + 4, sn > 0); } };
+  drawCars(false);
+  // the island
+  ell(R, IX, IY + 3, 121, 30, 'k'); ell(R, IX, IY, 120, 30, 'w'); ell(R, IX, IY, 117, 28, 'g'); ell(R, IX, IY + 12, 100, 15, 'd');
+  for (let i = 0; i < 40; i++) { const x = 66 + (i * 47) % 190, y = 103 + (i * 13) % 22; if (inIsle(x, y, 98, 24)) R(x, y, 2, 1, 'c'); }
+  // everything standing on it, back to front
+  const items = [];
+  for (let i = 4; i >= 1; i--) for (let n = 0; n < shown(i); n++) items.push([TSPR[i], ...SLOT[i][n]]);
+  for (let n = 0; n < shown(0); n++) { const [x, y] = SLOT[0][n]; items.push([SPR.sprout[n % 3], x, y + (!reduced && (n + Math.floor(t * 2)) % 9 === 0 ? -1 : 0)]); }
+  for (let n = 0; n < L('flag'); n++) items.push([SPR.flag, 150 + n * 22, 80]);
+  if (L('palm')) items.push([SPR.palm, 262, 106]);
+  if (L('chair')) items.push([SPR.chair, 76, 122]);
+  if (L('buoy')) items.push([SPR.buoy, 238, 124]);
+  if (!(S.ended && S.endKind === 'loud')) items.push([SPR.mini, IX, 118 - (hop > 0 ? 1 : 0)]);
+  if (judgeX > -20) items.push([SPR.judge, judgeX, 119]);
+  items.sort((p, q) => p[2] - q[2]);
+  for (const [s, x, y] of items) put(s, x, y);
+  drawBoard();
+  drawCars(true);
+  for (let n = 0; n < L('sign'); n++) put(SPR.sign, [24, 296, 56][n], [140, 140, 141][n]);
+}
+// The judge's board: last year's report, amended in pen, and the rosettes so far.
+function drawBoard() {
+  const v = (S.rosettes ? E.ROSETTES[S.rosettes - 1].verdict : E.VERDICT0).replace('.', '').toUpperCase();
+  const words = v.split(' '), lines = ['']; for (const w of words) { if ((lines[lines.length - 1] + ' ' + w).trim().length > 10) lines.push(w); else lines[lines.length - 1] = (lines[lines.length - 1] + ' ' + w).trim(); }
+  const bw = 46, bh = lines.length * 6 + 5, bx = 12, by = 112 - bh - 8;
+  R(bx + 5, by + bh, 2, 9, 'k'); R(bx + bw - 7, by + bh, 2, 9, 'k');
+  R(bx, by, bw, bh, 'k'); R(bx + 1, by + 1, bw - 2, bh - 2, 'w');
+  lines.forEach((l, i) => text(g, l, bx + Math.round((bw - textW(l)) / 2), by + 3 + i * 6, C.k));
+  for (let i = 0; i < S.rosettes; i++) g.drawImage(SPR.rosette, bx + 1 + i * 9, by + bh - 2);
+}
+function drawCam(t) {
+  R(0, CAM, W, H - CAM, 'h'); R(0, CAM, W, 2, 'k');
+  for (let x = 12; x < W; x += 38) R(x, CAM + 2, 1, H - CAM - 2, 'g');
+  R(0, CAM + 34, W, 1, 'g'); R(0, H - 3, W, 3, 'e');
+  text(g, 'KERB CAM', 284, CAM + 5, C.f);
+  const loud = S.ended && S.endKind === 'loud', quiet = S.ended && S.endKind !== 'loud';
+  // left of the card: the jam jar, grease tins, the bottle, cups
+  put(quiet ? SPR.jarEmpty : SPR.jar, 16, 203);
+  for (let i = 0; i < L('grease'); i++) put(SPR.tin, 36 + (i % 2) * 12 + (i >= 4 ? 6 : 0), 203 - Math.floor(i / 2) * 8);
+  if (L('bottle')) put(SPR.bottle, 68, 203);
+  for (let i = 0; i < L('squash'); i++) put(SPR.cup, 80 + i * 9, 203);
+  // right of it: cones, compost, the drum
+  for (let i = 0; i < L('cones'); i++) put(SPR.cone, 218 + i * 10, 203);
+  for (let i = 0; i < L('compost'); i++) put(SPR.compost, 256 + (i % 2) * 14, 203 - Math.floor(i / 2) * 10);
+  if (L('drum')) put(SPR.drum, 300, 203);
+  // the card
+  const slide = swapT > 0 && !reduced ? Math.round(-CARD.w * (swapT / 0.4) ** 2) : 0;
+  if (!loud) {
+    R(CARD.x + 2 + slide, CARD.y + 2, CARD.w, CARD.h, 'g');
+    g.drawImage(SPR.postcard, CARD.x + slide, CARD.y);
+    // scent, rubbed in from the left
+    const cols = Math.round(prog * 90);
+    for (let x = 0; x < cols; x += 2) for (let y = (x / 2) % 2; y < 54; y += 4) R(CARD.x + 1 + x + slide, CARD.y + 1 + y + Math.round(Math.sin(x / 5) * 1), 1, 1, 'b');
+  }
+  // the wiper
+  if (L('wiper')) {
+    const px = 210, py = 204, a = S.ended ? -2.2 : -2.3 + 0.5 * Math.sin(wiperA), len = 44;
+    for (let i = 0; i < len; i++) R(px + Math.cos(a) * i, py + Math.sin(a) * i, 2, 2, 'k');
+    const ex = px + Math.cos(a) * len, ey = py + Math.sin(a) * len; for (let i = -9; i <= 9; i++) R(ex + Math.cos(a + 1.57) * i, ey + Math.sin(a + 1.57) * i, 2, 1, i % 6 === 0 ? 'e' : 'k');
+    for (let i = 1; i <= L('wiper'); i++) R(px + 4 + i * 3, py - 2, 2, 2, 'a');
+  }
+  // Gino
+  if (!loud) {
+    const gx = Math.round(garlicX), bob = rubbing && !reduced ? Math.round(Math.sin(t * 30)) : 0, gy = CARD.y + 40 + bob - (hop > 0 ? 3 : 0);
+    R(gx - 10, CARD.y + 41, 20, 2, 'e');
+    put(SPR.garlic, gx, gy);
+    if (L('shades')) put(SPR.shades, gx, gy - 9);
+    if (L('tache')) put(SPR.tache, gx, gy - 5);
+  } else { put(SPR.tache, 150, 190); label(g, 'MOVED AT DAWN', 160, 168, C.k, C.w); }
+  // the scorebug
+  if (!S.ended) {
+    if (S.insp) label(g, `INSPECTION ${S.insp.got}/${S.insp.need}`, 56, CAM + 5, C.w, C.k);
+    else if (S.streak > 1) label(g, `STREAK ${S.streak} x${E.streakMult(S).toFixed(2).replace(/0$/, '')}`, 50, CAM + 5, C.k, S.streak % 10 === 0 ? C.a : C.w);
+    if (!S.started) { label(g, 'RUB THE POSTCARD', 160, CAM + 5, C.k, C.a); if (!reduced) { const k = Math.round(Math.sin(t * 5) * 8); text(g, '-', 150 + k - 8, 176, C.b); text(g, '-', 150 + k + 16, 176, C.b); } }
+  }
+}
+function render(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  drawSky(t); drawRoundabout(t); drawCam(t);
+  for (const p of parts) { const k = p.age / p.life; g.drawImage(SPR.sprout[0], Math.round(p.x + (p.tx - p.x) * k), Math.round(p.y + (p.ty - p.y) * k - Math.sin(k * 3.14) * 26), 5, 4); }
+  for (const f of floats) { const y = Math.round(f.y - f.age * 12); label(g, f.str, Math.max(textW(f.str) / 2 + 3, Math.min(W - textW(f.str) / 2 - 3, f.x)), y, f.col, C.w); }
+}
+
+// ---------- Rubbing ----------
+const need = () => S.rubs < 3 ? 0.5 : 1.2;   // strokes, in widths of the picture
+let tickN = 0, tickAcc = 0;
+function addRub(u, cx) {
+  if (S.ended || S.choosing || swapT > 0) return;
+  prog += u / need(); tickAcc += u;
+  if (cx != null) garlicX = Math.max(CARD.x + 12, Math.min(CARD.x + CARD.w - 12, cx));
+  if (tickAcc > 0.13) { tickAcc = 0; play('rub', tickN++); }
+  if (prog >= 1) finishRub();
+}
+function finishRub() {
+  prog = 0; swapT = 0.4; hop = 0.15; tickN = 0;
+  const ev = E.rub(S);
+  play('done', ev.streak);
+  parts.push({ x: CARD.x + 44, y: CARD.y, tx: SLOT[0][S.rubs % 48][0], ty: SLOT[0][S.rubs % 48][1] - 6, age: 0, life: 0.5 });
+  float(`+${E.fmt(Math.max(1, ev.gain))}`, garlicX, CARD.y - 4);
+  if (ev.lap != null) { play('lap'); float(`LAP OF HONOUR +${E.fmt(ev.lap)}`, 160, 96, C.k); }
+  const n = ev.streak;
+  if (CALLS[n] && !S.insp && !ev.rosette) say('COMMENTARY', CALLS[n]);
+  else if (n === 1 && S.rubs === 1) say('COMMENTARY', 'And he\'s away! First postcard of the afternoon, rubbed and planted. Nobody back home will mistake that smell.');
+  if (ev.rosette) gotRosette(ev);
+  renderHud(true); renderShop();
+}
+const CALLS = {
+  3: 'That\'s three on the bounce. A hat-trick of rubs, and the bus shelter is on its feet.',
+  5: 'Five in a row! He\'s found his rhythm, Clive. You can smell the confidence from here. Literally.',
+  10: 'TEN! Into double figures, and that\'s the lap of honour. The drivers are helping themselves.',
+  20: 'Twenty without a pause. This is what he does on the training kerb, week in, week out.',
+  30: 'Thirty! He is in the zone. He is also in a flowerbed, but mainly the zone.',
+  50: 'A half-century of rubs! Raise the bat. He hasn\'t got a bat. Raise the stalk.',
+  100: 'One hundred in a row. I have run out of things to say, Clive, and you know that has never happened.',
+};
+const toCanvasX = e => { const r = cv.getBoundingClientRect(); return (e.clientX - r.left) / r.width * W; };
+let lastPt = null;
+cv.addEventListener('pointerdown', e => { rubbing = true; lastPt = [e.clientX, e.clientY]; try { cv.setPointerCapture(e.pointerId); } catch (err) {} addRub(0.02, toCanvasX(e)); e.preventDefault(); });
+cv.addEventListener('pointermove', e => {
+  if (!rubbing || !lastPt) return;
+  const d = Math.hypot(e.clientX - lastPt[0], e.clientY - lastPt[1]); lastPt = [e.clientX, e.clientY];
+  addRub(Math.min(0.2, d / cv.clientWidth), toCanvasX(e));
+});
+const stopRub = () => { rubbing = false; lastPt = null; };
+cv.addEventListener('pointerup', stopRub); cv.addEventListener('pointercancel', stopRub); cv.addEventListener('lostpointercapture', stopRub);
+let keySide = 1;
+cv.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (e.repeat) return; keySide = -keySide; addRub(need() / 3 + 0.01, 160 + keySide * 28); } });
+
+// ---------- The commentary ----------
+let logLock = 0;
+function say(who, line, hold = 4) {
+  const p = $('log'), b = document.createElement('b'); b.textContent = who;
+  p.replaceChildren(b, line); logLock = performance.now() + hold * 1000; pigeonT = who === 'COMMENTARY' ? 2.5 : 0;
+}
+const CHAT = {
+  kerb: [
+    'Welcome back to the Tedbury ring road, where conditions are overcast with a chance of traffic.',
+    'For those just joining us: he was promised an island. This is, technically, an island.',
+    'He can\'t sign them, of course. Witness protection. So he rubs each one, and the folks at home will know.',
+    'There\'s no postbox on a roundabout, Clive. So he plants them. He\'s a bulb. It\'s what he knows.',
+    'Last year\'s report from the judge is still up on that board. Four words. That stings a competitor.',
+    'Lovely technique. Back and forth, back and forth. You can\'t teach that. Well, you can. It\'s rubbing.',
+  ],
+  bloom: [
+    'And another driver slows down and takes a card. That\'s what the racks are for, and they\'re doing a job.',
+    'The Program chose this roundabout because nobody has ever looked at it twice. They\'re looking now.',
+    'A message from his handler, read out in full: "Please stop." Great support from the bench.',
+    'The racks drop cards, the cards take root. It\'s a simple system and he\'s executing it brilliantly.',
+    'He keeps one card back, you\'ll notice. In the jam jar. He\'s never rubbed another one that carefully.',
+    'It\'s a flowerbed of two halves, Clive.',
+    'Keep the streak going and every rub is worth more. That\'s not tactics, that\'s arithmetic.',
+  ],
+  attraction: [
+    'A coach party has gone round four times. They can\'t get off, but they are enjoying it.',
+    'The gift shops open kiosks, the kiosks put out racks. He\'s built a pyramid, and they said he was only a seasoning.',
+    'The Count\'s lawyers take a newspaper, I\'m told. Let\'s hope it\'s not the Tedbury Gazette.',
+    'You can smell this roundabout from the bypass now. That\'s not a criticism. That\'s reach.',
+    'His handler has sent another memo. It just says "Gino." You can hear the sigh in it.',
+    'The card in the jam jar still hasn\'t moved. Everything else on this roundabout has gone out a million times over.',
+    'At this level it\'s all about consistency. And postcards. Mainly postcards.',
+  ],
+};
+function chatter() {
+  if (S.ended || S.choosing || !S.started || performance.now() < logLock || S.insp) return;
+  say('COMMENTARY', pick(CHAT[E.phaseOf(S)] || CHAT.kerb));
+}
+const MARKS = [
+  [40, () => say('COMMENTARY', 'A word on that jam jar by the kerb. The card in it was the first he ever rubbed. It\'s for his Nonna. He can\'t post it, and he won\'t plant it.', 7)],
+  [400, () => say('THE PROGRAM', 'Memo to the witness: the Tedbury roundabout was chosen because nobody looks twice at a roundabout. Please keep it that way.', 7)],
+  [20000, () => say('THE PROGRAM', 'Second memo: we note the kiosks. A flowerbed is acceptable. A retail offer is not "lying low".', 7)],
+  [5000000, () => say('THE PROGRAM', 'Final memo: the roundabout now has a leaflet. Leaflets are the opposite of witness protection. Regards.', 7)],
+];
+
+// ---------- The judge ----------
+function callJudge() {
+  if (!E.inspect(S)) { play('deny'); return; }
+  play('whistle'); hideTip(true);
+  say('JUDGE', `Tansy Thwaite steps onto the roundabout with her clipboard. "${S.insp.need} in a row, please. A gap in the rubbing is a bare patch in the bed."`, 6);
+  renderHud(true);
+}
+const WON = [
+  'Commended! The pen comes out and "Nothing" becomes "Little". Spinner racks are cleared for planting, and every postcard counts double.',
+  'BRONZE! "Something to write home about." She said SOMETHING, Clive! Kiosks are go, and it\'s all doubled again.',
+  'SILVER! "Plenty to write home about," in her own handwriting. Gift shops are permitted. I\'ve gone all funny.',
+  'SILVER-GILT! "A great deal to write home about." One rosette from the top, and a visitor centre is going up.',
+  'GOLD! IT\'S GOLD! "Write home at once." She\'s underlined it! And now she wants a name for the plaque...',
+];
+function gotRosette(ev) {
+  play('rosette'); newTier = performance.now() + 9000;
+  say('FULL TIME', WON[ev.rosette - 1], 9);
+  float(E.ROSETTES[ev.rosette - 1].name.toUpperCase() + '!', 160, 84);
+  refreshMusic(); save();
+}
+function handle(ev) {
+  if (ev.inspFail) { play('fail'); say('JUDGE', `A gap! She\'s seen it, she\'s written "bare patch", and she\'s off across the road. No rosette. She lives near, mind; call her back whenever he\'s ready.`, 6); renderHud(true); }
+  else if (ev.streakLost >= 5) { play('lost'); if (performance.now() > logLock) say('COMMENTARY', `And the streak ends on ${ev.streakLost}. He\'ll be disappointed with that. He\'s having a look at a hubcap.`); }
+  if (ev.autos) for (const a of ev.autos) { play('wipe'); float(`+${E.fmt(Math.max(1, a.gain))}`, 226, CAM + 22, C.f); }
+}
+
+// ---------- HUD ----------
+let hudSig = '';
+const mulTxt = v => '×' + (Math.round(v * 100) / 100);
+function renderHud(force) {
+  $('cards').textContent = E.fmt(S.cards);
+  const p = E.pps(S);
+  $('rate').hidden = p <= 0 || S.ended; $('rate').textContent = `${E.fmtRate(p)} / s`;
+  const st = $('streak'); st.hidden = S.ended || S.streak < 2; st.textContent = `streak ${S.streak} · ${mulTxt(E.streakMult(S))}`; st.classList.toggle('hot', S.streak >= E.capAt(S));
+  const nx = E.nextRosette(S);
+  $('bar').style.width = `${nx ? Math.min(100, S.out / nx.at * 100) : 100}%`;
+  $('goalTxt').textContent = S.ended || !nx ? 'Gold' : S.insp ? `${S.insp.got} / ${S.insp.need} in a row` : `${E.fmt(Math.min(S.out, nx.at))} / ${E.fmt(nx.at)} out → ${nx.name}`;
+  $('judgeBtn').hidden = !E.inspectReady(S);
+  $('choice').hidden = !S.choosing || S.ended;
+  const v = S.rosettes ? E.ROSETTES[S.rosettes - 1].verdict : E.VERDICT0;
+  $('verdict').replaceChildren(Object.assign(document.createElement('q'), { textContent: v }), ` T. Thwaite, judge, Tedbury in Bloom${S.rosettes ? ` · ${E.ROSETTES[S.rosettes - 1].name}, every postcard ×${E.mult(S)}` : ', last year'}`);
+  const w = E.wiperEvery(S);
+  const chips = S.ended ? [] : [
+    ['Each rub', `${E.fmt(Math.max(1, E.rubYield(S, 0)))} postcards`],
+    ['Streak bonus', `+5% a rub, up to ${mulTxt(E.cap(S))} at ${E.capAt(S)}`],
+    ['Breather', `${E.window_(S)} s`],
+    ['Lap of honour', `every 10th: ${E.lapSecs(S)} s of the bed`],
+    ...(S.have[0] >= 1 ? [['Sprout', `${E.fmtRate(E.sproutEach(S))} / s each`]] : []),
+    ...(w ? [['Wiper', `a rub every ${w} s`]] : []),
+    ...[1, 2, 3, 4].filter(i => S.have[i] >= 1).map(i => [['Rack', 'Kiosk', 'Shop', 'Centre'][i - 1], `a ${['sprout', 'rack', 'kiosk', 'shop'][i - 1]} every ${Math.round(1 / E.makes(S, i))} s`]),
+  ];
+  const sig = chips.map(c => c.join(':')).join('|');
+  if (sig !== hudSig || force) { hudSig = sig; $('stats').replaceChildren(...chips.map(([k, val]) => { const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = val; li.append(`${k} `, b); return li; })); $('stats').hidden = !S.started || S.ended; }
+}
+
+// ---------- The column: things to plant, and kit ----------
+const shop = $('shop');
+let shopSig = '', newUntil = {}, tipFor = null, newTier = 0;
+const tiersOpen = () => S.ended || S.out < 1 ? [] : E.TIERS.map((t, i) => i).filter(i => E.tierOpen(S, i));
+const cellCost = u => `${E.fmt(E.cost(S, u.id))}${u.max > 1 ? ` · ${E.lvl(S, u.id)}/${u.max}` : ''}`;
+const tierCell = i => `${E.fmt(E.tierCost(S, i))} · ${E.fmt(S.have[i])}`;
+function renderShop() {
+  const freshIds = S.ended ? [] : E.reveal(S);
+  for (const id of freshIds) { if (S.started) play('unlock'); newUntil[id] = performance.now() + 8000; }
+  const open = tiersOpen();
+  if (open.length > S.tseen) { for (let i = S.tseen; i < open.length; i++) newUntil['t' + i] = performance.now() + 9000; S.tseen = open.length; }
+  const all = S.ended ? [] : E.visible(S);
+  const sig = open.join(',') + '#' + all.map(u => u.id).join('|');
+  if (sig !== shopSig) {
+    shopSig = sig;
+    const cell = (id, name, odd, info, act) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'up' + (odd ? ' odd' : ''); b.dataset.id = id;
+      b.innerHTML = '<b></b><em></em>'; b.querySelector('b').textContent = name;
+      b.setAttribute('aria-describedby', 'tip');
+      hookTip(b, info, () => { if (b.getAttribute('aria-disabled') !== 'true') act(); else play('deny'); });
+      return b;
+    };
+    $('plantGrid').replaceChildren(...open.map(i => cell('t' + i, E.TIERS[i].name, false, () => tierTip(i), () => doPlant(i))));
+    $('kitGrid').replaceChildren(...all.map(u => cell(u.id, u.name, u.kind === 'odd', () => upTip(u.id), () => doBuy(u.id))));
+    $('kitHead').hidden = !all.length;
+  }
+  const tm = performance.now(); let n = 0;
+  for (const b of shop.querySelectorAll('button.up')) {
+    const id = b.dataset.id, tier = id[0] === 't' && id.length === 2 ? +id[1] : -1;
+    const can = tier >= 0 ? S.cards >= E.tierCost(S, tier) : E.canBuy(S, id);
+    if (can) n++;
+    b.querySelector('em').textContent = tier >= 0 ? tierCell(tier) : cellCost(E.BY_ID[id]);
+    b.setAttribute('aria-disabled', String(!can)); b.classList.toggle('can', can);
+    const isNew = (newUntil[id] || 0) > tm;
+    b.classList.toggle('new', isNew && !reduced);
+    let tag = b.querySelector('.tag');
+    if (isNew && !tag) { tag = document.createElement('i'); tag.className = 'tag'; tag.textContent = 'new'; b.append(tag); }
+    if (!isNew && tag) tag.remove();
+  }
+  $('afford').textContent = n ? `· ${n} affordable` : '';
+  if (tipFor && !tipFor.startsWith('bought:') && !tipFor.startsWith('act')) { const b = shop.querySelector(`[data-id="${tipFor}"]`); if (b) showTip(b, tipFor[0] === 't' && tipFor.length === 2 ? tierTip(+tipFor[1]) : upTip(tipFor)); }
+  renderShelf();
+  $('col').hidden = S.ended || (!open.length && !all.length && shelfEl.hidden);
+}
+function hookTip(b, info, act, onceKey) {
+  b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showTip(b, info()); });
+  b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
+  b.addEventListener('focus', () => { if (!b.dataset.touch) showTip(b, info()); });
+  b.addEventListener('blur', () => hideTip());
+  b.addEventListener('pointerdown', e => { b.dataset.touch = e.pointerType !== 'mouse' ? '1' : ''; });
+  b.addEventListener('click', () => {
+    const it = info();
+    if (b.dataset.touch && tipFor !== it.id && !(onceKey && tipSeen[onceKey])) { showTip(b, it); if (onceKey) tipSeen[onceKey] = 1; return; }
+    act();
+  });
+}
+const tipSeen = {};
+const clone = () => E.load(JSON.parse(JSON.stringify(S)));
+const secs = v => `${Math.round(v * 10) / 10} s`;
+function effect(id) {
+  const u = E.BY_ID[id], T = clone(); T.cards = 1e15; E.buy(T, id);
+  if (id === 'drum') return 'Changes no numbers. Every finished rub rings like a steel pan.';
+  if (u.kind === 'odd') return 'Changes no numbers. Stays on the roundabout for good.';
+  switch (id) {
+    case 'grease': return `Each rub: ${E.fmt(E.rubYield(S, 0))} → ${E.fmt(E.rubYield(T, 0))} postcards, before the streak bonus`;
+    case 'bottle': return `Breather before a streak is lost: ${secs(E.window_(S))} → ${secs(E.window_(T))}`;
+    case 'wiper': return `The wiper rubs ${E.wiperEvery(S) ? `every ${secs(E.wiperEvery(S))}` : 'never'} → every ${secs(E.wiperEvery(T))} (no streak, no bonus)`;
+    case 'compost': return `Each sprout: ${E.fmtRate(E.sproutEach(S))} → ${E.fmtRate(E.sproutEach(T))} / s · the bed: ${E.fmtRate(E.pps(S))} → ${E.fmtRate(E.pps(T))} / s`;
+    case 'cones': return `Each rub also pays ${secs(E.share(S))} → ${secs(E.share(T))} of the bed's output`;
+    case 'squash': return `Streak bonus tops out at ${mulTxt(E.cap(S))} (streak ${E.capAt(S)}) → ${mulTxt(E.cap(T))} (streak ${E.capAt(T)})`;
+    case 'flag': return `Lap of honour, every 10th rub: ${E.lapSecs(S)} s → ${E.lapSecs(T)} s of the bed's output at once`;
+    case 'sign': return `A rack seeds a sprout every ${Math.round(1 / E.makes(S, 1))} s → ${Math.round(1 / E.makes(T, 1))} s. Kiosks, shops and centres speed up the same.`;
+  }
+  return '';
+}
+function upTip(id) {
+  const u = E.BY_ID[id];
+  return { id, hd: u.kind === 'odd' ? 'FOR THE LOOK OF THE THING' : u.max > 1 ? `KIT · ${E.lvl(S, id)} OF ${u.max}` : 'KIT', name: u.name, desc: u.desc, fx: effect(id), joke: u.joke, foot: `Costs ${E.fmt(E.cost(S, id))} postcards.` };
+}
+function tierTip(i) {
+  const t = E.TIERS[i], each = E.makes(S, i), have = S.have[i];
+  const fx = i === 0 ? `Each grows ${E.fmtRate(each)} postcards / s. ${E.fmt(have)} planted: ${E.fmtRate(E.pps(S))} → ${E.fmtRate(E.pps(S) + each)} / s`
+    : `Each makes a ${E.TIERS[i - 1].name.toLowerCase()} every ${Math.round(1 / each)} s. You have ${E.fmt(have)}: one every ${have >= 1 ? secs(1 / (each * have)) : '–'} → ${secs(1 / (each * (have + 1)))}`;
+  return { id: 't' + i, hd: `PLANT · ${S.bought[i]} PLANTED BY HAND, ${E.fmt(have)} STANDING`, name: t.name, desc: t.desc, fx, joke: t.joke, foot: `Costs ${E.fmt(E.tierCost(S, i))} postcards, planted together in one hole.` };
+}
+function showTip(b, it) {
+  const tip = $('tip'); tipFor = it.id;
+  tip.innerHTML = '<span class="hd"></span><div class="in"><b></b><span class="d"></span><span class="fx"></span><i></i><small></small></div>';
+  tip.querySelector('.hd').textContent = it.hd || '';
+  tip.querySelector('b').textContent = it.name;
+  tip.querySelector('.d').textContent = it.desc;
+  tip.querySelector('.fx').textContent = it.fx || ''; tip.querySelector('.fx').hidden = !it.fx;
+  tip.querySelector('i').textContent = it.joke || ''; tip.querySelector('i').hidden = !it.joke;
+  tip.querySelector('small').textContent = it.foot || ''; tip.querySelector('small').hidden = !it.foot;
+  const isAct = it.id.startsWith('act');
+  const inline = !isAct && (!!it.inline || innerWidth <= 760);
+  tip.classList.toggle('inline', inline);
+  if (!it.inline) for (const o of document.querySelectorAll('.bought.on')) o.classList.remove('on');
+  if (inline) { const anchor = it.inline ? shelfEl : shop; if (tip.previousElementSibling !== anchor) anchor.after(tip); }
+  else if (tip.parentElement !== document.body) document.body.append(tip);
+  tip.hidden = false;
+  if (inline) { tip.style.left = tip.style.top = ''; if (it.inline) tip.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' }); return; }
+  const r = b.getBoundingClientRect(), tr = tip.getBoundingClientRect(), col = $('side').getBoundingClientRect();
+  if (isAct) { tip.style.left = `${Math.max(8, Math.min(innerWidth - tr.width - 8, r.left + r.width / 2 - tr.width / 2))}px`; tip.style.top = `${r.bottom + 10}px`; return; }
+  tip.style.left = `${col.left - tr.width - 16}px`;
+  tip.style.top = `${Math.max(8, Math.min(innerHeight - tr.height - 8, r.top + r.height / 2 - tr.height / 2))}px`;
+}
+function hideTip(force) {
+  const tip = $('tip');
+  if (tip.classList.contains('inline') && tipFor && tipFor.startsWith('bought:') && force !== true) return;
+  tip.hidden = true; tipFor = null;
+  for (const b of document.querySelectorAll('.bought.on')) b.classList.remove('on');
+}
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.up, .bought, .act')) hideTip(true); });
+hookTip($('judgeBtn'), () => { const nx = E.nextRosette(S); return { id: 'actJudge', hd: 'TEDBURY IN BLOOM · INSPECTION', name: `Go for ${nx ? nx.name : 'Gold'}`, desc: `Tansy Thwaite comes over and watches. Rub ${nx ? nx.streak : 0} postcards in a row without losing the streak and the rosette is his.`, fx: `Each rosette doubles every postcard and clears the next thing for planting. Your streak starts again from 0 when she arrives.`, joke: 'Lose the streak and she leaves. Nothing else is lost; call her straight back.' }; }, callJudge, 'judge');
+hookTip($('signBtn'), () => ({ id: 'actSign', hd: 'AN ENDING', name: 'Sign the plaque', desc: 'His real name, in brass, and on the front of the Tedbury Gazette. Everyone back home will see he was right about the island.', joke: 'So will everyone else.' }), () => choose('loud'), 'sign');
+hookTip($('nonnaBtn'), () => ({ id: 'actNonna', hd: 'AN ENDING', name: 'Send Nonna\'s card', desc: 'Leave the plaque blank. Tansy is the first person to walk off this roundabout all year, and she passes a postbox.', joke: 'One card. No name on it. It doesn\'t need one.' }), () => choose('quiet'), 'nonna');
+
+// ---------- The Bought shelf ----------
+const shelfEl = $('bought');
+shelfEl.open = !!S.boughtOpen;
+shelfEl.addEventListener('toggle', () => { if (!shelfEl.open) hideTip(true); if (!!S.boughtOpen === shelfEl.open) return; S.boughtOpen = shelfEl.open; save(); });
+let shelfSig = null;
+function renderShelf() {
+  const list = S.ended ? [] : E.bought(S);
+  const sig = list.map(u => u.id).join('|');
+  if (sig === shelfSig) return;
+  shelfSig = sig; shelfEl.hidden = !list.length; $('boughtN').textContent = list.length;
+  $('shelf').replaceChildren(...list.map(u => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'bought' + (u.kind === 'odd' ? ' odd' : ''); b.textContent = u.name; b.dataset.id = u.id;
+    b.setAttribute('aria-describedby', 'tip');
+    const show = () => { hideTip(true); b.classList.add('on'); showTip(b, { id: 'bought:' + u.id, hd: u.kind === 'odd' ? 'ON THE ROUNDABOUT, FOR GOOD' : 'KIT · BOUGHT', name: u.name, desc: u.desc, joke: u.joke, foot: 'bought', inline: true }); };
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
+    b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(true); });
+    b.addEventListener('focus', () => { if (!b.dataset.touch) show(); });
+    b.addEventListener('blur', () => hideTip(true));
+    b.addEventListener('pointerdown', e => { b.dataset.touch = e.pointerType !== 'mouse' ? '1' : ''; });
+    b.addEventListener('click', () => { if (tipFor === 'bought:' + u.id && b.dataset.touch) hideTip(true); else show(); });
+    return b;
+  }));
+}
+function doBuy(id) {
+  const u = E.BY_ID[id];
+  if (!E.buy(S, id)) { play('deny'); return; }
+  if (E.lvl(S, id) >= u.max) hideTip(true);
+  play('buy'); if (id === 'drum') setTimeout(() => play('done', 3), 350);
+  say('COMMENTARY', u.joke, 6);
+  save(); renderShop(); renderHud(true);
+}
+const FIRST = ['And that\'s the first one in the ground. Card side up. Textbook.', 'A spinner rack goes in! It\'ll drop cards, the cards will root. That\'s a squad player, that.', 'He\'s planted a KIOSK. I didn\'t know you could. Neither did the council.', 'A gift shop, straight in at the back. Exit through it, please, and mind the lorries.', 'The visitor centre is up. There\'s a leaflet. There\'s a LEAFLET, Clive.'];
+function doPlant(i) {
+  const first = S.bought[i] === 0;
+  if (!E.plant(S, i)) { play('deny'); return; }
+  play('plant'); hop = 0.15;
+  if (first) say('COMMENTARY', FIRST[i], 6);
+  renderShop(); renderHud(true);
+}
+
+// ---------- Two endings ----------
+function choose(kind) {
+  if (!S.choosing || S.ended) return;
+  S.endKind = kind; end(false);
+}
+function end(resumed) {
+  S.ended = true; S.choosing = false; S.insp = null; prog = 0;
+  const loud = S.endKind === 'loud', m = Math.floor(S.time / 60), s = String(Math.floor(S.time % 60)).padStart(2, '0');
+  $('endHead').textContent = loud ? 'FULL TIME: Gold, and a name on it.' : 'FULL TIME: Gold. Gardener unknown.';
+  const paras = loud ? [
+    'GINO. In brass, on the plaque, and across the front of the Tedbury Gazette: "SOMETHING TO WRITE HOME ABOUT". He has never been prouder. He said island, and here is the proof, with his name on it.',
+    'The Program read it at breakfast. By dawn the roundabout had a gap in it the shape of one garlic, a false moustache on the kerb, and a jam jar nobody thought to pack.',
+    'He has been moved to another island. It is a kitchen island, in a showroom, just off the bypass. He says the granite is very nice.',
+    'A famous win, Clive. You do wonder about that card, though.',
+  ] : [
+    'The plaque reads "Gardener unknown". Tansy Thwaite took the card from the jam jar instead, walked it across four lanes of traffic, and put it in the postbox outside the chemist.',
+    'Three days later it landed on a doormat a long way away. No name. No return address. Nonna held it to her nose, said one word, and put it on the fridge.',
+    'So he\'s won the Gold and nobody will ever know it was him. Except one fridge. And look at his face, Clive. He\'ll take that. He will take that all day long.',
+  ];
+  if (!(resumed && !S.rubs)) paras.push(`Final figures: ${m}m${s}s played, ${E.fmt(S.out)} postcards out, ${E.fmt(S.rubs)} rubbed by hand, a best streak of ${E.fmt(S.best)}.`);
+  $('endTxt').replaceChildren(...paras.map(t => Object.assign(document.createElement('p'), { textContent: t })));
+  $('ending').hidden = false; $('col').hidden = true; hideTip(true);
+  renderHud(true); renderShop(); refreshMusic();
+  if (!resumed) {
+    save(); play(loud ? 'finale' : 'quiet');
+    say('FULL TIME', loud ? 'He\'s signed it! He\'s signed it with his real name! Oh, that is a brave, brave, daft thing to do.' : 'He\'s shaken his head. No name. And he\'s handing her... that\'s the card from the jam jar. Well, well.');
+    if (window.DailyGame) DailyGame.finish({ lines: [`⏱ ${m}m${s}s`, `🧄 ${E.fmt(S.out)} postcards out`, `🔥 best streak ${E.fmt(S.best)}`, loud ? '🏅 signed it: moved at dawn' : '📮 one card, one fridge'] });
+    if (!reduced) $('ending').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  } else say('FULL TIME', loud ? 'The roundabout is still here. He isn\'t. The plaque is lovely, mind.' : 'The roundabout is in full bloom, the jam jar is empty, and nobody knows who did any of it.');
+}
+$('shareBtn').addEventListener('click', () => window.DailyGame && DailyGame.share());
+
+// ---------- Main loop ----------
+let lastT = performance.now(), hudT = 0, saveT = 0, chatT = performance.now() + 12000, takeT = 0, grownAcc = 0;
+function advance() {
+  const now = performance.now(); let dt = Math.min(20, (now - lastT) / 1000); lastT = now;
+  clock += dt; swapT = Math.max(0, swapT - dt); hop = Math.max(0, hop - dt); pigeonT = Math.max(0, pigeonT - dt);
+  for (const f of floats) f.age += dt; floats = floats.filter(f => f.age < 1.1);
+  for (const p of parts) p.age += dt; parts = parts.filter(p => p.age < p.life);
+  for (const c of cars) c.a += c.v * dt * (reduced ? 0.4 : 1);
+  judgeX += ((S.insp ? 96 : -30) - judgeX) * Math.min(1, dt * 4);
+  if (S.ended) return;
+  if (E.wiperEvery(S)) wiperA += dt * 6.283 / E.wiperEvery(S);
+  takeT += dt;
+  while (dt > 0.0005) {
+    const d = Math.min(0.1, dt); dt -= d;
+    const ev = E.tick(S, d); handle(ev); grownAcc += ev.grown || 0;
+    while (S.marks < MARKS.length && S.out >= MARKS[S.marks][0]) { MARKS[S.marks][1](); S.marks++; }
+  }
+  // a driver takes what the bed has grown
+  if (takeT >= 2.5 && grownAcc >= 1) { const c = cars[Math.floor(Math.random() * Math.min(cars.length, 2 + S.rosettes))]; float(`+${E.fmt(grownAcc)}`, IX + Math.cos(c.a) * 120, IY + Math.sin(c.a) * 30, C.f); if (!document.hidden && Math.random() < 0.5) play('take'); grownAcc = 0; takeT = 0; }
+}
+function frame(now) {
+  advance();
+  render(now / 1000);
+  if (now - hudT > 200) { hudT = now; renderHud(); renderShop(); refreshMusic(); }
+  if (now > chatT) { chatT = now + 16000 + Math.random() * 9000; chatter(); }
+  if (now - saveT > 5000) { saveT = now; if (!S.ended && S.started) save(); }
+  requestAnimationFrame(frame);
+}
+// The bed keeps growing in a background tab (rAF stops there).
+setInterval(() => { if (document.hidden) { advance(); if (!S.ended && S.started) save(); } }, 1000);
+document.addEventListener('visibilitychange', () => { if (document.hidden && !S.ended && S.started) save(); });
+addEventListener('pagehide', () => { if (!S.ended && S.started) save(); });
+
+// ---------- Start ----------
+if (S.ended) end(true);
+else {
+  const gone = S.last ? (Date.now() - S.last) / 1000 : 0;
+  if (S.started && gone > 60 && E.pps(S) > 0) {
+    const r = E.away(S, gone), mins = Math.round(r.secs / 60);
+    const grew = r.grew.map((n, i) => n > 0 && i < 4 ? `${E.fmt(n)} ${E.TIERS[i].plural}` : '').filter(Boolean);
+    say('WHILE YOU WERE AWAY', `${mins >= 2 ? `${mins} minutes` : `${Math.round(r.secs)} seconds`} of highlights${gone > E.AWAY_CAP ? ' (the cameras only run two hours)' : ''}: with nobody rubbing, the bed ticked over slowly and the drivers took ${E.fmt(r.cards)} postcards${grew.length ? `. New on the roundabout: ${grew.join(', ')}` : ''}.`, 10);
+  } else if (S.started) say('COMMENTARY', 'And we\'re back. The postcard is where he left it. So is he. So is the roundabout.');
+  else say('COMMENTARY', 'Good evening from the Tedbury ring road. He was promised an island, he got a roundabout, and last year the judge called it "nothing to write home about". Let\'s see what he\'s got.', 3);
+  S.marks = Math.min(S.marks, MARKS.length);
+  while (S.marks < MARKS.length && S.out >= MARKS[S.marks][0]) S.marks++;
+  if (S.choosing) say('FULL TIME', WON[4]);
+}
+renderHud(true); renderShop();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
