@@ -1,0 +1,26 @@
+{
+ "intro": "Every day a pair of dice rolls a pile of unrelated words, and the game has to use all of them. Today: a chocolate bar who never sleeps, freezing, keys, duty, a strict rule, a harpsichord and a museum audio guide. Here is how they all ended up in the Ashby Museum after closing. Today's roll was seed 1807532479.",
+ "rolls": [
+  { "roll": "Subject", "value": "a chocolate bar who never sleeps", "became": "Bartholomew, Night Warden of the Ashby Museum. Never sleeping is the whole job description for a night warden, and the chocolate bar is the only applicant who meets it." },
+  { "roll": "Drive", "value": "duty", "became": "The Warden's Book: every room checked, every night. He ticks each one. The Book is very firm about it, and so is he." },
+  { "roll": "Obstacle", "value": "a strict rule", "became": "Rule One: no key stays in the building after closing. The Keeper takes the ring home at six. A Night Warden with no keys is a man standing in a hall." },
+  { "roll": "Object", "value": "keys", "became": "Chocolate is soft. Press a corner into a keyhole and you get a key-shaped dent. Fill the dent with water and you have a mould." },
+  { "roll": "Verb", "value": "freezing", "became": "Hold still in the cold until the water in the dent freezes, and pop out an ice key. By dawn every ice key is a puddle, so no key ever stays in the building. Rule One, technically, is never broken. The Keeper blames the roof." },
+  { "roll": "Interaction", "value": "hold-to-charge", "became": "Press and hold the Warden: the squares frost over one by one and each dented one freezes a key. Hold too long and the chocolate blooms (that grey film old chocolate gets), and the batch is lost." },
+  { "roll": "Structure 1", "value": "a forced reset on a timer; runs grow longer as you learn", "became": "Each night is a run. At dawn the keys melt and every door relocks. What the Warden learns stays, and Know the Building moves lights-out earlier, an hour at a time (the cleaners leave at nine; the Keeper's bus is always late)." },
+  { "roll": "Structure 2", "value": "workers you assign between jobs", "became": "Museum mice don't need keys: they go under doors. They come for crumbs, and you set them to pouring water into the dents (keys on their own) or to lookout on the skylight." },
+  { "roll": "Structure 3", "value": "a recipe book: combine things to discover new ones", "became": "The Book of Keys. A door between two rooms takes both rooms' wards, so pressing two rooms' keys side by side into a bigger dent finds the key to the room between. Three rooms become twenty-two." },
+  { "roll": "Twist", "value": "a rival who copies you", "became": "Pica the magpie watches through the skylight and copies every key the Warden freezes, out of the snow on the roof. Then she lets herself in and pinches something shiny. The lookout mice hold up a tea towel from the seaside." },
+  { "roll": "Arc initial", "value": "N", "became": "Nib, the smallest mouse, who turns up on the third night and watches the Warden tick the Book.", "spoiler": true },
+  { "roll": "Ending", "value": "an ending reached by holding back", "became": "The Star Room's door is in full view of the skylight, so any key the Warden freezes, Pica copies first. The only way in is no key at all: don't touch anything for forty seconds.", "spoiler": true },
+  { "roll": "Turn", "value": "the helper was the hero", "became": "The Warden holds still, Pica copies his stillness, and nobody watches the floor. Nib, who needs no key, goes under the door with a pencil stub and ticks the last box, very small. The Night Warden falls asleep for the first time.", "spoiler": true },
+  { "roll": "Scale", "value": "tens", "became": "A cozy one: up to eight keys a hold, twenty-two rooms, a couple of dozen mice, and ticks you count on your fingers." },
+  { "roll": "Length", "value": "story (3 to 10 hours, over several sittings)", "became": "About forty nights. While you're away the mice keep a small round of their own (at a fifth of the pace, six hours at most)." },
+  { "roll": "Look", "value": "woodcut", "became": "Everything is carved: gold and tan gouges out of a black block, hatching for shadow, and the icons redrawn as rough hatched cuts. The type is IM Fell, cut in the 1670s." },
+  { "roll": "Palette", "value": "Rust Gold 8", "became": "Gold foil, rust, two browns of chocolate, and the dark of a museum after hours." },
+  { "roll": "Music", "value": "baroque harpsichord, mixolydian", "became": "A two-part harpsichord invention in G mixolydian. It's sparse while he's alone, gets a continuo once the mice arrive, an ornamented voice when Pica turns up, and slows right down for the last room. Every sound effect is on the same scale." },
+  { "roll": "Tone", "value": "museum audio guide", "became": "The log line is the audio guide: numbered stops, rooms described as exhibits, and a great many requests not to touch anything, which turns out to be the ending." },
+  { "roll": "Context", "value": "an obscure observance day on the release date", "became": "4 December is St Barbara's Day, when people cut a cherry twig and stand it in water so it blooms by midwinter. The Warden keeps one on his desk. It buds as the nights go by." }
+ ],
+ "outro": "And that's how a chocolate bar ended up guarding a museum with keys made of ice."
+}

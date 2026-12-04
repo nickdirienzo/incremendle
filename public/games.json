@@ -1657,5 +1657,52 @@
     "tone": "sports commentary",
     "context": "none",
     "palette": "cl8uds"
+  },
+  {
+    "n": 43,
+    "slug": "under-lock-and-key",
+    "date": "2026-12-04",
+    "title": "Under Lock and Key",
+    "tagline": "Bartholomew, a chocolate bar who never sleeps, is Night Warden of the Ashby Museum, and Rule One says no key stays in the building after closing. So he presses a corner into each keyhole, holds very still while the dent freezes, and checks every room with keys that are puddles by dawn, while Pica the magpie copies every one.",
+    "emoji": "🍫🔑",
+    "scale": "tens",
+    "minutes": "180–240",
+    "seed": 1807532479,
+    "subject": {
+      "text": "a chocolate bar who never sleeps",
+      "emoji": "🍫",
+      "name": "chocolate bar",
+      "subgroup": "food-sweet",
+      "trait": "{} who never sleeps"
+    },
+    "verb": "freezing",
+    "object": "keys",
+    "interaction": "hold-to-charge",
+    "arc": {
+      "drive": "duty",
+      "obstacle": "a strict rule",
+      "turn": "the helper was the hero",
+      "initial": "N"
+    },
+    "length": "story (3–10 hours, over several sittings)",
+    "structure": [
+      "a forced reset on a timer (a season, a lifespan); runs grow longer as you learn",
+      "workers you assign between jobs",
+      "a recipe book: combine things to discover new ones"
+    ],
+    "twist": "a rival who copies you",
+    "ending": "an ending reached by holding back",
+    "look": "woodcut",
+    "music": {
+      "style": "baroque harpsichord",
+      "scale": "mixolydian"
+    },
+    "tone": "museum audio guide",
+    "context": {
+      "kind": "calendar",
+      "nod": "an obscure observance day on the release date",
+      "topic": "St Barbara's Day (4 December): a cherry twig cut today and put in water to bloom by midwinter"
+    },
+    "palette": "rust-gold-8"
   }
 ]

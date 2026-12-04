@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Under Lock and Key · Incremendle</title>
+<meta name="description" content="Bartholomew, a chocolate bar who never sleeps, is Night Warden of the Ashby Museum. Rule One says no key stays in the building after closing, so he freezes his own, one dented square at a time. Incremendle.">
+<meta property="og:site_name" content="Incremendle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Under Lock and Key">
+<meta property="og:description" content="Bartholomew, a chocolate bar who never sleeps, is Night Warden of the Ashby Museum, and Rule One says no key stays in the building after closing. So he presses a corner into each keyhole, holds very still while the dent freezes, and checks every room with keys that are puddles by dawn, while Pica the magpie copies every one.">
+<meta property="og:url" content="https://incremendle.com/under-lock-and-key/">
+<meta property="og:image" content="https://incremendle.com/under-lock-and-key/og.png?v=e08959f5">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Under Lock and Key: Bartholomew, a chocolate bar who never sleeps, is Night Warden of the Ashby Museum, and Rule One says no key stays in the building after closing. So he presses a corner into each keyhole, holds very still while the dent freezes, and checks every room with keys that are puddles by dawn, while Pica the magpie copies every one.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared/fonts/im-fell-english/font.css">
+<link rel="stylesheet" href="/shared/fonts/im-fell-english-sc/font.css">
+<link rel="stylesheet" href="/shared/fonts/old-standard-tt/font.css">
+<style>
+  /* IM Fell's old-style zero reads as an o: digits come from Old Standard TT's lining figures. */
+  @font-face { font-family: 'Digits'; font-display: swap; src: url(/shared/fonts/old-standard-tt/old-standard-tt-normal-400-latin.woff2) format('woff2'); unicode-range: U+0030-0039; }
+  /* Woodcut in Rust Gold 8: carved gold and tan lines out of a black block. */
+  :root { --k: #202020; --k2: #393939; --br: #331c17; --br2: #563226; --mv: #725956; --tan: #bb7f57; --rust: #ac6b26; --gold: #f6cd26;
+    --ui: 'Digits', 'IM Fell English', Georgia, serif; --sc: 'Digits', 'IM Fell English SC', Georgia, serif; color-scheme: dark; }
+  html, body { background: var(--k); color: var(--tan); }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; font: 18px/1.35 var(--ui);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: max(10px, env(safe-area-inset-top, 0px)) max(40px, env(safe-area-inset-bottom, 0px));
+    background-image: repeating-linear-gradient(176deg, transparent 0 7px, #331c1733 7px 8px);
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; }
+  header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 2px 0 8px; }
+  h1 { margin: 0; font: 400 30px/1 var(--sc); color: var(--gold); letter-spacing: 1px; }
+  header p { margin: 0; font: italic 16px/1.2 var(--ui); color: var(--tan); opacity: .85; }
+  .game { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 18px; align-items: start; }
+  @media (max-width: 760px) { .game { grid-template-columns: 1fr; } }
+  .box { background: var(--br); box-shadow: 0 0 0 2px var(--rust), 0 0 0 5px var(--k), 0 0 0 6px var(--br2); }
+  .stagewrap { position: relative; }
+  canvas#stage { display: block; width: 100%; height: auto; touch-action: none; cursor: pointer; background: var(--k); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  canvas#stage:focus-visible, button:focus-visible, #bought summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  #dawnCard { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(430px, 86%); padding: 12px 16px 14px; background: var(--k); color: var(--tan);
+    box-shadow: 0 0 0 2px var(--gold), 0 0 0 6px var(--k), 0 0 0 7px var(--rust); text-align: center; pointer-events: none; }
+  #dawnCard h3 { margin: 0 0 4px; font: 400 22px/1.1 var(--sc); color: var(--gold); }
+  #dawnCard p { margin: 4px 0; font: 17px/1.3 var(--ui); }
+  #dawnCard small { display: block; margin-top: 6px; font: italic 14px/1.25 var(--ui); opacity: .85; }
+  .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 7px 10px 6px; font: 17px/1.1 var(--ui); }
+  .hud b { font-weight: 400; color: var(--gold); }
+  .meter { position: relative; flex: 1 1 140px; height: 12px; background: var(--k); box-shadow: 0 0 0 1px var(--rust); overflow: hidden; }
+  .meter i { position: absolute; inset: 0 auto 0 0; background: repeating-linear-gradient(135deg, var(--rust) 0 3px, var(--br2) 3px 5px); }
+  .meter.gold i { background: repeating-linear-gradient(135deg, var(--gold) 0 3px, var(--rust) 3px 5px); }
+  #round { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 10px 8px; }
+  .rm { position: relative; min-width: 0; flex: 0 1 auto; padding: 2px 6px 3px; font: 13px/1.1 var(--sc); color: var(--mv); background: var(--k); box-shadow: inset 0 0 0 1px var(--br2); overflow: hidden; white-space: nowrap; }
+  .rm s { position: absolute; inset: auto 0 0 0; height: 3px; text-decoration: none; background: var(--k2); }
+  .rm s i { display: block; height: 100%; background: var(--tan); }
+  .rm.on { color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+  .rm.ok { color: var(--k); background: var(--tan); box-shadow: none; }
+  .rm.ok s { display: none; }
+  .drive { display: flex; align-items: center; gap: 10px; padding: 0 10px 8px; font: 15px/1.1 var(--sc); }
+  .drive span { white-space: nowrap; }
+  .log { margin: 0; min-height: 2.7em; padding: 7px 12px 8px; font: 17px/1.3 var(--ui); color: var(--tan); background: var(--k); border-top: 1px solid var(--br2); }
+  .log b { font: 400 12px/1 var(--sc); color: var(--k); background: var(--gold); padding: 2px 5px 3px; margin-right: 7px; letter-spacing: .5px; vertical-align: 2px; }
+  .panels { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+  @media (max-width: 560px) { .panels { grid-template-columns: 1fr; } }
+  .panel { padding: 8px 10px 10px; }
+  .panel h2 { margin: 0 0 6px; font: 400 18px/1 var(--sc); color: var(--gold); display: flex; justify-content: space-between; gap: 8px; }
+  .panel h2 small { font: 13px/1.2 var(--ui); color: var(--tan); }
+  .panel p { margin: 0 0 6px; font: italic 14px/1.25 var(--ui); }
+  #doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .door { min-width: 0; text-align: left; font: 15px/1.1 var(--ui); color: var(--mv); background: var(--k); border: 0; padding: 5px 7px 6px; cursor: pointer; box-shadow: inset 0 0 0 1px var(--br2); }
+  .door b { display: block; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .door em { font-style: normal; font-size: 13px; }
+  .door.can { color: var(--gold); box-shadow: inset 0 0 0 2px var(--gold); }
+  .door.armed { color: var(--k); background: var(--gold); }
+  .door[aria-disabled="true"] { cursor: default; }
+  .job { display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 6px; margin: 4px 0; font: 16px/1.1 var(--ui); }
+  .job small { display: block; font: italic 13px/1.15 var(--ui); opacity: .8; }
+  .job b { font-weight: 400; color: var(--gold); min-width: 1.4em; text-align: center; }
+  .job button { width: 30px; height: 28px; font: 18px/1 var(--ui); color: var(--gold); background: var(--k); border: 0; box-shadow: inset 0 0 0 1px var(--rust); cursor: pointer; }
+  .job button[aria-disabled="true"] { color: var(--mv); box-shadow: inset 0 0 0 1px var(--br2); cursor: default; }
+
+  aside { position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow: auto; scrollbar-width: thin; }
+  @media (max-width: 760px) { aside { position: static; max-height: none; overflow: visible; } }
+  .col { padding: 10px 10px 11px; }
+  .col h2 { margin: 0 0 6px; font: 400 21px/1 var(--sc); color: var(--gold); }
+  #afford { font: 14px/1 var(--ui); color: var(--tan); }
+  .ticks { margin: 0 0 8px; font: 16px/1.2 var(--ui); }
+  .ticks b { font: 400 22px/1 var(--sc); color: var(--gold); }
+  .act { display: block; width: 100%; margin: 0 0 8px; font: 400 19px/1.1 var(--sc); color: var(--k); background: var(--gold); border: 0; padding: 9px 10px 10px; cursor: pointer; box-shadow: 0 0 0 2px var(--k), 0 0 0 3px var(--rust); }
+  .act.quiet { background: var(--tan); }
+  .act.pulse { animation: glow 1.2s steps(2) infinite; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  @media (max-width: 760px) and (min-width: 520px) { .grid2 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .up { position: relative; display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; font: 14px/1.1 var(--ui); color: var(--mv); background: var(--k);
+    border: 0; padding: 5px 7px 6px; cursor: pointer; box-shadow: inset 0 0 0 1px var(--br2); }
+  .up b { font: 400 16px/1.1 var(--ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up em { font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up.can { color: var(--gold); box-shadow: inset 0 0 0 2px var(--gold); }
+  .up[aria-disabled="true"] { cursor: default; }
+  .up.odd b::before, .bought.odd::before { content: '❦ '; }
+  .up .tag { position: absolute; top: -6px; right: 3px; font: 11px/1 var(--sc); font-style: normal; color: var(--k); background: var(--gold); padding: 1px 4px 2px; }
+  .up.new { animation: glow 1s steps(2) 8; }
+  @keyframes glow { 50% { box-shadow: inset 0 0 0 2px var(--gold), 0 0 0 3px var(--rust); } }
+  #tip { position: fixed; z-index: 50; width: 270px; pointer-events: none; font: 16px/1.3 var(--ui); color: var(--k); background: var(--tan); box-shadow: 0 0 0 2px var(--k), 0 0 0 4px var(--rust), 6px 7px 0 4px #00000088; }
+  #tip .hd { display: block; font: 13px/1.3 var(--sc); color: var(--gold); background: var(--k); padding: 3px 8px 4px; letter-spacing: .5px; }
+  #tip .in { padding: 6px 9px 9px; }
+  #tip b { display: block; font: 400 21px/1.1 var(--sc); margin-bottom: 3px; }
+  #tip .fx { display: block; margin-top: 6px; padding: 4px 6px 5px; background: var(--gold); }
+  #tip i { display: block; margin-top: 6px; padding-top: 5px; border-top: 1px dashed var(--br2); color: var(--br); }
+  #tip small { display: block; margin-top: 5px; font: 13px/1.2 var(--sc); }
+  #tip.inline { position: static; width: auto; margin: 10px 0 0; }
+  #bought { margin: 10px 0 0; }
+  #bought summary { display: flex; align-items: center; gap: 6px; font: 17px/1 var(--sc); color: var(--gold); cursor: pointer; list-style: none; padding: 3px 2px; }
+  #bought summary::-webkit-details-marker { display: none; }
+  #bought summary::before { content: '▸'; }
+  #bought[open] summary::before { content: '▾'; }
+  .shelf { display: flex; flex-wrap: wrap; gap: 5px; padding: 6px 2px 2px; }
+  .bought { max-width: 100%; font: 14px/1 var(--ui); color: var(--tan); background: var(--k); border: 0; padding: 4px 6px 5px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: inset 0 0 0 1px var(--br2); }
+  .bought.odd { color: var(--gold); }
+  .bought:hover, .bought.on { background: var(--tan); color: var(--k); }
+
+  #ending { margin: 18px 0 0; max-width: 780px; padding: 16px 20px 18px; }
+  #ending h2 { font: 400 27px/1.15 var(--sc); color: var(--gold); margin: 0 0 8px; }
+  #ending p { margin: 8px 0; font: 19px/1.4 var(--ui); }
+  #ending .tiny { font: italic 15px/1.3 var(--ui); opacity: .9; }
+  #shareBtn, #againBtn { margin: 10px 14px 0 0; font: 400 19px/1 var(--sc); color: var(--k); background: var(--gold); border: 0; padding: 10px 14px 11px; cursor: pointer; box-shadow: 0 0 0 2px var(--k), 0 0 0 3px var(--rust); }
+  #againBtn { background: var(--tan); }
+  @media (prefers-reduced-motion: reduce) { .up.new, .act.pulse { animation: none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "@strudel/web": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/core": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/webaudio": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/soundfonts": "/shared/lib/@strudel/soundfonts@1.3.0/index.mjs",
+  "roughjs": "/shared/lib/roughjs@4.6.6/rough.esm.js"
+} }
+</script>
+<script src="/shared/daily.js" data-day="43" data-credits data-why></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Under Lock and Key</h1>
+    <p id="stop">The Ashby Museum, after hours. Audio guide, stop one.</p>
+  </header>
+  <div class="game">
+    <main>
+      <div class="box">
+        <div class="stagewrap">
+          <canvas id="stage" width="720" height="330" tabindex="0" aria-label="Bartholomew, the Night Warden. Press and hold to freeze ice keys; let go before the chocolate blooms."></canvas>
+          <div id="dawnCard" hidden></div>
+        </div>
+        <div class="hud">
+          <span id="clock">22:00</span>
+          <span class="meter" title="The night, from lights out to dawn"><i id="nightBar"></i></span>
+          <span>keys <b id="keysN">0</b></span>
+          <span id="picaS" hidden>Pica copies <b id="picaN">0%</b></span>
+        </div>
+        <div id="round" aria-label="Tonight's round"></div>
+        <div class="drive"><span>The Warden's Book</span><span class="meter gold"><i id="driveBar"></i></span><span id="driveN">3 of 22 rooms</span></div>
+        <p class="log" id="log"><b>STOP 1</b><span id="logText"></span></p>
+      </div>
+      <div class="panels">
+        <section class="box panel" id="bookBox" hidden>
+          <h2>The Book of Keys <small id="bookN"></small></h2>
+          <p id="bookHint"></p>
+          <div id="doors"></div>
+        </section>
+        <section class="box panel" id="miceBox" hidden>
+          <h2>The Mice <small id="miceN"></small></h2>
+          <div class="job"><span>Pourers<small id="pourS"></small></span><button type="button" id="pourMinus" aria-label="one fewer pourer">−</button><b id="pourN">0</b><button type="button" id="pourPlus" aria-label="one more pourer">+</button></div>
+          <div class="job" id="watchRow" hidden><span>Lookouts<small id="watchS"></small></span><button type="button" id="watchMinus" aria-label="one fewer lookout">−</button><b id="watchN">0</b><button type="button" id="watchPlus" aria-label="one more lookout">+</button></div>
+        </section>
+      </div>
+    </main>
+    <aside id="side" class="box col">
+      <h2>Lessons <span id="afford"></span></h2>
+      <p class="ticks"><b id="ticksN">0</b> ticks in the Book</p>
+      <button id="nextBtn" class="act" type="button" aria-describedby="tip" hidden>Lights out</button>
+      <button id="standBtn" class="act quiet" type="button" aria-describedby="tip" hidden>Stand by till dawn</button>
+      <button id="starBtn" class="act pulse" type="button" aria-describedby="tip" hidden>The Star Room</button>
+      <div id="shop" class="grid2"></div>
+      <details id="bought" hidden><summary>Bought · <span id="boughtN">0</span></summary><div class="shelf" id="shelf"></div></details>
+    </aside>
+  </div>
+  <div id="tip" role="tooltip" hidden></div>
+  <section id="ending" class="box" hidden>
+    <h2>Stop 23. The Star Room.</h2>
+    <p id="end1"></p>
+    <p id="end2"></p>
+    <p class="tiny" id="end3"></p>
+    <button id="shareBtn" type="button">Share result</button>
+  </section>
+</div>
+<script type="module">
+import { createAudio, scale } from '/shared/kit/audio.mjs';
+import { createMusic } from '/shared/kit/music.mjs';
+import * as Sprites from '/shared/kit/sprites.mjs';
+import rough from 'roughjs';
+import * as E from './economy.mjs';
+
+const $ = id => document.getElementById(id);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DEBUG = location.search.includes('debug');
+const C = { k: '#202020', k2: '#393939', br: '#331c17', br2: '#563226', mv: '#725956', tan: '#bb7f57', rust: '#ac6b26', gold: '#f6cd26' };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+// ---------- Save ----------
+const KEY = window.DailyGame ? DailyGame.storageKey('save') : 'di:43:save';
+let raw = null;
+try { raw = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+let S = E.load(raw);
+let holding = false, charge = 0, bloomT = 0, lastHoldEnd = 0;
+function save() {
+  S.last = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+}
+// The finished world: every room, every lesson, every mouse.
+const L = id => S.ended ? E.LBYID[id].max : E.lv(S, id);
+const ROOMS_V = () => S.ended ? E.ROOMS.map(r => r.id) : S.rooms;
+
+// ---------- Sound: G mixolydian (G A B C D E F), the harpsichord's scale ----------
+const A = createAudio({ sfxTrim: 2.2, musicTrim: 30.7 });
+const N = scale('mixolydian', 67);
+const sfx = {
+  charge(i = 0) { A.tone({ type: 'pluck', freq: N(i), dur: 0.08, vol: 0.28 }); },
+  keys(n = 1) { for (let i = 0; i < Math.min(n, 4); i++) A.tone({ type: 'bell', freq: N(7 + i * 2), dur: 0.08, vol: 0.36, at: A.now + i * 0.05 }); },
+  lock() { A.tone({ type: 'triangle', freq: N(4), dur: 0.05, vol: 0.2, cutoff: 2000 }); },
+  room() { A.tone({ type: 'pluck', freq: N(9), dur: 0.08, vol: 0.22 }); A.tone({ type: 'pluck', freq: N(11), dur: 0.12, vol: 0.19, at: A.now + 0.07 }); },
+  round() { [0, 2, 4, 7, 9, 11, 14].forEach((d, i) => A.tone({ type: 'pluck', freq: N(d), dur: 0.1, vol: 0.17, at: A.now + i * 0.07 })); A.tone({ type: 'bell', freq: N(14), dur: 0.4, vol: 0.14, at: A.now + 0.55 }); },
+  bloom() { A.tone({ type: 'triangle', freq: N(-5), dur: 0.16, vol: 0.3, cutoff: 600, glide: 0.8 }); A.noiseHit('whoosh', { vol: 0.06, dur: 0.3 }); },
+  pinch() { A.noiseHit('snare', { vol: 0.3, dur: 0.05 }); A.tone({ type: 'square', freq: N(12), dur: 0.03, vol: 0.15, cutoff: 1800, at: A.now + 0.04 }); },
+  pour() { A.tone({ type: 'pluck', freq: N(11 + Math.floor(Math.random() * 3)), dur: 0.06, vol: 0.13 }); },
+  found() { [0, 4, 7, 11, 14].forEach((d, i) => A.tone({ type: 'pluck', freq: N(d), dur: 0.12, vol: 0.2, at: A.now + i * 0.09 })); A.tone({ type: 'bell', freq: N(18), dur: 0.5, vol: 0.13, at: A.now + 0.5 }); },
+  nodoor() { A.tone({ type: 'pluck', freq: N(3), dur: 0.08, vol: 0.24 }); A.tone({ type: 'pluck', freq: N(1), dur: 0.12, vol: 0.24, at: A.now + 0.1 }); },
+  deny() { A.tone({ type: 'triangle', freq: N(-3), dur: 0.06, vol: 0.25, cutoff: 900 }); },
+  unlock() { A.tone({ type: 'pluck', freq: N(9), dur: 0.1, vol: 0.22 }); A.tone({ type: 'pluck', freq: N(11), dur: 0.16, vol: 0.22, at: A.now + 0.1 }); },
+  buy() { [4, 7, 9].forEach((d, i) => A.tone({ type: 'pluck', freq: N(d), dur: 0.09, vol: 0.22, at: A.now + i * 0.07 })); },
+  dawn() { [11, 9, 7, 4].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 0.4, vol: 0.18, at: A.now + i * 0.22 })); },
+  night() { [0, 4, 7].forEach((d, i) => A.tone({ type: 'pluck', freq: N(d - 7), dur: 0.2, vol: 0.22, at: A.now + i * 0.12 })); },
+  still() { A.tone({ type: 'sine', freq: N(7), dur: 0.3, vol: 0.25 }); },
+  finale() {
+    [0, 2, 4, 6, 7, 9, 11, 14].forEach((d, i) => A.tone({ type: 'pluck', freq: N(d), dur: 0.14, vol: 0.16, at: A.now + i * 0.12 }));
+    [14, 11, 9, 7].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 0.6, vol: 0.13, at: A.now + 1.2 + i * 0.38 }));
+    A.tone({ type: 'triangle', freq: N(-7), dur: 2.4, vol: 0.17, at: A.now + 1.2 });
+  },
+};
+// Per-effect levels, measured with npm run mix: each scales its own voices.
+const LEVEL = { bloom: 0.7, pour: 2, found: 0.8, buy: 0.75, dawn: 0.8, still: 0.8, finale: 0.6, room: 0.85 };
+for (const [name, m] of Object.entries(LEVEL)) {
+  const fn = sfx[name];
+  sfx[name] = (...a) => {
+    const tone = A.tone, hit = A.noiseHit;
+    A.tone = o => tone({ ...o, vol: (o.vol ?? 0.3) * m }); A.noiseHit = (k, o = {}) => hit(k, { ...o, vol: (o.vol ?? 0.25) * m });
+    try { fn(...a); } finally { A.tone = tone; A.noiseHit = hit; }
+  };
+}
+if (DEBUG) window.__game = { A, sfx, long: ['finale', 'round', 'found', 'dawn'], E, get S() { return S; } };
+const play = (name, ...a) => { if (!document.hidden) sfx[name](...a); };
+
+let music = null, soundtrack = null, makeSoundtrack = null, lastPhase = null;
+function song() { return (soundtrack ??= makeSoundtrack(music.strudel))(E.phaseOf(S)); }
+import('./music.mjs').then(m => { makeSoundtrack = m.createSoundtrack; return createMusic(A, { soundfonts: true, song }); })
+  .then(m => { music = m; lastPhase = E.phaseOf(S); music.update(); if (DEBUG) window.__game.music = m; }).catch(e => console.warn('music', e));
+const refreshMusic = () => { const k = E.phaseOf(S); if (k !== lastPhase) { lastPhase = k; if (music) music.update(); } };
+
+// ---------- Woodcut drawing ----------
+const cv = $('stage'), W = 720, H = 330;
+let ctx = cv.getContext('2d'), dpr = 1;
+function fit() {
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr; ctx = cv.getContext('2d');
+}
+fit(); addEventListener('resize', fit);
+// A seeded wobble so carved lines stay put frame to frame.
+const wob = (i, k = 1) => (Math.sin(i * 12.9898 + k * 78.233) * 43758.5453 % 1) * 1.2;
+function gouge(g, pts, col, w = 2) {
+  g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke();
+}
+// Parallel carved strokes inside a clip: the woodcut's tone.
+function hatch(g, clip, { gap = 5, angle = -0.5, col = C.tan, w = 1.2, x = 0, y = 0, wd = W, ht = H, seed = 1 } = {}) {
+  g.save(); g.beginPath(); clip(g); g.clip();
+  g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round';
+  const c = Math.cos(angle), s = Math.sin(angle), R = Math.hypot(wd, ht);
+  const cx = x + wd / 2, cy = y + ht / 2;
+  g.beginPath();
+  for (let d = -R / 2, i = 0; d < R / 2; d += gap, i++) {
+    const o = wob(i, seed);
+    g.moveTo(cx + (-R / 2) * c - (d + o) * s, cy + (-R / 2) * s + (d + o) * c);
+    g.lineTo(cx + (R / 2) * c - (d - o) * s, cy + (R / 2) * s + (d - o) * c);
+  }
+  g.stroke(); g.restore();
+}
+const rect = (x, y, w, h) => g => g.rect(x, y, w, h);
+const ellipse = (x, y, rx, ry) => g => g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+
+// ---------- Sprites: drawn by hand, or icons restyled as rough woodcut hatching ----------
+const SP = {};
+function mk(name, w, h, draw) { const c = Sprites.canvas(w, h); draw(c.getContext('2d'), w, h); SP[name] = Sprites.register(name, c); return c; }
+function drawMouse(g, w, h, { small = false, pencil = false, face = 1 } = {}) {
+  g.save(); if (face < 0) { g.translate(w, 0); g.scale(-1, 1); }
+  const s = small ? 0.8 : 1;
+  g.translate(w / 2, h - 3); g.scale(s, s);
+  g.fillStyle = C.tan; g.beginPath(); g.ellipse(0, -7, 10, 7, 0, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.ellipse(9, -9, 6, 5, -0.3, 0, Math.PI * 2); g.fill();
+  hatch(g, ellipse(0, -7, 10, 7), { gap: 3, col: C.rust, w: 1, x: -12, y: -16, wd: 24, ht: 16, seed: 3 });
+  g.fillStyle = C.mv; g.beginPath(); g.arc(7, -14, 3.4, 0, Math.PI * 2); g.fill();
+  g.fillStyle = C.k; g.beginPath(); g.arc(12, -10, 1.3, 0, Math.PI * 2); g.fill();
+  g.fillStyle = C.gold; g.beginPath(); g.arc(15, -8, 1.2, 0, Math.PI * 2); g.fill();
+  gouge(g, [[-10, -5], [-17, -9], [-21, -4], [-25, -7]], C.tan, 1.4);
+  gouge(g, [[-5, -1], [-6, 1]], C.tan, 1.6); gouge(g, [[5, -1], [6, 1]], C.tan, 1.6);
+  if (pencil) { gouge(g, [[12, -2], [21, -17]], C.gold, 2.4); gouge(g, [[21, -17], [23, -20]], C.k2, 2); }
+  g.restore();
+}
+function drawPica(g, w, h, puff = 0) {
+  g.save(); g.translate(w / 2, h - 6);
+  g.fillStyle = C.k; g.strokeStyle = C.tan; g.lineWidth = 1.6;
+  // tail
+  g.beginPath(); g.moveTo(-10, -12); g.lineTo(-38, 2); g.lineTo(-36, 6); g.lineTo(-8, -6); g.closePath(); g.fill(); g.stroke();
+  // body
+  g.beginPath(); g.ellipse(0, -16, 16 + puff * 3, 12 + puff * 2, -0.25, 0, Math.PI * 2); g.fill(); g.stroke();
+  // white belly and shoulder patch, carved
+  g.save(); g.beginPath(); g.ellipse(4, -10, 9 + puff * 2, 7, -0.2, 0, Math.PI * 2); g.clip();
+  g.fillStyle = C.tan; g.fillRect(-10, -20, 30, 20); g.restore();
+  hatch(g, ellipse(-4, -20, 8, 4), { gap: 2.5, col: C.tan, w: 1, x: -14, y: -26, wd: 20, ht: 12, angle: 0.4, seed: 5 });
+  // head
+  g.beginPath(); g.arc(14, -28, 8, 0, Math.PI * 2); g.fill(); g.stroke();
+  g.fillStyle = C.gold; g.beginPath(); g.arc(17, -30, 1.8, 0, Math.PI * 2); g.fill();
+  g.fillStyle = C.k2; g.beginPath(); g.moveTo(21, -29); g.lineTo(31, -27); g.lineTo(21, -25); g.fill();
+  gouge(g, [[-2, -4], [-3, 4]], C.tan, 1.4); gouge(g, [[4, -4], [5, 4]], C.tan, 1.4);
+  g.restore();
+}
+function drawKey(g, x, y, s = 1, col = C.gold) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.strokeStyle = col; g.lineWidth = 2.2; g.lineCap = 'round';
+  g.beginPath(); g.arc(-6, 0, 4, 0, Math.PI * 2); g.stroke();
+  g.beginPath(); g.moveTo(-2, 0); g.lineTo(9, 0); g.moveTo(6, 0); g.lineTo(6, 3); g.moveTo(9, 0); g.lineTo(9, 4); g.stroke();
+  g.restore();
+}
+async function iconSprite(name, file, size, col) {
+  try {
+    const svg = Sprites.recolor(await Sprites.loadSvg(`./art/${file}`), col);
+    const c = Sprites.roughen(rough, svg, size, { stroke: col, fill: col, fillStyle: 'hachure', hachureGap: 3, hachureAngle: -40, roughness: 0.9, strokeWidth: 1.2, seed: 4 });
+    SP[name] = Sprites.register(name, c);
+  } catch (e) { SP[name] = null; }
+}
+mk('mouse', 40, 26, (g, w, h) => drawMouse(g, w, h));
+mk('nib', 40, 28, (g, w, h) => drawMouse(g, w, h, { small: true, pencil: true }));
+mk('pica', 80, 48, (g, w, h) => drawPica(g, w, h));
+mk('icekey', 30, 14, g => drawKey(g, 14, 7, 1, C.gold));
+const icons = Promise.all([
+  iconSprite('bucket', 'mdi--bucket.svg', 34, C.tan),
+  iconSprite('mop', 'material-symbols--mop.svg', 60, C.tan),
+  iconSprite('thermo', 'game-icons--thermometer-scale.svg', 70, C.gold),
+]);
+
+// ---------- Scene ----------
+const BX = 360, BY = 262, BW = 96, BH = 150; // Bartholomew's feet and size
+const PLINTH = { x: 296, y: 262, w: 128, h: 30 };
+let t0 = performance.now() / 1000, floats = [], parts = [], pinchFx = 0, foundFx = 0, picaPuff = 0, walkNib = 0;
+function float(txt, x, y, col = C.gold) { floats.push({ txt, x, y, col, age: 0 }); }
+function squarePos(i) { // 2 columns, 4 rows, bottom row first
+  const col = i % 2, row = Math.floor(i / 2);
+  return { x: BX - 44 + col * 45, y: BY - 72 - (row + 1) * 21, w: 42, h: 19 };
+}
+// The static woodcut (wall, floor, skylight, moonbeam) is carved once per resolution.
+let bgCache = null;
+function bgLayer() {
+  if (bgCache && bgCache.dpr === dpr) return bgCache.c;
+  const c = Sprites.canvas(W * dpr, H * dpr), g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const SX = 78, SY = 14, SW = 170, SH = 82;
+  // the block: back wall, carved planks
+  g.fillStyle = C.br; g.fillRect(0, 0, W, H);
+  for (let x = 0; x < W; x += 48) gouge(g, [[x, 0], [x + wob(x) * 2, 250]], C.k, 2);
+  hatch(g, rect(0, 0, W, 250), { gap: 9, angle: 1.52, col: '#563226aa', w: 1, seed: 2 });
+  // the floor
+  g.fillStyle = C.k; g.fillRect(0, 250, W, H - 250);
+  for (let y = 258, i = 0; y < H; y += 9, i++) gouge(g, [[0, y], [W * 0.3, y + wob(i) * 2], [W * 0.7, y - wob(i, 2) * 2], [W, y]], C.k2, 1.2);
+  gouge(g, [[0, 250], [W, 250]], C.rust, 3);
+  // the skylight and moonlight
+  g.fillStyle = C.k; g.beginPath(); g.rect(SX, SY, SW, SH); g.fill();
+  hatch(g, rect(SX, SY, SW, SH), { gap: 4, angle: 0.2, col: C.mv, w: 1, x: SX, y: SY, wd: SW, ht: SH, seed: 7 });
+  g.fillStyle = C.gold; g.beginPath(); g.arc(SX + 130, SY + 26, 12, 0, Math.PI * 2); g.fill();
+  g.fillStyle = C.k; g.beginPath(); g.arc(SX + 136, SY + 22, 11, 0, Math.PI * 2); g.fill();
+  for (let i = 1; i < 4; i++) gouge(g, [[SX + i * SW / 4, SY], [SX + i * SW / 4, SY + SH]], C.br2, 3);
+  gouge(g, [[SX, SY + SH / 2], [SX + SW, SY + SH / 2]], C.br2, 3);
+  g.strokeStyle = C.rust; g.lineWidth = 4; g.strokeRect(SX, SY, SW, SH);
+  g.save(); g.globalAlpha = 0.5; hatch(g, g2 => { g2.moveTo(SX + 10, SY + SH); g2.lineTo(SX + SW - 10, SY + SH); g2.lineTo(BX + 90, 250); g2.lineTo(BX - 80, 250); g2.closePath(); }, { gap: 7, angle: 0.9, col: C.mv, w: 1, seed: 8 }); g.restore();
+  bgCache = { c, dpr }; return c;
+}
+const picaPoses = [];
+function picaPose(puff) {
+  const k = Math.round(Math.max(0, Math.min(1, puff)) * 4);
+  if (!picaPoses[k]) { const c = Sprites.canvas(160, 96), g = c.getContext('2d'); g.scale(2, 2); drawPica(g, 80, 48, k / 4); picaPoses[k] = c; }
+  return picaPoses[k];
+}
+function render(now) {
+  const g = ctx; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const V = S, d = S.ended ? 8 : E.dents(S);
+  // the carved block that never changes, cut once and reused (see bgLayer)
+  g.drawImage(bgLayer(), 0, 0, W, H);
+  const SX = 78, SY = 14, SW = 170, SH = 82;
+  // icicles: one for every colder source of water the Warden has found
+  for (let i = 0; i < L('colder'); i++) {
+    const x = SX + 8 + i * (SW - 16) / 11, len = 8 + wob(i, 9) * 9 + (i % 3) * 3;
+    g.fillStyle = i % 2 ? C.tan : C.gold; g.beginPath(); g.moveTo(x - 3, SY + SH + 2); g.lineTo(x + 3, SY + SH + 2); g.lineTo(x, SY + SH + 2 + len); g.fill();
+  }
+  // lookouts and the tea towel on the skylight ledge
+  const watch = S.ended ? 6 : S.jobs.watch, towel = L('towel');
+  if (watch && (E.picaOn(S) || S.ended)) {
+    const tw = 30 + towel * 18;
+    g.fillStyle = C.tan; g.fillRect(SX + 8, SY + SH - 24, Math.min(SW - 16, tw), 22);
+    for (let i = 0; i < towel + 1; i++) gouge(g, [[SX + 8, SY + SH - 20 + i * 4], [SX + 8 + Math.min(SW - 16, tw), SY + SH - 20 + i * 4]], C.rust, 1.5);
+    for (let i = 0; i < Math.min(watch, 8); i++) g.drawImage(SP.mouse, SX + 4 + i * 20, SY + SH - 12, 28, 18);
+  }
+  // Pica on the skylight frame, copying
+  if (E.picaOn(S) || S.ended) {
+    const puff = holding ? Math.min(1, charge / 2) : picaPuff;
+    g.save(); const px = SX + SW + 4, py = SY + SH - 44;
+    if (S.ended) { g.translate(px + 80, py + 4); g.scale(-1, 1); }
+    else g.translate(px + Math.sin(now * 1.3) * 2, py + (pinchFx > 0 ? -10 * Math.sin(pinchFx * Math.PI) : 0));
+    g.drawImage(picaPose(puff), 0, 0, 80, 48);
+    if (holding && !S.ended) { g.fillStyle = C.tan; g.beginPath(); g.arc(68, 18, 4 + puff * 4, 0, Math.PI * 2); g.fill(); }
+    g.restore();
+    // the nest of pinched shinies
+    const nest = Math.min(14, S.ended ? 0 : S.nest);
+    if (nest) {
+      g.fillStyle = C.br2; g.beginPath(); g.ellipse(SX + SW + 110, SY + SH - 4, 24, 8, 0, 0, Math.PI * 2); g.fill();
+      for (let i = 0; i < nest; i++) { g.fillStyle = i % 3 ? C.gold : C.tan; g.beginPath(); g.arc(SX + SW + 92 + (i % 7) * 6, SY + SH - 8 - Math.floor(i / 7) * 4, 2.2, 0, Math.PI * 2); g.fill(); }
+    }
+  }
+  // the clock: the night as an arc from lights out to dawn
+  const CX = 640, CY = 64, CR = 40;
+  g.fillStyle = C.k; g.beginPath(); g.arc(CX, CY, CR + 6, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = C.rust; g.lineWidth = 3; g.beginPath(); g.arc(CX, CY, CR + 6, 0, Math.PI * 2); g.stroke();
+  const ang = h => (h % 12) / 12 * Math.PI * 2 - Math.PI / 2;
+  const lo = E.lightsOut(S), hours = E.nightHours(S);
+  g.strokeStyle = C.br2; g.lineWidth = 6; g.beginPath(); g.arc(CX, CY, CR - 4, ang(lo), ang(lo) + hours / 12 * Math.PI * 2); g.stroke();
+  const nowH = lo + (S.nightOn ? S.t : E.nightLen(S)) / E.HOUR;
+  g.strokeStyle = C.gold; g.lineWidth = 6; g.beginPath(); g.arc(CX, CY, CR - 4, ang(lo), ang(nowH)); g.stroke();
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; gouge(g, [[CX + Math.cos(a) * (CR - 14), CY + Math.sin(a) * (CR - 14)], [CX + Math.cos(a) * (CR - 10), CY + Math.sin(a) * (CR - 10)]], C.tan, 1.5); }
+  const ha = ang(nowH), ma = (nowH % 1) * Math.PI * 2 - Math.PI / 2;
+  gouge(g, [[CX, CY], [CX + Math.cos(ha) * 17, CY + Math.sin(ha) * 17]], C.tan, 3);
+  gouge(g, [[CX, CY], [CX + Math.cos(ma) * 25, CY + Math.sin(ma) * 25]], C.tan, 1.8);
+  // pinned notes: what the Warden has learned about the building
+  for (let i = 0; i < L('know'); i++) {
+    const x = 560 + (i % 3) * 32 - (i > 2 ? 16 : 0), y = 118 + Math.floor(i / 3) * 26;
+    g.save(); g.translate(x, y); g.rotate((wob(i, 4) - 0.6) * 0.2);
+    g.fillStyle = C.tan; g.fillRect(-12, -9, 24, 20); for (let j = 0; j < 3; j++) gouge(g, [[-8, -3 + j * 5], [8, -3 + j * 5]], C.br2, 1);
+    g.fillStyle = C.rust; g.beginPath(); g.arc(0, -8, 2, 0, Math.PI * 2); g.fill(); g.restore();
+  }
+  // thermometer, from the Polar Hall
+  if (L('thermo') && SP.thermo) g.drawImage(SP.thermo, 18, 112, 46, 46);
+  // the desk: the Book, the stamp, the twig in its jar, Nib with a pencil
+  const DX = 470, DY = 222;
+  g.fillStyle = C.br2; g.fillRect(DX, DY, 150, 12); g.fillRect(DX + 8, DY + 12, 8, 38); g.fillRect(DX + 134, DY + 12, 8, 38);
+  hatch(g, rect(DX, DY, 150, 12), { gap: 3, angle: 0, col: C.rust, w: 1, x: DX, y: DY, wd: 150, ht: 12, seed: 9 });
+  g.fillStyle = C.tan; g.beginPath(); g.moveTo(DX + 40, DY); g.lineTo(DX + 72, DY - 6); g.lineTo(DX + 104, DY); g.lineTo(DX + 104, DY - 4); g.lineTo(DX + 72, DY - 10); g.lineTo(DX + 40, DY - 4); g.fill();
+  const ticks = Math.min(10, S.ended ? 10 : S.tonight.length);
+  for (let i = 0; i < ticks; i++) gouge(g, [[DX + 46 + (i % 5) * 5, DY - 5 - Math.floor(i / 5) * 2], [DX + 47 + (i % 5) * 5, DY - 3 - Math.floor(i / 5) * 2], [DX + 49 + (i % 5) * 5, DY - 7 - Math.floor(i / 5) * 2]], C.br, 1);
+  if (L('stamp')) { const sx = DX + 116; g.fillStyle = C.rust; g.fillRect(sx, DY - 8 - L('stamp') * 2, 14, 8 + L('stamp') * 2); g.fillStyle = C.k2; g.beginPath(); g.arc(sx + 7, DY - 12 - L('stamp') * 2, 5, 0, Math.PI * 2); g.fill(); }
+  if (L('twig')) {
+    const jx = DX + 18, jy = DY;
+    g.fillStyle = C.mv; g.fillRect(jx - 7, jy - 18, 14, 18); gouge(g, [[jx - 7, jy - 12], [jx + 7, jy - 12]], C.tan, 1);
+    gouge(g, [[jx, jy - 12], [jx - 2, jy - 40], [jx - 8, jy - 56]], C.tan, 1.8); gouge(g, [[jx - 2, jy - 36], [jx + 9, jy - 50]], C.tan, 1.4);
+    const buds = S.ended ? 9 : Math.min(8, Math.floor(S.night / 4));
+    const tips = [[-8, -56], [9, -50], [-4, -46], [4, -44], [-6, -50], [7, -54], [-1, -40], [2, -52], [-9, -48]];
+    for (let i = 0; i < buds + 1 && i < tips.length; i++) {
+      const [bx, by] = tips[i];
+      if (S.ended) { g.fillStyle = C.tan; for (let p = 0; p < 5; p++) { const a = p / 5 * Math.PI * 2; g.beginPath(); g.arc(jx + bx + Math.cos(a) * 3, jy + by + Math.sin(a) * 3, 2.4, 0, Math.PI * 2); g.fill(); } g.fillStyle = C.gold; g.beginPath(); g.arc(jx + bx, jy + by, 1.6, 0, Math.PI * 2); g.fill(); }
+      else { g.fillStyle = C.rust; g.beginPath(); g.arc(jx + bx, jy + by, 2, 0, Math.PI * 2); g.fill(); }
+    }
+  }
+  if (L('globe')) { const gx = DX + 92, gy = DY - 4; g.fillStyle = C.br2; g.fillRect(gx - 9, gy - 4, 18, 6); g.fillStyle = C.k2; g.beginPath(); g.arc(gx, gy - 13, 11, 0, Math.PI * 2); g.fill(); g.strokeStyle = C.tan; g.lineWidth = 1.5; g.stroke(); g.fillStyle = C.tan; g.fillRect(gx - 4, gy - 16, 8, 8); for (let i = 0; i < 6; i++) { g.fillRect(gx - 8 + wob(i, 7) * 13, gy - 22 + ((now * 6 + i * 4) % 16), 1.5, 1.5); } }
+  // Nib
+  const nibIn = E.nibHere(S);
+  if (nibIn) {
+    let nx = DX + 64, ny = DY - 8;
+    if (S.finale || S.ended) { const p = S.ended ? 1 : Math.min(1, S.stillT / E.STILL); nx = DX + 64 + (W - 60 - (DX + 64)) * p; ny = DY - 8 + (300 - (DY - 8)) * Math.min(1, p * 3); }
+    g.drawImage(SP.nib, nx - 20, ny - 26, 40, 28);
+  }
+  // the Star Room door, on the last night
+  if (S.finale || S.ended) {
+    const dx = W - 46, dy = 236;
+    g.fillStyle = C.k; g.fillRect(dx, dy, 36, 64); g.strokeStyle = C.rust; g.lineWidth = 3; g.strokeRect(dx, dy, 36, 64);
+    g.fillStyle = C.gold; g.fillRect(dx + 12, dy + 52, 12, 10);
+    g.save(); g.translate(dx + 18, dy + 22); g.fillStyle = C.gold; g.beginPath();
+    for (let i = 0; i < 10; i++) { const r = i % 2 ? 4 : 10, a = i / 10 * Math.PI * 2 - Math.PI / 2; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+    g.fill(); g.restore();
+  }
+  // the mop and its bucket, for the dawn puddles
+  if (L("mop")) { if (SP.mop) g.drawImage(SP.mop, 70, 238, 50, 62); }
+  // the thimble bucket and the pourers
+  const pour = S.ended ? 10 : S.jobs.pour, bucket = L('bucket');
+  if (S.mice || S.ended) {
+    const bx = 150, by = 300;
+    if (SP.bucket) g.drawImage(SP.bucket, bx - 17 - bucket * 2, by - 34 - bucket * 3, 34 + bucket * 4, 34 + bucket * 4);
+    g.fillStyle = C.mv; g.fillRect(bx - 28, by + 2, 60, 4);
+    for (let i = 0; i < Math.min(pour, 12); i++) {
+      const lane = i % 2, k = Math.floor(i / 2), ph = (now * 0.4 + i * 0.37) % 1;
+      const x = bx + 22 + ph * (PLINTH.x - bx - 30) - lane * 6, y = 306 - lane * 12 - k * 1.5;
+      const back = ph > 0.5;
+      g.drawImage(SP.mouse, x - 14 - k * 3, y - 18, 28, 18);
+      if (!back) { g.fillStyle = C.mv; g.fillRect(x + 6 - k * 3, y - 16, 4, 4); }
+    }
+  }
+  // crumb tin
+  if (L('crumbs') || S.ended) { g.fillStyle = C.rust; g.fillRect(232, 286, 34, 16); g.fillStyle = C.gold; g.fillRect(230, 282, 38, 5); gouge(g, [[240, 294], [258, 294]], C.br2, 2); }
+  // the "Please Do Not Touch" sign
+  if (L('sign')) {
+    gouge(g, [[258, 300], [258, 226]], C.tan, 3);
+    g.fillStyle = C.tan; g.fillRect(222, 202, 72, 30); g.strokeStyle = C.rust; g.lineWidth = 2; g.strokeRect(224, 204, 68, 26);
+    g.fillStyle = C.k; g.font = '9px Digits, "IM Fell English SC", serif'; g.textAlign = 'center'; g.fillText('PLEASE DO', 258, 216); g.fillText('NOT TOUCH', 258, 226);
+  }
+  // the plinth and the saucer of snow
+  g.fillStyle = C.br2; g.fillRect(PLINTH.x, PLINTH.y, PLINTH.w, PLINTH.h);
+  hatch(g, rect(PLINTH.x, PLINTH.y, PLINTH.w, PLINTH.h), { gap: 4, angle: 0, col: C.rust, w: 1, x: PLINTH.x, y: PLINTH.y, wd: PLINTH.w, ht: PLINTH.h, seed: 11 });
+  g.fillStyle = C.tan; g.font = '11px Digits, "IM Fell English SC", serif'; g.textAlign = 'center'; g.fillText('THE NIGHT WARDEN', BX, PLINTH.y + 19);
+  if (L('nerve')) { g.fillStyle = C.mv; g.beginPath(); g.ellipse(BX, BY - 1, 64, 8 + L('nerve'), 0, 0, Math.PI * 2); g.fill(); g.fillStyle = C.tan; g.beginPath(); g.ellipse(BX, BY - 4, 56, 5, 0, 0, Math.PI * 2); g.fill(); }
+  // the spare-keys tray
+  const tray = S.ended ? 0 : Math.min(9, S.keys);
+  for (let i = 0; i < tray; i++) drawKey(g, PLINTH.x + 10 + i * 12, PLINTH.y - 4, 0.6, C.gold);
+  drawBar(g, now, d);
+  // floating numbers and bits of frost
+  for (const f of floats) { g.globalAlpha = Math.max(0, 1 - f.age); g.fillStyle = f.col; g.font = '17px Digits, "IM Fell English SC", serif'; g.textAlign = 'center'; g.fillText(f.txt, f.x, f.y - f.age * 26); }
+  g.globalAlpha = 1;
+  for (const p of parts) { g.globalAlpha = Math.max(0, 1 - p.age / p.life); g.fillStyle = p.col; g.fillRect(p.x + p.vx * p.age, p.y + p.vy * p.age + 30 * p.age * p.age, 2, 2); }
+  g.globalAlpha = 1;
+  // dawn puddles
+  if (!S.nightOn && !S.ended && !L('mop')) for (let i = 0; i < 4; i++) { g.fillStyle = C.mv; g.beginPath(); g.ellipse(120 + i * 140 + wob(i) * 20, 312 - (i % 2) * 8, 20, 4, 0, 0, Math.PI * 2); g.fill(); }
+  // a hint to hold, early on
+  if (!S.started && !S.ended) { g.fillStyle = C.gold; g.font = 'italic 18px Digits, "IM Fell English", serif'; g.textAlign = 'center'; g.fillText('Press and hold the Warden to freeze a key.', BX, 322 + 2 * Math.sin(now * 2)); }
+}
+let wrapCache = null;
+function drawBar(g, now, d) {
+  const x0 = BX - BW / 2, y0 = BY - BH;
+  const shake = holding && !reduced ? Math.sin(now * 50) * Math.min(1.2, charge / 6) : 0;
+  g.save(); g.translate(shake, 0);
+  // arms
+  const tense = holding ? 1 : 0;
+  gouge(g, [[x0 + 2, BY - 50], [x0 - 18, BY - 34 - tense * 10], [x0 - 22, BY - 20 - tense * 18]], C.br2, 4);
+  gouge(g, [[x0 + BW - 2, BY - 50], [x0 + BW + 18, BY - 34 - tense * 10], [x0 + BW + 22, BY - 20 - tense * 18]], C.br2, 4);
+  // chocolate
+  g.fillStyle = C.br2; g.fillRect(x0, y0, BW, BH);
+  g.strokeStyle = C.k; g.lineWidth = 2; g.strokeRect(x0, y0, BW, BH);
+  // squares, dents, frost
+  const c = holding ? charge : 0;
+  for (let i = 0; i < 8; i++) {
+    const p = squarePos(i);
+    g.fillStyle = '#4a2a20'; g.fillRect(p.x, p.y, p.w, p.h);
+    gouge(g, [[p.x + 1, p.y + p.h], [p.x + p.w, p.y + p.h], [p.x + p.w, p.y + 1]], C.k, 1.6);
+    gouge(g, [[p.x, p.y + p.h - 1], [p.x, p.y], [p.x + p.w - 1, p.y]], C.mv, 1.2);
+    if (i < d) {
+      drawKey(g, p.x + p.w / 2 - 1, p.y + p.h / 2, 1, C.k);
+      const f = Math.max(0, Math.min(1, c - i));
+      if (f > 0) {
+        g.save(); g.globalAlpha = 0.35 + 0.65 * f;
+        hatch(g, rect(p.x + 2, p.y + 2, (p.w - 4) * f, p.h - 4), { gap: 2.5, angle: -0.7, col: C.tan, w: 1, x: p.x, y: p.y, wd: p.w, ht: p.h, seed: 20 + i });
+        g.restore();
+        if (f >= 1) drawKey(g, p.x + p.w / 2 - 1, p.y + p.h / 2, 1, C.gold);
+      }
+    }
+  }
+  // the wrapper: gold foil and a paper band, with his face on it
+  const wy = BY - 72;
+  if (!wrapCache) {
+    wrapCache = Sprites.canvas((BW + 8) * 2, 76 * 2); const w = wrapCache.getContext('2d'); w.scale(2, 2); w.translate(2, 2);
+    w.fillStyle = C.gold; w.fillRect(0, 0, BW + 4, 72);
+    hatch(w, rect(0, 0, BW + 4, 72), { gap: 4, angle: 0.9, col: C.rust, w: 1, x: 0, y: 0, wd: BW + 4, ht: 72, seed: 13 });
+    w.fillStyle = C.rust; w.fillRect(0, 16, BW + 4, 40);
+    w.fillStyle = C.tan; w.fillRect(6, 20, BW - 8, 32);
+    w.strokeStyle = C.k; w.lineWidth = 2; w.strokeRect(0, 0, BW + 4, 72);
+  }
+  g.drawImage(wrapCache, x0 - 4, wy - 2, BW + 8, 76);
+  // the face: eyes wide open (he never sleeps), or shut at last
+  const ey = wy + 33, blink = 0;
+  if (S.ended) {
+    gouge(g, [[BX - 22, ey], [BX - 16, ey + 3], [BX - 10, ey]], C.k, 2.4); gouge(g, [[BX + 10, ey], [BX + 16, ey + 3], [BX + 22, ey]], C.k, 2.4);
+    g.fillStyle = C.gold; g.font = 'italic 16px Digits, "IM Fell English", serif'; g.textAlign = 'left';
+    const z = (now * 0.6) % 1; g.globalAlpha = 1 - z; g.fillText('z', BX + 36 + z * 10, wy - 80 - z * 24); g.fillText('z', BX + 48 + z * 6, wy - 100 - z * 20); g.globalAlpha = 1;
+  } else {
+    for (const sx of [-16, 16]) {
+      g.fillStyle = C.k; g.beginPath(); g.arc(BX + sx, ey, 7, 0, Math.PI * 2); g.fill();
+      g.fillStyle = C.gold; g.beginPath(); g.arc(BX + sx + (holding ? 0 : 1.5), ey - (holding ? 2 : 0), 2.4, 0, Math.PI * 2); g.fill();
+    }
+  }
+  if (holding) gouge(g, [[BX - 8, ey + 13], [BX + 8, ey + 13]], C.k, 2.4);
+  else gouge(g, [[BX - 8, ey + 11], [BX, ey + 14], [BX + 8, ey + 11]], C.k, 2.2);
+  // polish
+  if (L('polish')) for (let i = 0; i < 3; i++) { const sx = x0 + 8 + i * 6 + Math.sin(now * 2 + i) * 2; gouge(g, [[sx, wy + 4], [sx + 8, wy + 12]], C.tan, 2); }
+  // the peaked cap
+  if (L('cap')) {
+    g.fillStyle = C.k; g.beginPath(); g.moveTo(x0 + 6, y0 + 2); g.lineTo(x0 + 14, y0 - 22); g.lineTo(x0 + BW - 14, y0 - 22); g.lineTo(x0 + BW - 6, y0 + 2); g.fill();
+    g.fillStyle = C.k2; g.fillRect(x0 - 6, y0 - 2, BW / 2 + 10, 6);
+    g.fillStyle = C.gold; g.beginPath(); g.arc(BX, y0 - 10, 4, 0, Math.PI * 2); g.fill();
+  }
+  // bloom: grey streaks when he held too long
+  if (bloomT > 0) { g.save(); g.globalAlpha = Math.min(1, bloomT); hatch(g, rect(x0, y0, BW, 80), { gap: 3, angle: 0.3, col: C.mv, w: 2, x: x0, y: y0, wd: BW, ht: 80, seed: 31 }); g.restore(); }
+  // the charge gauge on the plinth: a mark per square, the bloom line past the last
+  if (holding || charge > 0) {
+    const gx = BX - 50, gw = 100, gy = PLINTH.y + 24, full = d + E.margin(S);
+    g.fillStyle = C.k; g.fillRect(gx, gy, gw, 4);
+    g.fillStyle = charge > d ? C.mv : C.gold; g.fillRect(gx, gy, gw * Math.min(1, charge / full), 4);
+    for (let i = 1; i <= d; i++) gouge(g, [[gx + gw * i / full, gy - 2], [gx + gw * i / full, gy + 6]], C.tan, 1);
+  }
+  g.restore();
+}
+
+// ---------- Text in the audio guide's voice ----------
+let stopN = 1;
+function say(text, label) {
+  stopN = label ? stopN : stopN + 1;
+  $('log').firstChild.textContent = label || `STOP ${stopN}`;
+  $('logText').textContent = text;
+}
+const ROOM_LINES = {
+  hall: 'The Entrance Hall. Note the umbrella stand, which has never once held an umbrella. Checked.',
+  stair: 'The Grand Stair, built in 1882 for a grander museum. Checked.',
+  cellar: 'The Cellar. On your left, a damp patch shaped like the county. Checked.',
+  portrait: 'The Portrait Gallery. Forty Ashbys, all disappointed, none surprised. Checked.',
+  cloak: 'The Cloakroom: one coat, unclaimed since 1974. It is doing well. Checked.',
+  boiler: 'The Boiler Room. The Warden would like you to know he was very brisk in here.',
+  long: 'The Long Gallery. It is long. Checked, eventually.',
+  court: 'The Sculpture Court. A marble horse, a marble man, and a marble opinion of both. Checked.',
+  lost: 'Lost Property: four hundred single gloves, each waiting for the other one. Checked.',
+  clock: 'The Clock Room. Every clock says a different time; the Warden trusts none of them. Checked.',
+  tea: 'The Tea Room. Please note the scones are not exhibits. Checked.',
+  costume: 'The Costume Room. The hats get bigger towards the back. Checked.',
+  map: 'The Map Room, where the whole county is drawn on a table, slightly wrong. Checked.',
+  toy: 'The Toy Room. A rocking horse rocks once, for no reason. Checked.',
+  polar: 'The Polar Hall. The Warden lingers. He would like to stress it is for professional reasons.',
+  archive: 'The Archive: every ticket ever torn, filed by tear. Checked.',
+  obs: 'The Observatory. The telescope is pointed, as always, at the moon. Checked.',
+  music: 'The Music Room. The harpsichord is in G. The Warden did not touch it. Checked.',
+  fossil: 'The Fossil Hall: the oldest visitors in the building, still not leaving. Checked.',
+  library: 'The Library. Everything is written down here, except the Warden. Checked.',
+  attic: 'The Attic, where the best things go to wait. Checked.',
+  roof: 'The Roof. There is a nest here, with a great many spoons in it. Checked.',
+};
+const NODOOR = ['No such door. The keys are pressed together and simply look at each other.', 'Nothing fits. Exhibit: one confused ice key.'];
+
+// ---------- The round, the HUD ----------
+let roundSig = '';
+function renderRound() {
+  const ids = ROOMS_V();
+  const sig = ids.join(',');
+  if (sig !== roundSig) {
+    roundSig = sig;
+    $('round').replaceChildren(...ids.map(id => { const s = document.createElement('span'); s.className = 'rm'; s.dataset.id = id; s.title = E.BYID[id].name; s.innerHTML = '<span></span><s><i></i></s>'; s.firstChild.textContent = E.BYID[id].name; return s; }));
+  }
+  for (const s of $('round').children) {
+    const id = s.dataset.id, i = ids.indexOf(id);
+    const ok = S.ended || S.tonight.includes(id), on = !S.ended && S.nightOn && !S.done && i === S.ri;
+    s.classList.toggle('ok', ok); s.classList.toggle('on', on);
+    s.querySelector('i').style.width = on ? `${100 * S.li / E.BYID[id].locks}%` : '0';
+  }
+}
+function renderHud() {
+  $('clock').textContent = S.ended ? 'Dawn' : S.finale ? `Hold still · Nib is ${Math.round(100 * S.stillT / E.STILL)}% across` : `${E.clock(S)} · night ${S.night}`;
+  $('nightBar').style.width = `${100 * (S.ended ? 1 : S.finale ? S.stillT / E.STILL : S.t / E.nightLen(S))}%`;
+  $('side').hidden = S.ended;
+  $('keysN').textContent = S.ended ? '0' : String(S.keys);
+  const share = E.copyShare(S);
+  $('picaS').hidden = S.ended || !E.picaOn(S);
+  $('picaN').textContent = `${Math.round(share * 100)}%`;
+  const n = ROOMS_V().length;
+  $('driveBar').style.width = `${100 * n / E.TOTAL_ROOMS}%`;
+  $('driveN').textContent = `${n} of ${E.TOTAL_ROOMS} rooms`;
+  $('ticksN').textContent = String(S.ticks);
+  renderRound(); renderBook(); renderMice(); renderActs();
+}
+
+// ---------- The Book of Keys: doors between rooms ----------
+let bookSig = '';
+function doorsKnown() {
+  return E.ROOMS.filter(r => r.of && !S.rooms.includes(r.id) && S.rooms.includes(r.of[0]) && S.rooms.includes(r.of[1]));
+}
+function doorState(r) {
+  const t = E.tier(r.id), d = E.dents(S);
+  if (!S.nightOn) return { ok: false, why: 'At night only.' };
+  if (t > d) return { ok: false, why: `Needs ${t} squares; the Warden has ${d}.` };
+  if (S.foundTonight) return { ok: false, why: 'One new door a night. The Book is firm.' };
+  if (!S.done) return { ok: false, why: 'Duty first: finish tonight\'s round.' };
+  return { ok: true, why: `Press both keys together: the next hold uses ${t} squares for this door.` };
+}
+function renderBook() {
+  const show = !S.ended && (S.night >= 2 || S.rooms.length > 3);
+  $('bookBox').hidden = !show;
+  if (!show) return;
+  const list = doorsKnown();
+  $('bookN').textContent = `${S.rooms.length - 3} of ${E.TOTAL_ROOMS - 3} doors found`;
+  const sig = list.map(r => r.id).join(',');
+  if (sig !== bookSig) {
+    bookSig = sig;
+    $('doors').replaceChildren(...list.map(r => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'door'; b.dataset.id = r.id;
+      b.innerHTML = '<b></b><em></em>'; b.querySelector('b').textContent = `${E.BYID[r.of[0]].name} + ${E.BYID[r.of[1]].name}`;
+      b.setAttribute('aria-describedby', 'tip');
+      hookTip(b, () => doorTip(r), () => armDoor(r));
+      return b;
+    }));
+  }
+  for (const b of $('doors').children) {
+    const r = E.BYID[b.dataset.id], st = doorState(r), armed = S.armed && E.recipeFor(S.armed[0], S.armed[1]) === r;
+    b.classList.toggle('can', st.ok && !armed); b.classList.toggle('armed', !!armed);
+    b.setAttribute('aria-disabled', String(!st.ok));
+    b.querySelector('em').textContent = armed ? 'pressing… hold the Warden' : `${E.tier(r.id)} squares · a door to ?`;
+  }
+  $('bookHint').textContent = !list.length ? 'Every door in the Book is found.' : S.done && !S.foundTonight ? 'The round is done: press two rooms\' keys together to find the door between.' : S.foundTonight ? 'A new door tonight. The rest can wait for tomorrow night.' : 'Finish tonight\'s round, then press two rooms\' keys together to find the door between.';
+}
+function doorTip(r) {
+  const st = doorState(r);
+  return { id: 'door:' + r.id, hd: `THE BOOK OF KEYS · ${E.tier(r.id)} SQUARES`, name: `${E.BYID[r.of[0]].name} + ${E.BYID[r.of[1]].name}`, desc: r.hint,
+    fx: `A new room on the round: ${r.locks} more locks a night, ${E.roomTicks(r.id)} more ticks for checking it.`, joke: 'A door between two rooms takes both rooms\' wards, so their keys, pressed into one bigger dent, should open it.', foot: st.why };
+}
+function armDoor(r) {
+  const st = doorState(r);
+  if (!st.ok) { play('deny'); say(st.why, 'THE BOOK'); return; }
+  S.armed = [...r.of]; play('unlock');
+  say(`The ${E.BYID[r.of[0]].name} key and the ${E.BYID[r.of[1]].name} key, pressed side by side into ${E.tier(r.id)} squares. Hold still, please.`, 'THE BOOK');
+  renderBook();
+}
+
+// ---------- The mice ----------
+function renderMice() {
+  const show = !S.ended && S.mice > 0;
+  $('miceBox').hidden = !show;
+  if (!show) return;
+  $('miceN').textContent = `${S.mice} mice`;
+  $('pourN').textContent = S.jobs.pour; $('watchN').textContent = S.jobs.watch;
+  $('pourS').textContent = S.jobs.pour ? `a key every ${(E.pourEvery(S) / S.jobs.pour).toFixed(1)} s` : 'fill dents while he rests';
+  $('watchRow').hidden = !E.picaOn(S) && !S.picaMet;
+  const share = E.copyShare(S);
+  $('watchS').textContent = E.picaOn(S) ? `Pica copies ${Math.round(share * 100)}% of keys` : 'watch the skylight';
+  $('pourMinus').setAttribute('aria-disabled', String(!S.jobs.pour)); $('watchMinus').setAttribute('aria-disabled', String(!S.jobs.watch));
+  $('pourPlus').setAttribute('aria-disabled', String(!S.jobs.watch)); $('watchPlus').setAttribute('aria-disabled', String(!S.jobs.pour));
+}
+for (const [btn, from, to] of [['pourPlus', 'watch', 'pour'], ['pourMinus', 'pour', 'watch'], ['watchPlus', 'pour', 'watch'], ['watchMinus', 'watch', 'pour']]) {
+  $(btn).addEventListener('click', () => {
+    if (!E.picaOn(S) && !S.picaMet && to === 'watch') { play('deny'); return; }
+    if (E.assign(S, from, to)) { play('lock'); save(); renderHud(); } else play('deny');
+  });
+}
+
+// ---------- Actions at the top of the column ----------
+function renderActs() {
+  const fin = !S.ended && S.finale;
+  $('nextBtn').hidden = S.ended || S.nightOn;
+  $('standBtn').hidden = S.ended || !S.nightOn || !S.done || fin || E.starReady(S);
+  $('starBtn').hidden = S.ended || fin || !E.starReady(S);
+  if (fin) $('starBtn').hidden = true;
+}
+hookTip($('nextBtn'), () => ({ id: 'actNext', hd: `NIGHT ${S.night + 1}`, name: 'Lights out', desc: `The Keeper locks up and takes every key home (Rule One). The Warden's round starts at ${String(E.lightsOut(S)).padStart(2, '0')}:00 and dawn comes at 06:00.`, fx: 'Each dawn the ice keys melt and every door relocks. Ticks, lessons, mice and every room in the Book stay.', joke: 'By morning, all the Keeper ever finds is puddles.' }), () => startNight(), 'next');
+hookTip($('standBtn'), () => ({ id: 'actStand', hd: 'THE ROUND IS DONE', name: 'Stand by till dawn', desc: 'Every room is ticked. Skip to the morning.', fx: S.foundTonight || !doorsKnown().some(r => doorState(r).ok) ? 'Nothing more to find tonight.' : 'There is a door in the Book you could still press tonight.', joke: 'He will not sleep. He will stand by, very still, with his eyes open.' }), () => standBy(), 'stand');
+hookTip($('starBtn'), () => ({ id: 'actStar', hd: 'THE LAST ROOM', name: 'The Star Room', desc: 'The Midwinter Star, the shiniest thing in the Ashby, behind a door in full view of the skylight. Any key the Warden freezes, Pica copies first.', fx: `So: no key. Do not touch anything for ${E.STILL} seconds.`, joke: 'Please do not touch. The audio guide has been saying it all along.' }), () => startFinale(), 'star');
+
+// ---------- Lessons ----------
+let shopSig = '', newUntil = {}, tipFor = null;
+const shop = $('shop');
+function visibleLessons() { return S.ended ? [] : E.LESSONS.filter(l => E.lessonVisible(S, l) && !E.lessonMaxed(S, l)); }
+function renderShop() {
+  const list = visibleLessons(), tm = performance.now();
+  for (const l of list) if (!S.seen[l.id]) { S.seen[l.id] = 1; if (S.started) { newUntil[l.id] = tm + 9000; play('unlock'); } }
+  const sig = list.map(l => l.id).join('|');
+  if (sig !== shopSig) {
+    shopSig = sig;
+    shop.replaceChildren(...list.map(l => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'up' + (l.silly ? ' odd' : ''); b.dataset.id = l.id;
+      b.innerHTML = '<b></b><em></em>'; b.querySelector('b').textContent = l.name;
+      b.setAttribute('aria-describedby', 'tip');
+      hookTip(b, () => lessonTip(l.id), () => { if (b.getAttribute('aria-disabled') !== 'true') doBuy(l.id); else play('deny'); });
+      return b;
+    }));
+  }
+  let n = 0;
+  for (const b of shop.children) {
+    const l = E.LBYID[b.dataset.id], cost = E.lessonCost(S, l), can = S.ticks >= cost;
+    if (can) n++;
+    b.querySelector('em').textContent = `${cost} ticks${l.max > 1 ? ` · ${E.lv(S, l.id)}/${l.max}` : ''}`;
+    b.setAttribute('aria-disabled', String(!can)); b.classList.toggle('can', can);
+    const isNew = (newUntil[l.id] || 0) > tm;
+    b.classList.toggle('new', isNew && !reduced);
+    let tag = b.querySelector('.tag');
+    if (isNew && !tag) { tag = document.createElement('i'); tag.className = 'tag'; tag.textContent = 'new'; b.append(tag); }
+    if (!isNew && tag) tag.remove();
+  }
+  $('afford').textContent = n ? `· ${n} affordable` : '';
+  if (tipFor && !tipFor.includes(':') && !tipFor.startsWith('act')) { const b = shop.querySelector(`[data-id="${tipFor}"]`); if (b) showTip(b, lessonTip(tipFor)); }
+  if (tipFor && tipFor.startsWith('door:')) { const b = $('doors').querySelector(`[data-id="${tipFor.slice(5)}"]`); if (b) showTip(b, doorTip(E.BYID[tipFor.slice(5)])); }
+  renderShelf();
+}
+const clone = () => E.load(JSON.parse(JSON.stringify(S)));
+function effect(id) {
+  const T = clone(); T.ticks = 1e9; E.buy(T, id);
+  switch (id) {
+    case 'squares': return `Keys per hold: ${E.dents(S)} → ${E.dents(T)}. Doors up to ${E.dents(S)} → ${E.dents(T)} squares. A full hold: ${(E.dents(S) / E.freezeRate(S)).toFixed(1)} s → ${(E.dents(T) / E.freezeRate(T)).toFixed(1)} s.`;
+    case 'colder': return `Freezing: ${(1 / E.freezeRate(S)).toFixed(2)} s → ${(1 / E.freezeRate(T)).toFixed(2)} s a square. Next water: ${E.LBYID.colder.levels[E.lv(S, 'colder')]}.`;
+    case 'know': return `The night: ${E.nightHours(S)} h → ${E.nightHours(T)} h (lights out ${E.lightsOut(S)}:00 → ${E.lightsOut(T)}:00). ${E.LBYID.know.levels[E.lv(S, 'know')]}`;
+    case 'crumbs': return `Mice: ${S.mice} → ${T.mice}. The new mouse starts as a pourer: keys ${(E.pourRate(S) * 60).toFixed(1)} → ${(E.pourRate(T) * 60).toFixed(1)} a minute.`;
+    case 'bucket': return `Each pourer: a key every ${E.pourEvery(S).toFixed(1)} s → ${E.pourEvery(T).toFixed(1)} s. All pourers: ${(E.pourRate(S) * 60).toFixed(1)} → ${(E.pourRate(T) * 60).toFixed(1)} keys a minute.`;
+    case 'towel': return `With ${S.jobs.watch} lookout${S.jobs.watch === 1 ? '' : 's'}, Pica copies ${Math.round(E.copyShare(S) * 100)}% → ${Math.round(E.copyShare(T) * 100)}% of the keys you freeze.`;
+    case 'nerve': return `Time to let go after the last square freezes: ${(E.margin(S) / E.freezeRate(S)).toFixed(2)} s → ${(E.margin(T) / E.freezeRate(T)).toFixed(2)} s before the chocolate blooms.`;
+    case 'stamp': return `Round bonus: ${E.roundBonus(S)} → ${E.roundBonus(T)} ticks.`;
+    case 'twig': return 'Changes no numbers. Stands on the desk in a jar of water, and buds as the nights go by.';
+  }
+  return 'Changes no numbers. It stays in the scene for good.';
+}
+function lessonTip(id) {
+  const l = E.LBYID[id];
+  return { id, hd: l.silly ? 'FOR THE COLLECTION' : l.max > 1 ? `A LESSON · ${E.lv(S, id)} OF ${l.max}` : 'A LESSON', name: l.name, desc: l.does, fx: effect(id), joke: l.joke, foot: `Costs ${E.lessonCost(S, l)} ticks.` };
+}
+function doBuy(id) {
+  const l = E.LBYID[id], lvl = E.lv(S, id);
+  if (!E.buy(S, id)) { play('deny'); return; }
+  if (E.lv(S, id) >= l.max) hideTip(true);
+  play('buy');
+  const lvlLine = l.levels && l.levels[lvl] ? ` ${l.levels[lvl]}` : '';
+  say(id === 'colder' ? `Colder water: ${l.levels[lvl]}. ${l.joke}` : id === 'know' ? `Learned:${lvlLine}` : l.joke, l.silly ? 'FOR THE COLLECTION' : 'LESSON');
+  if (id === 'crumbs' && lvl === 0) say('A mouse comes for the crumbs and stays to pour. Mice need no keys; they go under doors. Give it a job in The Mice.', 'LESSON');
+  save(); renderShop(); renderHud();
+}
+
+// ---------- Tooltips (desktop: beside the column; touch: first tap explains) ----------
+function hookTip(b, info, act, onceKey) {
+  b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showTip(b, info()); });
+  b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
+  b.addEventListener('focus', () => { if (!b.dataset.touch) showTip(b, info()); });
+  b.addEventListener('blur', () => hideTip());
+  b.addEventListener('pointerdown', e => { b.dataset.touch = e.pointerType !== 'mouse' ? '1' : ''; });
+  b.addEventListener('click', () => {
+    const it = info();
+    if (b.dataset.touch && tipFor !== it.id && !(onceKey && tipSeen[onceKey])) { showTip(b, it); if (onceKey) tipSeen[onceKey] = 1; return; }
+    act();
+  });
+}
+const tipSeen = {};
+function showTip(b, it) {
+  const tip = $('tip'); tipFor = it.id;
+  tip.innerHTML = '<span class="hd"></span><div class="in"><b></b><span class="d"></span><span class="fx"></span><i></i><small></small></div>';
+  tip.querySelector('.hd').textContent = it.hd || '';
+  tip.querySelector('b').textContent = it.name;
+  tip.querySelector('.d').textContent = it.desc;
+  tip.querySelector('.fx').textContent = it.fx || ''; tip.querySelector('.fx').hidden = !it.fx;
+  tip.querySelector('i').textContent = it.joke || ''; tip.querySelector('i').hidden = !it.joke;
+  tip.querySelector('small').textContent = it.foot || ''; tip.querySelector('small').hidden = !it.foot;
+  const isAct = it.id.startsWith('act') || it.id.startsWith('door:');
+  const inline = !isAct && (!!it.inline || innerWidth <= 760);
+  tip.classList.toggle('inline', inline);
+  if (!it.inline) for (const o of document.querySelectorAll('.bought.on')) o.classList.remove('on');
+  if (inline) { const anchor = it.inline ? shelfEl : shop; if (tip.previousElementSibling !== anchor) anchor.after(tip); }
+  else if (tip.parentElement !== document.body) document.body.append(tip);
+  tip.hidden = false;
+  if (inline) { tip.style.left = tip.style.top = ''; if (it.inline) tip.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' }); return; }
+  const r = b.getBoundingClientRect(), tr = tip.getBoundingClientRect(), col = $('side').getBoundingClientRect();
+  if (it.id.startsWith('door:')) { tip.style.left = `${Math.max(8, Math.min(innerWidth - tr.width - 8, r.left + r.width / 2 - tr.width / 2))}px`; tip.style.top = `${r.top - tr.height - 10 > 8 ? r.top - tr.height - 10 : r.bottom + 10}px`; return; }
+  const left = innerWidth > 760 ? col.left - tr.width - 16 : r.left;
+  tip.style.left = `${Math.max(8, left)}px`;
+  tip.style.top = `${Math.max(8, Math.min(innerHeight - tr.height - 8, r.top + r.height / 2 - tr.height / 2))}px`;
+}
+function hideTip(force) {
+  const tip = $('tip');
+  if (tip.classList.contains('inline') && tipFor && tipFor.startsWith('bought:') && force !== true) return;
+  tip.hidden = true; tipFor = null;
+  for (const b of document.querySelectorAll('.bought.on')) b.classList.remove('on');
+}
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.up, .bought, .act, .door')) hideTip(true); });
+
+// ---------- The Bought shelf ----------
+const shelfEl = $('bought');
+shelfEl.open = !!S.boughtOpen;
+shelfEl.addEventListener('toggle', () => { if (!shelfEl.open) hideTip(true); if (!!S.boughtOpen === shelfEl.open) return; S.boughtOpen = shelfEl.open; save(); });
+let shelfSig = null;
+function renderShelf() {
+  const list = S.ended ? [] : E.boughtList(S);
+  const sig = list.map(l => l.id).join('|');
+  if (sig === shelfSig) return;
+  shelfSig = sig; shelfEl.hidden = !list.length; $('boughtN').textContent = list.length;
+  $('shelf').replaceChildren(...list.map(l => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'bought' + (l.silly ? ' odd' : ''); b.textContent = l.name; b.dataset.id = l.id;
+    b.setAttribute('aria-describedby', 'tip');
+    const show = () => { hideTip(true); b.classList.add('on'); showTip(b, { id: 'bought:' + l.id, hd: l.silly ? 'IN THE COLLECTION, FOR GOOD' : 'LEARNED', name: l.name, desc: l.does, joke: l.joke, foot: 'bought', inline: true }); };
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
+    b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(true); });
+    b.addEventListener('focus', () => { if (!b.dataset.touch) show(); });
+    b.addEventListener('blur', () => hideTip(true));
+    b.addEventListener('pointerdown', e => { b.dataset.touch = e.pointerType !== 'mouse' ? '1' : ''; });
+    b.addEventListener('click', () => { if (tipFor === 'bought:' + l.id && b.dataset.touch) hideTip(true); else show(); });
+    return b;
+  }));
+}
+
+// ---------- Events from the rules ----------
+let lockSnd = 0, roomFirst = {};
+function handle(ev) {
+  for (const e of ev) {
+    switch (e.type) {
+      case 'lock': if (performance.now() - lockSnd > 70) { lockSnd = performance.now(); play('lock'); } break;
+      case 'room': {
+        play('room'); float(`+${e.ticks} ✓`, 520, 196);
+        if (!roomFirst[e.room]) { roomFirst[e.room] = 1; say(ROOM_LINES[e.room]); }
+        break;
+      }
+      case 'round': play('round'); float(`round! +${e.ticks}`, BX, 92); say(`Every room checked before dawn: the round is complete, and the Book gets a bonus ${e.ticks} ticks.${doorsKnown().some(r => E.tier(r.id) <= E.dents(S)) && !S.foundTonight ? ' The Book of Keys has a door to try.' : ''}`, 'THE ROUND'); break;
+      case 'pinch': pinchFx = 1; if (Math.random() < 0.4) play('pinch'); if (!S.picaMet && !S.picaTold) { S.picaTold = 1; say('Exhibit: a magpie on the skylight. This is Pica. She has watched you freeze a key, and made her own out of the snow on the roof. A spoon has gone from the Tea Room. Lookout mice can hold up a tea towel.', 'PICA'); } break;
+      case 'found': foundFx = 1; play('found'); say(`A new door, and behind it the ${E.BYID[e.room].name}. It joins the round from tomorrow night, ${E.BYID[e.room].locks} locks deep.`, 'THE BOOK'); burst(BX, BY - 120, C.gold, 24); break;
+      case 'nodoor': play('nodoor'); say(pick(NODOOR), 'THE BOOK'); break;
+      case 'bloom': play('bloom'); bloomT = 1.2; say(pick(['Held too long: the chocolate blooms, grey and streaky, and every key in it cracks. Let go when the last square freezes.', 'Bloom. It is harmless, and it is not a good look. That batch is lost.']), 'CAREFUL'); break;
+      case 'pour': if (Math.random() < 0.25) play('pour'); break;
+      case 'dawn': onDawn(e); break;
+    }
+  }
+}
+function burst(x, y, col, n) { if (reduced) return; for (let i = 0; i < n; i++) parts.push({ x, y, vx: (Math.random() - 0.5) * 120, vy: -Math.random() * 90, col, age: 0, life: 0.9 + Math.random() * 0.5 }); }
+
+// ---------- Holding still: the core action ----------
+function canHold() { return !S.ended && S.nightOn && !S.finale; }
+function holdStart() {
+  if (S.finale && !S.ended) { finaleTouch(); return; }
+  if (!canHold() || holding) return;
+  if (!S.started) { S.started = true; save(); }
+  holding = true; charge = 0;
+}
+let lastSq = 0;
+function holdEnd() {
+  if (!holding) return;
+  holding = false;
+  const ev = [], r = E.release(S, charge, ev);
+  if (!r.bloomed && r.keys) { play('keys', r.keys); burst(BX, BY - 100, C.tan, Math.min(18, r.keys * 3)); float(`+${r.keys} key${r.keys > 1 ? 's' : ''}`, BX, BY - 165); }
+  if (!r.bloomed && !r.keys && !r.pair) say('Not quite: let the first square freeze before letting go.', 'CAREFUL');
+  handle(ev);
+  charge = 0; lastSq = 0; lastHoldEnd = performance.now();
+  save(); renderHud(); renderShop();
+}
+cv.addEventListener('pointerdown', e => { e.preventDefault(); cv.setPointerCapture?.(e.pointerId); holdStart(); });
+cv.addEventListener('pointerup', () => holdEnd());
+cv.addEventListener('pointercancel', () => holdEnd());
+cv.addEventListener('lostpointercapture', () => holdEnd());
+cv.addEventListener('contextmenu', e => e.preventDefault());
+addEventListener('keydown', e => { if ((e.code === 'Space' || e.code === 'Enter') && document.activeElement === cv && !e.repeat) { e.preventDefault(); holdStart(); } });
+addEventListener('keyup', e => { if ((e.code === 'Space' || e.code === 'Enter') && document.activeElement === cv) { e.preventDefault(); holdEnd(); } });
+
+// ---------- Nights ----------
+function onDawn(e) {
+  holding = false; charge = 0;
+  play('dawn');
+  const kept = e.rounds ? `The round was complete: every room ticked.` : `${e.rooms} of ${S.rooms.length} rooms checked before dawn.`;
+  const card = $('dawnCard');
+  card.innerHTML = '<h3></h3><p></p><p></p><small></small>';
+  card.children[0].textContent = `Dawn, night ${S.night}`;
+  card.children[1].textContent = `${kept} +${e.ticks} ticks in the Book.${e.pinched ? ` Pica pinched ${e.pinched} shin${e.pinched === 1 ? 'y' : 'ies'}.` : ''}`;
+  card.children[2].textContent = 'The ice keys have melted and the doors have relocked. Ticks, lessons, mice and the rooms in the Book stay.';
+  card.children[3].textContent = L('mop') ? 'The mop has seen to the puddles. The Keeper suspects nothing.' : pick(['The Keeper finds puddles in every room, and blames the roof.', 'Puddles again. The Keeper has written to the roof.']);
+  card.hidden = false;
+  say(`Night ${S.night} is over. Buy a lesson, then press Lights out for the next night.`, 'DAWN');
+  save(); renderHud(); renderShop();
+}
+function startNight() {
+  if (S.nightOn || S.ended) return;
+  E.startNight(S); $('dawnCard').hidden = true; play('night');
+  say(pick([`Night ${S.night}. The Keeper has gone home with every key on the ring. The Warden has not.`, `Night ${S.night}. Lights out at ${E.lightsOut(S)}:00. The round begins at the Entrance Hall.`, `Night ${S.night}. Please keep to the round. Please do not feed the Warden.`]));
+  if (S.night === 2) say('Night 2. The Book of Keys is open below: once the round is complete, two rooms\' keys pressed together find the door between.', 'THE BOOK');
+  if (S.night === 3) say('Night 3. A very small mouse has come out from under the Cloakroom door. This is Nib. Nib watches the Warden tick the Book, and has found a pencil.', 'NIB');
+  save(); renderHud(); renderShop();
+}
+function standBy() {
+  if (!S.nightOn || !S.done) return;
+  const ev = []; E.dawn(S, ev); handle(ev);
+}
+
+// ---------- The ending: holding back ----------
+function startFinale() {
+  if (!E.starReady(S)) return;
+  S.finale = 1; S.stillT = 0; holding = false; charge = 0;
+  say('The last room. Pica is on the skylight, watching the Warden and only the Warden. Do not touch anything.', 'STOP 22');
+  refreshMusic(); save(); renderHud();
+}
+let lastTouchMsg = 0;
+function finaleTouch() {
+  S.stillT = Math.max(0, S.stillT - 12); picaPuff = 1; play('pinch');
+  if (performance.now() - lastTouchMsg > 2500) { lastTouchMsg = performance.now(); say(pick(['The Warden twitches; Pica sits up, and Nib freezes on the floor. Please do not touch.', 'A flinch. Pica copies it, beautifully. Nib waits. Hold back.']), 'PLEASE DO NOT TOUCH'); }
+}
+function end(resumed) {
+  S.ended = true; S.finale = 0; holding = false;
+  $('dawnCard').hidden = true;
+  $('end1').textContent = 'The Warden held perfectly still. So, copying him, did Pica: she has never been so still in her life. Nobody was watching the floor, and so nobody saw Nib, who needs no key, go under the Star Room door with a pencil stub.';
+  $('end2').textContent = 'At six the Keeper came in and found the Warden\'s Book complete: every room ticked in the Warden\'s careful hand, and the Star Room ticked very small, by N. Rule One was never broken. And the Night Warden, for the first time in his life, was asleep.';
+  $('end3').textContent = `Night ${S.night}. ${E.TOTAL_ROOMS} rooms and a star. The cherry twig on the desk, cut on St Barbara's Day, has bloomed.`;
+  $('ending').hidden = false; $('stop').textContent = 'The Ashby Museum, at dawn. Audio guide, final stop.';
+  if (!resumed) {
+    play('finale');
+    if (window.DailyGame) {
+      const h = Math.floor(S.time / 3600), m = Math.floor(S.time % 3600 / 60);
+      DailyGame.finish({ lines: [`⏱ ${h ? `${h}h${String(m).padStart(2, '0')}m` : `${m}m`}`, `🌙 ${S.night} nights · 🚪 ${E.TOTAL_ROOMS} rooms`, '🐭 last tick by Nib', '🍫 asleep at last'] });
+    }
+    save();
+  }
+  say('Thank you for visiting the Ashby. Please leave by the gift shop, quietly: the Warden is asleep.', 'FINAL STOP');
+  hideTip(true); renderHud(); renderShop(); refreshMusic();
+}
+$('shareBtn').addEventListener('click', () => window.DailyGame && DailyGame.share());
+
+// ---------- Main loop ----------
+let lastT = performance.now(), hudT = 0, saveT = 0;
+function advance() {
+  const now = performance.now(); let dt = Math.min(5, (now - lastT) / 1000); lastT = now;
+  bloomT = Math.max(0, bloomT - dt); pinchFx = Math.max(0, pinchFx - dt * 2); picaPuff = Math.max(0, picaPuff - dt * 1.5);
+  for (const f of floats) f.age += dt; floats = floats.filter(f => f.age < 1.1);
+  for (const p of parts) p.age += dt; parts = parts.filter(p => p.age < p.life);
+  if (S.ended) return;
+  if (S.started) S.time += dt;
+  if (S.finale) {
+    S.stillT += dt;
+    if (Math.floor(S.stillT / 5) !== Math.floor((S.stillT - dt) / 5)) play('still');
+    if (S.stillT >= E.STILL) end(false);
+    return;
+  }
+  if (holding) {
+    charge += dt * E.freezeRate(S);
+    const sq = Math.floor(charge);
+    if (sq > lastSq && sq <= E.dents(S)) { lastSq = sq; play('charge', sq); }
+    if (charge > E.dents(S) + E.margin(S)) holdEnd(); // bloomed: release() reports it
+  }
+  while (dt > 0.0005) { const d = Math.min(0.1, dt); dt -= d; handle(E.tick(S, d)); }
+}
+function frame(now) {
+  advance();
+  render(now / 1000);
+  if (now - hudT > 150) { hudT = now; renderHud(); renderShop(); refreshMusic(); }
+  if (now - saveT > 5000) { saveT = now; if (!S.ended && S.started) save(); }
+  requestAnimationFrame(frame);
+}
+setInterval(() => { if (document.hidden) { advance(); if (!S.ended && S.started) save(); } }, 1000);
+document.addEventListener('visibilitychange', () => { if (document.hidden && !S.ended && S.started) save(); });
+addEventListener('pagehide', () => { if (!S.ended && S.started) save(); });
+
+// ---------- Start ----------
+icons.then(() => { if (Sprites.sheetRequested()) Sprites.showSheet(); });
+if (S.ended) end(true);
+else {
+  const gone = S.last ? (Date.now() - S.last) / 1000 : 0;
+  if (S.started && gone > 120) {
+    const wasNight = S.nightOn && !S.finale;
+    if (wasNight) { const ev = []; E.dawn(S, ev); handle(ev); }
+    const n = E.offline(S, gone), hrs = Math.min(6, gone / 3600);
+    const away = hrs >= 1 ? `${hrs.toFixed(1)} hours` : `${Math.round(gone / 60)} minutes`;
+    say(`While you were away (${away}${gone > 6 * 3600 ? ', the mice only count six' : ''}): ${wasNight ? 'dawn came and the keys melted. ' : ''}${S.mice ? `The mice, who go under doors, kept a small round of their own and ticked ${n} rooms in the Book.` : 'The Warden stood by, eyes open.'}`, 'WHILE YOU WERE AWAY');
+  } else if (S.finale) say('The last room. Do not touch anything.', 'STOP 22');
+  else if (S.started) say('Welcome back to the Ashby. The Warden is exactly where you left him. He has not slept.', 'WELCOME BACK');
+  else say('Welcome to the Ashby Museum after closing. On the plinth: Bartholomew, a chocolate bar, Night Warden, who has never slept. Rule One: no key stays in the building overnight. So he makes his own: press and hold him, and he freezes a key in a dented square.', 'STOP 1');
+  if (!S.nightOn) { const card = $('dawnCard'); card.innerHTML = '<h3></h3><p></p>'; card.children[0].textContent = `Dawn, night ${S.night}`; card.children[1].textContent = 'The keys have melted. Press Lights out when you are ready for the next night.'; card.hidden = false; }
+}
+renderHud(); renderShop();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
