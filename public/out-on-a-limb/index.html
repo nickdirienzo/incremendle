@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Out on a Limb · Incremendle</title>
+<meta name="description" content="Hollis, a bare horse chestnut who wants to be famous, fakes a rare bird. Incremendle.">
+<meta property="og:site_name" content="Incremendle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Out on a Limb">
+<meta property="og:description" content="Hollis, a bare horse chestnut on Larch Close who wants to be famous, fakes a rare bird. It snags falling feathers in its twigs, and Dobbs the squirrel gnaws them into a decoy Velvet Vireo for the top limb, or into counterfeit plumes for the birders at the fence, while Maureen next door, forty years a birder, knows a pigeon when she sees one.">
+<meta property="og:url" content="https://incremendle.com/out-on-a-limb/">
+<meta property="og:image" content="https://incremendle.com/out-on-a-limb/og.png?v=67fcfad2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Out on a Limb: Hollis, a bare horse chestnut on Larch Close who wants to be famous, fakes a rare bird. It snags falling feathers in its twigs, and Dobbs the squirrel gnaws them into a decoy Velvet Vireo for the top limb, or into counterfeit plumes for the birders at the fence, while Maureen next door, forty years a birder, knows a pigeon when she sees one.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared/fonts/vt323/font.css">
+<link rel="stylesheet" href="/shared/fonts/ibm-plex-mono/font.css">
+<style>
+  /* Aerugo, as an amber terminal: rust, copper, verdigris and sky on gunmetal. */
+  :root { --bg: #1b2026; --panel: #242e35; --deep: #2f485c; --amber: #f5a95b; --copper: #c87d40; --rust: #c75533; --hot: #e76d46;
+    --sage: #aac39e; --teal: #6b8b8c; --sky: #87d1ef; --white: #ffffff; --dim: #898a8a; --pale: #d1d0ce;
+    --term: 'VT323', 'Courier New', monospace; --ui: 'IBM Plex Mono', ui-monospace, monospace; color-scheme: dark; }
+  html, body { background: var(--bg); color: var(--amber); }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; font: 13px/1.4 var(--ui);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: max(10px, env(safe-area-inset-top, 0px)) max(40px, env(safe-area-inset-bottom, 0px));
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; }
+  header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 2px 0 8px; }
+  h1 { margin: 0; font: 400 40px/1 var(--term); color: var(--amber); text-shadow: 0 0 8px #f5a95b66; letter-spacing: 1px; }
+  h1::before { content: '> '; color: var(--rust); }
+  header p { margin: 0; font: 400 18px/1 var(--term); color: var(--teal); letter-spacing: 1px; }
+  .game { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 16px; align-items: start; }
+  @media (max-width: 760px) { .game { grid-template-columns: 1fr; } }
+  .term { background: var(--panel); border: 1px solid #466480; border-radius: 4px; box-shadow: inset 0 0 0 3px var(--bg), 0 0 18px #00000066; }
+  .play { padding: 10px 12px 12px; }
+  .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0 2px 6px; font: 400 20px/1 var(--term); }
+  .res b { font: 400 30px/1 var(--term); color: var(--amber); text-shadow: 0 0 6px #f5a95b55; }
+  .res small { font: 400 17px/1 var(--term); color: var(--dim); }
+  .res.co b { color: var(--sage); text-shadow: 0 0 6px #aac39e55; }
+  .res.bi b { color: var(--sky); text-shadow: 0 0 6px #87d1ef55; }
+  #clock { margin-left: auto; color: var(--pale); }
+  #clock em { font-style: normal; color: var(--hot); }
+  .goal { display: flex; align-items: center; gap: 10px; margin: 0 2px 8px; flex-wrap: wrap; }
+  .goal > span { font: 400 19px/1 var(--term); color: var(--dim); }
+  .meter { display: flex; gap: 3px; flex: 1 1 150px; min-width: 120px; }
+  .meter i { flex: 1; height: 14px; background: var(--bg); border: 1px solid var(--deep); }
+  .meter i.on { background: var(--copper); border-color: var(--amber); box-shadow: 0 0 6px #f5a95b55; }
+  .meter i.sd { background: repeating-linear-gradient(90deg, var(--rust) 0 4px, var(--bg) 4px 6px); }
+  .btn { font: 400 20px/1 var(--term); color: var(--bg); background: var(--amber); border: 0; border-radius: 2px; padding: 6px 11px 5px; cursor: pointer; box-shadow: 0 0 10px #f5a95b44; white-space: nowrap; }
+  .btn[aria-disabled="true"] { color: var(--dim); background: var(--bg); box-shadow: inset 0 0 0 1px var(--deep); cursor: default; }
+  .btn.pulse { animation: glow 1.1s ease-in-out infinite; }
+  #hold { font: 400 20px/1 var(--term); color: var(--hot); }
+  canvas#stage { display: block; width: 100%; max-width: calc((100vh - 230px) * 760 / 520); min-width: min(100%, 420px); margin: 0 auto; aspect-ratio: 760 / 520;
+    touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; cursor: crosshair; background: var(--bg); border-radius: 2px; }
+  @media (max-width: 760px) { canvas#stage { min-width: 0; max-width: none; } }
+  canvas#stage:focus-visible, .btn:focus-visible, .up:focus-visible, .bought:focus-visible, #shareBtn:focus-visible, #againBtn:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+  .stats li { font: 400 12px/1 var(--ui); color: var(--dim); border: 1px solid var(--deep); padding: 4px 7px; }
+  .stats li b { color: var(--pale); font-weight: 600; }
+  .log { margin: 8px 0 0; min-height: 3em; padding: 7px 10px; font: 400 13px/1.45 var(--ui); color: var(--pale); background: var(--bg); border-left: 3px solid var(--rust); }
+  .log b { font: 400 16px/1 var(--term); color: var(--hot); margin-right: 8px; letter-spacing: 1px; }
+  .log q { color: var(--sky); font-style: italic; quotes: '“' '”'; }
+
+  aside { position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow: auto; scrollbar-width: thin; }
+  @media (max-width: 760px) { aside { position: static; max-height: none; overflow: visible; } }
+  .col { padding: 11px 11px 11px; }
+  .col h2 { margin: 0 0 7px; font: 400 22px/1 var(--term); color: var(--amber); letter-spacing: 1px; }
+  .col h2::before { content: '# '; color: var(--rust); }
+  #afford { font: 400 16px/1 var(--term); color: var(--sage); }
+  .market { margin: 0 0 12px; }
+  .mk-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font: 400 18px/1 var(--term); color: var(--dim); }
+  .mk-row b { font: 400 28px/1 var(--term); color: var(--sage); text-shadow: 0 0 6px #aac39e55; }
+  #spark { display: block; width: 100%; height: 46px; margin: 5px 0 6px; background: var(--bg); border: 1px solid var(--deep); }
+  .mk-btns { display: flex; gap: 6px; }
+  .mk-btns .btn { flex: 1; }
+  #mkNote { margin: 5px 0 0; font: 400 12px/1.3 var(--ui); color: var(--dim); min-height: 1.3em; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  @media (max-width: 760px) and (min-width: 520px) { .grid2 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .up { position: relative; display: flex; flex-direction: column; gap: 3px; min-width: 0; text-align: left; color: var(--dim); background: var(--bg);
+    border: 1px solid var(--deep); border-radius: 2px; padding: 5px 7px 5px; cursor: pointer; font: 400 12px/1.1 var(--ui); }
+  .up b { font: 400 18px/1 var(--term); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up em { font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up.can { color: var(--amber); border-color: var(--amber); box-shadow: 0 0 8px #f5a95b33; }
+  .up.can em { color: var(--sage); }
+  .up[aria-disabled="true"] { cursor: default; }
+  .up.odd b::before, .bought.odd::before { content: '* '; color: var(--sky); }
+  .up .tag { position: absolute; top: -8px; right: 4px; font: 400 14px/1 var(--term); font-style: normal; color: var(--bg); background: var(--sky); padding: 1px 5px 0; }
+  .up.new { animation: glow 1.1s ease-in-out 7; }
+  @keyframes glow { 50% { box-shadow: 0 0 0 2px var(--sky), 0 0 12px #87d1ef88; } }
+  #tip { position: fixed; z-index: 50; width: 280px; pointer-events: none; font: 400 13px/1.4 var(--ui); color: var(--pale); background: var(--bg); border: 1px solid var(--amber); box-shadow: 0 0 16px #000000cc, 0 0 8px #f5a95b33; }
+  #tip .hd { display: block; font: 400 15px/1 var(--term); color: var(--bg); background: var(--amber); padding: 4px 9px 3px; letter-spacing: 1px; }
+  #tip .in { padding: 7px 10px 9px; }
+  #tip b { display: block; font: 400 23px/1 var(--term); color: var(--amber); margin-bottom: 5px; }
+  #tip .fx { display: block; margin-top: 7px; padding: 4px 7px; color: var(--sage); border: 1px dashed var(--teal); }
+  #tip i { display: block; margin-top: 7px; padding-top: 6px; border-top: 1px dashed var(--deep); font-style: normal; color: var(--sky); }
+  #tip small { display: block; margin-top: 6px; font: 400 16px/1 var(--term); color: var(--hot); }
+  #tip.inline { position: static; width: auto; margin: 8px 0 0; }
+  #bought { margin: 10px 0 0; }
+  #bought summary { display: flex; align-items: center; gap: 6px; font: 400 18px/1 var(--term); color: var(--teal); cursor: pointer; list-style: none; padding: 3px 0; }
+  #bought summary::-webkit-details-marker { display: none; }
+  #bought summary::before { content: '+'; }
+  #bought[open] summary::before { content: '-'; }
+  .shelf { display: flex; flex-wrap: wrap; gap: 4px; padding: 5px 0 2px; }
+  .bought { max-width: 100%; font: 400 15px/1 var(--term); color: var(--sage); background: var(--bg); border: 1px solid var(--deep); padding: 3px 6px 2px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bought:hover, .bought.on { color: var(--bg); background: var(--sage); }
+
+  #ending { margin: 16px 0 0; max-width: 760px; padding: 16px 22px 20px; }
+  #ending h2 { font: 400 32px/1.1 var(--term); color: var(--amber); margin: 0 0 8px; text-shadow: 0 0 8px #f5a95b55; }
+  #ending p { margin: 8px 0; font: 400 14px/1.55 var(--ui); color: var(--pale); }
+  #ending q { color: var(--sky); font-style: italic; }
+  #shareBtn, #againBtn { margin: 10px 12px 0 0; font: 400 22px/1 var(--term); color: var(--bg); background: var(--amber); border: 0; border-radius: 2px; padding: 8px 16px 6px; cursor: pointer; box-shadow: 0 0 10px #f5a95b44; }
+  #againBtn { background: var(--teal); }
+  @media (prefers-reduced-motion: reduce) { .up.new, .btn.pulse { animation: none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "@strudel/web": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/core": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/webaudio": "/shared/lib/@strudel/web@1.3.0/index.mjs"
+} }
+</script>
+<script src="/shared/daily.js" data-day="44" data-credits data-why></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Out on a Limb</h1>
+    <p>OPERATION VIREO · LARCH CLOSE</p>
+  </header>
+  <div class="game">
+    <main>
+      <div class="term play">
+        <div class="hud">
+          <div class="res" title="Feathers snagged in Hollis's twigs. Dobbs carves them into the decoy, or into plumes to sell."><b id="fea">0</b> <small>feathers</small></div>
+          <div class="res co" id="coinBox" title="Coins from plume sales over the fence." hidden><b id="coin">0</b> <small>coins</small></div>
+          <div class="res bi" id="birdBox" title="Birders (birdwatchers) at the fence, here to see the Velvet Vireo." hidden><b id="bird">0</b> <small>birders</small></div>
+          <span id="clock"></span>
+        </div>
+        <div class="goal">
+          <span>VIREO</span>
+          <div class="meter" id="meter"></div>
+          <button id="carve" class="btn" type="button" aria-describedby="tip"></button>
+          <span id="hold" hidden></span>
+        </div>
+        <canvas id="stage" tabindex="0" aria-label="Larch Close, in amber text. Hollis the horse chestnut stands bare on the left; feathers drift down through its twigs. Tap a falling feather to snag it. Press Enter to snag the lowest one."></canvas>
+        <ul class="stats" id="stats"></ul>
+        <p class="log" id="log" aria-live="polite"></p>
+      </div>
+    </main>
+    <aside id="side">
+      <div class="term col" id="col">
+        <div class="market" id="market" hidden>
+          <h2>Over the fence</h2>
+          <div class="mk-row"><span>PLUME</span><span><b id="price">0</b> coins</span></div>
+          <canvas id="spark" width="264" height="46" aria-hidden="true"></canvas>
+          <div class="mk-btns">
+            <button id="sell5" class="btn" type="button" aria-describedby="tip">SELL 5</button>
+            <button id="sellAll" class="btn" type="button" aria-describedby="tip">SELL ALL</button>
+          </div>
+          <p id="mkNote"></p>
+        </div>
+        <h2 id="shopHead">Ground crew <span id="afford"></span></h2>
+        <div id="shop"></div>
+        <details id="bought" hidden><summary>Bought · <span id="boughtN">0</span></summary><div class="shelf" id="shelf"></div></details>
+      </div>
+      <div id="tip" role="tooltip" hidden></div>
+    </aside>
+  </div>
+  <section id="ending" class="term" hidden>
+    <h2>The Vireo has left the limb.</h2>
+    <div id="endTxt"></div>
+    <button id="shareBtn" type="button">Share result</button>
+  </section>
+</div>
+<script type="module">
+import { createAudio, scale } from '/shared/kit/audio.mjs';
+import { createMusic } from '/shared/kit/music.mjs';
+import * as Sprites from '/shared/kit/sprites.mjs';
+import * as E from './economy.mjs';
+
+const $ = id => document.getElementById(id);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DEBUG = location.search.includes('debug');
+const C = { bg: '#1b2026', panel: '#242e35', deep: '#2f485c', navy: '#466480', amber: '#f5a95b', copper: '#c87d40', bark: '#a2663c', bark2: '#86624a',
+  rust: '#c75533', hot: '#e76d46', sage: '#aac39e', grass: '#81a38e', teal: '#6b8b8c', sky: '#87d1ef', sky2: '#64a1c2', white: '#ffffff',
+  pale: '#d1d0ce', stone: '#bab7b2', dim: '#898a8a', dark: '#554d4b', soil: '#4f3322', brick: '#723627' };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+// ---------- Save ----------
+const KEY = window.DailyGame ? DailyGame.storageKey('save') : 'di:44:save';
+let raw = null;
+try { raw = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+let S = E.load(raw);
+if (S.ended) { S.stage = E.STAGES.length; S.birders = Math.max(S.birders, S.peak || 400); }
+function save() { S.last = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+// In the finished world everything has been bought.
+const L = id => S.ended ? E.max(id) : E.lvl(S, id);
+
+// ---------- Sound: D natural minor, the music's scale ----------
+const A = createAudio({ sfxTrim: 1, musicTrim: 14 });
+const N = scale('minor', 62);
+const sfx = {
+  catch(i = 0) { A.tone({ type: 'pluck', freq: N(7 + (i % 8)), dur: 0.09, vol: 0.6 }); },
+  cousin() { A.tone({ type: 'pluck', freq: N(4 + Math.floor(Math.random() * 3)), dur: 0.07, vol: 0.75 }); },
+  whiff() { A.tone({ type: 'triangle', freq: N(0), dur: 0.06, vol: 0.5, cutoff: 1400 }); },
+  sell(n = 1) { A.tone({ type: 'pluck', freq: N(7), dur: 0.1, vol: 0.32 }); A.tone({ type: 'bell', freq: N(11), dur: 0.12, vol: 0.38, at: A.now + 0.06 }); if (n > 1) A.tone({ type: 'bell', freq: N(14), dur: 0.14, vol: 0.35, at: A.now + 0.14 }); },
+  carve() {
+    for (let i = 0; i < 6; i++) A.noiseHit('hat', { vol: 0.1, at: A.now + i * 0.06 });
+    [0, 2, 4, 7].forEach((d, i) => A.tone({ type: 'bell', freq: N(7 + d), dur: 0.2, vol: 0.3, at: A.now + 0.38 + i * 0.11 }));
+    A.tone({ type: 'pad', freq: N(0), dur: 0.9, vol: 0.12, attack: 0.15, at: A.now + 0.38 });
+  },
+  unlock() { A.tone({ type: 'bell', freq: N(9), dur: 0.12, vol: 0.3 }); A.tone({ type: 'bell', freq: N(11), dur: 0.18, vol: 0.3, at: A.now + 0.1 }); },
+  buy() { [4, 6, 8, 11].forEach((d, i) => A.tone({ type: 'pluck', freq: N(d), dur: 0.1, vol: 0.38, at: A.now + i * 0.07 })); },
+  deny() { A.tone({ type: 'triangle', freq: N(-3), dur: 0.08, vol: 0.5, cutoff: 900 }); },
+  dawn() { [0, 2, 4].forEach((d, i) => A.tone({ type: 'bell', freq: N(7 + d), dur: 0.4, vol: 0.3, at: A.now + i * 0.18 })); },
+  night() { A.tone({ type: 'sine', freq: N(4), dur: 0.25, vol: 0.45, attack: 0.05, release: 0.3 }); A.tone({ type: 'sine', freq: N(2), dur: 0.4, vol: 0.45, attack: 0.05, release: 0.4, at: A.now + 0.35 }); },
+  rake() { for (let i = 0; i < 4; i++) A.noiseHit('shaker', { vol: 0.35, at: A.now + i * 0.22, dur: 0.12 }); },
+  whistle() { A.tone({ type: 'sine', freq: N(14), dur: 0.12, vol: 0.5, glide: 1.12, attack: 0.02 }); A.tone({ type: 'sine', freq: N(16), dur: 0.2, vol: 0.5, glide: 0.94, attack: 0.02, at: A.now + 0.16 }); },
+  blower() { A.noiseHit('whoosh', { vol: 0.8, dur: 1.3 }); A.tone({ type: 'sawtooth', freq: N(-14), dur: 1.1, vol: 0.25, attack: 0.3, cutoff: 500 }); },
+  burst() {
+    A.noiseHit('whoosh', { vol: 0.4, dur: 2 });
+    [14, 11, 9, 7, 4, 2, 0].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 0.4, vol: 0.26, at: A.now + 0.3 + i * 0.16 }));
+  },
+  finale() {
+    [0, 2, 4, 7, 9, 11, 14].forEach((d, i) => A.tone({ type: 'pluck', freq: N(d), dur: 0.2, vol: 0.28, at: A.now + i * 0.12 }));
+    [14, 16, 18].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 0.7, vol: 0.18, at: A.now + 1 + i * 0.32 }));
+    A.tone({ type: 'pad', freq: N(-7), dur: 2.4, vol: 0.14, attack: 0.4, at: A.now + 0.9 });
+  },
+};
+if (DEBUG) window.__game = { A, sfx, long: ['finale', 'burst', 'carve', 'blower'], E, get S() { return S; } };
+const play = (name, ...a) => { if (!document.hidden) sfx[name](...a); };
+
+let music = null, soundtrack = null, makeSoundtrack = null, lastPhase = null;
+function song() { return (soundtrack ??= makeSoundtrack(music.strudel))(E.phaseOf(S)); }
+import('./music.mjs').then(m => { makeSoundtrack = m.createSoundtrack; return createMusic(A, { song }); })
+  .then(m => { music = m; lastPhase = E.phaseOf(S); music.update(); if (DEBUG) window.__game.music = m; }).catch(e => console.warn('music', e));
+const refreshMusic = () => { const k = E.phaseOf(S); if (k !== lastPhase) { lastPhase = k; if (music) music.update(); } };
+
+// ---------- ASCII art: every prop is a block of characters ----------
+const { W, H, CW, CH } = E;
+const FONT = `20px VT323, "Courier New", monospace`;
+// Art blocks: lines of text; ' ' is transparent. colors: one per line, or a function (char, x, y) -> color.
+const ART = {
+  dobbs: [[' /\\ ', '(o.)S'], C.copper],
+  cousin: [['@S'], C.copper],
+  feeder: [[' | ', '[#]'], C.sage],
+  owlbox: [['[o o]'], C.copper],
+  owlboxDay: [['[- -]'], C.bark2],
+  alarm: [['(@)'], C.pale],
+  urn: [['[U]', '/-\\'], C.pale],
+  scarecrow: [[' o/', '[#]', ' | ', ' | '], (ch, x, y) => y === 1 ? C.teal : y === 0 ? C.stone : C.bark2],
+  leaves: [['  &%  ', ' %&%& ', '&%&%&%'], (ch, x, y) => [C.rust, C.hot, C.copper][(x + y) % 3]],
+  car: [['  ____  ', '_/[__]\\_', '(o)--(o)'], (ch, x, y) => y === 2 ? C.dim : C.sky2],
+  derek: [[' o ', '/|\\', '/ \\'], C.pale],
+  derekRake: [[' o  ', '/|\\E', '/ \\|'], C.pale],
+  derekBlow: [[' o ', '/|=', '/ \\'], C.pale],
+  sign: [['[IT IS A PIGEON]'], C.white],
+  conker: [['(*)'], C.rust],
+  whet: [['<=>'], C.stone],
+  binos: [['oo'], C.pale],
+  carving: [['HOLLIS', ' WAS  ', ' HERE '], C.amber],
+  house: [[
+    '    ___________    ',
+    '   /           \\   ',
+    '  /_____________\\  ',
+    '  |  ___   ___  |  ',
+    '  | |   | |   | |  ',
+    '  | |___| |___| |  ',
+    '  |      6      |  ',
+    '  |        ___  |  ',
+    '  |       |   | |  ',
+    '  |       |  o| |  ',
+    '  |_______|___|_|  '], (ch) => ch === '6' ? C.amber : C.brick],
+  bird0: [[' ,-, ', '( ? )', " '-' "], C.dim],
+};
+function drawArt(g, art, col, row, colorOverride) {
+  const [lines, color] = art;
+  for (let y = 0; y < lines.length; y++) for (let x = 0; x < lines[y].length; x++) {
+    const ch = lines[y][x]; if (ch === ' ') continue;
+    g.fillStyle = colorOverride || (typeof color === 'function' ? color(ch, x, y) : Array.isArray(color) ? color[y] : color);
+    g.fillText(ch, (col + x) * CW, (row + y) * CH + 16);
+  }
+}
+const ch = (g, c, r, s, color) => { g.fillStyle = color; for (let i = 0; i < s.length; i++) if (s[i] !== ' ') g.fillText(s[i], (c + i) * CW, r * CH + 16); };
+// Register each prop on the ?sprites sheet, rendered once the font is in.
+function registerSprites() {
+  for (const [name, art] of Object.entries(ART)) {
+    const w = Math.max(...art[0].map(l => l.length)) * CW + 8, h = art[0].length * CH + 8;
+    const c = Sprites.canvas(w, h), x = c.getContext('2d');
+    x.fillStyle = C.bg; x.fillRect(0, 0, w, h); x.font = FONT; x.translate(4, 4); drawArt(x, art, 0, 0);
+    Sprites.register(name, c);
+  }
+  for (let st = 0; st <= E.STAGES.length; st++) {
+    const c = Sprites.canvas(110, 90), x = c.getContext('2d');
+    x.fillStyle = C.bg; x.fillRect(0, 0, 110, 90); x.font = FONT;
+    drawBird(x, 3, 0, st, 0, true, 100);
+    Sprites.register(`Velvet Vireo decoy, stage ${st}`, c);
+  }
+}
+
+// ---------- The tree: Hollis, generated once from a fixed seed ----------
+const TRUNK = { c0: 24, c1: 31, r0: 12, r1: 21 };
+const LIMB = { x0: 312, y0: 236, x1: 575, y1: 112 }; // the top limb, out over No. 6, where the decoy perches
+const BIRD = { c: 55, r: 2 };
+let treeCells = new Map(), tips = [];
+function rasterLine(x0, y0, x1, y1, color, depth) {
+  const dx = x1 - x0, dy = y1 - y0, n = Math.ceil(Math.max(Math.abs(dx) / CW, Math.abs(dy) / CH) * 2) + 1;
+  const adx = Math.abs(dx) / CW, ady = Math.abs(dy) / CH;
+  let glyph = ady > adx * 2.2 ? '|' : adx > ady * 2.2 ? '_' : ((dx > 0) === (dy < 0) ? '/' : '\\');
+  for (let i = 0; i <= n; i++) {
+    const x = x0 + dx * i / n, y = y0 + dy * i / n, c = Math.floor(x / CW), r = Math.floor(y / CH);
+    if (c >= TRUNK.c0 && c <= TRUNK.c1 && r >= TRUNK.r0) continue;
+    const k = `${c},${r}`, old = treeCells.get(k);
+    if (!old || old.depth < depth) treeCells.set(k, { c, r, g: glyph === '_' && depth < 2 ? '-' : glyph, color, depth });
+  }
+}
+function buildTree() {
+  treeCells = new Map(); tips = [];
+  let seed = 4242; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const branch = (x, y, ang, len, d) => {
+    const x1 = x + Math.sin(ang) * len, y1 = y - Math.cos(ang) * len * 0.82;
+    rasterLine(x, y, x1, y1, d >= 3 ? C.bark : d >= 1 ? C.bark2 : C.copper, d);
+    if (d === 0 || len < 22) { tips.push([x1, y1]); return; }
+    branch(x1, y1, ang - 0.3 - rnd() * 0.35, len * (0.62 + rnd() * 0.12), d - 1);
+    branch(x1, y1, ang + 0.3 + rnd() * 0.35, len * (0.62 + rnd() * 0.12), d - 1);
+  };
+  branch(270, 244, -0.95, 120, 3);
+  branch(276, 244, -0.35, 120, 3);
+  branch(286, 244, 0.2, 118, 3);
+  branch(300, 246, 0.75, 80, 2);
+  rasterLine(LIMB.x0, LIMB.y0, LIMB.x1, LIMB.y1, C.bark, 4);
+}
+buildTree();
+// Fixed spots on the crown for props, chosen once from the tips (sorted left to right, low ones for feeders).
+const spots = (() => {
+  const t = tips.filter(p => p[0] > 60 && p[0] < 480 && p[1] > 30).sort((a, b) => a[0] - b[0]);
+  const low = [...t].sort((a, b) => b[1] - a[1]).slice(0, 10).sort((a, b) => a[0] - b[0]);
+  return { all: t, low, high: [...t].sort((a, b) => a[1] - b[1]).slice(0, 12).sort((a, b) => a[0] - b[0]) };
+})();
+
+// ---------- Stage ----------
+const cv = $('stage'), g = cv.getContext('2d');
+let dpr = 1;
+function resize() {
+  dpr = Math.min(2.5, (devicePixelRatio || 1) * Math.max(1, cv.clientWidth / W));
+  const w = Math.round(W * dpr), h = Math.round(H * dpr);
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; sceneKey = ''; }
+}
+const scene = document.createElement('canvas'); let sceneKey = '';
+const SKY = { dawn: ['#2f1e1a', '#4f3322'], day: ['#242e35', '#2f485c'], dusk: ['#343230', '#554d4b'], night: ['#1b2026', '#1b2026'] };
+function todKey() { return S.ended ? 'dawn' : E.todOf(S).key; }
+function renderScene() {
+  const tod = todKey();
+  const key = [tod, S.stage, S.ended, JSON.stringify(S.lv), !!S.showdown, cv.width].join('|');
+  if (key === sceneKey) return;
+  sceneKey = key;
+  scene.width = cv.width; scene.height = cv.height;
+  const x = scene.getContext('2d');
+  x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const grd = x.createLinearGradient(0, 0, 0, 440); grd.addColorStop(0, SKY[tod][0]); grd.addColorStop(1, SKY[tod][1]);
+  x.fillStyle = grd; x.fillRect(0, 0, W, H);
+  x.fillStyle = C.bg; x.fillRect(0, 440, W, 80);
+  x.font = FONT; x.textBaseline = 'alphabetic';
+  x.shadowBlur = 5;
+  const glowText = (fn) => { fn(); };
+  // sky
+  if (tod === 'night') {
+    let s = 99; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 46; i++) { const c = Math.floor(rnd() * 76), r = Math.floor(rnd() * 9); x.shadowColor = C.pale; ch(x, c, r, pick.call(null, ['.', '.', '*', '+']), i % 4 ? C.dim : C.pale); }
+    x.shadowColor = C.pale; ch(x, 66, 1, ' _', C.pale); ch(x, 66, 2, '( ', C.pale); ch(x, 66, 3, ' ‾', C.pale);
+  } else {
+    const sun = tod === 'dawn' ? [62, 6] : tod === 'day' ? [40, 1] : [6, 6];
+    x.shadowColor = C.amber;
+    ch(x, sun[0], sun[1] - 1, '\\ | /', tod === 'dusk' ? C.hot : C.amber);
+    ch(x, sun[0], sun[1], '- O -', tod === 'dusk' ? C.hot : C.amber);
+    ch(x, sun[0], sun[1] + 1, '/ | \\', tod === 'dusk' ? C.hot : C.amber);
+  }
+  // the house at No. 6, the car, the fence
+  x.shadowColor = C.brick; drawArt(x, ART.house, 56, 8);
+  x.shadowColor = C.amber;
+  if (tod === 'night') ch(x, 61, 12, '#', C.amber); else ch(x, 60, 12, 'oo', C.sky);   // Maureen's binoculars in the window
+  if (tod === 'night') ch(x, 67, 12, '#', C.copper);
+  x.shadowColor = C.sky2; drawArt(x, ART.car, 51, 19);
+  x.shadowColor = C.stone; for (let r = 18; r <= 21; r++) ch(x, 47, r, '|=|', C.stone);
+  // ground
+  x.shadowColor = C.grass;
+  let s2 = 7; const rnd2 = () => (s2 = (s2 * 16807) % 2147483647) / 2147483647;
+  for (let c = 0; c < 76; c++) ch(x, c, 22, ['"', ',', '\'', '"', '.'][Math.floor(rnd2() * 5)], c < 47 ? C.grass : C.sage);
+  x.shadowColor = C.dim; ch(x, 0, 23, '='.repeat(76), C.dark); ch(x, 0, 24, ' _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _', C.dark);
+  ch(x, 31, 25, 'L A R C H   C L O S E', C.dim);
+  // the tree
+  x.shadowColor = C.bark;
+  for (const t of treeCells.values()) ch(x, t.c, t.r, t.g, t.color);
+  for (let r = TRUNK.r0; r <= TRUNK.r1; r++) {
+    const w = r >= 20 ? 1 : 0;
+    ch(x, TRUNK.c0 - w, r, '(', C.bark); ch(x, TRUNK.c1 + w, r, ')', C.bark);
+    for (let c = TRUNK.c0 + 1; c < TRUNK.c1; c++) ch(x, c, r, (c * 7 + r * 3) % 5 === 0 ? ':' : (c + r) % 4 === 0 ? '.' : ' ', C.bark2);
+  }
+  ch(x, TRUNK.c0 - 3, 21, '__/', C.bark); ch(x, TRUNK.c1 + 2, 21, '\\__', C.bark);
+  // extra twigs, one ring per level of Bushier Twigs
+  const tw = L('twigs');
+  spots.all.forEach((p, i) => { if (i % 5 < tw) ch(x, Math.floor(p[0] / CW), Math.floor(p[1] / CH) - 1, i % 2 ? 'v' : 'Y', C.copper); });
+  // props
+  x.shadowColor = C.copper;
+  if (L('owlbox')) drawArt(x, tod === 'night' ? ART.owlbox : ART.owlboxDay, 26, 13);
+  if (L('carving')) drawArt(x, ART.carving, 25, 16);
+  for (let i = 0; i < L('feeder'); i++) { const p = spots.low[Math.min(spots.low.length - 1, i * 2 % spots.low.length)]; drawArt(x, ART.feeder, Math.floor(p[0] / CW) - 1, Math.floor(p[1] / CH) + 1); }
+  for (let i = 0; i < L('cousins'); i++) { const p = spots.high[(i * 3 + 1) % spots.high.length]; drawArt(x, ART.cousin, Math.floor(p[0] / CW), Math.floor(p[1] / CH) - 1); }
+  if (L('alarm')) { const p = spots.low[1] || spots.low[0]; drawArt(x, ART.alarm, Math.floor(p[0] / CW) + 2, Math.floor(p[1] / CH) + 1); }
+  if (L('whetstone')) { ch(x, 38, 21, '<=>', C.stone); ch(x, 38, 20, ['', ' * ', '* *', '***'][L('whetstone')], C.white); }
+  if (L('leaves')) drawArt(x, ART.leaves, 41, 19);
+  if (L('urn')) drawArt(x, ART.urn, 17, 20);
+  if (L('scarecrow')) drawArt(x, ART.scarecrow, 21, 18);
+  if (L('conker')) { for (let r = 7; r <= 17; r++) ch(x, 54, r, '|', C.dim); drawArt(x, ART.conker, 53, 18); }
+  if (S.stage >= E.SIGN_AT && !S.ended) {
+    drawArt(x, ART.sign, 36, 17);
+    if (L('twig')) { x.shadowBlur = 0; x.fillStyle = SKY[tod][1]; x.fillRect(48 * CW, 17 * CH + 2, 3 * CW, CH - 2); x.shadowBlur = 5; ch(x, 47, 16, '\\', C.bark); ch(x, 48, 17, 'Y-v', C.copper); }
+  }
+  x.shadowBlur = 0;
+}
+
+// The decoy, part by part. integrity < 100 drops parts during the showdown.
+function drawBird(x, c, r, stage, t, still, integrity = 100) {
+  if (stage <= 0) { drawArt(x, ART.bird0, c, r + 1); return; }
+  const lose = k => integrity < 100 - k * 16;
+  const flap = !still && stage >= 5 && Math.sin(t * 3.2) > 0.2;
+  x.shadowColor = C.amber; x.shadowBlur = 4;
+  if (stage >= 2 && !lose(5)) ch(x, c + 2, r, ',^,', C.rust);
+  if (!lose(1)) {
+    ch(x, c + 2, r + 1, '(', C.sky); ch(x, c + 3, r + 1, stage >= 3 ? '@' : 'o', stage >= 3 ? C.white : C.pale); ch(x, c + 4, r + 1, '>', C.amber);
+  }
+  if (stage >= 5 && !lose(3)) ch(x, c + 1, r + 1, flap ? '^' : '/', C.sage);
+  if (!lose(0)) ch(x, c, r + 2, stage >= 3 ? '(=-=)' : '(~~~)', stage >= 3 ? C.sky : C.sky2);
+  if (stage >= 4 && !lose(2)) ch(x, c - 3, r + 2, '<==', C.sky2);
+  if (L('binos') && !lose(4)) ch(x, c + 5, r + 2, 'oo', C.pale);
+  x.shadowBlur = 0;
+}
+
+// ---------- Live things ----------
+let fx = [], snaps = [], hover = null, notes = [];
+function crowdFigures() {
+  const tod = todKey();
+  if (tod === 'night' && !S.showdown) return 0;
+  let n = Math.ceil(E.crowdOf(S) / 9);
+  if (tod === 'dusk' && !L('urn') && !S.showdown) n = Math.ceil(n / 2);
+  return Math.min(48, n);
+}
+function render(t) {
+  resize(); renderScene();
+  g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(scene, 0, 0);
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.font = FONT; g.textBaseline = 'alphabetic';
+  const tod = todKey();
+  // birders: heads with scopes pointed at the top limb
+  const n = crowdFigures();
+  for (let i = 0; i < n; i++) {
+    const row = i < 8 ? 20 : i < 16 ? 18 : i < 24 ? 16 : 23;
+    const c = row === 23 ? 2 + ((i - 24) * 3) % 70 : 1 + ((i % 8) * 2 + (row === 18 ? 1 : 0));
+    const bob = !reduced && Math.sin(t * 0.7 + i) > 0.92 ? 1 : 0;
+    ch(g, c, row - bob, 'o', C.pale); ch(g, c + 1, row - bob, '/', C.teal);
+    if (row !== 23) ch(g, c, row + 1, i % 3 ? '|' : 'A', i % 2 ? C.sky2 : C.copper);
+  }
+  // Dobbs at the roots; during a carve he's busy
+  drawArt(g, ART.dobbs, 32, 20);
+  if (carveAnim > 0) for (let i = 0; i < 3; i++) ch(g, 33 + Math.floor(Math.random() * 4), 19 - Math.floor(Math.random() * 2), pick(['.', ',', '\'']), C.copper);
+  // Derek
+  if (S.showdown && !S.showdown.done) {
+    drawArt(g, ART.derekBlow, 54, 16);
+    for (let i = 0; i < 8; i++) { const r = 15 - i, wob = Math.round(Math.sin(t * 9 + i) * 1); ch(g, 56 + wob + Math.floor(i / 3), r, pick(['\'', '"', '`', '\'']), i % 2 ? C.pale : C.dim); }
+  } else if (tod === 'dawn' && !S.ended) drawArt(g, ART.derekRake, 63, 19);
+  else if (!S.ended && tod !== 'night') drawArt(g, ART.derek, 63, 19);
+  // feathers on the grass, waiting for Derek's rake
+  for (const x of S.ground) ch(g, Math.floor(x / CW), 21, '_', C.stone);
+  // the decoy
+  const sd = S.showdown;
+  if (!S.ended && !(sd && sd.done)) {
+    const wob = sd ? Math.round(Math.sin(t * 13) * (1 - sd.integrity / 100) * 1.4) : 0;
+    drawBird(g, BIRD.c + wob, BIRD.r, S.stage, t, reduced, sd ? sd.integrity : 100);
+  }
+  if (S.stage >= 6 && !S.ended && !sd && Math.sin(t * 0.9) > 0.6) { // the quill whistle sings when Hollis sways
+    const k = (t * 0.9) % 1; ch(g, BIRD.c + 6 + Math.floor(k * 3), BIRD.r - Math.floor(k * 2), '♪', C.sky);
+  }
+  // falling feathers
+  for (const f of S.falling) {
+    const k = Math.floor((f.age * 2.4 + f.ph) % 4);
+    const color = f.kind === 'jay' ? C.sky : f.kind === 'owl' ? C.copper : f.kind === 'decoy' ? (f.id % 2 ? C.rust : C.sky) : C.stone;
+    g.shadowColor = color; g.shadowBlur = 6;
+    g.fillStyle = color; g.fillText(['}', ')', '{', '('][k], f.x - 4, f.y + 6);
+  }
+  g.shadowBlur = 0;
+  // the ending: it snows feathers on everyone, for good
+  if (S.ended || (sd && sd.done)) blizzard(t);
+  // snaps (a twig darting out) and +1s
+  for (const s of snaps) {
+    const a = 1 - s.age / s.life;
+    g.globalAlpha = a; g.strokeStyle = C.copper; g.setLineDash([2, 5]); g.lineWidth = 2;
+    g.beginPath(); g.moveTo(s.x0, s.y0); g.lineTo(s.x, s.y); g.stroke(); g.setLineDash([]);
+    g.fillStyle = C.amber; g.fillText('*', s.x - 4, s.y + 6);
+    g.globalAlpha = 1;
+  }
+  for (const p of fx) {
+    const a = 1 - p.age / p.life; g.globalAlpha = Math.max(0, a);
+    g.fillStyle = p.color; g.fillText(p.txt, p.x, p.y - p.age * 30);
+  }
+  g.globalAlpha = 1;
+  if (hover && !S.ended) {
+    g.strokeStyle = 'rgba(245,169,91,.35)'; g.setLineDash([3, 5]); g.lineWidth = 1;
+    g.beginPath(); g.arc(hover[0], hover[1], E.catchR(S) * (sd ? 1.25 : 1), 0, 6.3); g.stroke(); g.setLineDash([]);
+  }
+  if (!S.started && !S.ended && Math.floor(t * 1.6) % 2 === 0) { g.fillStyle = C.amber; g.fillText('> TAP A FALLING FEATHER_', 90, 30); }
+  if (S.ended) { g.fillStyle = C.bg; g.fillRect(100, 14, 560, 32); g.strokeStyle = C.amber; g.lineWidth = 1; g.strokeRect(100.5, 14.5, 559, 31); g.fillStyle = C.amber; g.shadowColor = C.amber; g.shadowBlur = 8; g.fillText('*  T H E   T R E E   T H A T   S N O W E D  *', 150, 36); g.shadowBlur = 0; }
+  // scanlines
+  g.fillStyle = 'rgba(0,0,0,.16)'; for (let y = 0; y < H; y += 3) g.fillRect(0, y, W, 1);
+}
+let flakes = null;
+function blizzard(t) {
+  if (!flakes) { flakes = []; for (let i = 0; i < 110; i++) flakes.push({ x: Math.random() * W, y: Math.random() * 440, v: 14 + Math.random() * 26, ph: Math.random() * 6, k: i % 4 }); }
+  for (const f of flakes) {
+    const y = reduced ? f.y : (f.y + t * f.v) % 460, x = f.x + Math.sin(t * 0.8 + f.ph) * 18;
+    g.fillStyle = [C.rust, C.sky, C.stone, C.copper][f.k];
+    g.fillText(['}', ')', '{', '('][(f.k + Math.floor(t * 2 + f.ph)) % 4], x, y);
+  }
+}
+
+// ---------- Catching ----------
+const toStage = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
+let combo = 0, lastCatch = 0, touchK = 1;
+function nearestTip(x, y) { let best = spots.all[0], bd = 1e9; for (const p of spots.all) { const d = (p[0] - x) ** 2 + (p[1] - y) ** 2; if (d < bd) { bd = d; best = p; } } return best || [280, 200]; }
+function tryCatch(x, y) {
+  if (S.ended || (S.showdown && S.showdown.done)) return;
+  const first = !S.started;
+  const f = E.catchAt(S, x, y, touchK);
+  if (first) { say('HOLLIS', 'Hollis to ground: first feather snagged. Every one goes to Dobbs. Dobbs carves.'); renderShop(); }
+  if (!f) { play('whiff'); return; }
+  const now = performance.now(); combo = now - lastCatch < 1600 ? combo + 1 : 0; lastCatch = now;
+  const tip = nearestTip(f.x, f.y);
+  snaps.push({ x0: tip[0], y0: tip[1], x: f.x, y: f.y, age: 0, life: 0.3 });
+  fx.push({ x: f.x + 6, y: f.y, txt: f.sd ? 'stuck!' : '+1', color: f.sd ? C.sky : C.amber, age: 0, life: 0.8 });
+  play('catch', combo);
+}
+cv.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  e.preventDefault(); const [x, y] = toStage(e); touchK = e.pointerType === 'mouse' ? 1 : 1.5; tryCatch(x, y);
+});
+cv.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') hover = toStage(e); });
+cv.addEventListener('pointerleave', () => { hover = null; });
+cv.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  e.preventDefault();
+  const low = [...S.falling].sort((a, b) => b.y - a.y)[0];
+  if (low) tryCatch(low.x, low.y); else tryCatch(-999, -999);
+});
+
+// ---------- The log ----------
+const logEl = $('log');
+let lastSay = 0;
+function say(tag, text, quote) {
+  logEl.replaceChildren();
+  const b = document.createElement('b'); b.textContent = `[${tag}]`; logEl.append(b, text);
+  if (quote) { const q = document.createElement('q'); q.textContent = quote; logEl.append(' ', q); }
+  lastSay = S.time;
+}
+const CHATTER = [
+  ['HOLLIS', 'Hollis to ground: status of the street?', null, 'DOBBS', 'Ground to Hollis: Lionel the lime across the road is still wearing his plaque. Waxwing, 2009. He polishes it with rain.'],
+  ['DOBBS', 'Ground to Hollis: feathers holding in the twigs. Bark is rough, which helps. Over.'],
+  ['HOLLIS', 'Hollis to ground: reminder that the Velvet Vireo does not exist. We are not to look it up. Nobody can look it up. That is the point.'],
+  ['DOBBS', 'Ground to Hollis: a pigeon has landed on the top limb and is looking at the decoy. It knows. It isn\'t saying.'],
+  ['HOLLIS', 'Hollis to ground: confirm the plan is to be in the paper. Confirmed. Carry on.'],
+  ['DOBBS', 'Ground to Hollis: a birder asked what a horse chestnut is doing with a rarity. I said "hosting". He wrote it down.'],
+  ['OBS', 'Maureen Pelling is at the window with binoculars again. Forty years of this. She has a list longer than the close.'],
+  ['DOBBS', 'Ground to Hollis: front teeth nominal. Plumes are going over the fence as "naturally shed". Which, to be fair, they were.'],
+  ['HOLLIS', 'Hollis to ground: bare in December, no leaves, no shade. Nobody photographs a bare tree. They will now.'],
+  ['OBS', 'Derek Pelling is standing on the lawn looking at the tree in a way that suggests he remembers October.'],
+];
+let chatI = 0, autoGot = 0;
+function chatter() {
+  if (S.ended || !S.started || S.showdown || S.time - lastSay < 34) return;
+  if (autoGot >= 6) { say('DOBBS', `Ground to Hollis: cousins grabbed ${autoGot} feathers on the way down. Nobody saw. Over.`); autoGot = 0; return; }
+  const c = CHATTER[chatI++ % CHATTER.length];
+  say(c[0], c[1], c[2]);
+}
+
+// ---------- The world's events ----------
+let carveAnim = 0, soldWindow = [];
+function handle(ev) {
+  for (const e of ev) {
+    if (e.t === 'cousin') { autoGot++; fx.push({ x: e.x, y: e.y, txt: '@', color: C.copper, age: 0, life: 0.5 }); if (Math.random() < 0.5) play('cousin'); }
+    else if (e.t === 'tod') {
+      sceneKey = '';
+      if (S.showdown) continue;
+      if (e.key === 'dawn') {
+        play('dawn');
+        if (S.stage >= E.STAGES.length) { startShowdown(); continue; }
+        if (S.stage >= E.PLUMES_AT) say('MKT', `Dawn, day ${S.day}. Birders arriving at the fence. Plumes fetch ${(1.5).toFixed(1)}× for the first hour.`);
+      } else if (e.key === 'dusk') say('MKT', L('urn') ? 'Dusk. The tea urn is on. Nobody\'s leaving.' : 'Dusk. Birders drifting home. Prices thinning out.');
+      else if (e.key === 'night') { play('night'); say('HOLLIS', L('owlbox') ? 'Night. Market shut. The owl is on shift and moulting like it\'s paid to.' : 'Night. Market shut. The owls are out, and owls drop feathers. Keep snagging.'); }
+    } else if (e.t === 'rake') {
+      play('rake');
+      say('OBS', `6:00. Derek raked ${e.n} feather${e.n === 1 ? '' : 's'} off the verge into his bin${e.saved ? `. Dobbs got there first with ${e.saved} of them` : ', as he has every morning since 1994'}.`);
+    } else if (e.t === 'burst') burst();
+  }
+}
+
+// ---------- The showdown ----------
+function startShowdown() {
+  E.startShowdown(S); save(); sceneKey = ''; refreshMusic(); play('blower'); hideTip(true);
+  say('HOLLIS', 'Dawn. The County Recorder is at the fence. Derek Pelling is on his car roof with a leaf blower, "to settle it". Hollis to ground: catch everything he blows off. Stick it back on.');
+  renderHud(true); renderShop();
+}
+let burstAt = 0;
+function burst() {
+  play('burst'); burstAt = performance.now(); refreshMusic(); save();
+  say('HOLLIS', `The Vireo held for ${S.held} seconds. Then it went.`, null);
+  setTimeout(() => end(false), reduced ? 1500 : 5200);
+}
+
+// ---------- HUD ----------
+let hudSig = '';
+const clockTxt = () => {
+  const h = (6 + S.clock / E.DAY * 24) % 24, hh = Math.floor(h), mm = Math.floor((h - hh) * 6) * 10;
+  return `DAY ${S.day} · ${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')} <em>${E.todOf(S).name.toUpperCase()}</em>`;
+};
+function renderHud(force) {
+  $('fea').textContent = Math.floor(S.feathers);
+  $('coin').textContent = E.money(S.coins);
+  $('bird').textContent = Math.round(E.crowdOf(S));
+  $('coinBox').hidden = S.stage < E.PLUMES_AT && !S.coins;
+  $('birdBox').hidden = !S.birders && !S.ended;
+  $('clock').innerHTML = S.ended ? 'THE MORNING AFTER' : clockTxt();
+  // the decoy meter
+  const m = $('meter');
+  if (m.children.length !== E.STAGES.length) m.replaceChildren(...E.STAGES.map(() => document.createElement('i')));
+  [...m.children].forEach((el, i) => { el.className = S.ended || i < S.stage ? 'on' : ''; if (S.showdown && !S.ended) el.className = i < Math.ceil(S.showdown.integrity / 100 * E.STAGES.length) ? 'on sd' : ''; });
+  const st = E.nextStage(S), cb = $('carve'), hold = $('hold');
+  if (S.showdown || S.ended) {
+    cb.hidden = true; hold.hidden = S.ended;
+    if (S.showdown && !S.ended) hold.textContent = S.showdown.done ? 'IT\'S GONE' : `HOLDING ${Math.max(0, Math.round(S.showdown.integrity))}% · ${Math.floor(S.showdown.t)} s`;
+  } else if (st) {
+    cb.hidden = false; hold.hidden = true;
+    cb.textContent = `CARVE: ${st.name} · ${st.cost}`;
+    const can = E.canCarve(S); cb.setAttribute('aria-disabled', String(!can)); cb.classList.toggle('pulse', can && !reduced);
+  } else {
+    cb.hidden = true; hold.hidden = false; hold.textContent = 'RECORDER DUE AT DAWN';
+  }
+  const tod = E.todOf(S);
+  const chips = S.ended ? [] : [
+    ['Coming down', `${E.fallRate(S).toFixed(1)} feathers/s`], ['Twig reach', `${E.catchR(S)} px`],
+    ...(E.lvl(S, 'cousins') ? [['Cousins grab', `${E.cousinRate(S).toFixed(2)}/s`]] : []),
+    ...(E.lvl(S, 'alarm') ? [['Saved from the rake', `${Math.round(E.rescueShare(S) * 100)}%`]] : []),
+    ...(S.ground.length ? [['On the grass', `${S.ground.length} (rake at 6:00)`]] : []),
+  ];
+  const sig = chips.map(c => c.join(':')).join('|');
+  if (sig !== hudSig || force) {
+    hudSig = sig;
+    $('stats').replaceChildren(...chips.map(([k, v]) => { const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = v; li.append(`${k} `, b); return li; }));
+    $('stats').hidden = !S.started || S.ended;
+  }
+  renderMarket();
+}
+const priceHist = [];
+let histT = 0;
+function renderMarket() {
+  const open = S.stage >= E.PLUMES_AT && !S.showdown && !S.ended;
+  $('market').hidden = !open;
+  if (!open) return;
+  const p = E.price(S), live = E.marketOpen(S);
+  $('price').textContent = live ? p.toFixed(1) : '--';
+  const f = Math.floor(S.feathers);
+  for (const [id, n] of [['sell5', 5], ['sellAll', f]]) $(id).setAttribute('aria-disabled', String(!live || f < 1 || (id === 'sell5' && f < 1)));
+  const tod = E.todOf(S), bits = [];
+  if (!live) bits.push(`Shut for the night. Reopens at dawn (×1.5).`);
+  else {
+    bits.push(`${tod.name} ×${E.todPrice(S).toFixed(1)}`);
+    bits.push(`crowd ${Math.round(E.crowdOf(S))}`);
+    if (E.flood(S) < 0.97) bits.push(`flooded ×${E.flood(S).toFixed(2)}`);
+    if (E.signUp(S)) bits.push(`sign ×${E.SIGN_HIT}`);
+  }
+  $('mkNote').textContent = bits.join(' · ');
+  // sparkline of the last in-game day
+  const sp = $('spark'), x = sp.getContext('2d'), w = sp.width, h = sp.height;
+  x.fillStyle = C.bg; x.fillRect(0, 0, w, h);
+  const mx = Math.max(1, ...priceHist) * 1.1;
+  x.strokeStyle = C.deep; x.lineWidth = 1; for (let i = 1; i < 3; i++) { x.beginPath(); x.moveTo(0, h * i / 3 + 0.5); x.lineTo(w, h * i / 3 + 0.5); x.stroke(); }
+  x.strokeStyle = C.sage; x.lineWidth = 1.5; x.beginPath();
+  priceHist.forEach((v, i) => { const px = w - (priceHist.length - 1 - i) * (w / 96), py = h - 3 - v / mx * (h - 6); i ? x.lineTo(px, py) : x.moveTo(px, py); });
+  x.stroke();
+}
+function sellN(n) {
+  const r = E.sell(S, n);
+  if (!r || !r.n) { play('deny'); return; }
+  play('sell', r.n);
+  fx.push({ x: 470, y: 380, txt: `+${E.money(r.coins)}c`, color: C.sage, age: 0, life: 1.1 });
+  if (S.sold === r.n) say('DOBBS', `Ground to Hollis: first ${r.n === 1 ? 'plume' : `${r.n} plumes`} gone over the fence for ${E.money(r.coins)} coins. "Naturally shed, guv." Over.`);
+  else if (r.n >= 20 && E.flood(S) < 0.6) say('MKT', `Sold ${r.n} at once. The fence is knee-deep in plumes and the price has slumped. It recovers in a minute or so.`);
+  renderHud(true); renderShop(); save();
+}
+
+// ---------- Ground crew (the shop) ----------
+const shop = $('shop');
+let shopSig = '', newUntil = {}, tipFor = null;
+const cellCost = u => `${E.cost(S, u.id)} c${E.max(u.id) > 1 ? ` · ${E.lvl(S, u.id)}/${E.max(u.id)}` : ''}`;
+function renderShop() {
+  const freshIds = S.ended ? [] : E.reveal(S);
+  for (const id of freshIds) { if (S.started) play('unlock'); newUntil[id] = performance.now() + 8000; }
+  const all = S.ended || S.showdown ? [] : E.visible(S);
+  const sig = all.map(u => `${u.id}:${cellCost(u)}`).join('|');
+  if (sig !== shopSig) {
+    shopSig = sig; shop.innerHTML = '';
+    const grid = document.createElement('div'); grid.className = 'grid2'; shop.append(grid);
+    for (const u of all) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'up' + (u.kind === 'odd' ? ' odd' : ''); b.dataset.id = u.id;
+      b.innerHTML = '<b></b><em></em>';
+      b.querySelector('b').textContent = u.name; b.querySelector('em').textContent = cellCost(u);
+      b.setAttribute('aria-describedby', 'tip');
+      hookTip(b, () => upTip(u.id), () => { if (b.getAttribute('aria-disabled') !== 'true') doBuy(u.id); else play('deny'); });
+      grid.append(b);
+    }
+  }
+  const tm = performance.now();
+  for (const b of shop.querySelectorAll('button.up')) {
+    const can = E.canBuy(S, b.dataset.id);
+    b.setAttribute('aria-disabled', String(!can)); b.classList.toggle('can', can);
+    const isNew = (newUntil[b.dataset.id] || 0) > tm;
+    b.classList.toggle('new', isNew && !reduced);
+    let tag = b.querySelector('.tag');
+    if (isNew && !tag) { tag = document.createElement('i'); tag.className = 'tag'; tag.textContent = 'new'; b.append(tag); }
+    if (!isNew && tag) tag.remove();
+  }
+  const n = all.filter(u => E.canBuy(S, u.id)).length;
+  $('afford').textContent = n ? `· ${n} affordable` : '';
+  $('shopHead').hidden = !all.length;
+  if (tipFor && !tipFor.startsWith('bought:')) {
+    const b = shop.querySelector(`[data-id="${tipFor}"]`);
+    if (b) showTip(b, upTip(tipFor));
+    else if (tipFor === 'carve') showTip($('carve'), carveTip());
+    else if (tipFor === 'sell5' || tipFor === 'sellAll') showTip($(tipFor), sellTip(tipFor));
+  }
+  renderShelf();
+  $('col').hidden = S.ended || (!all.length && shelfEl.hidden && $('market').hidden);
+}
+function hookTip(b, info, act, onceKey) {
+  b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showTip(b, info()); });
+  b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
+  b.addEventListener('focus', () => { if (!b.dataset.touch) showTip(b, info()); });
+  b.addEventListener('blur', () => hideTip());
+  b.addEventListener('pointerdown', e => { b.dataset.touch = e.pointerType !== 'mouse' ? '1' : ''; });
+  b.addEventListener('click', () => {
+    const it = info();
+    if (b.dataset.touch && tipFor !== it.id && !(onceKey && tipSeen[onceKey])) { showTip(b, it); if (onceKey) tipSeen[onceKey] = 1; return; }
+    act();
+  });
+}
+const tipSeen = {};
+function effect(id) {
+  const u = E.BY_ID[id], T = E.load(JSON.parse(JSON.stringify(S))); T.coins = 1e9; E.buy(T, id);
+  const pct = v => `${Math.round(v * 100)}%`;
+  switch (id) {
+    case 'twigs': return `Twig reach ${E.catchR(S)} → ${E.catchR(T)} px around your tap`;
+    case 'feeder': return `Feathers coming down (by day) ${E.fallRate(S, E.TOD[1]).toFixed(2)} → ${E.fallRate(T, E.TOD[1]).toFixed(2)} a second`;
+    case 'cousins': return `Cousins grab ${E.cousinRate(S).toFixed(2)} → ${E.cousinRate(T).toFixed(2)} low feathers a second`;
+    case 'whetstone': return `Plume price ${E.basePrice(S).toFixed(1)} → ${E.basePrice(T).toFixed(1)} coins (before time of day)`;
+    case 'owlbox': return `Feathers coming down at night ${E.fallRate(S, E.TOD[3]).toFixed(2)} → ${E.fallRate(T, E.TOD[3]).toFixed(2)} a second`;
+    case 'urn': return `Dusk prices ×${E.TOD[2].price} → ×1, and the crowd stays`;
+    case 'alarm': return `Feathers saved from Derek's dawn rake: ${pct(E.rescueShare(S))} → ${pct(E.rescueShare(T))}`;
+    case 'twig': return `Plume price ${E.basePrice(S).toFixed(1)} → ${E.basePrice(T).toFixed(1)} coins (the sign's ×${E.SIGN_HIT} gone)`;
+    case 'scarecrow': return `Birders ${Math.round(E.crowdOf(S))} → ${Math.round(E.crowdOf(T))}. One of them is a coat.`;
+  }
+  return u.kind === 'odd' ? 'Changes no numbers. Stays in the picture for good.' : '';
+}
+function upTip(id) {
+  const u = E.BY_ID[id];
+  return { id, hd: `${u.kind === 'odd' ? 'MORALE' : 'EQUIPMENT'}${E.max(id) > 1 ? ` · LEVEL ${E.lvl(S, id)} OF ${E.max(id)}` : ''}`, name: u.name, desc: u.desc, fx: effect(id), joke: u.joke,
+    foot: `${E.cost(S, id)} coins` };
+}
+function carveTip() {
+  const st = E.nextStage(S); if (!st) return { id: 'carve', name: 'Done', desc: '' };
+  const last = S.stage ? E.STAGES[S.stage - 1].after : null;
+  return { id: 'carve', hd: `DECOY · PART ${S.stage + 1} OF ${E.STAGES.length}`, name: st.name,
+    desc: `Dobbs gnaws ${st.cost} feathers into ${st.part} for the Velvet Vireo on the top limb.`,
+    fx: `Birders at the fence ${Math.round(E.crowdOf(S))} → ${Math.max(S.birders, st.birders) + (E.lvl(S, 'scarecrow') ? 1 : 0)}; plumes sell for more with a bigger crowd`,
+    joke: last ? `Maureen Pelling, last time: ${last}` : 'Maureen Pelling, from her window: "There is nothing in that tree."',
+    foot: `${st.cost} feathers${S.feathers < st.cost ? ` · you have ${Math.floor(S.feathers)}` : ''}` };
+}
+function sellTip(id) {
+  const f = Math.floor(S.feathers), n = id === 'sell5' ? Math.min(5, f) : f;
+  return { id, hd: 'OVER THE FENCE', name: id === 'sell5' ? 'Sell 5 plumes' : 'Sell all',
+    desc: 'Dobbs gnaws feathers into counterfeit "Vireo plumes" and sells them to the birders over the fence. Best at dawn, worse at dusk, shut at night. Each plume sold floods the fence a little and the price sags; it recovers in a minute or so.',
+    fx: E.marketOpen(S) ? `${n} feather${n === 1 ? '' : 's'} → about ${E.money(E.quote(S, n))} coins` : 'Shut until dawn.',
+    joke: 'Feathers kept back go into the decoy. Feathers sold pay for the ground crew.' };
+}
+hookTip($('carve'), carveTip, () => doCarve(), 'carve');
+hookTip($('sell5'), () => sellTip('sell5'), () => sellN(5), 'sell');
+hookTip($('sellAll'), () => sellTip('sellAll'), () => sellN(Math.floor(S.feathers)), 'sell');
+function showTip(b, it) {
+  const tip = $('tip'); tipFor = it.id;
+  tip.innerHTML = '<span class="hd"></span><div class="in"><b></b><span class="d"></span><span class="fx"></span><i></i><small></small></div>';
+  tip.querySelector('.hd').textContent = it.hd || ''; tip.querySelector('.hd').hidden = !it.hd;
+  tip.querySelector('b').textContent = it.name;
+  tip.querySelector('.d').textContent = it.desc;
+  tip.querySelector('.fx').textContent = it.fx || ''; tip.querySelector('.fx').hidden = !it.fx;
+  tip.querySelector('i').textContent = it.joke || ''; tip.querySelector('i').hidden = !it.joke;
+  tip.querySelector('small').textContent = it.foot || ''; tip.querySelector('small').hidden = !it.foot;
+  const inCol = !!b.closest('aside');
+  const inline = !!it.inline || innerWidth <= 760;
+  tip.classList.toggle('inline', inline);
+  if (!it.inline) for (const o of document.querySelectorAll('.bought.on')) o.classList.remove('on');
+  if (inline) {
+    const anchor = it.inline ? shelfEl : inCol ? (b.closest('.market') || shop) : b.closest('.goal');
+    if (tip.previousElementSibling !== anchor) anchor.after(tip);
+    tip.style.left = tip.style.top = ''; tip.hidden = false;
+    if (it.inline) tip.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+    return;
+  }
+  if (tip.parentElement !== document.body) document.body.append(tip);
+  tip.hidden = false;
+  const r = b.getBoundingClientRect(), tr = tip.getBoundingClientRect(), col = $('side').getBoundingClientRect();
+  if (!inCol) { tip.style.left = `${Math.max(8, Math.min(innerWidth - tr.width - 8, r.left))}px`; tip.style.top = `${r.bottom + 8}px`; return; }
+  tip.style.left = `${col.left - tr.width - 14}px`;
+  tip.style.top = `${Math.max(8, Math.min(innerHeight - tr.height - 8, r.top + r.height / 2 - tr.height / 2))}px`;
+}
+function hideTip(force) {
+  const tip = $('tip');
+  if (tip.classList.contains('inline') && tipFor && tipFor.startsWith('bought:') && force !== true) return;
+  tip.hidden = true; tipFor = null;
+  for (const b of document.querySelectorAll('.bought.on')) b.classList.remove('on');
+}
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.up, .bought, .btn')) hideTip(true); });
+
+// ---------- The Bought shelf ----------
+const shelfEl = $('bought');
+shelfEl.open = !!S.boughtOpen;
+shelfEl.addEventListener('toggle', () => { if (!shelfEl.open) hideTip(true); if (!!S.boughtOpen === shelfEl.open) return; S.boughtOpen = shelfEl.open; save(); });
+let shelfSig = null;
+function renderShelf() {
+  const list = S.ended ? [] : E.bought(S);
+  const sig = list.map(u => u.id).join('|');
+  if (sig === shelfSig) return;
+  shelfSig = sig; shelfEl.hidden = !list.length; $('boughtN').textContent = list.length;
+  $('shelf').replaceChildren(...list.map(u => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'bought' + (u.kind === 'odd' ? ' odd' : ''); b.textContent = u.name; b.dataset.id = u.id;
+    b.setAttribute('aria-describedby', 'tip');
+    const show = () => { hideTip(true); b.classList.add('on'); showTip(b, { id: 'bought:' + u.id, hd: u.kind === 'odd' ? 'MORALE · IN THE PICTURE FOR GOOD' : 'EQUIPMENT · INSTALLED', name: u.name, desc: u.desc, joke: u.joke, inline: true }); };
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
+    b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(true); });
+    b.addEventListener('focus', () => { if (!b.dataset.touch) show(); });
+    b.addEventListener('blur', () => hideTip(true));
+    b.addEventListener('pointerdown', e => { b.dataset.touch = e.pointerType !== 'mouse' ? '1' : ''; });
+    b.addEventListener('click', () => { if (tipFor === 'bought:' + u.id && b.dataset.touch) hideTip(true); else show(); });
+    return b;
+  }));
+}
+function doBuy(id) {
+  const u = E.BY_ID[id];
+  if (!E.buy(S, id)) { play('deny'); return; }
+  hideTip(true); play('buy'); sceneKey = '';
+  say(u.kind === 'odd' ? 'MORALE' : 'DOBBS', u.joke);
+  save(); renderShop(); renderHud(true);
+}
+function doCarve() {
+  const st = E.carve(S);
+  if (!st) { play('deny'); return; }
+  hideTip(true); play('carve'); carveAnim = 1.2; sceneKey = '';
+  if (st.id === 'song') setTimeout(() => play('whistle'), 1100);
+  const lines = {
+    body: ['HOLLIS', 'Body up on the top limb. Hollis to ground: we have a bird. Birders at the fence:', null],
+    crest: ['DOBBS', 'Crest carved, rust-red, from the jay feathers. Birders at the fence:', null],
+    marks: ['DOBBS', 'Wing bars and a white eye-ring. Field marks, Maureen. Birders at the fence:', null],
+    tail: ['DOBBS', 'Notched tail fitted. It is very notched. Birders at the fence:', null],
+    wing: ['HOLLIS', 'Wing hinged. Hollis sways, the Vireo flaps. Birders at the fence:', null],
+    song: ['DOBBS', 'Quill whistle in. When the wind gets in it, the Vireo sings. Birders at the fence:', null],
+  }[st.id];
+  say(lines[0], `${lines[1]} ${S.birders}. Maureen Pelling:`, st.after.replace(/^"|"$/g, ''));
+  if (S.stage === E.SIGN_AT) setTimeout(() => { if (!S.ended && !S.showdown) say('OBS', 'Maureen has put a sign on the fence. It says IT IS A PIGEON. Plume prices are down while it stands.'); }, 6000);
+  if (S.stage === E.STAGES.length) setTimeout(() => { if (!S.ended && !S.showdown) say('HOLLIS', 'The County Recorder comes at dawn. Derek has been seen carrying something with a long nozzle. Hollis to ground: spend what you like. Stand by.'); }, 6000);
+  save(); renderShop(); renderHud(true); refreshMusic();
+}
+
+// ---------- Ending ----------
+function end(resumed) {
+  S.ended = true; S.showdown = null; S.falling = []; sceneKey = '';
+  const m = Math.floor(S.time / 60), s = String(Math.floor(S.time % 60)).padStart(2, '0');
+  const held = S.held || 0, peak = S.peak || Math.round(S.birders);
+  const paras = [
+    [`At dawn${S.day > 1 ? ` on day ${S.day}` : ''} the County Recorder raised her binoculars, and Derek Pelling raised his leaf blower. ${held ? `The Velvet Vireo held for ${held} seconds.` : 'The Velvet Vireo held for as long as it could.'}`],
+    ['Then it went: crest, field marks, notched tail, flapping wing, quill whistle, all of it, in one long whoosh over Larch Close. It snowed feathers for four minutes. ' + `${peak} people stood in it with their mouths open.`],
+    ['Maureen Pelling, forty years a birder, came out in her slippers:', 'Best twitch I\'ve ever had, Derek. Don\'t you dare tidy it.'],
+    ['The Recorder wrote down "Velvet Vireo: 1 (feathers only)". The Gazette ran THE TREE THAT SNOWED across the front page, and there is Hollis in the middle of it, bare as a coat stand and beaming. Lionel the lime has only got a plaque.'],
+    ['Dobbs asked if they should build another one. Hollis said no. A horse chestnut lets go of everything once a year, and it has never once minded. You grow it back.'],
+    ...(L('conker') ? [['The reserve conker fell at 6:09. It missed the car. Derek waved anyway.']] : []),
+  ];
+  $('endTxt').replaceChildren(...paras.map(([t, q]) => { const p = document.createElement('p'); p.append(t); if (q) { const e = document.createElement('q'); e.textContent = q; p.append(' ', e); } return p; }));
+  $('ending').hidden = false; $('col').hidden = true; hideTip(true);
+  renderHud(true); renderShop(); refreshMusic();
+  if (!resumed) {
+    save(); play('finale');
+    say('HOLLIS', 'Hollis to ground: operation complete. We are in the paper. It is still snowing. Out.');
+    if (window.DailyGame) DailyGame.finish({ lines: [`⏱ ${m}m${s}s`, `🪶 Vireo held ${held}s`, `🔭 ${peak} birders`, '🌳 it snowed on Larch Close'] });
+    if (!reduced) $('ending').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  } else say('HOLLIS', 'The morning after. Feathers on every roof in the close. Derek hasn\'t raked. Maureen won\'t let him.');
+}
+$('shareBtn').addEventListener('click', () => window.DailyGame && DailyGame.share());
+
+// ---------- Main loop ----------
+let lastT = performance.now(), hudT = 0, saveT = 0, chatT = 0;
+function advance() {
+  const now = performance.now(); let dt = Math.min(5, (now - lastT) / 1000); lastT = now;
+  if (S.ended) return;
+  while (dt > 0.0005) {
+    const d = Math.min(0.05, dt); dt -= d;
+    handle(E.tick(S, d));
+    if (S.ended) return;
+    carveAnim = Math.max(0, carveAnim - d);
+    for (const p of fx) p.age += d; fx = fx.filter(p => p.age < p.life);
+    for (const p of snaps) p.age += d; snaps = snaps.filter(p => p.age < p.life);
+    histT += d; if (histT >= 1) { histT = 0; if (S.stage >= E.PLUMES_AT) { priceHist.push(E.price(S)); if (priceHist.length > 97) priceHist.shift(); } }
+  }
+}
+function frame(now) {
+  advance();
+  render(now / 1000);
+  if (now - hudT > 200) { hudT = now; renderHud(); renderShop(); refreshMusic(); }
+  if (now - chatT > 3000) { chatT = now; chatter(); }
+  if (now - saveT > 5000) { saveT = now; if (!S.ended && S.started) save(); }
+  requestAnimationFrame(frame);
+}
+// Keep the street going in a background tab (rAF stops there).
+setInterval(() => { if (document.hidden) { advance(); if (!S.ended && S.started) save(); } }, 1000);
+document.addEventListener('visibilitychange', () => { if (document.hidden && !S.ended && S.started) save(); });
+addEventListener('pagehide', () => { if (!S.ended && S.started) save(); });
+
+// ---------- Start ----------
+if (S.ended) end(true);
+else if (S.showdown && S.showdown.done) end(false);
+else if (S.showdown) say('HOLLIS', 'Back on the radio. Derek is still on the car roof. The Vireo is still holding. Catch!');
+else if (S.started) say('HOLLIS', `Hollis to ground: back on the radio. Day ${S.day}. ${S.stage ? `The Vireo is still up and ${S.birders} birders are still about.` : 'Carry on snagging.'}`);
+else say('HOLLIS', 'Hollis, a horse chestnut, Larch Close. Bare for December and sick of being ignored. Plan: have a rare bird turn up. Step one: feathers. Tap them as they fall.');
+renderHud(true); renderShop();
+(document.fonts ? document.fonts.load(FONT) : Promise.resolve()).then(() => { sceneKey = ''; registerSprites(); if (Sprites.sheetRequested()) Sprites.showSheet({ zoom: 2 }); });
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

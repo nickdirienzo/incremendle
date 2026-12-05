@@ -1704,5 +1704,46 @@
       "topic": "St Barbara's Day (4 December): a cherry twig cut today and put in water to bloom by midwinter"
     },
     "palette": "rust-gold-8"
+  },
+  {
+    "n": 44,
+    "slug": "out-on-a-limb",
+    "date": "2026-12-05",
+    "title": "Out on a Limb",
+    "tagline": "Hollis, a bare horse chestnut on Larch Close who wants to be famous, fakes a rare bird. It snags falling feathers in its twigs, and Dobbs the squirrel gnaws them into a decoy Velvet Vireo for the top limb, or into counterfeit plumes for the birders at the fence, while Maureen next door, forty years a birder, knows a pigeon when she sees one.",
+    "emoji": "🌳🪶",
+    "scale": "hundreds",
+    "minutes": "25–40",
+    "seed": 707038405,
+    "subject": {
+      "text": "a deciduous tree who wants to be famous",
+      "emoji": "🌳",
+      "name": "deciduous tree",
+      "subgroup": "plant-other",
+      "trait": "{} who wants to be famous"
+    },
+    "verb": "carving",
+    "object": "feathers",
+    "interaction": "catch falling things",
+    "arc": {
+      "drive": "mischief",
+      "obstacle": "the neighbors",
+      "turn": "it gets undone, and that's fine",
+      "initial": "V"
+    },
+    "length": "mini (10–60 min)",
+    "structure": [
+      "a market whose prices move"
+    ],
+    "twist": "a day/night or weather cycle",
+    "ending": "a final showdown",
+    "look": "terminal / ASCII",
+    "music": {
+      "style": "ambient pads",
+      "scale": "minor"
+    },
+    "tone": "mission control",
+    "context": "none",
+    "palette": "aerugo"
   }
 ]

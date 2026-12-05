@@ -1,0 +1,23 @@
+{
+  "intro": "Every day a pair of dice rolls a pile of unrelated words, and the game has to use all of them. Today: a deciduous tree that wants to be famous, carving, feathers, mischief, the neighbours, a market, mission control, an amber terminal. Here is how they all ended up on one cul-de-sac. Today's roll was seed 707038405.",
+  "rolls": [
+    { "roll": "Subject", "value": "a deciduous tree who wants to be famous", "became": "Hollis, a horse chestnut on Larch Close. It's December, every leaf is gone, and nobody photographs a bare tree. Meanwhile Lionel the lime across the road has a brass plaque, because a waxwing sat in him in 2009." },
+    { "roll": "Drive", "value": "mischief", "became": "Trees get famous when a rare bird turns up in them. So Hollis will have one: the Velvet Vireo, a bird nobody has ever seen, because it doesn't exist. It's a hoax." },
+    { "roll": "Initial", "value": "V", "became": "The Velvet Vireo. A vireo is a real kind of bird. A velvet one is not." },
+    { "roll": "Interaction", "value": "catch falling things", "became": "Birds overhead drop feathers all day and owls drop them all night, and a bare tree is nothing but twigs. You tap a falling feather and a twig darts out and snags it." },
+    { "roll": "Verb and object", "value": "carving feathers", "became": "A tree has no hands, but Dobbs the squirrel has front teeth. He gnaws the feathers into shape: a crest, wing bars, a notched tail, a wing that flaps when Hollis sways, and a quill whistle that sings in the wind." },
+    { "roll": "Structure", "value": "a market whose prices move", "became": "The feathers you don't put into the decoy, Dobbs gnaws into counterfeit \"Vireo plumes\" and sells over the fence to the birders. They pay most at dawn, less at dusk, and nothing at night, when they've gone home. A bigger crowd pays more, and selling a pile at once floods the fence and sinks the price for a while." },
+    { "roll": "Twist", "value": "a day/night or weather cycle", "became": "A day on Larch Close lasts a minute and a half. Days are for selling, nights are for catching (owls moult on the job), and every morning at 6:00 Derek next door rakes up any feathers left on the grass." },
+    { "roll": "Obstacle", "value": "the neighbours", "became": "The Pellings at No. 6. Derek rakes. Maureen has been a birder for forty years and knows a pigeon when she sees one. Every part of the decoy is an answer to her last remark (\"That's a pigeon in a hat\"), and when she runs out of remarks she puts up a sign. Hollis grows one twig, very deliberately, so that it says IT IS A PIG." },
+    { "roll": "Tone", "value": "mission control", "became": "The whole hoax runs over the radio. Hollis is flight director, Dobbs is ground, and Maureen's window is tracked like weather." },
+    { "roll": "Look", "value": "terminal / ASCII", "became": "Larch Close drawn in characters on an old amber screen: a tree of slashes, a house of underscores, birders as little o/ with telescopes, and feathers falling as curly brackets." },
+    { "roll": "Palette", "value": "Aerugo", "became": "Rust, copper and verdigris on gunmetal: amber for the terminal, copper for bark and squirrels, sky blue for jay feathers and the Vireo, sage for coins and grass." },
+    { "roll": "Scale", "value": "hundreds", "became": "A few hundred feathers, a few hundred coins and, at the very end, four hundred-odd birders." },
+    { "roll": "Length", "value": "mini (10–60 min)", "became": "About half an hour: six parts of the decoy, a new kind of trouble every few minutes." },
+    { "roll": "Music", "value": "ambient pads, minor", "became": "Slow pads in D minor with a melody that drifts down like a falling feather. A soft pulse joins once the crowd turns up, and every snag, sale and chime is in the same key." },
+    { "roll": "Ending", "value": "a final showdown", "became": "Maureen calls the County Recorder, and at dawn Derek climbs onto his car roof with a leaf blower. Everything he blows off the decoy, you catch and stick back on, for as long as you can.", "spoiler": true },
+    { "roll": "Turn", "value": "it gets undone, and that's fine", "became": "It goes in the end: the whole Vireo, in one long whoosh, over four hundred people. It snows feathers on Larch Close, it's the best thing any of them have seen, and Hollis makes the front page anyway. A deciduous tree lets go of everything once a year. You grow it back.", "spoiler": true },
+    { "roll": "Context", "value": "none", "became": "No calendar nod today. Just a tree, a squirrel and a bird that isn't." }
+  ],
+  "outro": "Nobody chose any of this. The dice did. We just took it seriously."
+}
