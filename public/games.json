@@ -1745,5 +1745,48 @@
     "tone": "mission control",
     "context": "none",
     "palette": "aerugo"
+  },
+  {
+    "n": 45,
+    "slug": "cold-hard-cash",
+    "date": "2026-12-06",
+    "title": "Cold Hard Cash",
+    "tagline": "Kedge, a retired anchor lodging in Mrs. Bellows' attic, is the coldest thing in Nettleby, so the snowflakes it scratches out of the frost on its window arrive frozen in Accra and Darwin. Rent is by the pound and Kedge weighs 1,140 of them, so a penny in every ten goes in a jar marked POSTAGE.",
+    "emoji": "⚓❄️",
+    "scale": "billions",
+    "minutes": "180–240",
+    "seed": 1259717216,
+    "subject": {
+      "text": "a retired anchor",
+      "emoji": "⚓",
+      "name": "anchor",
+      "subgroup": "transport-water",
+      "trait": "retired {}"
+    },
+    "verb": "mailing",
+    "object": "snowflakes",
+    "interaction": "scratch to reveal",
+    "arc": {
+      "drive": "money",
+      "obstacle": "a landlord",
+      "turn": "they win and leave town",
+      "initial": "B"
+    },
+    "length": "story (3–10 hours, over several sittings)",
+    "structure": [
+      "a collection to complete",
+      "challenges: replay under a handicap for a reward",
+      "orders with deadlines (fill contracts for rewards)"
+    ],
+    "twist": "the core action gets a new verb",
+    "ending": "a story reveal",
+    "look": "neon signs",
+    "music": {
+      "style": "lo-fi hip hop",
+      "scale": "major pentatonic"
+    },
+    "tone": "cozy",
+    "context": "none",
+    "palette": "japanese-woodblock"
   }
 ]
