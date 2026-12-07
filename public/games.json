@@ -1788,5 +1788,52 @@
     "tone": "cozy",
     "context": "none",
     "palette": "japanese-woodblock"
+  },
+  {
+    "n": 46,
+    "slug": "key-to-the-city",
+    "date": "2026-12-07",
+    "title": "Key to the City",
+    "tagline": "Clavis, the know-it-all Key to the City, was thrown in the moat the day Umberwick bought the Gatekeeper. Now it names every umbrella that sails over the wall, hooks it and stacks it into a siege tower, for revenge. Each one has a note tied on. Clavis doesn't read notes.",
+    "emoji": "🔑☂️",
+    "scale": "millions",
+    "minutes": "210–300",
+    "seed": 1799319017,
+    "subject": {
+      "text": "a know-it-all key",
+      "emoji": "🔑",
+      "name": "key",
+      "subgroup": "lock",
+      "trait": "know-it-all {}"
+    },
+    "verb": "fishing for",
+    "object": "umbrellas",
+    "interaction": "type words",
+    "arc": {
+      "drive": "revenge",
+      "obstacle": "a broken machine",
+      "turn": "it turns out someone asked for it",
+      "initial": "G"
+    },
+    "length": "story (3–10 hours, over several sittings)",
+    "structure": [
+      "one long build that eats everything you make",
+      "distinct phases, each its own small economy",
+      "a mid-game rule change that reshapes everything"
+    ],
+    "twist": "timed rushes",
+    "ending": "an epilogue that keeps playing itself as the credits roll",
+    "look": "ballpoint notebook doodle",
+    "music": {
+      "style": "jazzy walking bass",
+      "scale": "whole tone"
+    },
+    "tone": "epic fantasy",
+    "context": {
+      "kind": "calendar",
+      "nod": "the season and its weather",
+      "topic": "the first damp week of December: a woolly key-cosy, and the damp that jammed the Gatekeeper"
+    },
+    "palette": "berry-nebula"
   }
 ]

@@ -1,0 +1,1059 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Key to the City · Incremendle</title>
+<meta name="description" content="Clavis, the know-it-all Key to the City, was thrown in the moat. It names every umbrella the city throws over the wall and stacks them into a siege tower, for revenge. Incremendle.">
+<meta property="og:site_name" content="Incremendle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Key to the City">
+<meta property="og:description" content="Clavis, the know-it-all Key to the City, was thrown in the moat the day Umberwick bought the Gatekeeper. Now it names every umbrella that sails over the wall, hooks it and stacks it into a siege tower, for revenge. Each one has a note tied on. Clavis doesn't read notes.">
+<meta property="og:url" content="https://incremendle.com/key-to-the-city/">
+<meta property="og:image" content="https://incremendle.com/key-to-the-city/og.png?v=7fa4c550">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Key to the City: Clavis, the know-it-all Key to the City, was thrown in the moat the day Umberwick bought the Gatekeeper. Now it names every umbrella that sails over the wall, hooks it and stacks it into a siege tower, for revenge. Each one has a note tied on. Clavis doesn't read notes.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared/fonts/coming-soon/font.css">
+<link rel="stylesheet" href="/shared/fonts/gloria-hallelujah/font.css">
+<link rel="stylesheet" href="/shared/fonts/kalam/font.css">
+<style>
+  :root {
+    --cyan: #6ceded; --sky: #6cb9c9; --slate: #6d85a5; --plum: #6e5181; --berry: #6f1d5c; --wine: #4f1446; --ink: #2e0a30; --night: #0d001a;
+    --hand: 'Coming Soon', 'Comic Sans MS', cursive; --num: 'Kalam', 'Coming Soon', cursive; --head: 'Gloria Hallelujah', 'Comic Sans MS', cursive;
+    color-scheme: light;
+  }
+  html, body { background: var(--cyan); color: var(--ink); }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; font: 15px/1.45 var(--hand);
+    background-image: repeating-linear-gradient(to bottom, transparent 0 25px, var(--sky) 25px 26px);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: max(14px, env(safe-area-inset-top, 0px)) max(40px, env(safe-area-inset-bottom, 0px));
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; }
+  header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 0 0 6px; }
+  h1 { font: 400 32px/1.1 var(--head); margin: 0; color: var(--ink); transform: rotate(-1deg); }
+  h1 u { text-decoration: none; background: linear-gradient(transparent 62%, var(--sky) 62% 90%, transparent 90%); }
+  #sub { font-size: 14px; color: var(--plum); }
+  .game { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 20px; align-items: start; }
+  @media (max-width: 760px) { .game { grid-template-columns: 1fr; } }
+  canvas { touch-action: none; }
+  .page { border: 2px solid var(--ink); border-radius: 3px 9px 4px 11px / 10px 4px 12px 3px; background: var(--cyan); box-shadow: 3px 4px 0 var(--slate); }
+  #stageBox { position: relative; }
+  #stage { display: block; width: 100%; height: auto; aspect-ratio: 720 / 440; border-bottom: 2px solid var(--ink); cursor: text; }
+  #card { position: absolute; left: 50%; top: 16px; transform: translateX(-50%) rotate(-.6deg); width: min(88%, 460px); background: var(--cyan); border: 2px solid var(--ink); border-radius: 4px 12px 5px 10px; padding: 10px 14px 12px; box-shadow: 4px 5px 0 var(--plum); font-size: 14px; pointer-events: none; }
+  #card h3 { margin: 0 0 4px; font: 400 20px/1.2 var(--head); color: var(--berry); }
+  #card p { margin: 4px 0 0; }
+  .typerow { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px dashed var(--plum); }
+  .typerow label { font-family: var(--head); font-size: 15px; white-space: nowrap; }
+  #type { flex: 1; min-width: 0; font: 22px/1.2 var(--head); letter-spacing: 2px; color: var(--ink); background: transparent; border: 0; border-bottom: 2px solid var(--ink); padding: 2px 4px; outline: none; text-transform: uppercase; }
+  #type::placeholder { color: var(--slate); letter-spacing: 0; text-transform: none; font-size: 16px; }
+  #type:focus { border-bottom-color: var(--berry); }
+  #type.bad { animation: shake .25s; }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 30% { transform: translateX(-5px); } 70% { transform: translateX(4px); } }
+  #sq { font-size: 13px; white-space: nowrap; color: var(--plum); }
+  #sq.on { color: var(--berry); font-weight: bold; }
+  .hud { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 6px 12px 0; font-size: 15px; }
+  .hud b { font-family: var(--num); font-weight: 700; font-size: 18px; }
+  .hud .rate { color: var(--plum); font-size: 13px; }
+  .drive { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; padding: 6px 12px 0; font-size: 13px; }
+  .meter { position: relative; height: 14px; border: 2px solid var(--ink); border-radius: 8px 3px 9px 4px; overflow: hidden; background: var(--cyan); }
+  .meter i { position: absolute; inset: 0 auto 0 0; width: 0; background: repeating-linear-gradient(-55deg, var(--plum) 0 2px, transparent 2px 5px); border-right: 2px solid var(--ink); }
+  .meter s { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dotted var(--berry); }
+  .log { margin: 6px 12px 10px; font-size: 14px; min-height: 2.9em; }
+  .log b { font-family: var(--head); font-weight: 400; color: var(--berry); margin-right: 6px; }
+  aside { position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow: auto; scrollbar-width: thin; padding: 10px 10px 12px; }
+  @media (max-width: 760px) { aside { position: static; max-height: none; overflow: visible; } }
+  aside h2 { font: 400 22px/1.1 var(--head); margin: 0 0 6px; }
+  aside h2 span { font: 14px var(--hand); color: var(--berry); }
+  .tabs { display: flex; gap: 4px; margin: 0 0 6px; flex-wrap: wrap; }
+  .tab { position: relative; font: 13px/1.2 var(--hand); color: var(--ink); background: transparent; border: 2px solid var(--ink); border-bottom-width: 0; border-radius: 8px 8px 0 0; padding: 4px 8px 3px; cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--sky); }
+  .tab .dot { position: absolute; top: -4px; right: -4px; width: 9px; height: 9px; border-radius: 50%; background: var(--berry); border: 1px solid var(--ink); }
+  .purse { font-size: 14px; margin: 0 0 6px; }
+  .purse b { font-family: var(--num); font-weight: 700; font-size: 18px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  @media (max-width: 760px) and (min-width: 520px) { .grid2 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .up { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; text-align: left; font: 13px/1.2 var(--hand); color: var(--ink); background: var(--cyan); border: 2px solid var(--ink); border-radius: 4px 10px 5px 9px / 9px 5px 10px 4px; padding: 5px 7px 6px; cursor: pointer; }
+  .up b { display: block; width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 700; }
+  .up em { font-style: normal; font-size: 12px; color: var(--plum); }
+  .up.can { background: var(--sky); box-shadow: 2px 2px 0 var(--ink); }
+  .up[aria-disabled="true"] { cursor: default; opacity: .72; border-style: dashed; }
+  .up.odd b::before { content: '☆ '; color: var(--berry); }
+  .up.new { animation: pulse 1.1s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 4px var(--berry); } }
+  .tag { position: absolute; top: -8px; right: -6px; font: 400 11px/1 var(--head); font-style: normal; color: var(--cyan); background: var(--berry); padding: 2px 5px 3px; border-radius: 6px; transform: rotate(6deg); }
+  .up:focus-visible, .bought:focus-visible, .tab:focus-visible { outline: 2px dashed var(--berry); outline-offset: 2px; }
+  #bought { margin-top: 10px; font-size: 13px; }
+  #bought summary { cursor: pointer; font-family: var(--head); }
+  .shelf { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .bought { max-width: 128px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 12px/1.2 var(--hand); color: var(--ink); background: transparent; border: 1px solid var(--ink); border-radius: 3px 7px 3px 6px; padding: 3px 6px; cursor: pointer; }
+  .bought.odd::before { content: '☆ '; color: var(--berry); }
+  .bought.on { background: var(--sky); }
+  #tip { position: fixed; z-index: 50; width: 272px; pointer-events: none; font: 14px/1.35 var(--hand); color: var(--ink); background: var(--cyan); border: 2px solid var(--ink); border-radius: 4px 12px 6px 10px; box-shadow: 4px 5px 0 var(--plum); background-image: repeating-linear-gradient(to bottom, transparent 0 21px, var(--sky) 21px 22px); }
+  #tip.inline { position: static; width: auto; margin-top: 8px; pointer-events: auto; }
+  #tip .hd { display: block; font: 12px/1.3 var(--hand); color: var(--cyan); background: var(--ink); border-radius: 2px 9px 0 0; padding: 3px 9px 4px; letter-spacing: .5px; }
+  #tip .in { padding: 6px 10px 10px; }
+  #tip b { display: block; font: 400 20px/1.15 var(--head); color: var(--berry); margin-bottom: 3px; }
+  #tip .fx { display: block; margin-top: 6px; padding: 4px 7px 5px; border: 1px dashed var(--ink); border-radius: 4px; background: var(--sky); }
+  #tip i { display: block; margin-top: 6px; padding-top: 5px; border-top: 1px dashed var(--plum); color: var(--wine); }
+  #tip small { display: block; margin-top: 6px; color: var(--plum); }
+  #ending { margin-top: 18px; padding: 14px 18px 18px; }
+  #ending h2 { font: 400 28px/1.15 var(--head); margin: 0 0 6px; color: var(--berry); }
+  #ending p { max-width: 70ch; }
+  #shareBtn, #againBtn { font: 400 18px/1 var(--head); color: var(--cyan); background: var(--ink); border: 2px solid var(--ink); border-radius: 6px 12px 7px 11px; padding: 9px 16px 11px; cursor: pointer; margin: 4px 8px 0 0; }
+  #againBtn.quiet { color: var(--ink); background: transparent; }
+  @media (prefers-reduced-motion: reduce) { .up.new { animation: none; box-shadow: 0 0 0 3px var(--berry); } #type.bad { animation: none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "@strudel/web": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/core": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/webaudio": "/shared/lib/@strudel/web@1.3.0/index.mjs"
+} }
+</script>
+<script src="/shared/daily.js" data-day="46" data-credits data-why></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Key to the <u>City</u></h1>
+    <span id="sub">the Moat of Umberwick</span>
+  </header>
+  <div class="game">
+    <main class="page">
+      <div id="stageBox">
+        <canvas id="stage" width="720" height="440" aria-label="Clavis the key on top of its tower of umbrellas, by the city wall. Umbrellas drift past with a word on each."></canvas>
+        <div id="card" hidden></div>
+      </div>
+      <div class="typerow">
+        <label for="type">Name it:</label>
+        <input id="type" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" maxlength="20" placeholder="type the word on an umbrella">
+        <span id="sq"></span>
+      </div>
+      <div class="hud">
+        <span><b id="umbN">0</b> umbrellas in the tower</span>
+        <span><b id="curN">0</b> <span id="curName">notes</span></span>
+        <span class="rate" id="rateN"></span>
+      </div>
+      <div class="drive"><span id="driveL">Siege tower</span><span class="meter"><i id="bar"></i><s id="mk1"></s><s id="mk2"></s></span><span id="driveR"></span></div>
+      <p class="log" id="log"><b id="logHd">UMBERWICK</b><span id="logText"></span></p>
+    </main>
+    <aside id="side" class="page">
+      <h2>Upgrades <span id="afford"></span></h2>
+      <div class="tabs" id="tabs" role="tablist" hidden></div>
+      <p class="purse" id="purse"></p>
+      <div id="shop" class="grid2"></div>
+      <details id="bought" hidden><summary>Bought · <span id="boughtN">0</span></summary><div class="shelf" id="shelf"></div></details>
+    </aside>
+  </div>
+  <div id="tip" role="tooltip" hidden></div>
+  <section id="ending" class="page" hidden>
+    <h2>The gate is open.</h2>
+    <p id="end1"></p>
+    <p id="end2"></p>
+    <p id="end3"></p>
+    <button id="shareBtn" type="button">Share result</button>
+  </section>
+</div>
+<script type="module">
+import { createAudio, scale } from '/shared/kit/audio.mjs';
+import { createMusic } from '/shared/kit/music.mjs';
+import * as Sprites from '/shared/kit/sprites.mjs';
+import * as E from './economy.mjs';
+
+const $ = id => document.getElementById(id);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DEBUG = location.search.includes('debug');
+const P = { cyan: '#6ceded', sky: '#6cb9c9', slate: '#6d85a5', plum: '#6e5181', berry: '#6f1d5c', wine: '#4f1446', ink: '#2e0a30', night: '#0d001a' };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const fmt = E.fmt;
+
+// ---------- Save ----------
+const KEY = window.DailyGame ? DailyGame.storageKey('save') : 'di:46:save';
+let raw = null;
+try { raw = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+let S = E.load(raw);
+if (S.ended) { S.umb = E.GOAL; S.shut = true; S.door = true; }
+function save() { S.last = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+// The finished world draws everything bought.
+const L = id => S.ended ? Math.max(E.lv(S, id), E.UBYID[id].max > 50 ? 30 : E.UBYID[id].max) : E.lv(S, id);
+
+// ---------- Sound: C whole tone (C D E F# G# A#) ----------
+const A = createAudio({ sfxTrim: 4, musicTrim: 12.4 });
+const N = scale('whole tone', 60);
+const sfx = {
+  wrong() { A.tone({ type: 'triangle', freq: N(-4), dur: 0.07, vol: 0.18, cutoff: 700 }); },
+  catch(n = 5) { const k = Math.min(6, Number.isFinite(n) ? n : 5); for (let i = 0; i < 3; i++) A.tone({ type: 'pluck', freq: N(k + i * 2), dur: 0.07, vol: 0.16, at: A.now + i * 0.05 }); A.tone({ type: 'bell', freq: N(k + 8), dur: 0.25, vol: 0.1, at: A.now + 0.16 }); },
+  key(i = 0) { i = Number.isFinite(i) ? i : 0; A.tone({ type: 'pluck', freq: N(3 + (i % 7)), dur: 0.05, vol: 0.12 }); },
+  reel() { A.noiseHit('whoosh', { vol: 0.04, dur: 0.25 }); },
+  helper() { A.tone({ type: 'sine', freq: N(9), dur: 0.05, vol: 0.06, glide: 1.12 }); A.tone({ type: 'sine', freq: N(11), dur: 0.06, vol: 0.05, at: A.now + 0.07 }); },
+  buy() { [2, 4, 6].forEach((d, i) => A.tone({ type: 'pluck', freq: N(d), dur: 0.09, vol: 0.2, at: A.now + i * 0.06 })); A.tone({ type: 'bell', freq: N(9), dur: 0.3, vol: 0.1, at: A.now + 0.18 }); },
+  unlock() { A.tone({ type: 'bell', freq: N(8), dur: 0.12, vol: 0.14 }); A.tone({ type: 'bell', freq: N(10), dur: 0.2, vol: 0.14, at: A.now + 0.1 }); },
+  deny() { A.tone({ type: 'triangle', freq: N(-2), dur: 0.08, vol: 0.18, cutoff: 900 }); },
+  place() { [0, 1, 2, 3, 4, 5, 6].forEach((d, i) => A.tone({ type: 'pluck', freq: N(d), dur: 0.1, vol: 0.16, at: A.now + i * 0.07 })); A.tone({ type: 'bell', freq: N(12), dur: 0.6, vol: 0.12, at: A.now + 0.5 }); },
+  shut() { A.noiseHit('snare', { vol: 0.2, dur: 0.12 }); A.tone({ type: 'square', freq: N(-6), dur: 0.2, vol: 0.12, cutoff: 600 }); [5, 3, 1].forEach((d, i) => A.tone({ type: 'keys', freq: N(d), dur: 0.2, vol: 0.14, at: A.now + 0.25 + i * 0.16 })); },
+  squall() { A.noiseHit('whoosh', { vol: 0.12, dur: 1.2 }); A.tone({ type: 'pad', freq: N(-6), dur: 1.4, vol: 0.1, attack: 0.3 }); },
+  calm() { A.tone({ type: 'bell', freq: N(6), dur: 0.4, vol: 0.1 }); A.tone({ type: 'bell', freq: N(4), dur: 0.5, vol: 0.08, at: A.now + 0.2 }); },
+  door() { [0, 2, 4, 6].forEach((d, i) => A.tone({ type: 'keys', freq: N(d), dur: 0.25, vol: 0.14, at: A.now + i * 0.18 })); },
+  finale() {
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].forEach((d, i) => A.tone({ type: 'pluck', freq: N(d), dur: 0.14, vol: 0.15, at: A.now + i * 0.1 }));
+    [12, 10, 9, 7, 6].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 0.7, vol: 0.12, at: A.now + 1.1 + i * 0.32 }));
+    A.tone({ type: 'pad', freq: N(-6), dur: 3, vol: 0.12, attack: 0.5, at: A.now + 1.1 });
+  },
+};
+// Levelled with npm run mix (effects peak near -10 dBFS; the per-letter tick and the helpers' blip sit a little under).
+const LEVEL = { key: 1.4, wrong: 0.7, catch: 0.72, reel: 11.5, helper: 1.6, buy: 0.48, unlock: 0.62, deny: 0.7, place: 0.6, shut: 0.33, squall: 1, calm: 0.92, door: 0.33, finale: 0.47 };
+for (const [name, m] of Object.entries(LEVEL)) {
+  const fn = sfx[name];
+  sfx[name] = (...a) => {
+    const tone = A.tone, hit = A.noiseHit;
+    A.tone = o => tone({ ...o, vol: (o.vol ?? 0.3) * m }); A.noiseHit = (k, o = {}) => hit(k, { ...o, vol: (o.vol ?? 0.25) * m });
+    try { fn(...a); } finally { A.tone = tone; A.noiseHit = hit; }
+  };
+}
+if (DEBUG) window.__game = { A, sfx, long: ['finale', 'place', 'squall', 'shut'], E, get S() { return S; }, words: () => S.door && !S.ended ? ['lock'] : U.filter(u => !u.gone).map(u => u.word) };
+const play = (name, ...a) => { if (!document.hidden) sfx[name](...a); };
+
+let music = null, soundtrack = null, makeSoundtrack = null, lastPhase = null;
+const phaseKey = () => E.phaseKey(S);
+function song() { return (soundtrack ??= makeSoundtrack(music.strudel))(phaseKey()); }
+import('./music.mjs').then(m => { makeSoundtrack = m.createSoundtrack; return createMusic(A, { song }); })
+  .then(m => { music = m; lastPhase = phaseKey(); music.update(); if (DEBUG) window.__game.music = m; }).catch(e => console.warn('music', e));
+const refreshMusic = () => { const k = phaseKey(); if (k !== lastPhase) { lastPhase = k; if (music) music.update(); } };
+
+// ---------- Canvas & ink ----------
+const cv = $('stage'), W = 720, H = 440, WH = 1600, WATER = 1480, TX = 250;
+let ctx = cv.getContext('2d'), dpr = 1;
+function fit() { dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; ctx = cv.getContext('2d'); }
+fit(); addEventListener('resize', fit);
+const rnd = (i, k = 1) => { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
+const jit = (s, k, a = 1) => (rnd(s, k) - 0.5) * 2 * a;
+/** A ballpoint line: slightly bowed, drawn twice like a pen going back over it. */
+function pen(c, x1, y1, x2, y2, s = 1, w = 1.4, col = P.ink) {
+  c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round';
+  for (let p = 0; p < 2; p++) {
+    const mx = (x1 + x2) / 2 + jit(s, 3 + p, 1.6), my = (y1 + y2) / 2 + jit(s, 5 + p, 1.6);
+    c.beginPath(); c.moveTo(x1 + jit(s, 7 + p, .7), y1 + jit(s, 9 + p, .7)); c.quadraticCurveTo(mx, my, x2 + jit(s, 11 + p, .7), y2 + jit(s, 13 + p, .7)); c.stroke();
+    if (p === 0) c.lineWidth = w * .55;
+  }
+}
+function ring(c, x, y, r, s = 1, w = 1.4, col = P.ink, fill) {
+  c.beginPath();
+  for (let i = 0; i <= 26; i++) { const a = i / 24 * Math.PI * 2 + jit(s, 2, .1), rr = r + jit(s, i, r * .05); c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+  if (fill) { c.fillStyle = fill; c.fill(); }
+  c.strokeStyle = col; c.lineWidth = w; c.stroke();
+}
+function poly(c, pts, s = 1, w = 1.4, col = P.ink, fill, close = true) {
+  c.beginPath(); pts.forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo'](x + jit(s, i, .8), y + jit(s, i + 40, .8)));
+  if (close) c.closePath();
+  if (fill) { c.fillStyle = fill; c.fill(); }
+  c.strokeStyle = col; c.lineWidth = w; c.stroke();
+}
+/** Hatching inside the current path (call after building a path). */
+function hatch(c, x, y, w, h, gap = 5, col = P.plum, ang = 1, lw = .8) {
+  c.save(); c.clip(); c.strokeStyle = col; c.lineWidth = lw; c.beginPath();
+  for (let i = -h; i < w + h; i += gap) { c.moveTo(x + i, y); c.lineTo(x + i - h * ang, y + h); }
+  c.stroke(); c.restore();
+}
+function text(c, s, x, y, size = 16, col = P.ink, align = 'center', font = 'head') {
+  c.font = `${size}px ${font === 'head' ? "'Gloria Hallelujah', cursive" : "'Coming Soon', cursive"}`; c.fillStyle = col; c.textAlign = align; c.textBaseline = 'middle'; c.fillText(s, x, y);
+}
+
+// ---------- Sprites (art from Iconify, restyled as ballpoint doodles) ----------
+const SPR = {};
+const ART = {
+  pigeon: './art/icon-park-outline--pigeon.svg', duck: './art/mdi--duck.svg', gargoyle: './art/game-icons--gargoyle.svg',
+};
+async function makeSprites() {
+  for (const [name, url] of Object.entries(ART)) {
+    let svg = await Sprites.loadSvg(url);
+    svg = svg.replace(/currentColor/g, P.ink);
+    const size = name === 'pigeon' ? 30 : name === 'duck' ? 30 : 46;
+    let c = await Sprites.svgToCanvas(svg, size * 2, size * 2);
+    if (name !== 'pigeon') {
+      // Ballpoint shading: lighten the solid fill with diagonal paper-coloured hatching, so it reads as pen, not stamp.
+      const h = Sprites.canvas(c.width, c.height), g = h.getContext('2d');
+      g.drawImage(c, 0, 0); g.globalCompositeOperation = 'source-atop'; g.strokeStyle = name === 'duck' ? P.sky : P.slate; g.lineWidth = 2.2;
+      for (let i = -c.height; i < c.width; i += 5) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + c.height, c.height); g.stroke(); }
+      c = Sprites.outline(h, P.ink, 1);
+    }
+    SPR[name] = Sprites.register(name, c);
+  }
+  const k = Sprites.canvas(80, 110), g = k.getContext('2d'); g.translate(40, 70); drawClavis(g, 0, 0, 1, 0, true);
+  Sprites.register('clavis', k);
+  const u = Sprites.canvas(120, 90), gu = u.getContext('2d'); umbrellaShape(gu, 60, 40, 46, 7, 0); Sprites.register('umbrella', u);
+}
+const spritesReady = makeSprites().catch(e => console.warn('sprites', e));
+
+// ---------- The world (static layer) ----------
+const WALL0 = 340, WALL1 = 560, TOPW = 262, GH0 = 560, GH1 = 712, GHTOP = 92;
+const DOOR = { x: 586, y: 140, w: 62, h: 78 };
+const GK = { x: 636, y: 1262 };
+let worldLayer = null;
+function buildWorld() {
+  const c = document.createElement('canvas'); c.width = W; c.height = WH; const g = c.getContext('2d');
+  // City roofs behind the wall (seen over the battlements).
+  const roofs = [[352, 196, 44], [392, 176, 36], [430, 206, 40], [470, 160, 30], [505, 190, 42], [540, 214, 30]];
+  roofs.forEach(([x, y, w], i) => {
+    poly(g, [[x - w / 2, TOPW], [x - w / 2, y + 18], [x, y - 8], [x + w / 2, y + 18], [x + w / 2, TOPW]], 100 + i, 1.2, P.ink, P.cyan);
+    g.beginPath(); g.rect(x - w / 2, y, w, TOPW - y); hatch(g, x - w / 2, y - 10, w, TOPW - y + 10, 6, P.sky);
+    pen(g, x - 5, y + 26, x - 5, y + 36, 200 + i); pen(g, x + 5, y + 26, x + 5, y + 36, 210 + i); pen(g, x - 5, y + 26, x + 5, y + 26, 220 + i); pen(g, x - 5, y + 36, x + 5, y + 36, 230 + i);
+  });
+  // a spire
+  poly(g, [[452, TOPW], [452, 120], [462, 60], [472, 120], [472, TOPW]], 140, 1.3, P.ink, P.cyan); pen(g, 462, 60, 462, 44, 141);
+  // The wall: courses of brick, a battlemented top.
+  g.beginPath(); g.rect(WALL0, TOPW, WALL1 - WALL0, WATER - TOPW); g.fillStyle = P.cyan; g.fill();
+  pen(g, WALL0, TOPW, WALL0, WATER, 1, 1.8);
+  for (let y = TOPW + 22, r = 0; y < WATER; y += 22, r++) {
+    pen(g, WALL0, y, WALL1, y, 300 + r, .8, P.slate);
+    for (let x = WALL0 + (r % 2 ? 18 : 40); x < WALL1; x += 46) pen(g, x, y - 22, x, y, 400 + r * 9 + x, .8, P.slate);
+  }
+  for (let x = WALL0; x < WALL1; x += 44) {
+    poly(g, [[x, TOPW], [x, TOPW - 26], [x + 26, TOPW - 26], [x + 26, TOPW]], 500 + x, 1.6, P.ink, P.cyan, false);
+    g.beginPath(); g.rect(x, TOPW - 26, 26, 26); hatch(g, x, TOPW - 26, 26, 26, 5, P.sky);
+  }
+  pen(g, WALL0, TOPW, WALL1, TOPW, 7, 1.6);
+  // Arrow slits and a drainpipe (rivulet stains).
+  for (const [x, y] of [[380, 520], [470, 700], [400, 930], [500, 1110], [420, 1300], [480, 380]]) { poly(g, [[x, y], [x + 7, y], [x + 7, y + 34], [x, y + 34]], x + y, 1.2, P.ink, P.wine); }
+  // The gatehouse: a tower with a pointed roof, the old door at the top, the gate at the bottom.
+  g.beginPath(); g.rect(GH0, GHTOP, GH1 - GH0, WATER - GHTOP); g.fillStyle = P.cyan; g.fill();
+  pen(g, GH0, GHTOP, GH0, WATER, 11, 2); pen(g, GH1, GHTOP, GH1, WATER, 12, 2);
+  g.beginPath(); g.rect(GH0, GHTOP, GH1 - GH0, WATER - GHTOP); hatch(g, GH0, GHTOP, GH1 - GH0, WATER - GHTOP, 9, P.sky, -1, .7);
+  for (let y = GHTOP + 30, r = 0; y < WATER; y += 30, r++) pen(g, GH0, y, GH1, y, 600 + r, .7, P.slate);
+  poly(g, [[GH0 - 12, GHTOP], [(GH0 + GH1) / 2, 6], [GH1 + 12, GHTOP]], 13, 1.8, P.ink, P.cyan);
+  g.beginPath(); g.moveTo(GH0 - 12, GHTOP); g.lineTo((GH0 + GH1) / 2, 6); g.lineTo(GH1 + 12, GHTOP); g.closePath(); hatch(g, GH0 - 12, 6, GH1 - GH0 + 24, GHTOP, 4, P.plum);
+  // Gate: a portcullis behind a raised drawbridge.
+  const gx = 596, gy = 1350, gw = 80;
+  g.beginPath(); g.moveTo(gx, WATER); g.lineTo(gx, gy + 30); g.quadraticCurveTo(gx + gw / 2, gy - 20, gx + gw, gy + 30); g.lineTo(gx + gw, WATER); g.closePath(); g.fillStyle = P.wine; g.fill(); g.strokeStyle = P.ink; g.lineWidth = 2; g.stroke();
+  for (let x = gx + 8; x < gx + gw; x += 12) pen(g, x, gy + 12, x, WATER, x, 1.2, P.sky);
+  for (let y = gy + 30; y < WATER; y += 16) pen(g, gx + 2, y, gx + gw - 2, y, y, 1, P.sky);
+  // Banner on the spire, notebook-margin moon, etc.
+  text(g, 'UMBERWICK', 462, 34, 12, P.plum);
+  worldLayer = c;
+}
+
+// ---------- Tower geometry ----------
+function towerTop(u = S.umb) {
+  const lg = (a, b, x) => Math.log(1 + Math.max(0, x - a)) / Math.log(1 + (b - a));
+  if (u < E.T_WALL) return WATER - 150 * lg(0, E.T_WALL, u);
+  if (u < E.T_CITY) return WATER - 150 - (WATER - 150 - 300) * lg(E.T_WALL, E.T_CITY, u);
+  return 300 - (300 - 176) * lg(E.T_CITY, E.GOAL, Math.min(u, E.GOAL));
+}
+let camY = WH - H, shownTop = towerTop();
+
+// ---------- Drawn things ----------
+function umbrellaShape(c, x, y, r, s, tilt = 0, col = P.cyan, hatchCol = P.plum, gap = 0, stacked = false) {
+  c.save(); c.translate(x, y); c.rotate(tilt);
+  // canopy: a dome with scalloped edge
+  const n = 5, dome = new Path2D();
+  dome.moveTo(-r, 0); dome.quadraticCurveTo(-r * .9, -r * .95, 0, -r * .82); dome.quadraticCurveTo(r * .9, -r * .95, r, 0);
+  for (let i = n; i > 0; i--) { const x1 = -r + (i - 1) / n * 2 * r, xm = (x1 + (-r + i / n * 2 * r)) / 2; dome.quadraticCurveTo(xm, -r * .16, x1, 0); }
+  dome.closePath(); c.fillStyle = col; c.fill(dome);
+  if (hatchCol !== 'transparent') { c.save(); c.clip(dome); c.strokeStyle = hatchCol; c.lineWidth = .8; c.beginPath(); const g = gap || (s % 3 === 0 ? 5 : 7), dir = s % 2 ? 1 : -1; for (let i = -2 * r; i < 3 * r; i += g) { c.moveTo(-r + i, -r); c.lineTo(-r + i - r * dir, 0); } c.stroke(); c.restore(); }
+  c.strokeStyle = P.ink; c.lineWidth = 1.6; c.stroke(dome);
+  for (let i = 1; i < n; i++) if (!stacked || i === 2 || i === 3) pen(c, 0, -r * .8, -r + i / n * 2 * r, -2, s * 7 + i, .9);
+  if (stacked) { pen(c, 0, -r * .82, 0, -r * 1.02, s + 4, 1.6); c.restore(); return; }
+  // shaft and crook
+  pen(c, 0, -r * .82, 0, r * .62, s + 3, 1.6);
+  c.beginPath(); c.arc(-r * .14, r * .62, r * .14, 0, Math.PI); c.strokeStyle = P.ink; c.lineWidth = 1.8; c.stroke();
+  pen(c, 0, -r * .82, 0, -r * 1.02, s + 4, 1.6);
+  c.restore();
+}
+function drawClavis(c, x, y, sc = 1, turn = 0, plain = false) {
+  c.save(); c.translate(x, y); c.scale(sc, sc); c.rotate(turn);
+  const has = id => !plain && L(id);
+  // the bit, with its teeth, and the shaft with a collar
+  poly(c, [[-4, -26], [4, -26], [4, 24], [-4, 24]], 1, 1.8, P.ink, P.sky);
+  c.beginPath(); c.rect(-4, -26, 8, 50); hatch(c, -4, -26, 8, 50, 4, P.plum, 1, .7);
+  poly(c, [[4, 4], [17, 4], [17, 10], [11, 10], [11, 14], [17, 14], [17, 20], [13, 20], [13, 24], [4, 24]], 2, 1.8, P.ink, P.sky);
+  poly(c, [[-7, -26], [7, -26], [7, -21], [-7, -21]], 11, 1.5, P.ink, P.sky);
+  ring(c, 0, 26, 3.5, 12, 1.4, P.ink, P.sky);
+  // the bow: a big ring with a keyring hole at the top and a face in the middle
+  ring(c, 0, -44, 18, 3, 2.2, P.ink, P.sky);
+  c.beginPath(); c.arc(0, -44, 18, 0, 7); hatch(c, -18, -62, 36, 36, 5, P.cyan, -1, 1.2);
+  ring(c, 0, -44, 13, 13, 1.2, P.ink, P.cyan);
+  ring(c, 0, -60, 4, 14, 1.6, P.ink, P.cyan);
+  if (has('cosy')) { c.beginPath(); c.arc(0, -44, 19.5, Math.PI * .12, Math.PI * .88); c.strokeStyle = P.berry; c.lineWidth = 6; c.stroke(); for (let i = 0; i < 7; i++) { const a = Math.PI * (.16 + i * .11); pen(c, Math.cos(a) * 17, -44 + Math.sin(a) * 17, Math.cos(a) * 22, -44 + Math.sin(a) * 22, 50 + i, .8, P.cyan); } }
+  // half-lidded eyes, one eyebrow up (it knows), a small smirk
+  c.fillStyle = P.ink; c.beginPath(); c.arc(-5, -45, 2, 0, 7); c.arc(5, -45, 2, 0, 7); c.fill();
+  c.strokeStyle = P.ink; c.lineWidth = 1.2; c.beginPath(); c.moveTo(-8, -46.5); c.lineTo(-2, -46.5); c.moveTo(2, -46.5); c.lineTo(8, -46.5); c.stroke();
+  pen(c, -9, -50, -2, -49.5, 4, 1.4); pen(c, 2, -53, 9, -51, 5, 1.4);
+  c.beginPath(); c.moveTo(-4, -38); c.quadraticCurveTo(1, -36.5, 6, -40); c.strokeStyle = P.ink; c.lineWidth = 1.4; c.stroke();
+  if (has('glasses')) { ring(c, -5, -45, 4.5, 6, 1.2); ring(c, 5, -45, 4.5, 7, 1.2); pen(c, -.5, -45, .5, -45, 8, 1); }
+  if (has('helmet')) { poly(c, [[-11, -61], [-9, -72], [0, -76], [9, -72], [11, -61]], 9, 1.6, P.ink, P.slate); for (let i = -7; i <= 7; i += 3.5) { c.fillStyle = P.ink; c.beginPath(); c.arc(i, -68, .8, 0, 7); c.fill(); } }
+  if (has('crown')) { const cy = has('helmet') ? -76 : -62; poly(c, [[-10, cy], [-11, cy - 12], [-5, cy - 6], [0, cy - 14], [5, cy - 6], [11, cy - 12], [10, cy]], 10, 1.5, P.ink, P.sky); c.fillStyle = P.berry; c.beginPath(); c.arc(0, cy - 4, 1.8, 0, 7); c.fill(); }
+  c.restore();
+}
+function drawDuck(c, x, y, s, hat, asleep) {
+  if (SPR.duck) c.drawImage(SPR.duck, x - 15, y - 22, 30, 30);
+  if (hat) poly(c, [[x - 8, y - 18], [x - 2, y - 30], [x + 4, y - 18]], s, 1.2, P.ink, P.cyan);
+  if (asleep) text(c, 'z', x + 12, y - 24 - (performance.now() / 600 % 6), 11, P.plum, 'center', 'hand');
+}
+function drawCitizen(c, x, y, s, arms = 1) {
+  ring(c, x, y - 26, 5, s, 1.3, P.ink, P.cyan);
+  pen(c, x, y - 21, x, y - 6, s + 1, 1.4);
+  pen(c, x, y - 18, x - 7 * arms, y - 30 * arms + (1 - arms) * 6, s + 2, 1.3); pen(c, x, y - 18, x + 7 * arms, y - 30 * arms + (1 - arms) * 6, s + 3, 1.3);
+}
+
+// ---------- Umbrellas in play ----------
+let U = [], flying = [], floats = [], hats = [], spawnT = 1.2, typed = '';
+const wordsInPlay = () => U.filter(u => !u.gone).map(u => u.word);
+function newWord(list) {
+  const inPlay = wordsInPlay();
+  for (let k = 0; k < 30; k++) {
+    const w = pick(list);
+    if (inPlay.some(v => v.startsWith(w) || w.startsWith(v))) continue;
+    if (k < 20 && inPlay.some(v => v[0] === w[0])) continue;
+    return w;
+  }
+  return null;
+}
+function freeX(x0, w) {
+  let best = x0 + Math.random() * w, bestD = -1;
+  for (let k = 0; k < 8; k++) { const x = x0 + Math.random() * w, d = Math.min(999, ...U.map(u => Math.abs(u.x - x) + (u.kind === 'city' ? 0 : Math.abs(u.y - camY - 60) * .6))); if (d > bestD) { bestD = d; best = x; } }
+  return best;
+}
+function spawn() {
+  const place = E.placeOf(S).id, rush = E.inRush(S);
+  const list = rush ? E.WORDS.rush : E.WORDS[place];
+  const w = newWord(S.caught < 6 ? list.filter(x => x.length <= 5) : list);   // the first few names are short
+  if (!w) return;
+  const seed = Math.floor(Math.random() * 1e6);
+  if (place === 'city') {
+    const x = freeX(360, 186), roof = Math.random() < .45;
+    U.push({ word: w, kind: 'city', x, y: roof ? 236 : TOPW - 2, base: roof ? 236 : TOPW - 2, t: 0, life: rush ? 14 : 24, seed, rush });
+  } else if (place === 'wall') {
+    U.push({ word: w, kind: 'wall', x: freeX(290, 260), y: camY + 50, vx: (Math.random() - .5) * 10, vy: rush ? 46 : 26, t: 0, seed, rush });
+  } else {
+    U.push({ word: w, kind: 'moat', x: 360 + Math.random() * 70, y: camY + 50, vx: -14, vy: rush ? 60 : 40, t: 0, seed, rush });
+  }
+}
+function stepUmbrellas(dt) {
+  const place = E.placeOf(S).id;
+  if (!S.door && !S.ended && S.started) {
+    spawnT -= dt;
+    const live = U.filter(u => !u.gone).length, max = E.inRush(S) ? E.afloatMax(S) + 3 : E.afloatMax(S);
+    if (spawnT <= 0 && live < max) { spawn(); spawnT = E.inRush(S) ? 0.75 : E.spawnGap(S) * (0.8 + Math.random() * .4); }
+  } else if (!S.started && !S.door && !S.ended && !U.length) spawn();
+  for (const u of U) {
+    u.t += dt;
+    if (u.kind === 'moat') {
+      if (u.y < WATER - 8) { u.y += u.vy * dt; u.x += u.vx * .5 * dt + Math.sin(u.t * 1.6 + u.seed) * 10 * dt; }
+      else { u.y = WATER - 8 + Math.sin(u.t * 2 + u.seed) * 1.5; u.x += u.vx * dt; }
+      if (u.x < -50) u.gone = 'missed';
+    } else if (u.kind === 'wall') {
+      u.y += u.vy * dt; u.x += (u.vx + Math.sin(u.t * 1.3 + u.seed) * 14) * dt;
+      if (u.y > camY + H + 50 || u.y > WATER) u.gone = 'missed';
+    } else if (u.kind === 'city') {
+      const up = Math.min(1, u.t / 0.8), down = Math.max(0, (u.t - u.life + 1) / 1);
+      u.y = u.base - 46 * (up - down) + Math.sin(u.t * 2 + u.seed) * 2;
+      if (u.t > u.life) u.gone = 'missed';
+    }
+  }
+  if (place !== 'moat') for (const u of U) if (u.kind === 'moat' && !u.gone && S.door) u.gone = 'missed';
+  U = U.filter(u => !u.gone);
+  if (typed && !S.door && !S.ended && !U.some(u => u.word.startsWith(typed))) { typed = lastGood = ''; $('type').value = ''; }
+}
+
+// ---------- Typing ----------
+const inp = $('type');
+let lastGood = '';
+function onType() {
+  const v = inp.value.toLowerCase().replace(/[^a-z]/g, '');
+  if (v === lastGood) { inp.value = v; return; }
+  if (!v) { lastGood = typed = ''; inp.value = ''; return; }
+  if (!S.started) startGame();
+  if (S.door && !S.ended) {
+    if ('lock'.startsWith(v)) { lastGood = typed = v; inp.value = v; play('key', v.length); if (v === 'lock') { inp.value = ''; lastGood = typed = ''; turnKey(); } }
+    else reject();
+    return;
+  }
+  const hits = U.filter(u => u.word.startsWith(v));
+  if (!hits.length) { reject(); return; }
+  lastGood = typed = v; inp.value = v; play('key', v.length);
+  const done = hits.find(u => u.word === v);
+  if (done) { catchIt(done); inp.value = ''; lastGood = typed = ''; }
+}
+function reject() { inp.value = lastGood; play('wrong'); inp.classList.remove('bad'); void inp.offsetWidth; inp.classList.add('bad'); S.typos = (S.typos || 0) + 1; }
+inp.addEventListener('input', onType);
+inp.addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter') { inp.value = ''; lastGood = typed = ''; } });
+document.addEventListener('keydown', e => {
+  if (e.target === inp || e.ctrlKey || e.metaKey || e.altKey || S.ended) return;
+  if (e.target.closest && e.target.closest('input, textarea, [contenteditable], .di-panel, dialog')) return;
+  if (/^[a-zA-Z]$/.test(e.key)) { e.preventDefault(); inp.focus(); inp.value = lastGood + e.key; onType(); }
+});
+cv.addEventListener('pointerdown', () => { if (!S.ended) inp.focus(); });
+function catchIt(u) {
+  const n = E.catchValue(S, u.word.length);
+  u.gone = 'caught';
+  flying.push({ x: u.x, y: u.y, t: 0, seed: u.seed, word: u.word, kind: u.kind });
+  S.caught++;
+  if (u.word.length > (S.best || '').length) S.best = u.word;
+  play('catch', u.word.length); play('reel');
+  floats.push({ x: TX + 20, y: shownTop - 80, s: '+' + fmt(n), age: 0 });
+  if (u.kind === 'city') for (let i = 0; i < 2; i++) hats.push({ x: u.x + (Math.random() - .5) * 20, y: u.base - 30, vx: (Math.random() - .5) * 40, vy: -90 - Math.random() * 40, age: 0, s: Math.random() * 1e5 });
+  handle(E.gain(S, n));
+  if (Math.random() < 0.09 && !S.door) chatter(u);
+  renderAll();
+}
+function chatter(u) {
+  const p = E.placeOf(S).id;
+  const L1 = {
+    moat: [`Lo, a ${u.word.toUpperCase()}! It came over the wall handle-first. They always do.`, 'Another note tied to the handle. Litter, plainly. Clavis keeps the paper.', 'One at a time, handle-first, each with a note. Umberwick mocks Clavis with great precision.', 'The note is folded very small. Clavis does not unfold it: it knows what it says.', 'A faint shout from beyond the wall. Jeering, probably.', `"A ${u.word.toUpperCase()}," says Clavis to nobody. "Obviously."`],
+    wall: ['The messages come iced on biscuits now. Clavis does not read icing.', 'One biscuit says PLE in pink icing. A pigeon eats the rest of the word.', `The ${u.word.toUpperCase()} umbrella glides down like a falling leaf. A wet, angry leaf.`, 'Somebody on the battlements waves. Clavis waves its rod back, menacingly.', 'The tower sways a little. Clavis says that is the design.'],
+    city: ['A citizen holds an umbrella up as high as she can reach. Surrender, plainly.', 'Hats in the air again. Such rage.', 'A child holds up a tiny umbrella and shouts something. Clavis is too busy to listen.', 'They are lining up along the wall-walk now. Clavis takes it as a show of fear.'],
+  };
+  say(pick(L1[p]), p === 'moat' ? 'THE MOAT' : p === 'wall' ? 'THE WALL' : 'THE CITY');
+}
+
+// ---------- Events ----------
+function handle(evs) {
+  for (const e of evs) {
+    if (e.type === 'place') {
+      if (e.id === 'wall') {
+        play('place');
+        showCard('The Wall', ['The tower rises out of the moat and up the wall face. Umbrellas glide down past it now; catch them before they land.', 'The city has run out of paper. From now on the messages come iced on biscuits, and biscuits are what the pigeons work for.'], null, 9000);
+        say('The city has run out of paper. The notes come iced on biscuits now. Clavis does not read icing.', 'THE WALL');
+        S.tab = 'biscuits';
+      }
+    }
+    if (e.type === 'shut') {
+      play('shut'); shutT = performance.now();
+      for (const u of U) if (u.kind !== 'city') u.gone = 'shut';   // nothing more comes over the wall
+      spawnT = 0.6;
+      showCard('The Gatekeeper stirs', ['Its lock has been jammed since the damp got in, but its siege drill still works. SIEGE DETECTED. Iron shutters slam over every crenel: nothing will come over the wall now.', 'The ducks and pigeons, out of work, go on holiday. But the tower is taller than the wall. Clavis leans over and casts into the city itself.'], 'Citizens throw their hats in the air whenever Clavis takes an umbrella. Hats pay for gargoyles.', 12000);
+      say('SIEGE DETECTED, booms the Gatekeeper, and the shutters slam. Clavis casts over them, into the streets.', 'THE GATEKEEPER');
+      S.tab = 'hats';
+    }
+    if (e.type === 'door') reachDoor();
+    if (e.type === 'squall') {
+      play('squall');
+      const p = E.placeOf(S).id;
+      say(p === 'city' ? 'A cloudburst! Everyone in the street puts an umbrella up at once. Quick: each one counts ' + E.rushMul(S) + ' times.' : 'A squall! The wind flings umbrellas over the wall by the dozen. Quick: each one counts ' + E.rushMul(S) + ' times.', p === 'city' ? 'CLOUDBURST' : 'SQUALL');
+      refreshMusic();
+    }
+    if (e.type === 'calm') { play('calm'); say(pick(['The squall passes. The rain goes back to its ordinary December drizzle.', 'The wind drops. Clavis counts the squall\'s haul and pretends it was all planned.']), 'CALM'); refreshMusic(); }
+  }
+}
+let shutT = 0, doorT = 0, turnT = 0;
+function reachDoor() {
+  doorT = performance.now(); U = []; play('door');
+  showCard('The gatehouse door', ['The tower reaches the top of the gatehouse, and there it is: Clavis\'s own old keyhole, in the old door, under the Gatekeeper\'s brass.', 'Clavis slides down its fishing line, fits itself in, and prepares to lock Umberwick in for good.'], 'Type LOCK.', 0);
+  say('Type LOCK, and Umberwick is shut in for ever. Clavis has rehearsed this.', 'THE DOOR');
+  save(); renderAll();
+}
+function turnKey() {
+  turnT = performance.now(); play('finale'); $('card').hidden = true;
+  say('Clavis turns. Which way is LOCK? Clavis knows. Everybody knows. It turns hard.', 'THE DOOR');
+  setTimeout(() => end(false), reduced ? 300 : 2600);
+}
+
+// ---------- Helpers' income (visible and audible) ----------
+let helpT = 0, helpAcc = 0, helpLogT = 0;
+function helpStep(dt, gained) {
+  helpAcc += gained; helpT += dt;
+  if (helpT > 2.4 && helpAcc > 0) {
+    const r = E.helperRate(S);
+    floats.push({ x: TX - 60, y: shownTop - 40, s: '+' + fmt(helpAcc), age: 0, small: true });
+    const from = S.shut ? { x: 380 + Math.random() * 160, y: TOPW - 30 } : E.lv(S, 'pigeons') && E.placeOf(S).id !== 'moat' && Math.random() < .6 ? { x: 300 + Math.random() * 200, y: shownTop + 60 } : { x: 40 + Math.random() * 160, y: WATER - 10 };
+    flying.push({ x: from.x, y: from.y, t: 0, seed: Math.random() * 1e5, small: true });
+    play('helper'); helpAcc = 0; helpT = 0;
+    if (performance.now() - helpLogT > 90000 && Math.random() < .3 && r > 0) {
+      helpLogT = performance.now();
+      const who = S.shut ? 'The gargoyles' : E.lv(S, 'pigeons') ? 'The ducks and pigeons' : 'The ducks';
+      say(`${who} bring in ${fmt(r)} umbrellas a second, quietly, like good vassals.`, 'VASSALS');
+    }
+  }
+}
+
+// ---------- Log & card ----------
+function say(s, hd = 'UMBERWICK') { $('logHd').textContent = hd; $('logText').textContent = s; }
+let cardT = 0;
+function showCard(title, lines, foot, ms = 8000) {
+  const c = $('card'); c.innerHTML = ''; const h = document.createElement('h3'); h.textContent = title; c.append(h);
+  for (const l of lines) { const p = document.createElement('p'); p.textContent = l; c.append(p); }
+  if (foot) { const p = document.createElement('p'); p.style.color = P.berry; p.textContent = foot; c.append(p); }
+  c.hidden = false; cardT = ms ? performance.now() + ms : 0;
+}
+
+// ---------- Render ----------
+let rainSeed = 0;
+function render(now) {
+  const c = ctx; c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // paper
+  c.fillStyle = P.cyan; c.fillRect(0, 0, W, H);
+  c.strokeStyle = P.sky; c.lineWidth = 1; c.beginPath(); for (let y = 30; y < H; y += 26) { c.moveTo(0, y + .5); c.lineTo(W, y + .5); } c.stroke();
+  c.strokeStyle = P.berry; c.globalAlpha = .55; c.beginPath(); c.moveTo(46.5, 0); c.lineTo(46.5, H); c.stroke(); c.globalAlpha = 1;
+  const top = shownTop;
+  const want = S.ended ? 0 : Math.max(0, Math.min(WH - H, top - 210));
+  camY += (want - camY) * Math.min(1, (reduced ? 1 : 0.06));
+  c.save(); c.translate(0, -camY);
+  if (worldLayer) c.drawImage(worldLayer, 0, 0, W, WH);
+  drawGatekeeper(c, now);
+  drawDoor(c, now);
+  drawCityFolk(c, now);
+  // Water
+  c.save(); c.beginPath(); c.rect(0, WATER, W, WH - WATER); c.fillStyle = P.sky; c.fill(); c.restore();
+  for (let r = 0; r < 4; r++) { c.beginPath(); for (let x = 0; x <= W; x += 12) c.lineTo(x, WATER + 6 + r * 26 + Math.sin(x / 30 + now * 1.2 + r) * 2.5); c.strokeStyle = r ? P.slate : P.ink; c.lineWidth = r ? .9 : 1.6; c.stroke(); }
+  drawMoatFolk(c, now);
+  drawTower(c, now, top);
+  for (const u of U) drawTarget(c, u, now);
+  drawFlying(c);
+  for (const h of hats) { c.save(); c.translate(h.x, h.y); c.rotate(h.age * 4); poly(c, [[-6, 2], [-4, -5], [4, -5], [6, 2]], h.s, 1.2, P.ink, P.plum); pen(c, -9, 2, 9, 2, h.s + 1, 1.3); c.restore(); }
+  c.restore();
+  // rain (screen space)
+  const heavy = E.inRush(S) && !S.ended;
+  c.strokeStyle = heavy ? P.plum : P.slate; c.lineWidth = .9; c.beginPath();
+  const n = reduced ? 0 : heavy ? 110 : S.ended ? 14 : 40;
+  for (let i = 0; i < n; i++) { const x = (rnd(i, 1) * W + now * 60 * (heavy ? 2.2 : 1)) % W, y = (rnd(i, 2) * H + now * (heavy ? 420 : 260) + i * 7) % H; c.moveTo(x, y); c.lineTo(x - (heavy ? 7 : 3), y + (heavy ? 14 : 9)); }
+  c.stroke();
+  for (const f of floats) { c.globalAlpha = Math.max(0, 1 - f.age); text(c, f.s, f.x, f.y - camY - f.age * 30, f.small ? 13 : 18, f.small ? P.plum : P.berry, 'center', 'head'); }
+  c.globalAlpha = 1;
+  if (heavy) { const p = E.placeOf(S).id; text(c, `${p === 'city' ? 'CLOUDBURST' : 'SQUALL'}!  ×${E.rushMul(S)}  ${Math.ceil(S.sq.left)}s`, 70, 22, 18, P.berry, 'left'); }
+  if (S.ended) drawCredits(c, now);
+  if (!S.started && !S.ended) text(c, 'type the word on the umbrella ↓', W / 2, H - 22, 17, P.berry);
+}
+function drawTower(c, now, top) {
+  const n = Math.max(1, Math.floor((WATER - top) / 26));
+  const vis0 = camY - 40, vis1 = camY + H + 40;
+  for (let i = n - 1; i >= 0; i--) {
+    const y = WATER - 10 - i * 26; if (y < vis0 - 30 || y > vis1 + 30) continue;
+    const s = i * 13 + 7, off = jit(s, 1, 7), r = 38 + jit(s, 2, 5);
+    umbrellaShape(c, TX + off, y, r, s, jit(s, 3, .1), i % 2 ? P.sky : P.cyan, i % 3 === 0 ? P.slate : 'transparent', 9, true);
+    // its crook hooked over the rim of the one below, on alternate sides
+    const sx = TX + off + (i % 2 ? r * .8 : -r * .8); c.beginPath(); c.arc(sx, y + 4, 5, 0, Math.PI); c.strokeStyle = P.ink; c.lineWidth = 1.6; c.stroke();
+  }
+  // Things bought live on the tower.
+  const ty = top - 18;
+  if (L('banner')) { pen(c, TX - 40, ty + 10, TX - 40, ty - 70, 21, 1.6); poly(c, [[TX - 40, ty - 70], [TX - 110, ty - 62], [TX - 98, ty - 50], [TX - 112, ty - 38], [TX - 40, ty - 44]], 22, 1.4, P.ink, P.sky); text(c, 'VENGEANCE', TX - 74, ty - 55, 10, P.berry); }
+  if (L('barometer')) { ring(c, TX + 30, ty + 40, 9, 23, 1.3, P.ink, P.cyan); const a = E.inRush(S) ? -0.6 : 0.9; pen(c, TX + 30, ty + 40, TX + 30 + Math.cos(a) * 7, ty + 40 - Math.sin(a) * 7, 24, 1.2, P.berry); }
+  if (L('tin')) { poly(c, [[TX - 44, ty + 70], [TX - 24, ty + 70], [TX - 24, ty + 84], [TX - 44, ty + 84]], 25, 1.3, P.ink, P.plum); text(c, '◍', TX - 34, ty + 77, 9, P.cyan); }
+  if (L('demand')) { poly(c, [[TX + 14, ty + 60], [TX + 50, ty + 58], [TX + 52, ty + 80], [TX + 16, ty + 82]], 26, 1.2, P.ink, P.cyan); text(c, 'SURRENDER', TX + 33, ty + 70, 7, P.berry, 'center', 'hand'); }
+  if (L('terms')) { poly(c, [[TX + 38, ty + 20], [TX + 62, ty + 20], [TX + 62, ty + 210], [TX + 38, ty + 214]], 27, 1.2, P.ink, P.cyan); for (let k = 0; k < 14; k++) pen(c, TX + 42, ty + 30 + k * 13, TX + 58 - (k % 3) * 4, ty + 30 + k * 13, 28 + k, .7, k % 4 === 3 ? P.berry : P.plum); text(c, 'TERMS', TX + 50, ty + 14, 8, P.berry); }
+  if (L('weathercock')) { pen(c, TX + 18, ty - 8, TX + 18, ty - 60, 29, 1.4); poly(c, [[TX + 6, ty - 66], [TX + 20, ty - 74], [TX + 30, ty - 66], [TX + 22, ty - 60], [TX + 10, ty - 61]], 30, 1.3, P.ink, P.sky); }
+  // Clavis
+  const doorP = S.ended ? 1 : doorT ? Math.min(1, (performance.now() - doorT) / 1600) : 0;
+  let cx = TX - 4, cy = ty - 4;
+  if (doorP > 0) { cx = cx + (DOOR.x + DOOR.w / 2 - 14 - cx) * doorP; cy = cy + (DOOR.y + 44 - cy) * doorP; }
+  const turn = S.ended ? Math.PI / 2 : turnT ? Math.min(1, (performance.now() - turnT) / 900) * Math.PI / 2 : 0;
+  // rod and line
+  const reach = L('reach'), rodL = 52 + reach * 7;
+  const tipX = TX + 14 + rodL * .86, tipY = ty - 30 - rodL * .5;
+  if (!doorP) {
+    pen(c, TX + 10, ty - 18, tipX, tipY, 31, 2.2, P.wine);
+    for (let k = 1; k <= reach; k++) { const f = 1 - k / (reach + 2); ring(c, TX + 10 + (tipX - TX - 10) * f, ty - 18 + (tipY - ty + 18) * f, 1.6, 32 + k, 1, P.ink); }
+    let hx = tipX + 10, hy = Math.min(WATER - 2, tipY + 60 + Math.sin(now * 1.5) * 4);
+    const fl = flying.find(f => !f.small && f.t < .35);
+    if (fl) { const k = fl.t / .35; hx = fl.x + (hx - fl.x) * (1 - k) * 0; hy = fl.y; hx = fl.x; }
+    pen(c, tipX, tipY, hx, hy, 33, .9);
+    // the hook: a prong for each few levels; the crook when bought
+    const prongs = 1 + Math.min(4, Math.ceil(L('hook') / 6));
+    for (let k = 0; k < prongs; k++) { const a = (k - (prongs - 1) / 2) * .7; c.beginPath(); c.arc(hx + Math.sin(a) * 4, hy + 6, 4 + L('hook') * .1, a, a + Math.PI); c.strokeStyle = P.ink; c.lineWidth = 1.4; c.stroke(); }
+    if (L('crook')) { c.beginPath(); c.arc(hx - 5, hy + 18, 6, 0, Math.PI); c.strokeStyle = P.wine; c.lineWidth = 2.2; c.stroke(); pen(c, hx + 1, hy + 18, hx + 1, hy + 2, 34, 2, P.wine); }
+    if (L('lantern')) { const lx = TX + 10 + (tipX - TX - 10) * .55, ly = ty - 18 + (tipY - ty + 18) * .55; pen(c, lx, ly, lx, ly + 12, 35, .9); poly(c, [[lx - 5, ly + 12], [lx + 5, ly + 12], [lx + 6, ly + 26], [lx - 6, ly + 26]], 36, 1.2, P.ink, E.inRush(S) ? P.cyan : P.sky); }
+  }
+  drawClavis(c, cx, cy, 1.05, turn);
+}
+function drawTarget(c, u, now) {
+  const r = 22 + Math.min(10, u.word.length);
+  const tilt = u.kind === 'moat' && u.y >= WATER - 9 ? Math.PI * .9 + Math.sin(now + u.seed) * .08 : Math.sin(now * 1.4 + u.seed) * .18;
+  if (u.kind === 'city') { drawCitizen(c, u.x, u.base, u.seed, 1); }
+  // the umbrella itself (upside down when floating in the moat, like a little boat)
+  umbrellaShape(c, u.x, u.y, r, u.seed % 97, tilt, u.rush ? P.sky : P.cyan);
+  if (u.kind === 'moat' && !(u.y >= WATER - 9)) poly(c, [[u.x - 4, u.y + r * .7], [u.x + 6, u.y + r * .72], [u.x + 5, u.y + r * .9], [u.x - 5, u.y + r * .88]], u.seed, 1, P.ink, P.cyan);
+  if (u.kind === 'wall') { ring(c, u.x + 3, u.y + r * .78, 4, u.seed, 1, P.ink, P.plum); }
+  // the word, with the typed part inked in
+  const w = u.word.toUpperCase(), ty = u.kind === 'moat' && u.y >= WATER - 9 ? u.y - r - 6 : u.y - r - 10;
+  c.font = "17px 'Gloria Hallelujah', cursive"; const tw = c.measureText(w).width;
+  const lit = typed && u.word.startsWith(typed) ? typed.length : 0;
+  c.fillStyle = P.cyan; c.globalAlpha = .9; c.fillRect(u.x - tw / 2 - 5, ty - 11, tw + 10, 22); c.globalAlpha = 1;
+  c.strokeStyle = lit ? P.berry : P.ink; c.lineWidth = lit ? 2 : 1; c.strokeRect(u.x - tw / 2 - 5, ty - 11, tw + 10, 22);
+  let x = u.x - tw / 2;
+  c.textAlign = 'left'; c.textBaseline = 'middle';
+  for (let i = 0; i < w.length; i++) {
+    const ch = w[i], cw = c.measureText(ch).width;
+    c.fillStyle = i < lit ? P.berry : P.ink;
+    if (!S.started && i === 0) { c.fillStyle = P.berry; c.beginPath(); c.arc(x + cw / 2, ty + 1, 10, 0, 7); c.fillStyle = P.sky; c.fill(); c.fillStyle = P.berry; }
+    c.fillText(ch, x, ty + 1);
+    if (i < lit) pen(c, x, ty + 10, x + cw, ty + 10, i + u.seed, 1.6, P.berry);
+    x += cw;
+  }
+}
+function drawFlying(c) {
+  const top = shownTop - 30;
+  for (const f of flying) {
+    const k = Math.min(1, f.t / (f.small ? 0.9 : 0.6)), e = k * k * (3 - 2 * k);
+    const x = f.x + (TX - f.x) * e, y = f.y + (top - f.y) * e - Math.sin(k * Math.PI) * 50;
+    umbrellaShape(c, x, y, f.small ? 12 : 20 * (1 - k * .4), Math.floor(f.seed) % 97, k * 3);
+  }
+}
+function drawGatekeeper(c, now) {
+  const { x, y } = GK;
+  // a brass face: a ring of gear teeth, two dial eyes, a speaking grille, a sprung coil (broken)
+  for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; poly(c, [[x + Math.cos(a - .1) * 40, y + Math.sin(a - .1) * 40], [x + Math.cos(a - .08) * 48, y + Math.sin(a - .08) * 48], [x + Math.cos(a + .08) * 48, y + Math.sin(a + .08) * 48], [x + Math.cos(a + .1) * 40, y + Math.sin(a + .1) * 40]], 700 + i, 1.1, P.ink, P.sky, true); }
+  ring(c, x, y, 41, 701, 2, P.ink, P.slate);
+  c.beginPath(); c.arc(x, y, 40, 0, 7); hatch(c, x - 41, y - 41, 82, 82, 5, P.plum, 1, .7);
+  const spin = S.shut ? now * 3 : now * .7;
+  for (const [ex, sp] of [[-14, spin], [14, -spin * 1.3]]) { ring(c, x + ex, y - 10, 9, 702 + ex, 1.4, P.ink, P.cyan); pen(c, x + ex, y - 10, x + ex + Math.cos(sp) * 7, y - 10 + Math.sin(sp) * 7, 703, 1.4, P.berry); }
+  poly(c, [[x - 16, y + 14], [x + 16, y + 14], [x + 14, y + 26], [x - 14, y + 26]], 704, 1.4, P.ink, P.wine);
+  for (let i = -10; i <= 10; i += 5) pen(c, x + i, y + 15, x + i, y + 25, 705 + i, .8, P.sky);
+  // the broken spring
+  c.beginPath(); for (let i = 0; i < 40; i++) { const t = i / 39; c.lineTo(x + 38 + t * 20 + Math.cos(t * 22) * 4, y - 26 - t * 26 + Math.sin(t * 22) * 4); } c.strokeStyle = P.ink; c.lineWidth = 1.2; c.stroke();
+  // steam and its one word
+  if (!reduced) for (let i = 0; i < 3; i++) { const t = (now * .4 + i / 3) % 1; ring(c, x - 46 - t * 20, y - 30 - t * 40, 4 + t * 8, 710 + i, .9, P.slate); }
+  const say = Math.floor(now / 9) % 3 === 0 && !S.ended;
+  if (say) { text(c, S.shut ? 'SIEGE DETECTED.' : 'INCORRECT.', x - 70, y + 50, 13, P.berry); }
+  text(c, 'THE GATEKEEPER', x, y + 70, 10, P.plum, 'center', 'hand');
+}
+function drawDoor(c, now) {
+  const { x, y, w, h } = DOOR, open = S.ended ? 1 : turnT ? Math.min(1, (performance.now() - turnT - 900) / 1200) : 0;
+  c.beginPath(); c.moveTo(x, y + h); c.lineTo(x, y + 20); c.quadraticCurveTo(x + w / 2, y - 14, x + w, y + 20); c.lineTo(x + w, y + h); c.closePath();
+  c.fillStyle = open > 0 ? P.night : P.wine; c.fill(); c.strokeStyle = P.ink; c.lineWidth = 2; c.stroke();
+  if (open > 0) {
+    // light from inside, and the door swinging
+    c.save(); c.globalAlpha = Math.max(0, open); c.fillStyle = P.cyan; c.beginPath(); c.moveTo(x + 6, y + h); c.lineTo(x + 6, y + 24); c.lineTo(x + w - 6, y + 24); c.lineTo(x + w - 6, y + h); c.fill(); c.restore();
+    poly(c, [[x, y + 20], [x - 26 * Math.max(0, open), y + 14], [x - 26 * Math.max(0, open), y + h + 6], [x, y + h]], 720, 1.6, P.ink, P.plum);
+  } else {
+    for (let k = 1; k < 4; k++) pen(c, x + k * w / 4, y + 8, x + k * w / 4, y + h, 721 + k, .8, P.plum);
+    ring(c, x + w * .72, y + 44, 5, 725, 1.3, P.ink, P.night); poly(c, [[x + w * .72 - 2, y + 47], [x + w * .72 + 2, y + 47], [x + w * .72 + 3, y + 57], [x + w * .72 - 3, y + 57]], 726, 1, P.ink, P.night);
+    if (S.door && !turnT) {
+      const pulse = 1 + Math.sin(now * 4) * .06;
+      c.save(); c.translate(x - 40, y + 30); c.scale(pulse, pulse); poly(c, [[-34, -14], [34, -16], [36, 14], [-36, 16]], 727, 1.6, P.ink, P.cyan);
+      const lit = typed.length; c.font = "20px 'Gloria Hallelujah', cursive"; c.textBaseline = 'middle'; c.textAlign = 'left';
+      let xx = -c.measureText('LOCK').width / 2; for (let i = 0; i < 4; i++) { c.fillStyle = i < lit ? P.berry : P.ink; c.fillText('LOCK'[i], xx, 1); xx += c.measureText('LOCK'[i]).width; }
+      c.restore();
+    }
+  }
+  if (S.shut) {
+    // iron shutters over every crenel
+    for (let x0 = WALL0 + 26; x0 < WALL1 - 10; x0 += 44) { const k = shutT ? Math.min(1, (performance.now() - shutT) / 500) : 1; poly(c, [[x0, TOPW - 26], [x0 + 18, TOPW - 26], [x0 + 18, TOPW - 26 + 26 * k], [x0, TOPW - 26 + 26 * k]], 730 + x0, 1.4, P.ink, P.slate); c.fillStyle = P.ink; c.beginPath(); c.arc(x0 + 4, TOPW - 22, 1, 0, 7); c.arc(x0 + 14, TOPW - 22, 1, 0, 7); c.fill(); }
+  }
+}
+function drawCityFolk(c, now) {
+  if (!S.shut) return;
+  // gargoyles on the battlements, spouting if bought
+  const g = Math.min(5, L('gargoyles'));
+  for (let i = 0; i < g; i++) {
+    const x = WALL0 + 10 + i * 44, y = TOPW - 64;
+    if (SPR.gargoyle) c.drawImage(SPR.gargoyle, x - 6, y, 40, 40);
+    if (L('spouts')) { c.beginPath(); c.moveTo(x + 2, y + 24); c.quadraticCurveTo(x - 20, y + 10, x - 26, y + 70 + Math.sin(now * 3 + i) * 3); c.strokeStyle = P.slate; c.lineWidth = 1.2; c.stroke(); }
+  }
+  if (L('gargoyles') > 5) text(c, '×' + L('gargoyles'), WALL0 + 6 + 5 * 44, TOPW - 40, 13, P.berry);
+  if (S.ended) {
+    // the city out on the walls, cheering
+    for (let i = 0; i < 9; i++) { const x = 362 + i * 22, b = TOPW - 2 - Math.abs(Math.sin(now * 3 + i)) * 4; drawCitizen(c, x, b, 900 + i, 1); }
+  }
+}
+function drawMoatFolk(c, now) {
+  // paper boats herding umbrellas
+  const b = Math.min(10, L('boats'));
+  for (let i = 0; i < b; i++) { const x = 60 + i * 30 + Math.sin(now * .5 + i) * 6, y = WATER + 2 + Math.sin(now * 1.5 + i) * 1.5; poly(c, [[x - 10, y - 4], [x + 10, y - 4], [x + 6, y + 2], [x - 6, y + 2]], 800 + i, 1.1, P.ink, P.cyan); poly(c, [[x - 4, y - 4], [x, y - 14], [x + 4, y - 4]], 810 + i, 1, P.ink, P.cyan); }
+  // ducks of the moat
+  const d = Math.min(10, L('ducks'));
+  for (let i = 0; i < d; i++) { const x = 30 + ((i * 37 + now * 6 * (i % 2 ? 1 : -1)) % 230 + 230) % 230, y = WATER + 30 + (i % 3) * 22 + Math.sin(now * 2 + i) * 1.5; drawDuck(c, x, y, 820 + i, L('duckhats'), S.shut); }
+  if (L('ducks') > 10) text(c, '×' + L('ducks'), 270, WATER + 76, 13, P.berry);
+  if (S.shut && L('ducks')) { poly(c, [[190, WATER - 30], [262, WATER - 32], [262, WATER - 14], [190, WATER - 12]], 830, 1.2, P.ink, P.cyan); pen(c, 226, WATER - 12, 226, WATER + 10, 831, 1.4); text(c, 'ON HOLIDAY', 226, WATER - 22, 10, P.berry, 'center', 'hand'); }
+  // pigeons on the arrow slits and ledges of the wall
+  const p = Math.min(10, L('pigeons'));
+  for (let i = 0; i < p; i++) { const x = 350 + (i * 61) % 200, y = Math.max(TOPW + 40, shownTop + 30 + (i * 53) % 260); if (SPR.pigeon) c.drawImage(SPR.pigeon, x, y + (S.shut ? 0 : Math.sin(now * 3 + i) * 2), 22, 22); if (S.shut) text(c, 'z', x + 24, y - 2, 10, P.plum, 'center', 'hand'); }
+  if (L('pigeons') > 10) text(c, '×' + L('pigeons'), 540, Math.max(TOPW + 40, shownTop + 30) - 8, 13, P.berry);
+}
+// ---------- Epilogue: plays itself as the credits roll ----------
+const CREDITS = [
+  ['clavis', 'CLAVIS', 'the Key to the City (it knew all along)'], ['gatekeeper', 'THE GATEKEEPER', 'broken, still'], ['ducks', 'THE DUCKS OF THE MOAT', 'paper hats by Clavis'],
+  ['pigeons', 'THE PIGEON SQUADRON', 'paid in biscuit'], ['gargoyles', 'THE GARGOYLES', 'spouts by arrangement'], ['umberwick', 'UMBERWICK', 'everyone who asked'],
+  ['mayor', 'THE MAYOR', 'and the Mayor\'s crown'], ['music', 'MUSIC', 'The Siege of Umberwick, walking bass in whole tone'], ['ink', 'INK', 'one blue ballpoint, nearly dry'],
+  ['palette', 'PALETTE', 'Berry Nebula by LostInIndigo'], ['notes', 'THE NOTES', 'all of them said PLEASE SEND THE KEY'], ['thanks', 'THANK YOU', 'for asking'],
+];
+let ep = { i: 0, t: 0, typedN: 0, lines: [] };
+function epStep(dt) {
+  ep.t += dt;
+  const cr = CREDITS[ep.i % CREDITS.length];
+  if (!U.length) U.push({ word: cr[0], kind: 'wall', x: 120 + (ep.i * 97) % 300, y: -30, vx: 0, vy: 26, t: 0, seed: ep.i * 31 + 5, credit: true });
+  const u = U[0];
+  u.y += u.vy * dt; u.t += dt; u.x += Math.sin(u.t * 1.3 + u.seed) * 10 * dt;
+  if (u.y > 120 && ep.t > 0.22) { ep.t = 0; ep.typedN++; typed = u.word.slice(0, ep.typedN); if (!document.hidden && ep.typedN <= u.word.length) play('key', ep.typedN); }
+  if (ep.typedN >= u.word.length + 2) {
+    flying.push({ x: u.x, y: u.y, t: 0, seed: u.seed }); play('catch', u.word.length);
+    ep.lines.push({ a: cr[1], b: cr[2], age: 0 }); if (ep.lines.length > 4) ep.lines.shift();
+    U = []; typed = ''; ep.typedN = 0; ep.i++;
+  }
+  for (const l of ep.lines) l.age += dt;
+}
+function drawCredits(c, now) {
+  c.save(); c.globalAlpha = .93; c.fillStyle = P.cyan; c.fillRect(W - 250, 34, 236, 30 + ep.lines.length * 44); c.globalAlpha = 1; c.strokeStyle = P.ink; c.lineWidth = 1.5; c.strokeRect(W - 250, 34, 236, 30 + ep.lines.length * 44);
+  text(c, 'The Siege of Umberwick', W - 132, 50, 14, P.berry);
+  ep.lines.forEach((l, i) => { c.globalAlpha = Math.min(1, l.age * 2); text(c, l.a, W - 236, 80 + i * 44, 14, P.ink, 'left'); text(c, l.b, W - 236, 98 + i * 44, 11, P.plum, 'left', 'hand'); });
+  c.restore();
+}
+
+// ---------- HUD ----------
+function renderHud() {
+  const p = E.placeOf(S), cur = S.shut ? 'hats' : p.cur;
+  $('umbN').textContent = fmt(S.umb);
+  $('curN').textContent = fmt(S[cur]); $('curName').textContent = E.CUR[cur].name.toLowerCase();
+  const parts = [];
+  if (E.duckRate(S)) parts.push(`ducks ${fmt(E.duckRate(S))}/s`);
+  if (E.pigeonRate(S)) parts.push(`pigeons ${fmt(E.pigeonRate(S))}/s`);
+  if (E.gargRate(S)) parts.push(`gargoyles ${fmt(E.gargRate(S))}/s`);
+  $('rateN').hidden = !!S.ended;
+  $('rateN').textContent = (parts.length ? parts.join(' · ') + ' · ' : '') + `a catch: ${fmt(E.catchValue(S, 6, false))} · one every ${E.spawnGap(S).toFixed(1)}s`;
+  // the drive: the tower climbing toward the gatehouse door
+  const frac = S.ended ? 1 : (WATER - towerTop()) / (WATER - 176);
+  $('bar').style.width = (frac * 100).toFixed(1) + '%';
+  $('mk1').style.left = ((150 / (WATER - 176)) * 100).toFixed(1) + '%';
+  $('mk2').style.left = (((WATER - 300) / (WATER - 176)) * 100).toFixed(1) + '%';
+  const nextT = S.umb < E.T_WALL ? [E.T_WALL, 'the wall face'] : S.umb < E.T_CITY ? [E.T_CITY, 'the battlements'] : [E.GOAL, 'the gatehouse door'];
+  $('driveL').textContent = S.ended ? 'Siege tower: complete' : 'Siege tower';
+  $('driveR').textContent = S.ended ? 'door open' : S.door ? 'at the door' : `${fmt(S.umb)} / ${fmt(nextT[0])} to ${nextT[1]}`;
+  $('sub').textContent = S.ended ? 'Umberwick, gate open' : S.door ? 'the gatehouse door' : S.shut ? 'over the battlements of Umberwick' : p.id === 'wall' ? 'the wall of Umberwick' : 'the moat of Umberwick';
+  const sq = $('sq');
+  if (S.ended || S.door) sq.textContent = '';
+  else if (E.inRush(S)) { sq.textContent = `${S.shut ? 'cloudburst' : 'squall'} · ${Math.ceil(S.sq.left)}s`; sq.classList.add('on'); }
+  else { const s = Math.max(0, Math.ceil(S.sq.next)); sq.textContent = S.started ? `next ${S.shut ? 'cloudburst' : 'squall'} ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : ''; sq.classList.remove('on'); }
+  inp.disabled = !!S.ended; inp.placeholder = S.ended ? 'the epilogue types itself' : S.door ? 'type LOCK' : 'type the word on an umbrella';
+  if (S.ended) inp.value = typed.toUpperCase();
+}
+
+// ---------- Shop ----------
+let shopSig = '', newUntil = {}, tipFor = null;
+const shop = $('shop');
+const tabsOf = () => { const t = []; for (const k of ['notes', 'biscuits', 'hats']) if ((k === 'notes' && !S.shut) || (k === 'biscuits' && !S.shut && E.reached(S, 'wall')) || (k === 'hats' && S.shut)) t.push(k); return t; };
+function curTab() { const t = tabsOf(); if (!t.includes(S.tab)) S.tab = t[t.length - 1]; return S.tab; }
+const listFor = tab => (S.ended ? [] : E.visible(S)).filter(u => E.curOf(u.id, S) === tab);
+const affordable = u => S[E.curOf(u.id, S)] >= E.cost(S, u.id);
+function renderShop() {
+  for (const id of E.reveal(S)) if (S.started) { newUntil[id] = performance.now() + 9000; play('unlock'); if (E.UBYID[id].reveal) say('A duck paddles up, bows, and offers its service, for a fee in notes. Ducks fish on their own, even while you\'re away.', 'A VASSAL'); }
+  const tabs = tabsOf(), tab = curTab(), tm = performance.now();
+  const tb = $('tabs'); tb.hidden = tabs.length < 2;
+  const tsig = tabs.join('|') + tab;
+  if (tb.dataset.sig !== tsig) {
+    tb.dataset.sig = tsig;
+    tb.replaceChildren(...tabs.map(k => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tab'; b.setAttribute('role', 'tab'); b.dataset.k = k; b.setAttribute('aria-selected', String(k === tab)); b.addEventListener('click', () => { S.tab = k; save(); renderShop(); }); return b; }));
+  }
+  for (const b of tb.children) {
+    const k = b.dataset.k, list = listFor(k), n = list.filter(affordable).length, isNew = list.some(u => (newUntil[u.id] || 0) > tm);
+    b.textContent = `${E.CUR[k].name}${n ? ' · ' + n : ''}`;
+    if (isNew && k !== tab) { const d = document.createElement('i'); d.className = 'dot'; b.append(d); }
+  }
+  $('purse').hidden = !!S.ended; $('purse').innerHTML = ''; const pb = document.createElement('b'); pb.textContent = fmt(S[tab]); $('purse').append(pb, ` ${E.CUR[tab].name.toLowerCase()} to spend`);
+  const list = listFor(tab);
+  const sig = list.map(u => u.id).join('|');
+  if (sig !== shopSig) {
+    shopSig = sig;
+    shop.replaceChildren(...list.map(u => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'up' + (u.silly ? ' odd' : ''); b.dataset.id = u.id;
+      b.innerHTML = '<b></b><em></em>'; b.querySelector('b').textContent = u.name;
+      b.setAttribute('aria-describedby', 'tip');
+      hookTip(b, () => upTip(u.id), () => { if (b.getAttribute('aria-disabled') !== 'true') doBuy(u.id); else play('deny'); });
+      return b;
+    }));
+  }
+  for (const b of shop.children) {
+    const u = E.UBYID[b.dataset.id], cost = E.cost(S, u.id), can = affordable(u);
+    b.querySelector('em').textContent = `${fmt(cost)} ${E.CUR[E.curOf(u.id, S)].one}${cost === 1 ? '' : 's'}${u.max > 1 ? ` · ${u.max > 50 ? '×' + E.lv(S, u.id) : E.lv(S, u.id) + '/' + u.max}` : ''}`;
+    b.setAttribute('aria-disabled', String(!can)); b.classList.toggle('can', can);
+    const isNew = (newUntil[u.id] || 0) > tm;
+    b.classList.toggle('new', isNew);
+    let tag = b.querySelector('.tag');
+    if (isNew && !tag) { tag = document.createElement('i'); tag.className = 'tag'; tag.textContent = 'new'; b.append(tag); }
+    if (!isNew && tag) tag.remove();
+  }
+  const all = S.ended ? 0 : E.visible(S).filter(affordable).length;
+  $('afford').textContent = all ? `· ${all} affordable` : '';
+  if (tipFor && E.UBYID[tipFor]) { const b = shop.querySelector(`[data-id="${tipFor}"]`); if (b) showTip(b, upTip(tipFor)); }
+  renderShelf();
+}
+const clone = () => E.load(JSON.parse(JSON.stringify(S)));
+function effect(id) {
+  const T = clone(); T.notes = T.biscuits = T.hats = 1e15; E.buy(T, id);
+  const c6 = s => fmt(E.catchValue(s, 6, false));
+  switch (id) {
+    case 'hook': case 'crook': case 'reach': return `A catch (a six-letter name): ${c6(S)} → ${c6(T)} umbrellas.${id === 'hook' ? ` Ducks keep their own count.` : ''}`;
+    case 'boats': return `An umbrella every ${E.spawnGap(S).toFixed(1)}s → ${E.spawnGap(T).toFixed(1)}s, up to ${E.afloatMax(S)} → ${E.afloatMax(T)} in view.`;
+    case 'ducks': case 'duckhats': return `Ducks fish ${fmt(E.duckRate(S))} → ${fmt(E.duckRate(T))} umbrellas a second (each with a note).`;
+    case 'pigeons': case 'tin': return `Pigeons fish ${fmt(E.pigeonRate(S))} → ${fmt(E.pigeonRate(T))} umbrellas a second (each with a biscuit).`;
+    case 'gargoyles': case 'spouts': return `Gargoyles fish ${fmt(E.gargRate(S))} → ${fmt(E.gargRate(T))} umbrellas a second (each with a hat).`;
+    case 'barometer': return `Squalls last ${E.rushLen(S)}s → ${E.rushLen(T)}s.`;
+    case 'weathercock': return `A squall every ${E.rushGap(S) / 60} → ${E.rushGap(T) / 60} minutes.`;
+    case 'lantern': return `Cloudbursts count ×${E.rushMul(S)} → ×${E.rushMul(T)}.`;
+  }
+  return 'Changes no numbers. It stays on the tower for good.';
+}
+function upTip(id) {
+  const u = E.UBYID[id], lvl = E.lv(S, id);
+  return { id, hd: u.silly ? 'FOR THE TOWER' : u.max > 50 ? `VASSAL · ${lvl} SO FAR` : u.max > 1 ? `UPGRADE · ${lvl} OF ${u.max}` : 'UPGRADE', name: u.name, desc: u.does, fx: effect(id), joke: u.joke || '', foot: `Costs ${fmt(E.cost(S, id))} ${E.CUR[E.curOf(id, S)].name.toLowerCase()}.${S.shut && u.place !== 'city' ? ' (Paid in hats now: the outside economy is shut.)' : ''}` };
+}
+const BUY_LINES = {
+  hook: ['Another prong on the Treble Hook, which is now, strictly, more than treble.', 'Clavis bends a hairpin into one more prong. The tangles quail.'],
+  boats: ['A paper boat, folded from a note Clavis didn\'t read, sets sail to herd umbrellas.', 'Another paper boat. The moat has a navy now.'],
+  ducks: ['A duck kneels (floats) before Clavis and swears fealty.', 'Another duck joins the fleet. It is paid in paper and asks no questions.'],
+  pigeons: ['A pigeon takes the biscuit and the oath.', 'Another pigeon on the ledge. It eats the icing first.'],
+  gargoyles: ['A gargoyle cracks its knuckles, a thing gargoyles do not have, and reaches over the wall.', 'Another gargoyle wakes. It has been waiting four hundred years for a job.'],
+  crook: ['A crook, the hooked kind, lashed to the line. Clavis calls it a grappling crook. It is an umbrella handle.'],
+  reach: ['Another section on the rod. Clavis can now reach the bakery.', 'The rod grows longer. Somewhere in the city, an umbrella gets nervous.'],
+  barometer: ['The barometer says STORMY. It always says STORMY. It is December.'], duckhats: ['Every duck is knighted with a paper hat. Sir Duck, Sir Duck, Dame Duck, Sir Duck.'],
+  weathercock: ['A weathercock on the tower. It points at the city, accusingly.'], tin: ['A whole tin of biscuits. The pigeons work twice as hard and twice as loudly.'],
+  spouts: ['The gargoyles open their spouts. Umbrellas wash loose all over the city.'], lantern: ['A storm lantern on the rod. Cloudbursts look grand by its light.'],
+};
+function doBuy(id) {
+  const u = E.UBYID[id];
+  if (!E.buy(S, id)) { play('deny'); return; }
+  if (E.maxed(S, id)) hideTip(true);
+  play('buy');
+  say(u.silly ? u.joke : pick(BUY_LINES[id] || [u.does]), u.silly ? 'FOR THE TOWER' : 'BOUGHT');
+  save(); renderAll();
+}
+
+// ---------- Tooltips ----------
+function hookTip(b, info, act) {
+  b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showTip(b, info()); });
+  b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
+  b.addEventListener('focus', () => { if (!b.dataset.touch) showTip(b, info()); });
+  b.addEventListener('blur', () => hideTip());
+  b.addEventListener('pointerdown', e => { b.dataset.touch = e.pointerType !== 'mouse' ? '1' : ''; });
+  b.addEventListener('click', () => { const it = info(); if (b.dataset.touch && tipFor !== it.id) { showTip(b, it); return; } act(); });
+}
+function showTip(b, it) {
+  const tip = $('tip'); tipFor = it.id;
+  tip.innerHTML = '<span class="hd"></span><div class="in"><b></b><span class="d"></span><span class="fx"></span><i></i><small></small></div>';
+  tip.querySelector('.hd').textContent = it.hd || '';
+  tip.querySelector('b').textContent = it.name;
+  tip.querySelector('.d').textContent = it.desc;
+  tip.querySelector('.fx').textContent = it.fx || ''; tip.querySelector('.fx').hidden = !it.fx;
+  tip.querySelector('i').textContent = it.joke || ''; tip.querySelector('i').hidden = !it.joke;
+  tip.querySelector('small').textContent = it.foot || ''; tip.querySelector('small').hidden = !it.foot;
+  const inline = !!it.inline || innerWidth <= 760;
+  tip.classList.toggle('inline', inline);
+  if (!it.inline) for (const o of document.querySelectorAll('.bought.on')) o.classList.remove('on');
+  if (inline) { const anchor = it.inline ? shelfEl : shop; if (tip.previousElementSibling !== anchor) anchor.after(tip); }
+  else if (tip.parentElement !== document.body) document.body.append(tip);
+  tip.hidden = false;
+  if (inline) { tip.style.left = tip.style.top = ''; return; }
+  const r = b.getBoundingClientRect(), tr = tip.getBoundingClientRect(), col = $('side').getBoundingClientRect();
+  tip.style.left = `${Math.max(8, col.left - tr.width - 16)}px`;
+  tip.style.top = `${Math.max(8, Math.min(innerHeight - tr.height - 8, r.top + r.height / 2 - tr.height / 2))}px`;
+}
+function hideTip(force) {
+  const tip = $('tip');
+  if (tip.classList.contains('inline') && tipFor && tipFor.startsWith('bought:') && force !== true) return;
+  tip.hidden = true; tipFor = null;
+  for (const b of document.querySelectorAll('.bought.on')) b.classList.remove('on');
+}
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.up, .bought')) hideTip(true); });
+
+// ---------- Bought shelf ----------
+const shelfEl = $('bought');
+shelfEl.open = !!S.boughtOpen;
+shelfEl.addEventListener('toggle', () => { if (!shelfEl.open) hideTip(true); if (!!S.boughtOpen === shelfEl.open) return; S.boughtOpen = shelfEl.open; save(); });
+let shelfSig = null;
+function renderShelf() {
+  const list = S.ended ? [] : E.boughtList(S);
+  const sig = list.map(u => u.id).join('|');
+  if (sig === shelfSig) return;
+  shelfSig = sig; shelfEl.hidden = !list.length; $('boughtN').textContent = list.length;
+  $('shelf').replaceChildren(...list.map(u => {
+    const b = document.createElement('button');
+    const retired = u.max > 1;
+    b.type = 'button'; b.className = 'bought' + (u.silly ? ' odd' : ''); b.textContent = retired ? `${u.name} ×${E.lv(S, u.id)}` : u.name; b.dataset.id = u.id;
+    b.setAttribute('aria-describedby', 'tip');
+    const show = () => { hideTip(true); b.classList.add('on'); showTip(b, { id: 'bought:' + u.id, hd: retired ? 'ON HOLIDAY' : u.silly ? 'ON THE TOWER, FOR GOOD' : 'BOUGHT', name: u.name, desc: retired ? `${E.lv(S, u.id)} of them. Nothing comes over the wall any more, so they're on holiday.` : u.does, joke: u.joke || '', foot: 'bought', inline: true }); };
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
+    b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(true); });
+    b.addEventListener('focus', () => { if (!b.dataset.touch) show(); });
+    b.addEventListener('blur', () => hideTip(true));
+    b.addEventListener('pointerdown', e => { b.dataset.touch = e.pointerType !== 'mouse' ? '1' : ''; });
+    b.addEventListener('click', () => { if (tipFor === 'bought:' + u.id && b.dataset.touch) hideTip(true); else show(); });
+    return b;
+  }));
+}
+
+function renderAll() { renderHud(); renderShop(); }
+
+// ---------- The ending ----------
+function end(resumed) {
+  S.ended = true; S.door = true; S.umb = E.GOAL; hideTip(true); $('card').hidden = true; U = []; typed = '';
+  $('end1').textContent = 'Turn the Key to the City one way and the gatehouse locks. Turn it the other way and it opens. Clavis, who knows everything, turned it hard the way it knew was LOCK. It was the other way. Every bolt the Gatekeeper had jammed sprang back, and the gate of Umberwick swung open.';
+  $('end2').textContent = 'The city poured out over the drawbridge with its hats in the air (Clavis recognised the hats). The Mayor unfolded one of the notes and read it out. Then another. Then all of them: twenty million notes, iced biscuits and hatbands, and every one said PLEASE SEND THE KEY. The Gatekeeper had jammed the city shut in the first damp week of December, and they had been asking for Clavis ever since.';
+  $('end3').textContent = 'Clavis says it knew all along. It hangs on a hook by the open gate now, wearing the Mayor\'s crown, and tells everyone who passes exactly what is wrong with the Gatekeeper.';
+  $('ending').hidden = false;
+  if (!resumed) {
+    if (window.DailyGame) {
+      const h = Math.floor(S.time / 3600), m = Math.floor(S.time % 3600 / 60);
+      DailyGame.finish({ lines: [`⏱ ${h ? `${h}h${String(m).padStart(2, '0')}m` : `${m}m`}`, `☂️ ${E.GOAL.toLocaleString('en-GB')} umbrellas named`, ...(S.sqN ? [`⛈️ ${S.sqN} squall${S.sqN === 1 ? '' : 's'}`] : []), '🔑 turned the wrong way'] });
+    }
+    save();
+  }
+  say('The epilogue plays itself: umbrellas keep drifting over and naming themselves, as the credits roll.', 'THE END');
+  renderAll(); refreshMusic();
+}
+$('shareBtn').addEventListener('click', () => window.DailyGame && DailyGame.share());
+
+// ---------- Main loop ----------
+function startGame() { if (S.started) return; S.started = true; S.sq.next = Math.max(S.sq.next, 150); spawnT = 0.5; save(); }
+let lastT = performance.now(), hudT = 0, saveT = 0;
+function advance() {
+  const now = performance.now(); let dt = Math.min(1, (now - lastT) / 1000); lastT = now;
+  for (const f of floats) f.age += dt; floats = floats.filter(f => f.age < 1.2);
+  for (const f of flying) f.t += dt; flying = flying.filter(f => f.t < (f.small ? .9 : .6));
+  for (const h of hats) { h.age += dt; h.x += h.vx * dt; h.y += h.vy * dt; h.vy += 160 * dt; } hats = hats.filter(h => h.age < 2);
+  if (cardT && now > cardT) { cardT = 0; $('card').hidden = true; }
+  shownTop += (towerTop(S.ended ? E.GOAL : S.umb) - shownTop) * Math.min(1, dt * 3);
+  if (S.ended) { epStep(dt); return; }
+  if (S.started) S.time += dt;
+  stepUmbrellas(dt);
+  if (S.started) {
+    const before = S.umb;
+    const evs = E.tick(S, dt);
+    helpStep(dt, S.umb - before);
+    handle(evs);
+  }
+}
+function loop(nowMs) {
+  advance();
+  render(nowMs / 1000);
+  if (nowMs - hudT > 200) { hudT = nowMs; renderAll(); refreshMusic(); }
+  if (nowMs - saveT > 5000) { saveT = nowMs; if (!S.ended && S.started) save(); }
+  requestAnimationFrame(loop);
+}
+setInterval(() => { if (document.hidden) { advance(); if (!S.ended && S.started) save(); } }, 1000);
+document.addEventListener('visibilitychange', () => { if (document.hidden && !S.ended && S.started) save(); });
+addEventListener('pagehide', () => { if (!S.ended && S.started) save(); });
+
+// ---------- Start ----------
+buildWorld();
+spritesReady.then(() => { if (Sprites.sheetRequested()) Sprites.showSheet(); });
+if (S.ended) end(true);
+else {
+  const gone = S.last ? (Date.now() - S.last) / 1000 : 0;
+  if (S.door) { reachDoor(); }
+  else if (S.started && gone > 120) {
+    const b4 = E.placeOf(S).id, o = E.offline(S, gone), hrs = gone / 3600;
+    const away = hrs >= 1 ? `${Math.min(hrs, 99).toFixed(1)} hours` : `${Math.round(gone / 60)} minutes`;
+    if (o.umb > 0) {
+      const who = S.shut && b4 === 'city' ? 'the gargoyles' : E.lv(S, 'pigeons') ? 'the ducks and pigeons' : 'the ducks';
+      showCard('While you were away', [`${away}${gone > E.OFFLINE_CAP ? ' (the vassals only keep count for three)' : ''}: ${who} kept fishing, at an easy pace, and the tower ate all ${fmt(o.umb)} umbrellas they caught.`, o.place !== b4 ? `The tower has climbed to ${E.PBYID[o.place].name}.` : 'Clavis spent the time being right about things.'], null, 9000);
+      say(`Welcome back. The vassals brought in ${fmt(o.umb)} umbrellas while you were away.`, 'WELCOME BACK');
+      if (o.place !== b4) {
+        handle([o.place === 'city' ? { type: 'shut' } : { type: 'place', id: o.place }]);
+        const pp = document.createElement('p'); pp.textContent = `While you were away (${away}), ${who} caught ${fmt(o.umb)} umbrellas and the tower climbed here.`; $('card').append(pp); cardT = performance.now() + 14000;
+        say(`Welcome back. While you were away, ${who} brought in ${fmt(o.umb)} umbrellas, and the tower climbed to ${E.PBYID[o.place].name}.`, 'WELCOME BACK');
+      }
+    } else say('Welcome back. Clavis is exactly where you left it, being right.', 'WELCOME BACK');
+  } else if (S.started) say('Welcome back to the siege. The umbrellas are still coming over the wall.', 'WELCOME BACK');
+  else say('Clavis, the Key to the City of Umberwick, knows everything, and was thrown in the moat the day the city bought the Gatekeeper. It swears revenge. It knows the true name of every umbrella the city throws over the wall: type one, and it\'s Clavis\'s.', 'UMBERWICK');
+}
+shownTop = towerTop(S.ended ? E.GOAL : S.umb); camY = S.ended ? 0 : Math.max(0, Math.min(WH - H, shownTop - 210));
+// A game in progress opens with umbrellas already on their way over, at different heights.
+if (S.started && !S.door && !S.ended) for (let k = 0; k < 3; k++) { spawn(); const u = U[U.length - 1]; if (!u) continue; if (u.kind === 'city') u.t = 1 + k * 4; else { u.y = camY + 70 + k * 95; u.t = k * 3; if (u.kind === 'moat' && k === 2) { u.y = WATER - 8; u.x = 150; } } }
+renderAll();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "icon-park-outline--pigeon.svg": {
+    "icon": "icon-park-outline:pigeon",
+    "set": "IconPark Outline",
+    "setUrl": "https://github.com/bytedance/IconPark",
+    "author": "ByteDance",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/bytedance/IconPark/blob/master/LICENSE",
+    "source": "https://icon-sets.iconify.design/icon-park-outline/pigeon/"
+  },
+  "mdi--duck.svg": {
+    "icon": "mdi:duck",
+    "set": "Material Design Icons",
+    "setUrl": "https://github.com/Templarian/MaterialDesign",
+    "author": "Pictogrammers",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/Templarian/MaterialDesign/blob/master/LICENSE",
+    "source": "https://icon-sets.iconify.design/mdi/duck/"
+  },
+  "game-icons--gargoyle.svg": {
+    "icon": "game-icons:gargoyle",
+    "set": "Game Icons",
+    "setUrl": "https://github.com/game-icons/icons",
+    "author": "Delapouite",
+    "license": "CC-BY-3.0",
+    "licenseUrl": "https://github.com/game-icons/icons/blob/master/license.txt",
+    "source": "https://game-icons.net/1x1/delapouite/gargoyle.html"
+  }
+}
