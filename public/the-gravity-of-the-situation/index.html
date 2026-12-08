@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Gravity of the Situation · Incremendle</title>
+<meta name="description" content="Waggle, an overconfident honeybee, folds honey into pearls like pastry, one poured cup at a time, to find out how many layers a pearl can hold. The comb hangs from one hook. Incremendle.">
+<meta property="og:site_name" content="Incremendle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Gravity of the Situation">
+<meta property="og:description" content="Waggle, an overconfident honeybee, is sure a pearl is just honey folded like pastry, so she pours the comb full one cup at a time, and every cup doubles the layers. But the comb hangs from one hook, and Hester from Comb Integrity has done the sums.">
+<meta property="og:url" content="https://incremendle.com/the-gravity-of-the-situation/">
+<meta property="og:image" content="https://incremendle.com/the-gravity-of-the-situation/og.png?v=1460eea0">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Gravity of the Situation: Waggle, an overconfident honeybee, is sure a pearl is just honey folded like pastry, so she pours the comb full one cup at a time, and every cup doubles the layers. But the comb hangs from one hook, and Hester from Comb Integrity has done the sums.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared/fonts/fraunces/font.css">
+<link rel="stylesheet" href="/shared/fonts/special-elite/font.css">
+<link rel="stylesheet" href="/shared/fonts/patrick-hand/font.css">
+<style>
+  :root {
+    --paper: #fff6ae; --cream: #ffdba5; --white: #ffffff; --mist: #cce2e1; --sky: #9cd8fc; --honey: #ffda70; --amber: #f4b03c;
+    --tan: #ccac68; --wood: #a36d3e; --bark: #683c34; --ink: #222a5c; --slate: #566a89; --lilac: #8b72de; --pink: #ff94b3;
+    --rose: #c34b91; --red: #bd1f3f; --teal: #45b8b3;
+    --serif: 'Fraunces', Georgia, serif; --memo: 'Special Elite', 'Courier New', monospace; --hand: 'Patrick Hand', 'Comic Sans MS', cursive;
+    color-scheme: light;
+  }
+  html, body { background: var(--white); color: var(--ink); }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; font: 16px/1.4 var(--hand);
+    background-image: radial-gradient(ellipse at 12% 8%, rgba(255, 218, 112, .35), transparent 45%),
+      radial-gradient(ellipse at 88% 30%, rgba(156, 216, 252, .28), transparent 40%),
+      radial-gradient(ellipse at 40% 95%, rgba(255, 148, 179, .18), transparent 45%);
+    background-attachment: fixed;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: max(14px, env(safe-area-inset-top, 0px)) max(40px, env(safe-area-inset-bottom, 0px));
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; }
+  header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 0 0 6px; }
+  h1 { font: 600 30px/1.1 var(--serif); margin: 0; color: var(--ink); letter-spacing: -.3px; }
+  h1 em { font-style: italic; color: var(--wood); }
+  #sub { font: 14px var(--memo); color: var(--slate); }
+  .game { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 20px; align-items: start; }
+  @media (max-width: 760px) { .game { grid-template-columns: 1fr; } }
+  canvas { touch-action: none; }
+  .sheet { background: rgba(255, 255, 255, .82); border: 1px solid rgba(86, 106, 137, .45); border-radius: 3px; box-shadow: 0 1px 0 rgba(34, 42, 92, .08), 3px 4px 0 rgba(244, 176, 60, .25); }
+  #stageBox { position: relative; }
+  #stage { display: block; width: 100%; height: auto; aspect-ratio: 720 / 500; border-bottom: 1px solid rgba(86, 106, 137, .4); cursor: pointer; outline: none; }
+  #stage:focus-visible { box-shadow: inset 0 0 0 3px var(--lilac); }
+  #card { position: absolute; left: 50%; top: 14px; transform: translateX(-50%) rotate(-.5deg); width: min(88%, 470px); background: var(--white); border: 1px solid var(--slate); border-top: 6px solid var(--amber); padding: 10px 14px 12px; box-shadow: 3px 4px 0 rgba(34, 42, 92, .18); font: 14px/1.4 var(--memo); pointer-events: none; }
+  #card h3 { margin: 0 0 4px; font: 600 18px/1.2 var(--serif); color: var(--wood); }
+  #card p { margin: 4px 0 0; }
+  .hud { display: flex; flex-wrap: wrap; gap: 2px 16px; padding: 8px 12px 0; font-size: 15px; align-items: baseline; }
+  .hud b { font: 600 19px var(--serif); }
+  .hud .rate { color: var(--slate); font-size: 14px; }
+  .drive { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; padding: 6px 12px 0; font-size: 14px; }
+  .meter { position: relative; height: 14px; border-radius: 7px; overflow: hidden; background: rgba(204, 226, 225, .6); box-shadow: inset 0 0 0 1px rgba(86, 106, 137, .5); }
+  .meter i { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, rgba(255, 218, 112, .9), rgba(244, 176, 60, .9) 70%, rgba(255, 148, 179, .9)); border-radius: 7px; }
+  .meter s { position: absolute; top: -2px; bottom: -2px; right: 0; width: 3px; background: var(--red); }
+  .log { margin: 6px 12px 10px; font: 14px/1.4 var(--memo); min-height: 2.9em; }
+  .log b { font-weight: 400; color: var(--cream); background: var(--wood); padding: 0 5px; margin-right: 6px; border-radius: 2px; }
+  aside { position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow: auto; scrollbar-width: thin; padding: 10px 10px 12px; }
+  @media (max-width: 760px) { aside { position: static; max-height: none; overflow: visible; } }
+  aside h2 { font: 600 21px/1.1 var(--serif); margin: 0 0 2px; }
+  aside h2 span { font: 14px var(--hand); color: var(--rose); }
+  .purse { font-size: 14px; margin: 0 0 8px; color: var(--slate); }
+  .purse b { font: 600 17px var(--serif); color: var(--ink); }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  @media (max-width: 760px) and (min-width: 520px) { .grid2 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .up { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; text-align: left; font: 14px/1.2 var(--hand); color: var(--ink); background: var(--white); border: 1px solid rgba(86, 106, 137, .7); border-top: 4px solid var(--tan); border-radius: 2px; padding: 4px 7px 5px; cursor: pointer; }
+  .up b { display: block; width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 400; font-size: 15px; }
+  .up em { font-style: normal; font-size: 13px; color: var(--slate); }
+  .up.can { border-top-color: var(--amber); background: linear-gradient(rgba(255, 218, 112, .35), rgba(255, 246, 174, .35)); box-shadow: 2px 2px 0 rgba(244, 176, 60, .55); }
+  .up[aria-disabled="true"] { cursor: default; opacity: .7; }
+  .up.odd { border-top-color: var(--pink); }
+  .up.odd b::before { content: '✿ '; color: var(--rose); }
+  .up.pick { border-top-color: var(--lilac); }
+  .up.new { animation: pulse 1.1s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 4px rgba(139, 114, 222, .55); } }
+  .tag { position: absolute; top: -9px; right: -6px; font: 12px/1 var(--memo); font-style: normal; color: var(--white); background: var(--rose); padding: 2px 5px 3px; transform: rotate(5deg); }
+  .up:focus-visible, .bought:focus-visible { outline: 2px dashed var(--lilac); outline-offset: 2px; }
+  #bought { margin-top: 10px; font-size: 14px; }
+  #bought summary { cursor: pointer; font: 600 15px var(--serif); }
+  .shelf { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .bought { max-width: 128px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 13px/1.2 var(--hand); color: var(--ink); background: rgba(255, 246, 174, .6); border: 1px solid rgba(86, 106, 137, .6); border-radius: 2px; padding: 3px 6px; cursor: pointer; }
+  .bought.odd::before { content: '✿ '; color: var(--rose); }
+  .bought.on { background: var(--honey); }
+  #tip { position: fixed; z-index: 50; width: 280px; pointer-events: none; font: 15px/1.35 var(--hand); color: var(--ink); background: var(--white); border: 1px solid var(--slate); box-shadow: 4px 5px 0 rgba(34, 42, 92, .16); }
+  #tip.inline { position: static; width: auto; margin-top: 8px; pointer-events: auto; }
+  #tip .hd { display: block; font: 12px/1.3 var(--memo); color: var(--ink); background: linear-gradient(90deg, rgba(255, 218, 112, .8), rgba(255, 246, 174, .5)); border-bottom: 1px solid rgba(86, 106, 137, .5); padding: 4px 9px; letter-spacing: .3px; }
+  #tip .in { padding: 6px 10px 10px; }
+  #tip b { display: block; font: 600 19px/1.15 var(--serif); color: var(--ink); margin-bottom: 3px; }
+  #tip .fx { display: block; margin-top: 6px; padding: 4px 7px 5px; border-left: 3px solid var(--amber); background: rgba(255, 246, 174, .7); }
+  #tip i { display: block; margin-top: 6px; padding-top: 5px; border-top: 1px dashed var(--tan); color: var(--rose); }
+  #tip small { display: block; margin-top: 6px; color: var(--slate); font: 13px var(--memo); }
+  #ending { margin-top: 18px; padding: 14px 18px 18px; }
+  #ending h2 { font: 600 28px/1.15 var(--serif); margin: 0 0 6px; color: var(--wood); }
+  #ending p { max-width: 70ch; }
+  #shareBtn, #againBtn { font: 600 17px/1 var(--serif); color: var(--white); background: var(--ink); border: 1px solid var(--ink); border-radius: 3px; padding: 10px 16px; cursor: pointer; margin: 4px 8px 0 0; }
+  #againBtn.quiet { color: var(--ink); background: transparent; }
+  @media (prefers-reduced-motion: reduce) { .up.new { animation: none; box-shadow: 0 0 0 3px rgba(139, 114, 222, .6); } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "@strudel/web": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/core": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/webaudio": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/soundfonts": "/shared/lib/@strudel/soundfonts@1.3.0/index.mjs"
+} }
+</script>
+<script src="/shared/daily.js" data-day="47" data-credits data-why></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>The Gravity of the <em>Situation</em></h1>
+    <span id="sub">Comb Integrity · Frame 1</span>
+  </header>
+  <div class="game">
+    <main class="sheet">
+      <div id="stageBox">
+        <canvas id="stage" width="720" height="500" tabindex="0" aria-label="A honeycomb hanging from one hook. Hold on a cell to pour honey into it; every full cup folds the pearl inside. Arrow keys pick a cell, hold Space to pour."></canvas>
+        <div id="card" hidden></div>
+      </div>
+      <div class="hud">
+        <span><b id="layN">0</b> layers on file</span>
+        <span class="rate" id="rateN"></span>
+      </div>
+      <div class="drive"><span id="driveL">How many layers can a pearl hold?</span><span class="meter"><i id="bar"></i><s></s></span><span id="driveR"></span></div>
+      <p class="log" id="log"><b id="logHd">MEMO</b><span id="logText"></span></p>
+    </main>
+    <aside id="side" class="sheet">
+      <h2>Memos <span id="afford"></span></h2>
+      <p class="purse" id="purse"></p>
+      <div id="shop" class="grid2"></div>
+      <details id="bought" hidden><summary>Bought · <span id="boughtN">0</span></summary><div class="shelf" id="shelf"></div></details>
+    </aside>
+  </div>
+  <div id="tip" role="tooltip" hidden></div>
+  <section id="ending" class="sheet" hidden>
+    <h2 id="endH">It all came down.</h2>
+    <p id="end1"></p>
+    <p id="end2"></p>
+    <p id="end3"></p>
+    <button id="shareBtn" type="button">Share result</button>
+  </section>
+</div>
+<script type="module">
+import { createAudio, scale } from '/shared/kit/audio.mjs';
+import { createMusic } from '/shared/kit/music.mjs';
+import * as Sprites from '/shared/kit/sprites.mjs';
+import * as E from './economy.mjs';
+
+const $ = id => document.getElementById(id);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DEBUG = location.search.includes('debug');
+const P = { paper: '#fff6ae', cream: '#ffdba5', white: '#ffffff', mist: '#cce2e1', sky: '#9cd8fc', blue: '#5e96dd', honey: '#ffda70', amber: '#f4b03c',
+  orange: '#ffa468', tan: '#ccac68', wood: '#a36d3e', bark: '#683c34', ink: '#222a5c', slate: '#566a89', steel: '#8babbf', lilac: '#8b72de',
+  pink: '#ff94b3', rose: '#c34b91', red: '#bd1f3f', coral: '#ec614a', green: '#46c657', sage: '#839740', teal: '#45b8b3', mint: '#c9ec85', plum: '#663b93' };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const fmt = E.fmt;
+
+// ---------- Save ----------
+const KEY = window.DailyGame ? DailyGame.storageKey('save') : 'di:47:save';
+let raw = null;
+try { raw = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+let S = E.load(raw);
+// A finished save draws the finished world: everything built, every memo bought.
+if (S.ended) {
+  for (const u of E.UPS) if (!u.lvl) S.lv[u.id] = 1;
+  S.lv.wax = Math.max(E.lv(S, 'wax'), 37); S.lv.spout = Math.max(E.lv(S, 'spout'), 10); S.lv.dance = Math.max(E.lv(S, 'dance'), 8);
+  S.route ||= 'bolt'; S.endKind ||= 'fall'; S.record = Math.max(S.record, E.GOAL); S.final = true;
+  S.pearls = Math.max(S.pearls, 6000); if (!S.layers) S.layers = S.record;
+  for (const k of E.cellKeys(S)) E.cell(S, k).bee = 1;
+  S.lv.bees = E.cellKeys(S).length;
+}
+function save() { S.last = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+// ---------- Sound: D major blues (D E F F# A B) ----------
+const A = createAudio({ sfxTrim: 3, musicTrim: 10 });
+const N = scale('major blues', 62);
+const sfx = {
+  pour() { A.noiseHit('hat', { vol: 0.03, dur: 0.05 }); A.tone({ type: 'sine', freq: N(-6 + Math.floor(Math.random() * 3)), dur: 0.06, vol: 0.05, glide: 1.06 }); },
+  fold(f = 1) { const k = Math.min(14, Number.isFinite(f) ? f : 1); A.tone({ type: 'pluck', freq: N(k % 15), dur: 0.09, vol: 0.18 }); },
+  drop(rec) { A.tone({ type: 'sine', freq: N(-4), dur: 0.12, vol: 0.2, glide: 0.6 }); A.tone({ type: 'bell', freq: N(9), dur: 0.3, vol: 0.12, at: A.now + 0.16 }); if (rec) A.tone({ type: 'bell', freq: N(12), dur: 0.5, vol: 0.12, at: A.now + 0.3 }); },
+  bee() { A.tone({ type: 'pluck', freq: N(10 + Math.floor(Math.random() * 3)), dur: 0.05, vol: 0.07 }); },
+  spill() { A.tone({ type: 'sine', freq: N(2), dur: 0.12, vol: 0.12, glide: 0.5 }); A.tone({ type: 'sine', freq: N(0), dur: 0.12, vol: 0.1, glide: 0.5, at: A.now + 0.12 }); },
+  buy() { [0, 2, 4].forEach((d, i) => A.tone({ type: 'pluck', freq: N(d + 5), dur: 0.1, vol: 0.18, at: A.now + i * 0.07 })); A.tone({ type: 'bell', freq: N(12), dur: 0.35, vol: 0.1, at: A.now + 0.22 }); },
+  unlock() { A.tone({ type: 'bell', freq: N(8), dur: 0.14, vol: 0.13 }); A.tone({ type: 'bell', freq: N(11), dur: 0.24, vol: 0.13, at: A.now + 0.11 }); },
+  deny() { A.tone({ type: 'triangle', freq: N(-3), dur: 0.09, vol: 0.16, cutoff: 900 }); },
+  stamp() { A.noiseHit('kick', { vol: 0.25, dur: 0.1 }); A.noiseHit('snare', { vol: 0.08, dur: 0.05 }); },
+  choice() { [0, 2, 4, 5].forEach((d, i) => A.tone({ type: 'keys', freq: N(d), dur: 0.3, vol: 0.14, at: A.now + i * 0.16 })); A.tone({ type: 'bell', freq: N(10), dur: 0.8, vol: 0.1, at: A.now + 0.66 }); },
+  record() { [6, 8, 10, 12].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 0.3, vol: 0.1, at: A.now + i * 0.09 })); },
+  final() { A.tone({ type: 'pad', freq: N(-6), dur: 2.4, vol: 0.1, attack: 0.6 }); [12, 10, 8].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 0.6, vol: 0.1, at: A.now + 0.4 + i * 0.4 })); },
+  collapse() {
+    A.noiseHit('whoosh', { vol: 0.12, dur: 1.2 });
+    for (let i = 0; i < 26; i++) A.tone({ type: 'pluck', freq: N(18 - (i % 13) - Math.floor(i / 13) * 2), dur: 0.16, vol: 0.13, at: A.now + 0.5 + i * 0.11 + Math.random() * 0.04 });
+    A.tone({ type: 'pad', freq: N(-6), dur: 4, vol: 0.1, attack: 0.8, at: A.now + 0.8 });
+    [0, 4, 6, 12].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 1.4, vol: 0.1, at: A.now + 3.6 + i * 0.35 }));
+  },
+  fold4() { for (let i = 0; i < 4; i++) A.noiseHit('whoosh', { vol: 0.05, dur: 0.5, at: A.now + i * 0.9 }); A.tone({ type: 'sine', freq: N(0), dur: 1.5, vol: 0.12, attack: 0.4, at: A.now + 4.4 }); },
+  file() { A.noiseHit('kick', { vol: 0.12, dur: 0.08 }); },
+};
+// Levelled with npm run mix (effects peak near -10 dBFS; the pour trickle and the workers' plinks sit a little under).
+const LEVEL = { pour: 1.8, fold: 0.86, drop: 0.82, bee: 1.6, spill: 1.25, buy: 0.7, unlock: 1, deny: 1, stamp: 1, choice: 0.45, record: 0.9, final: 0.74, collapse: 0.65, fold4: 1.38, file: 1 };
+for (const [name, m] of Object.entries(LEVEL)) {
+  const fn = sfx[name];
+  sfx[name] = (...a) => {
+    const tone = A.tone, hit = A.noiseHit;
+    A.tone = o => tone({ ...o, vol: (o.vol ?? 0.3) * m }); A.noiseHit = (k, o = {}) => hit(k, { ...o, vol: (o.vol ?? 0.25) * m });
+    try { fn(...a); } finally { A.tone = tone; A.noiseHit = hit; }
+  };
+}
+if (DEBUG) window.__game = { A, sfx, long: ['collapse', 'fold4', 'final', 'choice'], E, get S() { return S; } };
+const play = (name, ...a) => { if (!document.hidden) sfx[name](...a); };
+
+let music = null, soundtrack = null, makeSoundtrack = null, lastPhase = null;
+const phaseKey = () => E.phaseKey(S);
+function song() { return (soundtrack ??= makeSoundtrack(music.strudel))(phaseKey()); }
+import('./music.mjs').then(m => { makeSoundtrack = m.createSoundtrack; return createMusic(A, { soundfonts: true, packs: ['vcsl'], song }); })
+  .then(m => { music = m; lastPhase = phaseKey(); music.update(); if (DEBUG) window.__game.music = m; }).catch(e => console.warn('music', e));
+const refreshMusic = () => { const k = phaseKey(); if (k !== lastPhase) { lastPhase = k; if (music) music.update(); } };
+
+// ---------- Canvas & watercolour ----------
+const cv = $('stage'), W = 720, H = 500, HOOK = { x: 360, y: 34 };
+let ctx = cv.getContext('2d'), dpr = 1;
+function fit() { dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; ctx = cv.getContext('2d'); }
+fit(); addEventListener('resize', fit);
+const rnd = (i, k = 1) => { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
+const jit = (s, k, a = 1) => (rnd(s, k) - 0.5) * 2 * a;
+const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+/** A watercolour wash: three wobbly, see-through layers of the same shape with a darker wet edge. */
+function wash(c, pts, col, s = 1, a = 0.32, edge = 0.4) {
+  for (let L = 0; L < 3; L++) {
+    c.beginPath();
+    pts.forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo'](x + jit(s + L, i, 2.2), y + jit(s + L, i + 50, 2.2)));
+    c.closePath(); c.fillStyle = rgba(col, a * (L ? 0.6 : 1)); c.fill();
+    if (L === 0 && edge) { c.strokeStyle = rgba(col, edge); c.lineWidth = 1.4; c.stroke(); }
+  }
+}
+function blob(c, x, y, rx, ry, col, s = 1, a = 0.32, edge = 0.4, n = 18) {
+  const pts = []; for (let i = 0; i < n; i++) { const t = i / n * Math.PI * 2, r = 1 + jit(s, i, 0.08); pts.push([x + Math.cos(t) * rx * r, y + Math.sin(t) * ry * r]); }
+  wash(c, pts, col, s, a, edge);
+}
+function rectW(c, x, y, w, h, col, s = 1, a = 0.32, edge = 0.4) { wash(c, [[x, y], [x + w / 2, y], [x + w, y], [x + w, y + h / 2], [x + w, y + h], [x + w / 2, y + h], [x, y + h], [x, y + h / 2]], col, s, a, edge); }
+/** A fine ink line drawn over the washes, the way a pen goes over watercolour. */
+function ink(c, x1, y1, x2, y2, s = 1, w = 1, col = P.ink, a = 0.75) {
+  c.strokeStyle = rgba(col, a); c.lineWidth = w; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(x1 + jit(s, 1, .6), y1 + jit(s, 2, .6)); c.quadraticCurveTo((x1 + x2) / 2 + jit(s, 3, 1.2), (y1 + y2) / 2 + jit(s, 4, 1.2), x2 + jit(s, 5, .6), y2 + jit(s, 6, .6)); c.stroke();
+}
+function inkPoly(c, pts, s = 1, w = 1, col = P.ink, a = 0.7, close = true) {
+  c.strokeStyle = rgba(col, a); c.lineWidth = w; c.beginPath();
+  pts.forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo'](x + jit(s, i, .5), y + jit(s, i + 9, .5))); if (close) c.closePath(); c.stroke();
+}
+function text(c, s, x, y, size = 14, col = P.ink, align = 'center', font = 'memo') {
+  c.font = `${size}px ${font === 'memo' ? "'Special Elite', monospace" : font === 'serif' ? "'Fraunces', serif" : "'Patrick Hand', cursive"}`; c.fillStyle = col; c.textAlign = align; c.textBaseline = 'middle'; c.fillText(s, x, y);
+}
+
+// ---------- Characters (drawn by hand) ----------
+/** A bee. o: { sc, flip, wing, hat (hard hat), badge (lanyard), dipper (size 0..), band (sweatband), glasses, clip } */
+function drawBee(c, x, y, o = {}) {
+  const sc = o.sc || 1, s = o.seed || 3;
+  c.save(); c.translate(x, y); c.scale(o.flip ? -sc : sc, sc);
+  const wing = o.wing ?? 0;
+  // wings
+  for (const [wx, ang] of [[-2, -0.5 - wing * 0.4], [5, -0.2 - wing * 0.3]]) {
+    c.save(); c.translate(wx, -8); c.rotate(ang); blob(c, 0, -8, 6, 10, P.sky, s + wx, 0.35, 0.5, 12); c.restore();
+  }
+  // body: honey with bark stripes
+  blob(c, 0, 0, 13, 9.5, P.honey, s, 0.6, 0.5);
+  c.save(); c.beginPath(); c.ellipse(0, 0, 12.5, 9, 0, 0, Math.PI * 2); c.clip();
+  c.fillStyle = rgba(P.bark, 0.75); for (const sx of [-6, 0, 6]) c.fillRect(sx - 1.6 + jit(s, sx, .4), -10, 3.2, 20);
+  c.restore();
+  c.strokeStyle = rgba(P.ink, 0.7); c.lineWidth = 1; c.beginPath(); c.ellipse(0, 0, 13, 9.5, 0, 0, Math.PI * 2); c.stroke();
+  // stinger
+  c.beginPath(); c.moveTo(-13, 0); c.lineTo(-17, 1); c.lineTo(-13, 2.5); c.fillStyle = P.bark; c.fill();
+  // head
+  blob(c, 15, -3, 7, 7, P.bark, s + 7, 0.75, 0.5, 12);
+  c.fillStyle = P.white; c.beginPath(); c.arc(17, -5, 2.2, 0, Math.PI * 2); c.fill();
+  c.fillStyle = P.ink; c.beginPath(); c.arc(17.6, -5, 1.1, 0, Math.PI * 2); c.fill();
+  if (o.glasses) { c.strokeStyle = P.ink; c.lineWidth = 0.8; c.beginPath(); c.arc(17.4, -5, 3, 0, Math.PI * 2); c.stroke(); }
+  // antennae
+  ink(c, 13, -9, 10, -17, s + 1, 1); ink(c, 16, -9, 19, -17, s + 2, 1);
+  c.fillStyle = P.ink; c.beginPath(); c.arc(10, -17, 1.4, 0, Math.PI * 2); c.arc(19, -17, 1.4, 0, Math.PI * 2); c.fill();
+  // smile
+  c.strokeStyle = P.white; c.lineWidth = 0.9; c.beginPath(); c.arc(17, -1.5, 2.2, 0.3, 2.2); c.stroke();
+  if (o.band) { c.fillStyle = P.coral; c.fillRect(9, -9.5, 12, 2.6); }
+  if (o.hat) { blob(c, 15, -11, 9, 4.5, P.amber, s + 9, 0.85, 0.6, 12); c.fillStyle = P.amber; c.fillRect(5, -9.2, 20, 2.2); }
+  if (o.badge) { ink(c, 12, 2, 8, 9, s + 3, 0.8, P.rose); c.fillStyle = P.white; c.fillRect(5, 8, 7, 5); c.strokeStyle = P.rose; c.lineWidth = .7; c.strokeRect(5, 8, 7, 5); }
+  if (o.clip) { c.fillStyle = P.wood; c.fillRect(20, 3, 10, 13); c.fillStyle = P.white; c.fillRect(21.5, 5, 7, 10); c.strokeStyle = rgba(P.ink, .6); c.lineWidth = .6; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(22.5, 7.5 + i * 2.6); c.lineTo(27.5, 7.5 + i * 2.6); c.stroke(); } }
+  if (o.dipper != null) {
+    // a honey dipper: handle and a grooved head that grows with the dipper upgrades
+    const d = 1 + o.dipper * 0.08;
+    ink(c, 18, 4, 26, 16, s + 4, 1.6, P.wood, 0.9);
+    c.save(); c.translate(27, 18); c.rotate(0.6); blob(c, 0, 0, 3.4 * d, 5 * d, P.wood, s + 5, 0.8, 0.6, 12);
+    c.strokeStyle = rgba(P.bark, .8); c.lineWidth = .7; for (let i = -1; i <= 1; i++) { c.beginPath(); c.moveTo(-3 * d, i * 2.2 * d); c.lineTo(3 * d, i * 2.2 * d); c.stroke(); }
+    c.restore();
+  }
+  c.restore();
+}
+
+// ---------- Sprites (Iconify sources, restyled into watercolour) ----------
+const SPR = {};
+async function makeSprites() {
+  for (const [name, url, col, size] of [['crane', './art/lucide-extended--origami-filled.svg', P.pink, 46], ['stamp', './art/lucide-extended--stamp-filled.svg', P.wood, 34]]) {
+    let svg = await Sprites.loadSvg(url);
+    svg = Sprites.recolor(svg, col);
+    const c = await Sprites.svgToCanvas(svg, size, size);
+    // Watercolour: soft bleed and a darker wet rim, then a fine ink outline.
+    const w = (await import('/shared/kit/fx.mjs')).wash(c, { bleed: 1.2, edge: 0.45 });
+    SPR[name] = Sprites.register(name, Sprites.outline(w, rgba(P.ink, 0.55), 1));
+  }
+  const mk = (name, w, h, fn) => { const c = Sprites.canvas(w, h); fn(c.getContext('2d')); SPR[name] = Sprites.register(name, c); };
+  mk('waggle', 90, 70, g => drawBee(g, 40, 40, { sc: 1.5, badge: true, dipper: 2 }));
+  mk('hester', 90, 70, g => drawBee(g, 46, 40, { sc: 1.5, flip: true, hat: true, glasses: true, clip: true, seed: 11 }));
+  mk('worker', 50, 40, g => drawBee(g, 22, 22, { sc: 0.85, band: true, seed: 5 }));
+  mk('pearl', 50, 50, g => drawPearl(g, 25, 25, 20, 6, 5));
+  mk('kalimba', 140, 70, g => drawKalimba(g, 70, 36));
+  mk('hinge', 40, 40, g => drawHinge(g, 20, 20, 1.4));
+}
+const spritesReady = makeSprites().catch(e => console.warn('sprites', e));
+
+// ---------- The comb: geometry ----------
+let sz = 36, tiltD = 0;
+function targetSize() {
+  const { k, r } = E.shape(S);
+  return Math.min(46, 520 / (3 * k + 2), 270 / ((r + 0.5) * 1.732));
+}
+const TOPY = 66;
+/** Cell centre in comb coordinates (before tilting about the hook). Flat-topped hexes in columns. */
+function cellXY(x, y) { return [HOOK.x + x * 1.5 * sz, TOPY + sz * 0.866 + y * 1.732 * sz + (Math.abs(x) % 2 ? 0.866 * sz : 0)]; }
+function rot(px, py, deg) { const a = deg * Math.PI / 180, dx = px - HOOK.x, dy = py - HOOK.y; return [HOOK.x + dx * Math.cos(a) - dy * Math.sin(a), HOOK.y + dx * Math.sin(a) + dy * Math.cos(a)]; }
+function screenXY(x, y) { const [px, py] = cellXY(x, y); return rot(px, py, tiltD); }
+function hexPath(c, cx, cy, s) { c.beginPath(); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; c.lineTo(cx + Math.cos(a) * s, cy + Math.sin(a) * s); } c.closePath(); }
+function cellAt(px, py) {
+  const [ux, uy] = rot(px, py, -tiltD);
+  let best = null, bd = 1e9;
+  const { k, r } = E.shape(S);
+  for (let y = 0; y < r; y++) for (let x = -k; x <= k; x++) {
+    const [cx, cy] = cellXY(x, y), d = Math.hypot(ux - cx, uy - cy);
+    if (d < bd) { bd = d; best = E.key(x, y); }
+  }
+  return bd < sz * 0.95 ? best : null;
+}
+
+// ---------- Static room (rebuilt when purchases change) ----------
+let room = null, roomSig = '';
+function L(id) { return E.lv(S, id); }
+function buildRoom() {
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  // paper and the inside of the hive box: warm washes
+  g.fillStyle = '#fffdf0'; g.fillRect(0, 0, W, H);
+  rectW(g, -10, -10, W + 20, H + 20, P.cream, 1, 0.25, 0);
+  blob(g, 360, 210, 330, 200, P.paper, 2, 0.35, 0);
+  blob(g, 120, 120, 120, 90, P.mist, 3, 0.18, 0);
+  blob(g, 600, 380, 140, 90, P.pink, 4, 0.08, 0);
+  // the floor
+  wash(g, [[0, 452], [W, 446], [W, H], [0, H]], P.tan, 5, 0.35, 0.5);
+  for (let i = 0; i < 9; i++) ink(g, i * 84 + 20, 452 + jit(i, 3, 2), i * 84 + 60, 452 + jit(i, 4, 2), 50 + i, .6, P.wood, .35);
+  // the hive box's side walls (the frame) unless the comb has been let off it
+  if (S.route !== 'swing') {
+    for (const fx of [70, 650]) { rectW(g, fx - 9, 26, 18, 400, P.wood, fx, 0.45, 0.6); ink(g, fx - 9, 26, fx - 9, 426, fx, 1, P.bark, .6); ink(g, fx + 9, 26, fx + 9, 426, fx + 1, 1, P.bark, .6); }
+  } else {
+    g.setLineDash([4, 6]); for (const fx of [70, 650]) { g.strokeStyle = rgba(P.wood, .45); g.lineWidth = 1.2; g.strokeRect(fx - 9, 26, 18, 400); } g.setLineDash([]);
+    text(g, 'where the frame was', 70, 438, 10, rgba(P.wood, .8), 'center', 'memo');
+  }
+  // the ceiling beam and the hook's chain
+  rectW(g, 20, 4, 680, 18, P.wood, 7, 0.5, 0.6);
+  ink(g, 20, 22, 700, 22, 8, 1, P.bark, .6);
+  // ---- left wall: the poster, Waggle's dance chart
+  if (L('poster')) {
+    rectW(g, 8, 40, 52, 76, P.white, 21, 0.9, 0.3); rectW(g, 12, 46, 44, 18, P.coral, 22, 0.5, 0.5);
+    text(g, 'FOLD', 34, 55, 11, P.white); text(g, 'RESP', 34, 78, 11, P.red);
+    g.save(); g.translate(34, 96); g.rotate(-0.25); text(g, '(…ONSIBLY)', 0, 0, 7, rgba(P.slate, .9)); g.restore();
+    inkPoly(g, [[8, 40], [60, 40], [60, 116], [8, 116]], 23, .8, P.ink, .5);
+  }
+  if (L('dance')) {
+    rectW(g, 6, 132, 56, 64, P.white, 31, 0.85, 0.3); text(g, 'DRILLS', 34, 140, 8, P.ink);
+    const n = Math.min(12, L('dance'));
+    for (let i = 0; i < n; i++) { const a = i / 12 * Math.PI * 2; const x = 34 + Math.cos(a) * 16, y = 168 + Math.sin(a * 2) * 12; blob(g, x, y, 2.6, 3.4, P.bark, 32 + i, 0.7, 0.4, 8); }
+    ink(g, 18, 168, 50, 168, 33, .8, P.rose, .6);
+  }
+  // ---- right wall: Hester's sign
+  if (L('sign')) {
+    rectW(g, 662, 40, 54, 70, P.white, 41, 0.9, 0.3); rectW(g, 664, 42, 50, 16, P.green, 42, 0.5, 0.5);
+    text(g, 'DAYS', 689, 50, 8, P.white); text(g, 'SINCE LAST', 689, 64, 7, P.ink); text(g, 'COLLAPSE', 689, 74, 7, P.ink);
+    inkPoly(g, [[662, 40], [716, 40], [716, 110], [662, 110]], 43, .8, P.ink, .5);
+  }
+  // ---- Waggle's desk (bottom left)
+  rectW(g, 4, 404, 150, 14, P.wood, 51, 0.6, 0.6); rectW(g, 12, 418, 10, 40, P.wood, 52, 0.55, .5); rectW(g, 136, 418, 10, 40, P.wood, 53, 0.55, .5);
+  ink(g, 4, 404, 154, 404, 54, 1, P.bark, .6);
+  // the in-tray of memos
+  rectW(g, 92, 388, 50, 16, P.tan, 55, 0.5, 0.5);
+  const memos = Math.min(9, E.UPS.filter(u => !u.lvl && E.has(S, u.id)).length);
+  for (let i = 0; i < memos; i++) { rectW(g, 96 + jit(i, 2, 2), 384 - i * 2.4, 42, 6, P.white, 60 + i, 0.95, 0.25); if (L('stamp')) text(g, 'NOTED', 117 + jit(i, 3, 2), 387 - i * 2.4, 5, P.red); }
+  // the jar under the comb
+  drawJarBack(g);
+  // the kalimba on its shelf (bottom right)
+  rectW(g, 530, 470, 170, 10, P.wood, 71, 0.6, 0.6);
+  if (L('kalimba')) drawKalimba(g, 610, 440);
+  // Hester's spot: a filing cabinet
+  rectW(g, 664, 300, 46, 150, P.steel, 81, 0.45, 0.5);
+  for (let i = 0; i < 3; i++) { inkPoly(g, [[668, 308 + i * 48], [706, 308 + i * 48], [706, 348 + i * 48], [668, 348 + i * 48]], 82 + i, .7, P.ink, .4); rectW(g, 680, 326 + i * 48, 14, 4, P.slate, 85 + i, 0.6, 0); }
+  return c;
+}
+function drawKalimba(g, x, y) {
+  // a wooden box with a sound hole and metal tines of different lengths
+  rectW(g, x - 62, y - 22, 124, 46, P.wood, 91, 0.6, 0.6);
+  blob(g, x, y + 10, 9, 7, P.bark, 92, 0.8, 0.5, 12);
+  for (let i = 0; i < 9; i++) { const tx = x - 40 + i * 10, len = 26 - Math.abs(i - 4) * 4; g.strokeStyle = rgba(P.steel, .95); g.lineWidth = 2.4; g.beginPath(); g.moveTo(tx, y - 18); g.lineTo(tx, y - 18 + len); g.stroke(); g.strokeStyle = rgba(P.white, .7); g.lineWidth = .8; g.beginPath(); g.moveTo(tx - .6, y - 18); g.lineTo(tx - .6, y - 18 + len); g.stroke(); }
+  rectW(g, x - 46, y - 2, 92, 4, P.bark, 93, 0.8, 0.3);
+}
+function drawHinge(g, x, y, sc = 1) {
+  g.save(); g.translate(x, y); g.scale(sc, sc);
+  rectW(g, -9, -6, 8, 12, P.amber, 101, 0.85, 0.7); rectW(g, 1, -6, 8, 12, P.amber, 102, 0.85, 0.7);
+  rectW(g, -1.5, -7, 3, 14, P.wood, 103, 0.9, 0.6);
+  g.fillStyle = P.bark; for (const [hx, hy] of [[-5, -3], [-5, 3], [5, -3], [5, 3]]) { g.beginPath(); g.arc(hx, hy, 1, 0, 7); g.fill(); }
+  g.restore();
+}
+const JAR = { x: 360, y: 452, w: 96, h: 74 };
+function drawJarBack(g) { blob(g, JAR.x, JAR.y - JAR.h / 2, JAR.w / 2 + 4, JAR.h / 2 + 4, P.mist, 111, 0.35, 0.5); }
+function drawJarFront(c, n) {
+  // pearls heaped in the jar: more as the count grows (log scale), then the glass over them
+  const fill = Math.min(1, Math.log10(1 + n) / 4.2);
+  const top = JAR.y - 8 - fill * (JAR.h - 22);
+  const cols = 9, rows = Math.max(0, Math.ceil((JAR.y - 8 - top) / 9));
+  for (let r = 0; r < rows; r++) for (let i = 0; i < cols - (r % 2); i++) {
+    const px = JAR.x - 38 + i * 9.4 + (r % 2) * 4.7, py = JAR.y - 12 - r * 8.4;
+    c.fillStyle = rgba([P.white, P.mist, P.pink, P.paper][(i + r) % 4], 0.9); c.beginPath(); c.arc(px, py, 4.2, 0, 7); c.fill();
+    c.strokeStyle = rgba(P.slate, .35); c.lineWidth = .5; c.stroke();
+  }
+  c.strokeStyle = rgba(P.slate, .7); c.lineWidth = 1.2;
+  c.beginPath(); c.moveTo(JAR.x - 44, JAR.y - JAR.h + 6); c.quadraticCurveTo(JAR.x - 52, JAR.y - 30, JAR.x - 44, JAR.y - 2); c.lineTo(JAR.x + 44, JAR.y - 2); c.quadraticCurveTo(JAR.x + 52, JAR.y - 30, JAR.x + 44, JAR.y - JAR.h + 6); c.stroke();
+  c.fillStyle = rgba(P.white, 0.25); c.fillRect(JAR.x - 36, JAR.y - JAR.h + 12, 8, JAR.h - 24);
+  rectW(c, JAR.x - 48, JAR.y - JAR.h, 96, 9, P.tan, 113, 0.55, 0.5);
+  text(c, n ? `${n.toLocaleString('en-GB')} PEARLS` : 'PEARLS', JAR.x, JAR.y - 20, 9, rgba(P.ink, .8));
+}
+
+// ---------- Pearls and cells ----------
+function drawPearl(c, x, y, r, f, fold) {
+  const gr = c.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r);
+  gr.addColorStop(0, P.white); gr.addColorStop(0.55, P.mist); gr.addColorStop(0.85, rgba(P.pink, .7)); gr.addColorStop(1, rgba(P.lilac, .6));
+  c.fillStyle = gr; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+  // fold lines: the laminations, drawn as faint bands (the fold technique sets how many bands)
+  const bands = Math.min(fold, 5);
+  c.strokeStyle = rgba(P.lilac, 0.35); c.lineWidth = 0.7;
+  for (let i = 1; i < bands; i++) { const yy = y - r + (2 * r * i) / bands, w = Math.sqrt(Math.max(0, r * r - (yy - y) ** 2)); c.beginPath(); c.moveTo(x - w, yy); c.quadraticCurveTo(x, yy + (fold >= 5 ? 2.5 : 1) * (i % 2 ? 1 : -1), x + w, yy); c.stroke(); }
+  c.strokeStyle = rgba(P.slate, .45); c.lineWidth = .8; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.stroke();
+  c.fillStyle = rgba(P.white, .9); c.beginPath(); c.ellipse(x - r * .38, y - r * .42, r * .22, r * .13, -0.6, 0, Math.PI * 2); c.fill();
+}
+let hover = null, sel = null, pouring = null, pourAcc = 0, dripT = 0;
+const flashes = {};   // cell key -> time of a spill flash
+function drawComb(c, now) {
+  const { k, r } = E.shape(S), R = E.rating(S), th = E.tilt(S);
+  const waxW = 1 + Math.min(3.5, L('wax') * 0.09);
+  c.save();
+  c.translate(HOOK.x, HOOK.y); c.rotate(tiltD * Math.PI / 180); c.translate(-HOOK.x, -HOOK.y);
+  // the top bar the comb hangs from, with a spirit level on it (or bolted brackets)
+  const span = (k * 1.5 + 1.1) * sz;
+  rectW(c, HOOK.x - span, TOPY - 12, span * 2, 12, P.wood, 121, 0.7, 0.6);
+  if (L('propolis')) rectW(c, HOOK.x - span + 4, TOPY - 2, span * 2 - 8, 5, P.coral, 122, 0.4, 0.3);
+  if (S.route !== 'bolt') {
+    rectW(c, HOOK.x - 22, TOPY - 10, 44, 7, P.mint, 123, 0.6, 0.5);
+    const bx = HOOK.x + Math.max(-18, Math.min(18, -th * 3.2));
+    c.fillStyle = rgba(P.white, .95); c.beginPath(); c.ellipse(bx, TOPY - 6.5, 4, 2.4, 0, 0, 7); c.fill();
+    c.strokeStyle = rgba(P.red, .7); c.lineWidth = 1; for (const m of [-1, 1]) { const mx = HOOK.x + m * E.TILT_MAX * 3.2; c.beginPath(); c.moveTo(mx, TOPY - 10); c.lineTo(mx, TOPY - 3); c.stroke(); }
+  }
+  // cells
+  for (let y = 0; y < r; y++) for (let x = -k; x <= k; x++) {
+    const [cx, cy] = cellXY(x, y), kk = E.key(x, y), s = (x + 7) * 31 + y * 7;
+    if (E.isH(x, y)) {
+      // Hester's cell: sealed wax with her H, and the hook through it
+      hexPath(c, cx, cy, sz * 0.96); c.fillStyle = rgba(P.tan, .75); c.fill();
+      c.strokeStyle = rgba(P.wood, .9); c.lineWidth = waxW + 0.6; c.stroke();
+      text(c, 'H', cx, cy + 2, sz * 0.7, rgba(P.bark, .85), 'center', 'serif');
+      if (L('hinge')) drawHinge(c, cx + sz * 0.55, cy + sz * 0.35, sz / 30);
+      continue;
+    }
+    const cl = S.cells[kk] || { f: 0, p: 0, bee: 0 };
+    hexPath(c, cx, cy, sz * 0.96);
+    c.fillStyle = rgba(P.paper, 0.85); c.fill();
+    // honey in the cup being poured, rising from the bottom
+    if (cl.p > 0.01) { c.save(); hexPath(c, cx, cy, sz * 0.9); c.clip(); c.fillStyle = rgba(P.amber, 0.55); const hh = 1.732 * sz * cl.p; c.fillRect(cx - sz, cy + 0.866 * sz - hh, sz * 2, hh); c.restore(); }
+    // spill flash
+    if (flashes[kk] && now - flashes[kk] < 0.5) { hexPath(c, cx, cy, sz * 0.9); c.fillStyle = rgba(P.coral, 0.35 * (1 - (now - flashes[kk]) / 0.5)); c.fill(); }
+    c.strokeStyle = rgba(P.amber, 0.95); c.lineWidth = waxW; hexPath(c, cx, cy, sz * 0.96); c.stroke();
+    c.strokeStyle = rgba(P.wood, 0.35); c.lineWidth = 0.8; hexPath(c, cx + jit(s, 1, .8), cy + jit(s, 2, .8), sz * 0.98); c.stroke();
+    if (cl.f > 0) drawPearl(c, cx, cy, sz * (0.22 + 0.55 * Math.min(1, cl.f / R)), cl.f, E.foldOf(S));
+    if (kk === sel && !S.ended) { c.strokeStyle = rgba(P.lilac, .9); c.lineWidth = 2; c.setLineDash([3, 3]); hexPath(c, cx, cy, sz * 0.8); c.stroke(); c.setLineDash([]); }
+    if (cl.bee && !(beeDrag && beeDrag.from === kk)) {
+      const bob = reduced ? 0 : Math.sin(now * 6 + s) * 1.2;
+      drawBee(c, cx + sz * 0.35, cy - sz * 0.55 + bob, { sc: sz / 52, wing: reduced ? 0 : Math.sin(now * 40 + s), band: L('dance') > 0, seed: s, dipper: 0, flip: x > 0 });
+      if (E.spills(S, kk, th) && !S.final) text(c, '…', cx + sz * 0.62, cy - sz * 0.9, 12, P.coral);
+    }
+  }
+  c.restore();
+}
+
+// ---------- Falling pearls, floats, drips ----------
+let falling = [], floats = [], drips = [], endAnim = null;
+function spawnFall(kk, big) {
+  const [x, y] = E.parse(kk), [sx, sy] = screenXY(x, y);
+  falling.push({ x: sx, y: sy, vx: (JAR.x - sx) * 0.9 + jit(Math.random() * 99, 1, 20), vy: -40, t: 0, r: sz * 0.5, big });
+}
+function stepFalls(dt) {
+  for (const p of falling) { p.t += dt; p.vy += 900 * dt; p.x += p.vx * dt * (p.t < 1 ? 1 : 0); p.y += p.vy * dt; if (p.y > JAR.y - 20) { p.y = JAR.y - 20; p.done = true; } }
+  falling = falling.filter(p => !p.done);
+  for (const f of floats) f.t += dt; floats = floats.filter(f => f.t < 1.4);
+  for (const d of drips) { d.t += dt; d.vy += 600 * dt; d.y += d.vy * dt; } drips = drips.filter(d => d.y < 450);
+}
+
+// ---------- Rendering ----------
+function render(now) {
+  const c = ctx; c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const sig = [S.route, ...E.UPS.map(u => L(u.id))].join(',');
+  if (!room || sig !== roomSig) { roomSig = sig; room = buildRoom(); }
+  c.drawImage(room, 0, 0, W, H);
+  // the sign's number counts up with play time (days since last collapse: game minutes, as Hester counts them)
+  if (L('sign')) text(c, S.ended && S.endKind === 'fall' ? '0' : String(Math.floor(S.time / 60)), 689, 94, 18, S.ended && S.endKind === 'fall' ? P.red : P.ink, 'center', 'serif');
+  // the chain from the beam to the hook
+  if (!(S.ended && S.endKind === 'fall')) {
+    c.strokeStyle = rgba(P.slate, .8); c.lineWidth = 1.4; for (let yy = 22; yy < HOOK.y; yy += 5) { c.beginPath(); c.ellipse(HOOK.x, yy + 2.5, 2, 3, 0, 0, 7); c.stroke(); }
+  } else { c.strokeStyle = rgba(P.slate, .8); c.lineWidth = 1.4; c.beginPath(); c.moveTo(HOOK.x, 22); c.lineTo(HOOK.x, 36); c.stroke(); c.beginPath(); c.arc(HOOK.x + 4, 38, 4, Math.PI, 0.3, true); c.stroke(); }
+  if (S.ended) {
+    drawEndScene(c, now);
+    const t = endAnim ? now - endAnim.t0 : 99;
+    // Hester's H cell: still on the hook after the fall (the first cell holds); Waggle on the floor, delighted
+    if (S.endKind === 'fall') { hexPath(c, HOOK.x, 62, 26); c.fillStyle = rgba(P.tan, .8); c.fill(); c.strokeStyle = rgba(P.wood, .9); c.lineWidth = 2; c.stroke(); text(c, 'H', HOOK.x, 64, 20, rgba(P.bark, .85), 'center', 'serif'); if (L('hinge')) drawHinge(c, HOOK.x + 15, 72, 0.9); }
+    if (t > 2) drawBee(c, S.endKind === 'fold' ? 250 : 180, 408 + (reduced ? 0 : Math.sin(now * 3) * 2), { sc: 1.35, badge: true, dipper: L('spout'), wing: reduced ? 0 : Math.sin(now * 38), seed: 3 });
+  }
+  else {
+    // bolted: brackets from the frame to the bar's ends
+    if (S.route === 'bolt') { const span = (E.shape(S).k * 1.5 + 1.1) * sz; for (const m of [-1, 1]) { rectW(c, m < 0 ? 70 : HOOK.x + span, TOPY - 10, Math.abs(HOOK.x + m * span - (m < 0 ? 70 : 650)), 8, P.steel, 130 + m, 0.7, 0.6); blob(c, HOOK.x + m * span, TOPY - 6, 5, 5, P.amber, 132 + m, 0.9, 0.7, 10); } }
+    drawComb(c, now);
+    for (const d of drips) { c.fillStyle = rgba(P.amber, .8); c.beginPath(); c.ellipse(d.x, d.y, 2, 3.5, 0, 0, 7); c.fill(); }
+    for (const p of falling) drawPearl(c, p.x, p.y, p.r, 4, E.foldOf(S));
+  }
+  drawJarFront(c, S.pearls);
+  // Waggle: by the cell she's pouring into, or at her desk
+  if (!S.ended) {
+    let wx = 70, wy = 372, flip = false;
+    const tgt = pouring || (hover && !beeDrag ? hover : null);
+    if (tgt && pouring) { const [x, y] = E.parse(tgt), [sx, sy] = screenXY(x, y); wx = sx - 26; wy = sy - sz * 0.9 - 14; }
+    waggle.x += (wx - waggle.x) * 0.2; waggle.y += (wy - waggle.y) * 0.2;
+    if (pouring) {
+      const [x, y] = E.parse(pouring), [sx, sy] = screenXY(x, y), spill = E.spills(S, pouring);
+      c.strokeStyle = rgba(P.amber, .85); c.lineWidth = 3 + L('spout') * 0.25; c.beginPath(); c.moveTo(waggle.x + 40, waggle.y + 26); c.quadraticCurveTo(sx + 4, sy - sz * 0.6, sx, sy + (spill ? sz * 1.4 : 0)); c.stroke();
+    }
+    drawBee(c, waggle.x, waggle.y, { sc: 1.35, badge: true, dipper: L('spout'), wing: reduced ? 0 : Math.sin(now * 38), seed: 3 });
+    if (L('crane') && SPR.crane) c.drawImage(SPR.crane, 34, 362, 40, 40);
+    if (L('stamp') && SPR.stamp) c.drawImage(SPR.stamp, 120, 360, 26, 26);
+    // the hovered cell's numbers, next to it
+    if (hover && !beeDrag) {
+      const cl = S.cells[hover] || { f: 0, p: 0 }, [x, y] = E.parse(hover), [sx, sy] = screenXY(x, y), R = E.rating(S);
+      const lbl = E.isH(x, y) ? "Hester's cell. Do not fill." : cl.f ? `${fmt(E.layersOf(S, cl.f))} layers · ${cl.f}/${R} cups` : `empty · ${R} cups to a pearl`;
+      c.font = "12px 'Special Elite', monospace"; const tw = c.measureText(lbl).width + 12, lx = Math.max(4, Math.min(W - tw - 4, sx - tw / 2)), ly = Math.max(4, sy - sz - 26);
+      c.fillStyle = rgba(P.white, .92); c.fillRect(lx, ly, tw, 18); c.strokeStyle = rgba(P.slate, .6); c.lineWidth = .8; c.strokeRect(lx, ly, tw, 18);
+      text(c, lbl, lx + tw / 2, ly + 9.5, 12, P.ink);
+    }
+  }
+  // Hester, by her filing cabinet, with her clipboard
+  drawBee(c, 628, 282 + (reduced ? 0 : Math.sin(now * 2) * 1.5), { sc: 1.25, flip: true, hat: true, glasses: true, clip: true, seed: 11, wing: reduced ? 0 : Math.sin(now * 34) });
+  if (beeDrag) drawBee(c, beeDrag.x, beeDrag.y, { sc: sz / 44, band: L('dance') > 0, wing: Math.sin(now * 40) });
+  for (const f of floats) { c.globalAlpha = Math.max(0, 1 - f.t / 1.4); text(c, f.s, f.x, f.y - f.t * 30, f.big ? 16 : 13, f.big ? P.rose : P.wood, 'center', 'serif'); c.globalAlpha = 1; }
+}
+const waggle = { x: 70, y: 372 };
+
+// ---------- The endings ----------
+function drawEndScene(c, now) {
+  const t = endAnim ? (now - endAnim.t0) : 99;
+  if (S.endKind === 'fold') {
+    // the comb folds in half, and in half again, into one pearl; then it sinks, very slowly
+    if (t < 4) {
+      const n = Math.floor(t), f = t - n, sx = Math.pow(0.5, n) * (1 - 0.5 * f) * (n % 2 ? -1 : 1);
+      c.save(); c.translate(HOOK.x, 0); c.scale(sx, 1 - 0.1 * t); c.translate(-HOOK.x, 0); drawComb(c, now); c.restore();
+    } else {
+      const k = Math.min(1, (t - 4) / 7), y = 140 + (420 - 140) * (k * k * (3 - 2 * k)), r = 46 - 6 * k;
+      blob(c, HOOK.x, y + r + 4, r * 1.1, 6, P.slate, 141, 0.15 * k, 0);
+      drawPearl(c, HOOK.x, y, r, 30, 5);
+      if (k >= 1) {
+        text(c, 'filed under: ANSWERS', HOOK.x, y - r - 14, 12, P.slate);
+        rectW(c, 640, 318, 50, 34, P.steel, 161, 0.8, 0.6); rectW(c, 648, 306, 32, 16, P.white, 162, 0.95, 0.4);
+        text(c, 'ANSWERS', 664, 314, 7, P.ink);
+      }
+    }
+    return;
+  }
+  // the fall: the comb drops off the hook and the pearls pour down onto the kalimba and into the jar
+  if (t < 2.2) {
+    c.save(); c.translate(0, 0.5 * 700 * Math.min(t, 1.2) ** 2); drawComb(c, now); c.restore();
+  }
+  if (t < 9 && endAnim) for (const p of endAnim.rain) {
+    const tt = t - p.d; if (tt < 0) continue;
+    const y = Math.min(p.y0 + p.v * tt + 300 * tt * tt, p.land), x = p.x + p.vx * Math.min(tt, 1.5);
+    drawPearl(c, x, y, p.r, 4, 5);
+  }
+  if (t >= 2) {
+    // the heap of broken comb on the floor, glittering with pearls
+    const k = Math.min(1, (t - 2) / 2);
+    c.globalAlpha = k;
+    wash(c, [[180, 470], [240, 440], [330, 432], [430, 436], [520, 446], [560, 472]], P.amber, 151, 0.5, 0.6);
+    for (let i = 0; i < 40; i++) { const hx = 200 + rnd(i, 3) * 340, hy = 446 + rnd(i, 5) * 22; hexPath(c, hx, hy, 6 + rnd(i, 7) * 5); c.strokeStyle = rgba(P.wood, .55); c.lineWidth = 1; c.stroke(); }
+    for (let i = 0; i < 36; i++) drawPearl(c, 190 + rnd(i, 11) * 360, 440 + rnd(i, 13) * 28, 4 + rnd(i, 17) * 4, 4, 5);
+    c.globalAlpha = 1;
+  }
+}
+function startEndAnim(kind) {
+  const rain = [];
+  if (kind === 'fall') for (let i = 0; i < 70; i++) rain.push({ x: 160 + Math.random() * 400, y0: 80 + Math.random() * 200, v: -60 + Math.random() * 40, vx: (Math.random() - 0.5) * 120, r: 5 + Math.random() * 7, d: 0.3 + Math.random() * 3, land: 430 + Math.random() * 40 });
+  endAnim = { t0: performance.now() / 1000, rain };
+}
+
+// ---------- Input: hold to pour; drag a worker to move her ----------
+let beeDrag = null, pointerId = null;
+function toCanvas(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
+function beeHit(px, py) {
+  for (const k of E.cellKeys(S)) {
+    const cl = S.cells[k]; if (!cl || !cl.bee) continue;
+    const [x, y] = E.parse(k), [cx, cy] = cellXY(x, y), [bx, by] = rot(cx + sz * 0.35, cy - sz * 0.55, tiltD);
+    if (Math.hypot(px - bx, py - by) < Math.max(12, sz * 0.38)) return k;
+  }
+  return null;
+}
+function start() { if (!S.started) { S.started = true; save(); } A.unlock && A.unlock(); }
+cv.addEventListener('pointerdown', e => {
+  if (S.ended) return;
+  e.preventDefault(); cv.focus({ preventScroll: true }); start();
+  const [px, py] = toCanvas(e);
+  pointerId = e.pointerId; try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+  const b = beeHit(px, py);
+  if (b && !S.final) { beeDrag = { from: b, x: px, y: py }; return; }
+  const k = cellAt(px, py); if (!k) return;
+  sel = k; hover = k; beginPour(k);
+});
+cv.addEventListener('pointermove', e => {
+  const [px, py] = toCanvas(e);
+  if (beeDrag) { beeDrag.x = px; beeDrag.y = py; hover = cellAt(px, py); return; }
+  const k = cellAt(px, py);
+  if (e.pointerType === 'mouse' || pouring) hover = k;
+  if (pouring && k && k !== pouring) { sel = k; beginPour(k); }
+});
+function endPointer(e) {
+  if (beeDrag) {
+    const [px, py] = toCanvas(e), to = cellAt(px, py);
+    if (to && E.moveBee(S, beeDrag.from, to)) { play('bee'); say(pick(['The worker shrugs and moves cells. She is paid by the cup either way.', 'A worker relocates. She files a change-of-address form with herself.']), 'HR'); save(); }
+    beeDrag = null;
+  }
+  pouring = null; if (e.pointerType !== 'mouse') hover = null;
+}
+cv.addEventListener('pointerup', endPointer); cv.addEventListener('pointercancel', endPointer);
+cv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !pouring && !beeDrag) hover = null; });
+// keyboard: arrows pick a cell, hold Space or Enter to pour
+cv.addEventListener('keydown', e => {
+  if (S.ended) return;
+  const { k, r } = E.shape(S);
+  let [x, y] = sel ? E.parse(sel) : [1, 0];
+  const mv = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (mv) { e.preventDefault(); x = Math.max(-k, Math.min(k, x + mv[0])); y = Math.max(0, Math.min(r - 1, y + mv[1])); sel = E.key(x, y); hover = sel; if (pouring) beginPour(sel); return; }
+  if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); start(); sel ||= E.key(1, 0); hover = sel; beginPour(sel); }
+});
+cv.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') pouring = null; });
+cv.addEventListener('blur', () => { pouring = null; });
+
+let hNag = 0;
+function beginPour(k) {
+  const [x, y] = E.parse(k);
+  if (E.isH(x, y)) { pouring = null; pourH(); return; }
+  if (pouring !== k && S.started && !S.ended) { handle(E.pour(S, k, 0.25)); if (!E.spills(S, k)) play('pour'); }
+  pouring = k;
+}
+function pourH() {
+  if (S.final && L('hinge')) { endGame('fold'); return; }
+  play('deny');
+  const now = performance.now(); if (now - hNag < 2500) return; hNag = now;
+  if (S.final) say('The H cell is solid wax all the way through and does not open. You would need a hinge for that. Hester would like it noted that nobody needs a hinge for that.', 'MEMO · RE: MY CELL');
+  else if (L('hinge')) say('The hinge squeaks. Hester: "That is my cell. It has a hinge now, which I did not approve, and it stays shut until I say so."', 'MEMO · RE: MY CELL');
+  else say(pick(['Hester: "That is my cell. It is the first cell. Everything hangs from it. Do not fill it." Waggle stamps the memo NOTED.', 'The H cell is sealed. Hester has a memo about it, which Waggle has not read, about how it is sealed.']), 'MEMO · RE: MY CELL');
+}
+
+// ---------- Events ----------
+const DROP_LINES = [
+  'Plop. Waggle: "Did you see that? Pearls just jump out when they\'re finished. Oysters wish."',
+  'Another pearl drops into the jar. Waggle calls this "shipping".',
+  'Gravity takes another one. Waggle notes it fell "on purpose, to show off".',
+  'Plop. Hester initials the jar log. Waggle stamps Hester\'s initials NOTED.',
+  'A pearl lands in the jar. Waggle tells it that it is the best one yet. She says this to all of them.',
+];
+const SPILL_LINES = [
+  'Honey runs straight out of the low side. Hester: "The comb is leaning. Pour on the high side." Waggle: "Gravity is having a moment."',
+  'It drips on the floor. Hester sends a memo: RE: THE FLOOR. Pour on the side that\'s up.',
+  'Spilled. Waggle blames the floor for being down there.',
+];
+let lastSpillLog = 0, lastDropLog = 0, beeLogT = 0;
+function handle(evs) {
+  const now = performance.now() / 1000;
+  for (const e of evs) {
+    if (e.type === 'fold' && e.who === 'you') play('fold', e.f);
+    if (e.type === 'spill') {
+      flashes[e.k] = now; const [x, y] = E.parse(e.k), [sx, sy] = screenXY(x, y); drips.push({ x: sx, y: sy + sz * 0.6, vy: 30, t: 0 });
+      if (now - (dripT || 0) > 0.4) { play('spill'); dripT = now; }
+      if (performance.now() - lastSpillLog > 9000) { lastSpillLog = performance.now(); say(pick(SPILL_LINES), 'COMB INTEGRITY'); }
+    }
+    if (e.type === 'drop') {
+      spawnFall(e.k, e.rec);
+      const [x, y] = E.parse(e.k), [sx, sy] = screenXY(x, y);
+      if (e.who === 'you' || floats.length < 6) floats.push({ s: '+' + fmt(e.n), x: sx, y: sy, t: 0, big: e.rec });
+      if (e.who === 'you' || Math.random() < 0.25) play('drop', e.rec);
+      if (e.rec && e.n > 1e3 && Math.log10(e.n) >= Math.floor(Math.log10(S.record)) && performance.now() - lastDropLog > 4000) {
+        lastDropLog = performance.now(); play('record');
+        say(`New deepest pearl: ${fmt(e.n)} layers. Waggle writes to the oysters about it. The oysters do not write back.`, 'RECORD');
+      } else if (e.who === 'you' && performance.now() - lastDropLog > 7000) { lastDropLog = performance.now(); say(pick(DROP_LINES), 'FYI'); }
+      else if (e.who === 'bee' && performance.now() - beeLogT > 40000) { beeLogT = performance.now(); say(`The workers keep pouring: a pearl every ${(E.rating(S) * E.beeTime(S) / Math.max(1, E.bees(S))).toFixed(1)}s between them, ${fmt(E.pearlValue(S))} layers apiece.`, 'FYI'); play('bee'); }
+    }
+    if (e.type === 'final') reachFinal();
+    if (e.type === 'last') endGame('fall');
+  }
+}
+function reachFinal(resumed) {
+  if (!resumed) play('final');
+  showCard('MEMO · RE: The Last Fold', ['From: Hester, Comb Integrity. To: Waggle.', `A pearl of ${fmt(S.record)} layers just went in the jar. By my sums the hook holds exactly that much and not one cup more. Against advice, the Last Fold is approved: pour one more cup into any pearl.`, 'Not the H cell.'], null, resumed ? 9000 : 16000);
+  say('The workers put down their dippers to watch. Hold on any pearl and pour the Last Fold. (Hester says: not the H cell.)', 'MEMO · FINAL');
+  refreshMusic();
+}
+
+// ---------- HUD ----------
+function say(s, hd = 'MEMO') { $('logHd').textContent = hd; $('logText').textContent = s; }
+let cardT = 0;
+function showCard(title, lines, foot, ms = 8000) {
+  const cd = $('card'); cd.innerHTML = '';
+  const h = document.createElement('h3'); h.textContent = title; cd.append(h);
+  for (const l of lines) { const p = document.createElement('p'); p.textContent = l; cd.append(p); }
+  cd.hidden = false; cardT = performance.now() + ms;
+}
+function renderHud() {
+  $('layN').textContent = fmt(S.layers);
+  const b = E.bees(S), R = E.rating(S), pv = E.pearlValue(S);
+  $('rateN').hidden = !!S.ended;
+  const parts = [`a pearl: ${R} cups, ×${E.foldOf(S)} a cup = ${fmt(pv)} layers`, `your cup ${E.pourTime(S).toFixed(2)}s`];
+  if (b) parts.push(`${b} worker${b === 1 ? '' : 's'}: a cup each every ${E.beeTime(S).toFixed(2)}s ≈ ${fmt(b * pv / (R * E.beeTime(S)) * 60)} layers/min`);
+  if (S.route !== 'bolt' && !S.ended) parts.push(`lean ${E.tilt(S).toFixed(1)}° (spills past ${E.TILT_MAX}°)`);
+  $('rateN').textContent = parts.join(' · ');
+  const frac = S.ended ? 1 : Math.min(1, Math.log10(Math.max(1, S.record)) / 30);
+  $('bar').style.width = (frac * 100).toFixed(1) + '%';
+  $('driveR').textContent = S.ended ? (S.endKind === 'fold' ? `one pearl: ${secretNumber()}` : 'one fold more than the hook') : `deepest ${fmt(S.record)} / ${fmt(E.GOAL)}`;
+  const { k, r } = E.shape(S);
+  $('sub').textContent = S.ended ? (S.endKind === 'fold' ? 'Comb Integrity · filed' : 'Comb Integrity · incident report') : `Comb Integrity · ${2 * k + 1} × ${r} comb${S.route === 'bolt' ? ', bolted level' : S.route === 'swing' ? ', swinging free' : ''}`;
+}
+
+// ---------- Shop ----------
+let shopSig = '', newUntil = {}, tipFor = null;
+const shop = $('shop');
+const listShop = () => {
+  if (S.ended) return [];
+  const out = [];
+  for (const u of E.visible(S)) { if (u.choice) out.push({ id: 'choice:bolt', u }, { id: 'choice:swing', u }); else out.push({ id: u.id, u }); }
+  return out;
+};
+const realId = id => id.startsWith('choice:') ? 'choice' : id;
+const affordable = id => S.layers >= E.cost(S, realId(id));
+function renderShop() {
+  for (const id of E.reveal(S)) if (S.started) { newUntil[id] = performance.now() + 9000; play('unlock'); if (id === 'bees') say('HR has approved workers. A worker takes the free cell nearest the hook and pours it on her own, even while you\'re away. Drag her by her wings to move her.', 'MEMO · HR'); if (id === 'choice') say('Hester needs a decision on how the comb hangs, and it is final. Read both memos before you sign one. (Waggle will not.)', 'MEMO · CI-1'); }
+  const tm = performance.now(), list = listShop();
+  $('purse').hidden = !!S.ended; $('purse').innerHTML = ''; const pb = document.createElement('b'); pb.textContent = fmt(S.layers); $('purse').append(pb, ' layers on file to spend');
+  const sig = list.map(x => x.id).join('|');
+  if (sig !== shopSig) {
+    shopSig = sig;
+    shop.replaceChildren(...list.map(({ id, u }) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'up' + (u.silly ? ' odd' : '') + (u.choice ? ' pick' : ''); b.dataset.id = id;
+      b.innerHTML = '<b></b><em></em>';
+      b.setAttribute('aria-describedby', 'tip');
+      hookTip(b, () => upTip(id), () => { if (b.getAttribute('aria-disabled') !== 'true') doBuy(id); else play('deny'); });
+      return b;
+    }));
+  }
+  for (const b of shop.children) {
+    const id = b.dataset.id, rid = realId(id), u = E.UBYID[rid], cost = E.cost(S, rid), can = affordable(id);
+    b.querySelector('b').textContent = id.startsWith('choice:') ? E.ROUTE[id.slice(7)].name : E.nameOf(S, rid);
+    b.querySelector('em').textContent = `${E.fmtS(cost)}${u.lvl ? ` · ${rid === 'bees' ? E.lv(S, rid) + '/' + E.maxOf(S, rid) : '×' + E.lv(S, rid)}` : ''}`;
+    b.setAttribute('aria-disabled', String(!can)); b.classList.toggle('can', can);
+    const isNew = (newUntil[rid] || 0) > tm;
+    b.classList.toggle('new', isNew);
+    let tag = b.querySelector('.tag');
+    if (isNew && !tag) { tag = document.createElement('i'); tag.className = 'tag'; tag.textContent = 'new'; b.append(tag); }
+    if (!isNew && tag) tag.remove();
+  }
+  const all = S.ended ? 0 : E.visible(S).filter(u => affordable(u.id)).length;
+  $('afford').textContent = all ? `· ${all} affordable` : '';
+  if (tipFor && !tipFor.startsWith('bought:')) { const b = shop.querySelector(`[data-id="${tipFor}"]`); if (b) showTip(b, upTip(tipFor)); else hideTip(true); }
+  renderShelf();
+}
+const clone = () => E.load(JSON.parse(JSON.stringify(S)));
+const rateOf = T => E.bees(T) * E.pearlValue(T) / (E.rating(T) * E.beeTime(T)) * 60;
+function effect(id) {
+  if (id.startsWith('choice:')) return id.endsWith('bolt') ? `The comb never leans again (now ${E.tilt(S).toFixed(1)}°). The two Extensions after this add rows: ${E.shape(S).r} → ${E.shape(S).r + 2} rows, ${2 * E.shape(S).k + 1} columns.` : `The comb keeps leaning (now ${E.tilt(S).toFixed(1)}°), but the two Extensions add columns: ${2 * E.shape(S).k + 1} → ${2 * E.shape(S).k + 5}. Swinging settles the honey: workers pour 20% faster.`;
+  const T = clone(); T.layers = 1e300; T.lv[id] = E.lv(T, id) + 1;
+  const u = E.UBYID[id];
+  if (id === 'bees') return `Workers: ${E.bees(S)} → ${E.bees(S) + 1} (${E.cellKeys(S).length} cells on the comb). Worker income ≈ ${fmt(rateOf(S))} → ${fmt(rateOf(S) / Math.max(1, E.bees(S)) * (E.bees(S) + 1) || E.pearlValue(S) / (E.rating(S) * E.beeTime(S)) * 60)} layers/min.`;
+  if (id === 'wax' || id === 'propolis') return `A cell carries ${E.rating(S)} → ${E.rating(T)} cups. A pearl drops at ${fmt(E.pearlValue(S))} → ${fmt(E.pearlValue(T))} layers.`;
+  if (u.fold) return `Every cup: ×${E.foldOf(S)} → ×${E.foldOf(T)}. A full pearl: ${fmt(E.pearlValue(S))} → ${fmt(E.pearlValue(T))} layers. (Thicker Wax is priced in pearls, so it costs more too.)`;
+  if (id === 'spout') return `Your cup fills in ${E.pourTime(S).toFixed(2)}s → ${E.pourTime(T).toFixed(2)}s.`;
+  if (id === 'dance') return `A worker's cup: ${E.beeTime(S).toFixed(2)}s → ${E.beeTime(T).toFixed(2)}s. Worker income ≈ ${fmt(rateOf(S))} → ${fmt(rateOf(T))} layers/min.`;
+  if (u.grows) { const a = E.shape(S), b = E.shape(T); return `The comb: ${2 * a.k + 1} × ${a.r} → ${2 * b.k + 1} × ${b.r} (${E.cellKeys(S).length} → ${E.cellKeys(T).length} cells, room for more workers).`; }
+  return 'Changes no numbers. It stays in the hive for good.';
+}
+function upTip(id) {
+  const rid = realId(id), u = E.UBYID[rid], lvl = E.lv(S, rid);
+  if (id.startsWith('choice:')) { const r = E.ROUTE[id.slice(7)]; return { id, hd: `MEMO ${u.policy} · PICK ONE · FINAL`, name: r.name, desc: r.does, fx: effect(id), joke: r.joke, foot: `Costs ${fmt(E.cost(S, rid))} layers. Signing this one shreds the other memo.` }; }
+  return { id, hd: `MEMO ${u.policy}${u.silly ? ' · NON-ESSENTIAL' : u.lvl ? ` · ${lvl} SO FAR` : ''}`, name: E.nameOf(S, rid), desc: E.doesOf(S, rid), fx: effect(rid), joke: u.joke || '', foot: `Costs ${fmt(E.cost(S, rid))} layers.${rid === 'wax' ? ` (${E.waxPearls(S).toFixed(0)} pearls' worth.)` : ''}` };
+}
+const BUY_LINES = {
+  wax: ['Thicker wax. Waggle tells Hester she "always knew the walls were too thin". Hester wrote the memo saying so.', 'The walls go up a size. The pearls will go deeper. Waggle says this was her idea.'],
+  spout: ['A wider dipper. Waggle says she has always poured this fast, really.', 'The dipper gets a size bigger. So does Waggle\'s confidence, which was already the hive\'s largest.'],
+  bees: ['A new worker signs on and takes a cell. Waggle explains folding to her. The worker already knew.', 'Another worker. She brings her own dipper and a reasonable attitude.'],
+  dance: ['Morning drills: the workers waggle faster. Waggle leads them, in the wrong direction.', 'Another step added to the drills. Nobody can remember the old ones.'],
+  storey1: ['The comb grows a row down. Hester measures it twice and frowns once.'], storey2: ['Another row underneath. Hester raises the hook\'s paperwork to a second binder.'],
+  annex1: ['New columns east and west. Further out, Hester reminds everyone, means more leverage. Waggle hears "more average".'], annex2: ['The far annexes. They reach right to the frame. Hester sharpens a pencil, ominously.'],
+  letter: ['Letter fold: in three, like a letter. Waggle tells the oysters by letter, folded like that.'], book: ['Book fold: ends to the middle, then shut. Waggle has never shut a book before. She is thrilled.'],
+  waggle: ['The Waggle Fold. Waggle patents it. The patent office is also Waggle.'], propolis: ['Propolis glaze, bee glue, over every wall. The comb smells like a pine cone and holds three cups more.'],
+  grow1: ['The comb grows again, the way you chose.'], grow2: ['And again. Hester buys a bigger clipboard.'],
+};
+function doBuy(id) {
+  const rid = realId(id), u = E.UBYID[rid];
+  const route = id.startsWith('choice:') ? id.slice(7) : null;
+  if (!E.buy(S, rid, route)) { play('deny'); return; }
+  if (E.maxed(S, rid) || !u.lvl) hideTip(true);
+  if (route) {
+    play('choice');
+    say(route === 'bolt' ? 'Signed: BOLT IT LEVEL. Two brass bolts go through the frame and the comb will never lean again. Hester looks happier than anyone has ever seen her. It is unsettling.' : 'Signed: LET IT SWING. The frame comes off and the comb hangs free from its hook, swaying gently. Hester files a formal objection, then a second one about the first.', 'MEMO · CI-1 · FINAL');
+    showCard(route === 'bolt' ? 'Bolted level' : 'Swinging free', [E.ROUTE[route].does], null, 7000);
+  } else if (u.silly) { play('stamp'); say(u.joke, 'NON-ESSENTIAL'); }
+  else { play('buy'); say(pick(BUY_LINES[rid] || [u.does]) + (L('stamp') ? ' (Stamped NOTED.)' : ''), `MEMO ${u.policy}`); }
+  save(); renderAll(); refreshMusic();
+}
+
+// ---------- Tooltips ----------
+function hookTip(b, info, act) {
+  b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showTip(b, info()); });
+  b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
+  b.addEventListener('focus', () => { if (!b.dataset.touch) showTip(b, info()); });
+  b.addEventListener('blur', () => hideTip());
+  b.addEventListener('pointerdown', e => { b.dataset.touch = e.pointerType !== 'mouse' ? '1' : ''; });
+  b.addEventListener('click', () => { const it = info(); if (b.dataset.touch && tipFor !== it.id) { showTip(b, it); return; } act(); });
+}
+function showTip(b, it) {
+  const tip = $('tip'); tipFor = it.id;
+  tip.innerHTML = '<span class="hd"></span><div class="in"><b></b><span class="d"></span><span class="fx"></span><i></i><small></small></div>';
+  tip.querySelector('.hd').textContent = it.hd || '';
+  tip.querySelector('b').textContent = it.name;
+  tip.querySelector('.d').textContent = it.desc;
+  tip.querySelector('.fx').textContent = it.fx || ''; tip.querySelector('.fx').hidden = !it.fx;
+  tip.querySelector('i').textContent = it.joke || ''; tip.querySelector('i').hidden = !it.joke;
+  tip.querySelector('small').textContent = it.foot || ''; tip.querySelector('small').hidden = !it.foot;
+  const inline = !!it.inline || innerWidth <= 760;
+  tip.classList.toggle('inline', inline);
+  if (!it.inline) for (const o of document.querySelectorAll('.bought.on')) o.classList.remove('on');
+  if (inline) { const anchor = it.inline ? shelfEl : shop; if (tip.previousElementSibling !== anchor) anchor.after(tip); }
+  else if (tip.parentElement !== document.body) document.body.append(tip);
+  tip.hidden = false;
+  if (inline) { tip.style.left = tip.style.top = ''; return; }
+  const r = b.getBoundingClientRect(), tr = tip.getBoundingClientRect(), col = $('side').getBoundingClientRect();
+  tip.style.left = `${Math.max(8, col.left - tr.width - 16)}px`;
+  tip.style.top = `${Math.max(8, Math.min(innerHeight - tr.height - 8, r.top + r.height / 2 - tr.height / 2))}px`;
+}
+function hideTip(force) {
+  const tip = $('tip');
+  if (tip.classList.contains('inline') && tipFor && tipFor.startsWith('bought:') && force !== true) return;
+  tip.hidden = true; tipFor = null;
+  for (const b of document.querySelectorAll('.bought.on')) b.classList.remove('on');
+}
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.up, .bought')) hideTip(true); });
+
+// ---------- Bought shelf ----------
+const shelfEl = $('bought');
+shelfEl.open = !!S.boughtOpen;
+shelfEl.addEventListener('toggle', () => { if (!shelfEl.open) hideTip(true); if (!!S.boughtOpen === shelfEl.open) return; S.boughtOpen = shelfEl.open; save(); });
+let shelfSig = null;
+function renderShelf() {
+  const list = E.boughtList(S);
+  const sig = list.map(u => u.id).join('|') + S.route;
+  if (sig === shelfSig) return;
+  shelfSig = sig; shelfEl.hidden = !list.length; $('boughtN').textContent = list.length;
+  $('shelf').replaceChildren(...list.map(u => {
+    const b = document.createElement('button');
+    const nm = u.choice ? E.ROUTE[S.route || 'bolt'].name : E.nameOf(S, u.id);
+    b.type = 'button'; b.className = 'bought' + (u.silly ? ' odd' : ''); b.textContent = nm; b.dataset.id = u.id;
+    b.setAttribute('aria-describedby', 'tip');
+    const show = () => { hideTip(true); b.classList.add('on'); showTip(b, { id: 'bought:' + u.id, hd: `MEMO ${u.policy} · ${u.silly ? 'NON-ESSENTIAL, KEPT' : 'APPROVED'}`, name: nm, desc: u.choice ? E.ROUTE[S.route || 'bolt'].does : E.doesOf(S, u.id), joke: u.choice ? E.ROUTE[S.route || 'bolt'].joke : u.joke || '', foot: 'Bought. Stamped NOTED.', inline: true }); };
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
+    b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(true); });
+    b.addEventListener('focus', () => { if (!b.dataset.touch) show(); });
+    b.addEventListener('blur', () => hideTip(true));
+    b.addEventListener('pointerdown', e => { b.dataset.touch = e.pointerType !== 'mouse' ? '1' : ''; });
+    b.addEventListener('click', () => { if (tipFor === 'bought:' + u.id && b.dataset.touch) hideTip(true); else show(); });
+    return b;
+  }));
+}
+function renderAll() { renderHud(); renderShop(); }
+
+// ---------- Ending ----------
+function secretNumber() {
+  const lg = Math.floor((S.logSum || Math.log10(E.GOAL) * Math.max(S.pearls, 1000)) + 30);
+  return `10^${lg.toLocaleString('en-GB')} layers`;
+}
+function timeLine() { const h = Math.floor(S.time / 3600), m = Math.floor(S.time % 3600 / 60); return `⏱ ${h ? `${h}h${String(m).padStart(2, '0')}m` : `${m}m`}`; }
+function endGame(kind, resumed) {
+  if (!resumed) { S.ended = true; S.endedAt = Date.now(); S.endKind = kind; S.final = true; pouring = null; hideTip(true); startEndAnim(kind); play(kind === 'fold' ? 'fold4' : 'collapse'); if (kind === 'fold') setTimeout(() => play('file'), 11500); }
+  $('card').hidden = true;
+  if (kind === 'fold') {
+    $('endH').textContent = 'It all folded up.';
+    $('end1').textContent = 'Waggle poured the Last Fold into the H cell. The brass hinge swung, the hook slid free, and the comb folded in half along it, then in half again, and again: every pearl folded into every other, the way you fold pastry, until there was one pearl.';
+    $('end2').textContent = `It had ${secretNumber()}. That is the answer to Waggle's question: a pearl can hold as many layers as you've got. Then gravity, which had been very patient, took it. It sank, slowly, all the way to the floor, and settled without a sound.`;
+    $('end3').textContent = 'Hester looked at it for a long time. Then she opened her filing cabinet and filed a memo under ANSWERS, the first one in that drawer, and shut it with a small click. Waggle stamped the cabinet NOTED.';
+  } else {
+    $('endH').textContent = 'It all came down.';
+    $('end1').textContent = `Waggle poured the Last Fold, and the hook gave, exactly as Hester's sums said it would: the deepest pearl in the history of bees was ${fmt(S.record)} layers, and the answer to the question is "one fold more than the hook".`;
+    $('end2').textContent = 'The comb came off the hook all at once and fell, slowly, the way honey does, and every pearl in it rolled out and down across the break-room kalimba, one tine at a time, playing a tune nobody had written. It was the most beautiful thing that has ever happened in Comb Integrity.';
+    $('end3').textContent = 'Hester turned her sign back to 0, which she said she had been looking forward to for years. Waggle said she had planned it like that. (Somewhere up by the hook, Hester\'s H cell is still hanging, shut. Some bees say it opens.)';
+  }
+  $('ending').hidden = false;
+  if (!resumed || (S.endedAt && !S.carded)) {
+    const finish = () => {
+      if (S.carded) return; S.carded = true; save();
+      if (!window.DailyGame) return;
+      const lines = kind === 'fold'
+        ? [timeLine(), `🐝 folded the whole comb into one pearl`, `✨ ${secretNumber()}`, '📁 filed under ANSWERS']
+        : [timeLine(), `🐝 deepest pearl: ${fmt(S.record)} layers`, `🫙 ${S.pearls.toLocaleString('en-GB')} pearls`, S.route === 'swing' ? '🪝 let it swing' : '🔩 bolted it level', '💥 days since last collapse: 0'];
+      DailyGame.finish({ lines });
+    };
+    save();
+    if (resumed) finish(); else setTimeout(finish, kind === 'fold' ? 13000 : 7500);
+  }
+  say(kind === 'fold' ? 'Filed under ANSWERS. The hive is very quiet.' : 'INCIDENT REPORT: the comb, the hook, every pearl, the kalimba. Cause: gravity (as advised). Outcome: beautiful.', 'THE END');
+  renderAll(); refreshMusic();
+}
+$('shareBtn').addEventListener('click', () => window.DailyGame && DailyGame.share());
+
+// ---------- Main loop ----------
+let lastT = performance.now(), hudT = 0, saveT = 0, pourSndT = 0;
+function advance() {
+  const now = performance.now(); let dt = Math.min(1, (now - lastT) / 1000); lastT = now;
+  stepFalls(dt);
+  sz += (targetSize() - sz) * Math.min(1, dt * 3);
+  if (cardT && now > cardT) { cardT = 0; $('card').hidden = true; }
+  const th = S.ended ? 0 : E.tilt(S);
+  tiltD += (th - tiltD) * Math.min(1, dt * (reduced ? 10 : 2.5));
+  if (S.ended || !S.started) return;
+  S.time += dt;
+  const evs = [];
+  if (pouring) {
+    evs.push(...E.pour(S, pouring, dt / E.pourTime(S)));
+    if (now - pourSndT > 140) { pourSndT = now; if (!E.spills(S, pouring)) play('pour'); }
+  }
+  const b4 = S.pearls; evs.push(...E.tick(S, dt));
+  for (const e of evs) if (e.type === 'drop') S.logSum = (S.logSum || 0) + Math.log10(e.n);
+  handle(evs);
+}
+function loop(nowMs) {
+  advance();
+  render(nowMs / 1000);
+  if (nowMs - hudT > 200) { hudT = nowMs; renderAll(); refreshMusic(); }
+  if (nowMs - saveT > 5000) { saveT = nowMs; if (!S.ended && S.started) save(); }
+  requestAnimationFrame(loop);
+}
+setInterval(() => { if (document.hidden) { advance(); if (!S.ended && S.started) save(); } }, 1000);
+document.addEventListener('visibilitychange', () => { if (document.hidden && !S.ended && S.started) save(); });
+addEventListener('pagehide', () => { if (!S.ended && S.started) save(); });
+
+// ---------- Start ----------
+spritesReady.then(() => { if (Sprites.sheetRequested()) Sprites.showSheet(); });
+if (DEBUG) window.__game.cellPos = k => { const [x, y] = E.parse(k), [sx, sy] = screenXY(x, y), r = cv.getBoundingClientRect(); return [r.left + sx / W * r.width, r.top + sy / H * r.height]; };
+sz = targetSize(); tiltD = S.ended ? 0 : E.tilt(S);
+if (S.ended) endGame(S.endKind || 'fall', true);
+else {
+  const gone = S.last ? (Date.now() - S.last) / 1000 : 0;
+  if (S.final) reachFinal(true);
+  else if (S.started && gone > 120) {
+    const o = E.offline(S, gone), hrs = gone / 3600;
+    const away = hrs >= 1 ? `${Math.min(hrs, 99).toFixed(1)} hours` : `${Math.round(gone / 60)} minutes`;
+    if (o.pearls > 0) {
+      showCard('MEMO · While you were away', [`${away}${gone > E.OFFLINE_CAP ? ' (the workers only log two hours)' : ''}: the workers kept pouring, at an easy pace, with nobody watching.`, `They dropped ${o.pearls.toLocaleString('en-GB')} pearls into the jar: ${fmt(o.layers)} layers on file.`, 'Waggle was, she says, "supervising".'], null, 11000);
+      say(`Welcome back. The workers dropped ${o.pearls.toLocaleString('en-GB')} pearls while you were away: ${fmt(o.layers)} layers.`, 'WELCOME BACK');
+    } else say(E.bees(S) ? 'Welcome back. The workers were on their break the whole time, which is their right.' : 'Welcome back. The comb is exactly where you left it, hanging from its hook.', 'WELCOME BACK');
+  } else if (S.started) say('Welcome back. The comb is still hanging from its hook. Hold on a cell to pour.', 'WELCOME BACK');
+  else say('Waggle, self-appointed Head of Pearls, read on a button tin that a pearl is "thousands of layers". Bees can beat that: a pearl is just honey, folded like pastry. Hold on a cell to pour; every full cup folds the pearl inside.', 'MEMO · RE: PEARLS');
+}
+renderAll();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

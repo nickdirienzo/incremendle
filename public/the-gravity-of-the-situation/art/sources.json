@@ -1,0 +1,20 @@
+{
+  "lucide-extended--origami-filled.svg": {
+    "icon": "lucide-extended:origami-filled",
+    "set": "Lucide Extended",
+    "setUrl": "https://github.com/applifted/lucide-extended",
+    "author": "Applifted",
+    "license": "ISC",
+    "licenseUrl": "https://github.com/applifted/lucide-extended/blob/main/LICENSE",
+    "source": "https://icon-sets.iconify.design/lucide-extended/origami-filled/"
+  },
+  "lucide-extended--stamp-filled.svg": {
+    "icon": "lucide-extended:stamp-filled",
+    "set": "Lucide Extended",
+    "setUrl": "https://github.com/applifted/lucide-extended",
+    "author": "Applifted",
+    "license": "ISC",
+    "licenseUrl": "https://github.com/applifted/lucide-extended/blob/main/LICENSE",
+    "source": "https://icon-sets.iconify.design/lucide-extended/stamp-filled/"
+  }
+}

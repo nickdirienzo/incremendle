@@ -1835,5 +1835,47 @@
       "topic": "the first damp week of December: a woolly key-cosy, and the damp that jammed the Gatekeeper"
     },
     "palette": "berry-nebula"
+  },
+  {
+    "n": 47,
+    "slug": "the-gravity-of-the-situation",
+    "date": "2026-12-08",
+    "title": "The Gravity of the Situation",
+    "tagline": "Waggle, an overconfident honeybee, is sure a pearl is just honey folded like pastry, so she pours the comb full one cup at a time, and every cup doubles the layers. But the comb hangs from one hook, and Hester from Comb Integrity has done the sums.",
+    "emoji": "🐝🍯",
+    "scale": "absurd: layers up to a nonillion (10^30), and one secret pearl far past that",
+    "minutes": "90–150",
+    "seed": 3081029675,
+    "subject": {
+      "text": "an overconfident honeybee",
+      "emoji": "🐝",
+      "name": "honeybee",
+      "subgroup": "animal-bug",
+      "trait": "overconfident {}"
+    },
+    "verb": "folding",
+    "object": "pearls",
+    "interaction": "pour and fill",
+    "arc": {
+      "drive": "curiosity",
+      "obstacle": "gravity",
+      "turn": "it all collapses beautifully",
+      "initial": "H"
+    },
+    "length": "short (1–3 hours)",
+    "structure": [
+      "limited space to arrange (a grid, shelf or map)",
+      "straight line of upgrades"
+    ],
+    "twist": "a choice you can't take back changes the world",
+    "ending": "a secret ending behind the obvious one",
+    "look": "watercolor",
+    "music": {
+      "style": "kalimba folk",
+      "scale": "major blues"
+    },
+    "tone": "corporate memo",
+    "context": "none",
+    "palette": "sheltzy32"
   }
 ]
