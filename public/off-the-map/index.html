@@ -1,0 +1,1150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Off the Map · Incremendle</title>
+<meta name="description" content="Bodhi, an enormous bubble tea and self-help guru, prints its one-line book on recycled maps, flinging sticky pearls across town to fetch them. Incremendle.">
+<meta property="og:site_name" content="Incremendle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Off the Map">
+<meta property="og:description" content="Bodhi, an enormous bubble tea and self-help guru, needs its one-line book &quot;Lose the Map&quot; on every shelf by January, printed on recycled maps. So it flings sticky pearls across town to fetch them, while readers who took its advice come back lost, wanting refunds, and Maxine the matcha latte prints a rival book across the square.">
+<meta property="og:url" content="https://incremendle.com/off-the-map/">
+<meta property="og:image" content="https://incremendle.com/off-the-map/og.png?v=8cacf7d6">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Off the Map: Bodhi, an enormous bubble tea and self-help guru, needs its one-line book &quot;Lose the Map&quot; on every shelf by January, printed on recycled maps. So it flings sticky pearls across town to fetch them, while readers who took its advice come back lost, wanting refunds, and Maxine the matcha latte prints a rival book across the square.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared/fonts/comfortaa/font.css">
+<link rel="stylesheet" href="/shared/fonts/nunito/font.css">
+<style>
+  :root {
+    --white: #ffffff; --cyan: #0ce6f2; --blue: #0098db; --mid: #1e579c; --navy: #203562; --ink: #252446; --night: #201533;
+    --round: 'Comfortaa', 'Trebuchet MS', sans-serif; --body: 'Nunito', system-ui, sans-serif;
+    color-scheme: dark;
+  }
+  html, body { background: var(--night); color: var(--white); }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; font: 15px/1.45 var(--body);
+    background-image: radial-gradient(ellipse at 20% 0%, rgba(30, 87, 156, .45), transparent 55%), radial-gradient(ellipse at 90% 30%, rgba(12, 230, 242, .08), transparent 45%);
+    background-attachment: fixed;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: max(14px, env(safe-area-inset-top, 0px)) max(40px, env(safe-area-inset-bottom, 0px));
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; }
+  header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 0 0 8px; }
+  h1 { font: 700 28px/1.1 var(--round); margin: 0; letter-spacing: -.5px; }
+  h1 em { font-style: normal; color: var(--cyan); }
+  #sub { font: 13px var(--round); color: rgba(255, 255, 255, .65); }
+  .game { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 18px; align-items: start; }
+  @media (max-width: 760px) { .game { grid-template-columns: 1fr; } }
+  canvas { touch-action: none; }
+  .panel { background: rgba(32, 53, 98, .55); border: 1px solid rgba(12, 230, 242, .28); border-radius: 14px; box-shadow: 0 8px 0 rgba(32, 21, 51, .9); }
+  #stageBox { position: relative; }
+  #stage { display: block; width: 100%; height: auto; aspect-ratio: 720 / 480; border-radius: 14px 14px 0 0; cursor: crosshair; outline: none; }
+  #stage:focus-visible { box-shadow: inset 0 0 0 3px var(--cyan); }
+  #card { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); width: min(90%, 460px); background: rgba(37, 36, 70, .96); border: 2px solid var(--cyan); border-radius: 12px; padding: 10px 14px 12px; font-size: 14px; pointer-events: none; box-shadow: 0 6px 0 rgba(32, 21, 51, .8); }
+  #card h3 { margin: 0 0 4px; font: 700 17px/1.2 var(--round); color: var(--cyan); }
+  #card p { margin: 4px 0 0; }
+  .hud { display: flex; flex-wrap: wrap; gap: 2px 14px; padding: 8px 14px 0; align-items: baseline; }
+  .hud b { font: 700 21px var(--round); }
+  .hud .rate { color: var(--cyan); font-size: 14px; }
+  .stats { padding: 2px 14px 0; font-size: 13px; color: rgba(255, 255, 255, .72); }
+  .stats span + span::before { content: ' · '; color: rgba(12, 230, 242, .6); }
+  .drive { display: grid; grid-template-columns: 150px 1fr auto; gap: 4px 8px; align-items: center; padding: 7px 14px 0; font: 12px var(--round); }
+  .meter { position: relative; height: 12px; border-radius: 6px; overflow: hidden; background: rgba(32, 21, 51, .8); box-shadow: inset 0 0 0 1px rgba(12, 230, 242, .35); }
+  .meter i { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, var(--mid), var(--blue) 60%, var(--cyan)); border-radius: 6px; }
+  .meter.max i { background: repeating-linear-gradient(135deg, var(--white) 0 6px, rgba(255, 255, 255, .7) 6px 12px); }
+  .log { margin: 8px 14px 12px; min-height: 2.9em; font-size: 14px; }
+  .log b { font: 700 11px/1 var(--round); color: var(--night); background: var(--cyan); padding: 3px 7px; margin-right: 7px; border-radius: 9px; vertical-align: 1px; letter-spacing: .4px; }
+  aside { position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow: auto; scrollbar-width: thin; padding: 10px 10px 12px; }
+  @media (max-width: 760px) { aside { position: static; max-height: none; overflow: visible; } }
+  aside h2 { font: 700 19px/1.1 var(--round); margin: 0 0 2px; }
+  aside h2 span { font: 13px var(--body); color: var(--cyan); }
+  .purse { font-size: 13px; margin: 0 0 8px; color: rgba(255, 255, 255, .7); }
+  .purse b { font: 700 15px var(--round); color: var(--white); }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  #top { margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed rgba(12, 230, 242, .3); }
+  #top:empty { display: none; }
+  @media (max-width: 760px) and (min-width: 520px) { .grid2 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .up { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; text-align: left; font: 13px/1.2 var(--body); color: var(--white); background: rgba(37, 36, 70, .85); border: 1px solid rgba(12, 230, 242, .35); border-radius: 10px; padding: 5px 8px 6px; cursor: pointer; box-shadow: 0 3px 0 rgba(32, 21, 51, .9); }
+  .up b { display: block; width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 700 12.5px/1.3 var(--round); }
+  .up em { font-style: normal; font-size: 12.5px; color: rgba(255, 255, 255, .7); }
+  .up.can { background: linear-gradient(180deg, rgba(0, 152, 219, .55), rgba(30, 87, 156, .55)); border-color: var(--cyan); }
+  .up.can em { color: var(--cyan); }
+  .up[aria-disabled="true"] { cursor: default; opacity: .72; }
+  .up.odd b::before { content: '✦ '; color: var(--cyan); }
+  .up.top { border-width: 2px; }
+  .up.new { animation: pulse 1.1s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 4px rgba(12, 230, 242, .55), 0 3px 0 rgba(32, 21, 51, .9); } }
+  .tag { position: absolute; top: -8px; right: -5px; font: 700 10px/1 var(--round); font-style: normal; color: var(--night); background: var(--cyan); padding: 3px 6px; border-radius: 8px; }
+  .up:focus-visible, .bought:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  #bought { margin-top: 10px; font-size: 13px; }
+  #bought summary { cursor: pointer; font: 700 14px var(--round); }
+  .shelf { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .bought { max-width: 128px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 12px/1.2 var(--round); color: var(--white); background: rgba(30, 87, 156, .5); border: 1px solid rgba(12, 230, 242, .35); border-radius: 8px; padding: 4px 7px; cursor: pointer; }
+  .bought.odd::before { content: '✦ '; color: var(--cyan); }
+  .bought.on { background: var(--blue); }
+  #tip { position: fixed; z-index: 50; width: 280px; pointer-events: none; font: 14px/1.4 var(--body); color: var(--white); background: rgba(37, 36, 70, .98); border: 2px solid var(--cyan); border-radius: 12px; box-shadow: 0 6px 0 rgba(32, 21, 51, .9); overflow: hidden; }
+  #tip.inline { position: static; width: auto; margin-top: 8px; pointer-events: auto; }
+  #tip .hd { display: block; font: 700 10.5px/1.3 var(--round); color: var(--night); background: var(--cyan); padding: 4px 10px; letter-spacing: .5px; text-transform: uppercase; }
+  #tip .in { padding: 7px 11px 10px; }
+  #tip b { display: block; font: 700 17px/1.2 var(--round); margin-bottom: 3px; }
+  #tip .fx { display: block; margin-top: 7px; padding: 5px 8px; border-radius: 8px; background: rgba(0, 152, 219, .3); border-left: 3px solid var(--cyan); }
+  #tip i { display: block; margin-top: 7px; padding-top: 6px; border-top: 1px dashed rgba(12, 230, 242, .4); color: rgba(255, 255, 255, .85); }
+  #tip small { display: block; margin-top: 6px; color: var(--cyan); font: 12px var(--round); }
+  #ending { margin-top: 18px; padding: 16px 20px 20px; }
+  #ending h2 { font: 700 26px/1.15 var(--round); margin: 0 0 8px; color: var(--cyan); }
+  #ending p { max-width: 72ch; }
+  #shareBtn, #againBtn { font: 700 16px/1 var(--round); color: var(--night); background: var(--cyan); border: 2px solid var(--cyan); border-radius: 12px; padding: 11px 17px; cursor: pointer; margin: 6px 8px 0 0; box-shadow: 0 4px 0 rgba(32, 21, 51, .9); }
+  #againBtn.quiet { color: var(--cyan); background: transparent; }
+  @media (prefers-reduced-motion: reduce) { .up.new { animation: none; box-shadow: 0 0 0 3px rgba(12, 230, 242, .6); } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "@strudel/web": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/core": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/webaudio": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/soundfonts": "/shared/lib/@strudel/soundfonts@1.3.0/index.mjs"
+} }
+</script>
+<script src="/shared/daily.js" data-day="48" data-credits data-why></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Off the <em>Map</em></h1>
+    <span id="sub">Bodhi's book launch · December</span>
+  </header>
+  <div class="game">
+    <main class="panel">
+      <div id="stageBox">
+        <canvas id="stage" width="720" height="480" tabindex="0" aria-label="A snowy town on a little diorama board, and Bodhi, an enormous bubble tea, by the bus stop. Drag back from anywhere and let go to fire a sticky pearl from Bodhi's straw at a map. Keyboard: arrow keys aim, hold Space and let go to fire."></canvas>
+        <div id="card" hidden></div>
+      </div>
+      <div class="hud">
+        <span><b id="copN">0</b> copies</span>
+        <span class="rate" id="rateN"></span>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="drive"><span id="driveL">Shelves stocked for January</span><span class="meter" id="meterMe"><i id="bar"></i></span><span id="driveR"></span></div>
+      <div class="drive" id="raceRow" hidden><span>Maxine's print run</span><span class="meter" id="meterMax"><i id="barMax"></i></span><span id="maxR"></span></div>
+      <p class="log" id="log"><b id="logHd">BODHI</b><span id="logText"></span></p>
+    </main>
+    <aside id="side" class="panel">
+      <h2>Your Journey <span id="afford"></span></h2>
+      <p class="purse" id="purse"></p>
+      <div id="top" class="grid2"></div>
+      <div id="shop" class="grid2"></div>
+      <details id="bought" hidden><summary>Bought · <span id="boughtN">0</span></summary><div class="shelf" id="shelf"></div></details>
+    </aside>
+  </div>
+  <div id="tip" role="tooltip" hidden></div>
+  <section id="ending" class="panel" hidden>
+    <h2 id="endH">Chapter 2: Here's a Map.</h2>
+    <p id="end1"></p>
+    <p id="end2"></p>
+    <p id="end3"></p>
+    <button id="shareBtn" type="button">Share result</button>
+  </section>
+</div>
+<script type="module">
+import { createAudio, scale } from '/shared/kit/audio.mjs';
+import { createMusic } from '/shared/kit/music.mjs';
+import * as Sprites from '/shared/kit/sprites.mjs';
+import * as E from './economy.mjs';
+
+const $ = id => document.getElementById(id);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DEBUG = location.search.includes('debug');
+const P = { white: '#ffffff', cyan: '#0ce6f2', blue: '#0098db', mid: '#1e579c', navy: '#203562', ink: '#252446', night: '#201533' };
+const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const fmt = E.fmt, fmtS = E.fmtS;
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+// ---------- Save ----------
+const KEY = window.DailyGame ? DailyGame.storageKey('save') : 'di:48:save';
+let raw = null;
+try { raw = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+let S = E.load(raw);
+// A finished save draws the finished world: every place reached, everything bought, the whole map in the cup.
+function finishWorld() {
+  for (const u of E.UPS) if (u.kind === 'once' && !E.lv(S, u.id)) S.lv[u.id] = 1;
+  S.lv.press = E.NP - 1; S.lv.font = Math.max(E.lv(S, 'font'), E.FONTS.length - 1);
+  S.lv.disciple = Math.max(E.lv(S, 'disciple'), 300); S.lv.coach = Math.max(E.lv(S, 'coach'), 40);
+  S.lv.sticky = Math.max(E.lv(S, 'sticky'), 16); S.lv.slurp = Math.max(E.lv(S, 'slurp'), 8); S.lv.affirm = Math.max(E.lv(S, 'affirm'), 8); S.lv.pep = Math.max(E.lv(S, 'pep'), 8);
+  S.total = Math.max(S.total, E.GOAL); S.race = true; S.lost = []; S.still = true;
+  S.seen = E.UPS.map(u => u.id);
+  S.pieces = Array.from({ length: E.NP }, (_, i) => i);
+}
+if (S.ended) finishWorld();
+function save() { S.last = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+// ---------- Sound: A minor pentatonic (A C D E G), like the music box ----------
+const A = createAudio({ sfxTrim: 2.7, musicTrim: 5.2 });
+const N = scale('minor pentatonic', 69);
+const sfx = {
+  draw() { A.tone({ type: 'sine', freq: N(-5), dur: 0.08, vol: 0.06, glide: 1.25 }); },
+  fire() { A.noiseHit('whoosh', { vol: 0.07, dur: 0.18 }); A.tone({ type: 'pluck', freq: N(2), dur: 0.08, vol: 0.14, glide: 1.5 }); },
+  hit(i = 0) { A.tone({ type: 'pluck', freq: N(3 + (i % 8)), dur: 0.1, vol: 0.18 }); A.tone({ type: 'bell', freq: N(8 + (i % 6)), dur: 0.22, vol: 0.09, at: A.now + 0.07 }); },
+  miss() { A.tone({ type: 'sine', freq: N(-3), dur: 0.1, vol: 0.14, glide: 0.6 }); },
+  slurp() { A.tone({ type: 'sine', freq: N(5), dur: 0.22, vol: 0.1, glide: 0.45 }); },
+  disciple() { A.tone({ type: 'pluck', freq: N(10 + Math.floor(Math.random() * 4)), dur: 0.05, vol: 0.05 }); },
+  wave() { A.tone({ type: 'bell', freq: N(-5), dur: 0.7, vol: 0.12 }); A.tone({ type: 'bell', freq: N(-3), dur: 0.7, vol: 0.09, at: A.now + 0.22 }); },
+  pep() { A.tone({ type: 'triangle', freq: N(6 + Math.floor(Math.random() * 3)), dur: 0.05, vol: 0.05, glide: 1.2 }); },
+  calm() { A.tone({ type: 'bell', freq: N(7), dur: 0.2, vol: 0.08 }); A.tone({ type: 'bell', freq: N(9), dur: 0.3, vol: 0.08, at: A.now + 0.1 }); },
+  refund() { A.tone({ type: 'triangle', freq: N(4), dur: 0.12, vol: 0.14, glide: 0.55 }); A.tone({ type: 'triangle', freq: N(1), dur: 0.16, vol: 0.12, glide: 0.6, at: A.now + 0.12 }); },
+  buy() { [0, 2, 4].forEach((d, i) => A.tone({ type: 'pluck', freq: N(d + 5), dur: 0.1, vol: 0.17, at: A.now + i * 0.07 })); A.tone({ type: 'bell', freq: N(12), dur: 0.35, vol: 0.1, at: A.now + 0.22 }); },
+  silly() { [0, 3, 1, 4].forEach((d, i) => A.tone({ type: 'pluck', freq: N(d + 7), dur: 0.12, vol: 0.14, at: A.now + i * 0.09 })); },
+  unlock() { A.tone({ type: 'bell', freq: N(8), dur: 0.14, vol: 0.13 }); A.tone({ type: 'bell', freq: N(11), dur: 0.24, vol: 0.13, at: A.now + 0.11 }); },
+  deny() { A.tone({ type: 'triangle', freq: N(-4), dur: 0.09, vol: 0.15, cutoff: 900 }); },
+  still() { A.tone({ type: 'pad', freq: N(-5), dur: 2.2, vol: 0.07, attack: 0.7 }); [5, 7, 9, 12].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 0.5, vol: 0.07, at: A.now + 0.5 + i * 0.25 })); },
+  race() { for (let i = 0; i < 4; i++) A.noiseHit('snare', { vol: 0.04, dur: 0.04, at: A.now + i * 0.25 }); A.tone({ type: 'bell', freq: N(0), dur: 0.8, vol: 0.12, at: A.now + 1 }); },
+  finale() {
+    A.tone({ type: 'pad', freq: N(-5), dur: 4, vol: 0.09, attack: 0.8 });
+    for (let i = 0; i < 18; i++) A.tone({ type: 'bell', freq: N((i * 2) % 13 + 2), dur: 0.5, vol: 0.08, at: A.now + 0.3 + i * 0.16 });
+    [0, 2, 4, 7].forEach((d, i) => A.tone({ type: 'keys', freq: N(d), dur: 1.4, vol: 0.1, at: A.now + 3.4 + i * 0.3 }));
+  },
+};
+// Levelled with npm run mix (effects peak near -10 dBFS; the ticking ones sit a little under).
+const LEVEL = { draw: 1.4, fire: 1.1, hit: 0.67, miss: 0.82, slurp: 0.85, disciple: 3, wave: 0.55, pep: 1.6, calm: 0.88, refund: 0.58, buy: 0.54, silly: 0.58, unlock: 0.92, deny: 0.62, still: 0.7, race: 0.9, finale: 0.18 };
+for (const [name, m] of Object.entries(LEVEL)) {
+  const fn = sfx[name];
+  sfx[name] = (...a) => {
+    const tone = A.tone, hit = A.noiseHit;
+    A.tone = o => tone({ ...o, vol: (o.vol ?? 0.3) * m }); A.noiseHit = (k, o = {}) => hit(k, { ...o, vol: (o.vol ?? 0.25) * m });
+    try { fn(...a); } finally { A.tone = tone; A.noiseHit = hit; }
+  };
+}
+if (DEBUG) window.__game = { A, sfx, long: ['finale', 'still', 'race'], E, get S() { return S; }, set S(v) { S = v; } };
+const play = (name, ...a) => { if (!document.hidden) sfx[name](...a); };
+
+let music = null, soundtrack = null, makeSoundtrack = null, lastPhase = null;
+const phaseKey = () => E.phaseKey(S);
+function song() { return (soundtrack ??= makeSoundtrack(music.strudel))(phaseKey()); }
+import('./music.mjs').then(m => { makeSoundtrack = m.createSoundtrack; return createMusic(A, { soundfonts: true, song }); })
+  .then(m => { music = m; lastPhase = phaseKey(); music.update(); if (DEBUG) window.__game.music = m; }).catch(e => console.warn('music', e));
+const refreshMusic = () => { const k = phaseKey(); if (k !== lastPhase) { lastPhase = k; if (music) music.update(); } };
+
+// ---------- Canvas & the diorama ----------
+const cv = $('stage'), W = 720, H = 480;
+let ctx = cv.getContext('2d'), dpr = 1;
+function fit() { dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; ctx = cv.getContext('2d'); }
+fit(); addEventListener('resize', fit);
+const rnd = (i, k = 1) => { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
+// Isometric board: grid (gx, gy) -> screen.
+const TW = 56, TH = 28, BX = 372, BY = 186, NB = 9;
+const iso = (gx, gy, z = 0) => [BX + (gx - gy) * TW / 2, BY + (gx + gy) * TH / 2 - z];
+const GRAV = 600, LAUNCH = [226, 123];
+// Places: where their maps flutter (the target) and where the building stands.
+const SPOT = [[300, 252], [352, 262], [404, 300], [440, 222], [500, 258], [572, 312], [600, 228], [645, 250], [596, 128], [560, 66], [648, 58], [694, 26]];
+const VMIN = SPOT.map(([x, y]) => { const dx = x - LAUNCH[0], dh = LAUNCH[1] - y; return Math.sqrt(GRAV * (dh + Math.hypot(dx, dh))); });
+/** The fastest a pearl can leave the straw at this pressure: enough for the place in reach, not the next one. */
+const vmax = () => { const r = E.reach(S); return r >= E.NP - 1 ? VMIN[r] * 1.1 : VMIN[r] + (VMIN[r + 1] - VMIN[r]) * 0.45; };
+
+function poly(c, pts, fill, stroke, lw = 1) { c.beginPath(); pts.forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo'](x, y)); c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw; c.stroke(); } }
+/** An iso box standing on screen point (x, y) (its front-bottom corner at the middle), w wide, d deep, h tall. */
+function box(c, x, y, w, d, h, top, left, right, edge = rgba(P.night, 0.55)) {
+  const hw = w / 2, hd = d / 2;
+  const fl = [x - hw, y - hw / 2], fr = [x + hd, y - hd / 2], b = [x, y];
+  // corners: front (x,y), left (x - w/2... ) using a 2:1 iso
+  const L = [x - w / 2, y - w / 4], R = [x + d / 2, y - d / 4], Bk = [x - w / 2 + d / 2, y - w / 4 - d / 4];
+  poly(c, [[x, y], L, [L[0], L[1] - h], [x, y - h]], left, edge);
+  poly(c, [[x, y], R, [R[0], R[1] - h], [x, y - h]], right, edge);
+  poly(c, [[x, y - h], L.map((v, i) => i ? v - h : v), [Bk[0], Bk[1] - h], R.map((v, i) => i ? v - h : v)], top, edge);
+  return { L, R, Bk, top: y - h };
+}
+function txt(c, s, x, y, size = 12, col = P.white, align = 'center', font = 'round', weight = 700) {
+  c.font = `${weight} ${size}px ${font === 'round' ? "'Comfortaa', sans-serif" : "'Nunito', sans-serif"}`; c.fillStyle = col; c.textAlign = align; c.textBaseline = 'middle'; c.fillText(s, x, y);
+}
+function windows(c, x, y, n, lit = 0.8, t = 0) {
+  for (let i = 0; i < n; i++) { c.fillStyle = rgba(rnd(i + x, 3) > 0.3 ? P.cyan : P.blue, lit); c.fillRect(x + i * 7, y + i * 3.5, 4, 5); }
+}
+function snowCap(c, x, y, w) { c.fillStyle = rgba(P.white, 0.85); c.beginPath(); c.ellipse(x, y, w, w * 0.32, 0, 0, Math.PI * 2); c.fill(); }
+
+// A folded map: the thing everyone's after. Restyled from an icon into the palette.
+const SPR = {};
+async function makeSprites() {
+  const svgCan = async (file, col, size) => Sprites.svgToCanvas(Sprites.recolor(await Sprites.loadSvg(file), col), size, size);
+  const mapC = await svgCan('./art/material-symbols--map-rounded.svg', P.white, 30);
+  // Two-tone: white paper, a cyan route on top, a navy outline so it reads against the snow.
+  const m = Sprites.canvas(34, 34), g = m.getContext('2d');
+  g.drawImage(Sprites.outline(mapC, P.navy, 1), 0, 0);
+  g.strokeStyle = P.cyan; g.lineWidth = 2; g.beginPath(); g.moveTo(9, 22); g.quadraticCurveTo(14, 10, 19, 17); g.quadraticCurveTo(23, 22, 26, 11); g.stroke();
+  g.fillStyle = P.blue; g.beginPath(); g.arc(26, 11, 2.2, 0, Math.PI * 2); g.fill();
+  SPR.map = Sprites.register('map', m);
+  SPR.mega = Sprites.register('megaphone', Sprites.outline(await svgCan('./art/mdi--megaphone.svg', P.cyan, 18), P.night, 1));
+  SPR.book = Sprites.register('book', Sprites.outline(await svgCan('./art/mdi--book-open-variant.svg', P.white, 16), P.night, 1));
+  SPR.scope = Sprites.register('telescope', Sprites.outline(await svgCan('./art/mdi--telescope.svg', P.white, 30), P.mid, 1));
+  const mk = (name, w, h, fn) => { const c = Sprites.canvas(w, h); fn(c.getContext('2d')); SPR[name] = Sprites.register(name, c); };
+  mk('bodhi', 150, 190, g => drawBodhi(g, 75, 182, 0, true));
+  mk('disciple', 30, 40, g => drawDisciple(g, 15, 36, 0, 1, 1));
+  mk('lost', 24, 36, g => drawLost(g, 12, 33, 3, 0));
+  mk('coach', 30, 40, g => drawCoach(g, 15, 36, 2));
+  mk('maxine', 70, 90, g => drawMaxine(g, 35, 84, 0));
+  mk('pearl', 16, 16, g => drawPearl(g, 8, 8, 6));
+}
+const spritesReady = makeSprites().catch(e => console.warn('sprites', e));
+
+// ---------- Characters, drawn by hand ----------
+function drawPearl(c, x, y, r) {
+  c.fillStyle = P.night; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+  c.fillStyle = rgba(P.white, 0.7); c.beginPath(); c.arc(x - r * 0.35, y - r * 0.35, r * 0.3, 0, Math.PI * 2); c.fill();
+}
+/** Bodhi: an enormous clear cup of butterfly-pea milk tea. still: 0..1 (how settled the tea is). */
+function drawBodhi(c, x, y, t, sprite = false, o = {}) {
+  const w = 104, h = 150, top = y - h;
+  const wob = sprite || reduced ? 0 : Math.sin(t * 1.3) * 1.2;
+  const still = o.still || 0;
+  c.save();
+  // shadow
+  c.fillStyle = rgba(P.night, 0.5); c.beginPath(); c.ellipse(x, y + 2, w * 0.6, 12, 0, 0, Math.PI * 2); c.fill();
+  // the cup: tapered, clear plastic
+  const tl = x - w / 2, tr = x + w / 2, bl = x - w * 0.4, br = x + w * 0.4;
+  const cup = () => { c.beginPath(); c.moveTo(tl, top + 18); c.lineTo(bl, y - 8); c.quadraticCurveTo(x, y + 6, br, y - 8); c.lineTo(tr, top + 18); c.closePath(); };
+  cup(); c.fillStyle = rgba(P.white, 0.12); c.fill();
+  c.save(); cup(); c.clip();
+  // tea
+  const lvl = top + 40 + wob;
+  const tg = c.createLinearGradient(0, lvl, 0, y);
+  tg.addColorStop(0, P.blue); tg.addColorStop(1, P.mid);
+  c.fillStyle = tg; c.fillRect(tl - 4, lvl, w + 8, y - lvl + 8);
+  // milk swirl (it settles when the tea is still)
+  c.strokeStyle = rgba(P.white, 0.35 * (1 - still)); c.lineWidth = 6;
+  c.beginPath(); for (let i = 0; i <= 20; i++) { const yy = lvl + 10 + i * 4.5, xx = x + Math.sin(i * 0.55 + t * 0.8) * 26 * (1 - i / 26); i ? c.lineTo(xx, yy) : c.moveTo(xx, yy); } c.stroke();
+  // syrup tiger stripes
+  if (o.syrup) { c.strokeStyle = rgba(P.night, 0.45); c.lineWidth = 4; for (let i = 0; i < 6; i++) { const sx = tl + 10 + i * 17; c.beginPath(); c.moveTo(sx, top + 22); c.quadraticCurveTo(sx + 8, top + 60, sx - 2, top + 96 + (i % 2) * 10); c.stroke(); } }
+  // the map at the bottom: one piece per still moment found
+  if (o.pieces && o.pieces.length) drawCupMap(c, x, y - 22, o.pieces, still, t);
+  // pearls at the bottom
+  const np = 7 + Math.floor((o.sticky || 0) * 0.9);
+  for (let i = 0; i < np; i++) {
+    const px = x - 36 + rnd(i, 4) * 72, py = y - 12 - rnd(i, 5) * 16 - (still ? 0 : Math.max(0, Math.sin(t * 0.9 + i)) * 3);
+    drawPearl(c, px, py, 5 + rnd(i, 6) * 1.5);
+  }
+  c.restore();
+  // cup rim + outline
+  cup(); c.strokeStyle = rgba(P.white, 0.75); c.lineWidth = 2; c.stroke();
+  c.strokeStyle = rgba(P.white, 0.25); c.lineWidth = 6; c.beginPath(); c.moveTo(tl + 10, top + 26); c.lineTo(bl + 8, y - 20); c.stroke();
+  // dome lid
+  c.fillStyle = rgba(P.white, 0.2); c.beginPath(); c.ellipse(x, top + 18, w / 2 + 3, 9, 0, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = rgba(P.white, 0.8); c.lineWidth = 2; c.stroke();
+  c.beginPath(); c.moveTo(tl + 4, top + 16); c.quadraticCurveTo(x, top - 26, tr - 4, top + 16); c.fillStyle = rgba(P.white, 0.14); c.fill(); c.stroke();
+  // face (on the tea, through the cup): serene closed eyes and a smug smile
+  c.strokeStyle = P.white; c.lineWidth = 2.6; c.lineCap = 'round';
+  c.beginPath(); c.arc(x - 18, top + 70, 7, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke();
+  c.beginPath(); c.arc(x + 18, top + 70, 7, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke();
+  c.beginPath(); c.arc(x, top + 82, 10, 0.2 * Math.PI, 0.8 * Math.PI); c.stroke();
+  c.fillStyle = rgba(P.cyan, 0.35); c.beginPath(); c.ellipse(x - 30, top + 84, 7, 4, 0, 0, Math.PI * 2); c.ellipse(x + 30, top + 84, 7, 4, 0, 0, Math.PI * 2); c.fill();
+  // the straw: fat, cyan, leaning toward town; rings for a quicker slurp
+  const sx = x + 14, sy = top - 4;
+  c.save(); c.translate(sx, sy); c.rotate(0.38);
+  c.fillStyle = P.cyan; c.fillRect(-7, -44, 14, 80);
+  c.fillStyle = rgba(P.night, 0.35); for (let i = 0; i < (o.slurp || 0); i++) c.fillRect(-7, -38 + i * 7, 14, 2.5);
+  c.strokeStyle = P.night; c.lineWidth = 1.5; c.strokeRect(-7, -44, 14, 80);
+  c.restore();
+  // headset mic
+  if (o.headset) { c.strokeStyle = P.white; c.lineWidth = 2.5; c.beginPath(); c.arc(x, top + 70, 46, Math.PI * 1.05, Math.PI * 1.32); c.stroke(); c.beginPath(); c.moveTo(x - 44, top + 78); c.quadraticCurveTo(x - 32, top + 96, x - 14, top + 94); c.stroke(); c.fillStyle = P.cyan; c.beginPath(); c.arc(x - 12, top + 94, 4, 0, Math.PI * 2); c.fill(); }
+  // name badge
+  if (o.badge) { c.fillStyle = P.white; c.fillRect(x + 10, top + 104, 36, 22); c.fillStyle = P.blue; c.fillRect(x + 10, top + 104, 36, 7); txt(c, 'HELLO', x + 28, top + 108, 5.5, P.white); txt(c, 'BODHI', x + 28, top + 119, 7.5, P.night); }
+  // pressure gauge on the side
+  if (o.press) {
+    const gx = x - 40, gy = top + 112;
+    c.fillStyle = P.white; c.beginPath(); c.arc(gx, gy, 11, 0, Math.PI * 2); c.fill(); c.strokeStyle = P.night; c.lineWidth = 2; c.stroke();
+    const a = Math.PI * (0.8 + 1.4 * o.press / (E.NP - 1));
+    c.strokeStyle = P.blue; c.lineWidth = 2; c.beginPath(); c.moveTo(gx, gy); c.lineTo(gx + Math.cos(a) * 8, gy + Math.sin(a) * 8); c.stroke();
+  }
+  c.restore();
+}
+/** The Map of Everywhere, a piece at a time, drawn in the pulp at the bottom of the cup. */
+function drawCupMap(c, x, y, pieces, still, t) {
+  const a = 0.25 + still * 0.6;
+  c.save(); c.translate(x, y);
+  for (const p of pieces) {
+    const col = p % 4, row = Math.floor(p / 4), px = -40 + col * 20, py = -10 + row * 9;
+    c.fillStyle = rgba(P.white, a * 0.55); c.fillRect(px, py, 20, 9);
+    c.strokeStyle = rgba(P.navy, a); c.lineWidth = 1.2; c.beginPath();
+    c.moveTo(px + 1, py + 2 + rnd(p, 1) * 5); c.quadraticCurveTo(px + 10, py + rnd(p, 2) * 9, px + 19, py + 2 + rnd(p, 3) * 5); c.stroke();
+    if (p % 3 === 0) { c.fillStyle = rgba(P.cyan, a); c.beginPath(); c.arc(px + 6 + rnd(p, 4) * 8, py + 4, 1.6, 0, Math.PI * 2); c.fill(); }
+  }
+  c.restore();
+}
+/** A disciple: a little cup of tea with a straw. band: sweatband level; bendy: bendy straw. */
+function drawDisciple(c, x, y, t, band, bendy, phase = 0) {
+  const bob = reduced ? 0 : Math.sin(t * 3 + phase) * 0.8;
+  c.fillStyle = rgba(P.white, 0.18); c.beginPath(); c.moveTo(x - 8, y - 22 + bob); c.lineTo(x - 6, y); c.lineTo(x + 6, y); c.lineTo(x + 8, y - 22 + bob); c.closePath(); c.fill();
+  c.fillStyle = P.blue; c.fillRect(x - 7, y - 15 + bob, 14, 14);
+  c.fillStyle = P.night; for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(x - 4 + i * 4, y - 3, 1.8, 0, Math.PI * 2); c.fill(); }
+  c.strokeStyle = rgba(P.white, 0.8); c.lineWidth = 1; c.beginPath(); c.moveTo(x - 8, y - 22 + bob); c.lineTo(x - 6, y); c.lineTo(x + 6, y); c.lineTo(x + 8, y - 22 + bob); c.stroke();
+  c.fillStyle = P.white; c.fillRect(x - 3.5, y - 12 + bob, 1.6, 1.6); c.fillRect(x + 2, y - 12 + bob, 1.6, 1.6);
+  if (band) { c.fillStyle = band > 4 ? P.white : P.cyan; c.fillRect(x - 8, y - 20 + bob, 16, 2.5); }
+  c.strokeStyle = P.cyan; c.lineWidth = 2; c.beginPath(); c.moveTo(x + 2, y - 20 + bob);
+  if (bendy) { c.lineTo(x + 3, y - 27 + bob); c.lineTo(x + 8, y - 31 + bob); } else c.lineTo(x + 5, y - 31 + bob);
+  c.stroke();
+}
+const HATS = ['cap', 'cap', 'flat', 'none', 'none', 'sailor', 'pilot', 'none', 'none', 'hood', 'helmet', 'helmet'];
+/** One of the Lost: a reader who threw their map away, as the book said, and now can't find anything. */
+function drawLost(c, x, y, i, t, calm = 0) {
+  const step = reduced ? 0 : Math.sin(t * 8 + i) * 1.5;
+  const coat = [P.mid, P.navy, P.blue][i % 3];
+  if (calm) {
+    // sitting down, reading, feeling wonderful
+    c.fillStyle = coat; c.fillRect(x - 5, y - 10, 10, 10);
+    c.fillStyle = P.white; c.beginPath(); c.arc(x, y - 14, 4.5, 0, Math.PI * 2); c.fill();
+    if (SPR.book) c.drawImage(SPR.book, x - 8, y - 15, 16, 16); else { c.fillStyle = P.cyan; c.fillRect(x - 6, y - 9, 12, 6); }
+    return;
+  }
+  c.strokeStyle = P.night; c.lineWidth = 2; c.beginPath(); c.moveTo(x - 2, y - 8); c.lineTo(x - 3 - step, y); c.moveTo(x + 2, y - 8); c.lineTo(x + 3 + step, y); c.stroke();
+  c.fillStyle = coat; c.fillRect(x - 5, y - 19, 10, 12);
+  c.fillStyle = P.white; c.beginPath(); c.arc(x, y - 23, 4.5, 0, Math.PI * 2); c.fill();
+  const hat = HATS[i % HATS.length];
+  c.fillStyle = P.navy;
+  if (hat === 'cap') c.fillRect(x - 5, y - 28, 10, 3);
+  if (hat === 'flat') c.fillRect(x - 6, y - 27, 12, 2);
+  if (hat === 'sailor') { c.fillStyle = P.white; c.fillRect(x - 5, y - 29, 10, 3); c.fillStyle = P.blue; c.fillRect(x - 5, y - 27, 10, 1.2); }
+  if (hat === 'pilot') { c.fillRect(x - 5, y - 29, 10, 4); c.fillStyle = P.cyan; c.fillRect(x - 2, y - 28, 4, 1.5); }
+  if (hat === 'hood') { c.beginPath(); c.arc(x, y - 24, 5.5, Math.PI, 0); c.fill(); }
+  if (hat === 'helmet') { c.strokeStyle = P.cyan; c.lineWidth = 1.2; c.beginPath(); c.arc(x, y - 23, 6.5, 0, Math.PI * 2); c.stroke(); }
+  // the question
+  txt(c, '?', x + 7, y - 31, 10, P.cyan);
+}
+function drawCoach(c, x, y, mega) {
+  c.fillStyle = P.white; c.fillRect(x - 6, y - 16, 12, 16);
+  c.fillStyle = P.cyan; c.fillRect(x - 6, y - 10, 12, 4);
+  c.strokeStyle = P.night; c.lineWidth = 1; c.strokeRect(x - 6, y - 16, 12, 16);
+  c.fillStyle = P.night; c.fillRect(x - 3, y - 13, 1.6, 1.6); c.fillRect(x + 2, y - 13, 1.6, 1.6);
+  c.strokeStyle = P.cyan; c.lineWidth = 2; c.beginPath(); c.moveTo(x - 1, y - 16); c.lineTo(x - 2, y - 24); c.stroke();
+  // megaphone, bigger with louder pep talks
+  const s = 1 + Math.min(1.2, mega * 0.12);
+  if (SPR.mega) c.drawImage(SPR.mega, x + 3, y - 11 - 7 * s, 14 * s, 14 * s);
+  else { c.fillStyle = P.cyan; c.beginPath(); c.moveTo(x + 6, y - 11); c.lineTo(x + 6 + 9 * s, y - 11 - 4 * s); c.lineTo(x + 6 + 9 * s, y - 11 + 4 * s); c.closePath(); c.fill(); }
+}
+/** Maxine: a matcha latte (cyan, in this light), guru of Stay Where You Are. */
+function drawMaxine(c, x, y, t, mood = 0) {
+  c.fillStyle = rgba(P.night, 0.45); c.beginPath(); c.ellipse(x, y + 1, 26, 6, 0, 0, Math.PI * 2); c.fill();
+  c.fillStyle = rgba(P.white, 0.25); c.beginPath(); c.moveTo(x - 22, y - 60); c.lineTo(x - 18, y); c.lineTo(x + 18, y); c.lineTo(x + 22, y - 60); c.closePath(); c.fill();
+  const g = c.createLinearGradient(0, y - 52, 0, y); g.addColorStop(0, P.white); g.addColorStop(0.25, P.cyan); g.addColorStop(1, P.blue);
+  c.fillStyle = g; c.beginPath(); c.moveTo(x - 21, y - 52); c.lineTo(x - 18, y - 2); c.lineTo(x + 18, y - 2); c.lineTo(x + 21, y - 52); c.closePath(); c.fill();
+  c.strokeStyle = P.white; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x - 22, y - 60); c.lineTo(x - 18, y); c.lineTo(x + 18, y); c.lineTo(x + 22, y - 60); c.stroke();
+  // latte-art leaf on top
+  c.fillStyle = P.white; c.beginPath(); c.ellipse(x, y - 57, 21, 5, 0, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = P.cyan; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x - 9, y - 57); c.lineTo(x + 9, y - 57); for (let i = -6; i <= 6; i += 4) { c.moveTo(x + i, y - 57); c.lineTo(x + i + 3, y - 60); } c.stroke();
+  // face: one eyebrow up
+  c.fillStyle = P.night; c.beginPath(); c.arc(x - 7, y - 32, 2.2, 0, Math.PI * 2); c.arc(x + 7, y - 32, 2.2, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = P.night; c.lineWidth = 1.6; c.beginPath(); c.moveTo(x + 3, y - 39 - mood * 2); c.lineTo(x + 11, y - 41); c.moveTo(x - 11, y - 38); c.lineTo(x - 3, y - 38); c.stroke();
+  c.beginPath(); if (mood > 0) c.arc(x, y - 26, 5, 0.15 * Math.PI, 0.85 * Math.PI); else { c.moveTo(x - 4, y - 24); c.lineTo(x + 5, y - 25); } c.stroke();
+  // her own straw, perfectly straight (she never goes anywhere)
+  c.strokeStyle = P.white; c.lineWidth = 3; c.beginPath(); c.moveTo(x + 6, y - 58); c.lineTo(x + 6, y - 82); c.stroke();
+}
+
+// ---------- The town ----------
+// Each place: a building (or a hill, a balloon, a satellite, the Moon) and its maps fluttering above it.
+function drawPlace(c, i, t, on) {
+  const [hx, hy] = SPOT[i], dim = on ? 1 : 0.45;
+  c.save(); c.globalAlpha = dim;
+  const bx = hx, by = hy + 44;
+  if (i <= 7) { c.translate(bx, by); c.scale(1.4, 1.4); c.translate(-bx, -by); }
+  switch (i) {
+    case 0: { // Bus Stop: a shelter and a YOU ARE HERE board
+      box(c, bx, by, 26, 12, 20, P.white, P.mid, P.navy);
+      c.fillStyle = P.white; c.fillRect(bx + 10, by - 34, 3, 30); c.fillStyle = P.cyan; c.fillRect(bx + 4, by - 40, 16, 12);
+      txt(c, 'YOU ARE', bx + 12, by - 36, 4.2, P.night); txt(c, 'HERE', bx + 12, by - 31, 4.2, P.night);
+      break; }
+    case 1: { // Newsagent
+      const b = box(c, bx, by, 36, 28, 34, P.white, P.blue, P.mid); windows(c, bx - 16, by - 22, 2);
+      c.fillStyle = P.cyan; c.fillRect(bx + 2, by - 30, 14, 6); txt(c, 'NEWS', bx + 9, by - 27, 4.5, P.night);
+      if (E.lv(S, 'poster')) { // the LET GO poster on the wall
+        c.fillStyle = P.white; c.fillRect(bx - 14, by - 40, 11, 14); drawPearl(c, bx - 8.5, by - 36, 2.2); c.fillStyle = P.cyan; c.fillRect(bx - 9, by - 40, 1, 3);
+        txt(c, 'LET GO', bx - 8.5, by - 29, 3.4, P.night);
+      }
+      break; }
+    case 2: { // Taxi Rank: two little cabs
+      for (const [dx, dy] of [[-12, 0], [10, 6]]) { box(c, bx + dx, by + dy, 18, 10, 8, P.cyan, P.blue, P.mid); c.fillStyle = P.white; c.fillRect(bx + dx - 3, by + dy - 15, 6, 3); }
+      txt(c, 'TAXI', bx, by + 16, 6, P.cyan);
+      break; }
+    case 3: { // Library, with a globe on top
+      box(c, bx, by, 46, 30, 38, P.white, P.mid, P.navy); windows(c, bx - 20, by - 28, 3);
+      c.fillStyle = P.blue; c.beginPath(); c.arc(bx - 4, by - 66, 9, 0, Math.PI * 2); c.fill(); c.strokeStyle = P.white; c.lineWidth = 1.2; c.stroke();
+      c.beginPath(); c.ellipse(bx - 4, by - 66, 4, 9, 0, 0, Math.PI * 2); c.stroke(); c.fillStyle = P.white; c.fillRect(bx - 5, by - 57, 2, 6);
+      break; }
+    case 4: { // Town Hall, with a clock
+      box(c, bx, by, 40, 34, 46, P.white, P.blue, P.mid); windows(c, bx - 18, by - 32, 3);
+      box(c, bx - 4, by - 46, 14, 12, 18, P.white, P.mid, P.navy);
+      c.fillStyle = P.white; c.beginPath(); c.arc(bx - 9, by - 58, 4, 0, Math.PI * 2); c.fill();
+      break; }
+    case 5: { // Harbour: water and a little boat
+      c.fillStyle = rgba(P.blue, 0.7); poly(c, [[bx - 40, by - 6], [bx, by - 26], [bx + 40, by - 6], [bx, by + 14]], rgba(P.blue, 0.75), rgba(P.cyan, 0.5));
+      c.fillStyle = P.white; c.beginPath(); c.moveTo(bx - 12, by - 8); c.lineTo(bx + 12, by - 8); c.lineTo(bx + 7, by - 2); c.lineTo(bx - 7, by - 2); c.closePath(); c.fill();
+      c.fillStyle = P.cyan; c.beginPath(); c.moveTo(bx, by - 30); c.lineTo(bx, by - 10); c.lineTo(bx + 10, by - 12); c.closePath(); c.fill();
+      break; }
+    case 6: { // Airfield: a windsock and a hangar
+      box(c, bx, by, 40, 26, 20, P.white, P.mid, P.navy);
+      c.strokeStyle = P.white; c.lineWidth = 1.5; c.beginPath(); c.moveTo(bx + 22, by - 4); c.lineTo(bx + 22, by - 36); c.stroke();
+      c.fillStyle = P.cyan; c.beginPath(); c.moveTo(bx + 22, by - 36); c.lineTo(bx + 36, by - 33 + Math.sin(t * 3) * 2); c.lineTo(bx + 22, by - 29); c.fill();
+      break; }
+    case 7: { // Map Museum: columns
+      box(c, bx, by, 44, 30, 30, P.white, P.blue, P.mid);
+      c.fillStyle = P.white; for (let k = 0; k < 4; k++) c.fillRect(bx - 20 + k * 5, by - 34 + k * 2.5, 2.5, 22);
+      poly(c, [[bx - 24, by - 36], [bx - 4, by - 52], [bx + 4, by - 44], [bx - 16, by - 28]], P.white);
+      break; }
+    case 8: { // Observatory on a floating hill
+      c.fillStyle = P.mid; c.beginPath(); c.ellipse(bx, by - 10, 34, 12, 0, 0, Math.PI * 2); c.fill();
+      c.fillStyle = P.navy; c.beginPath(); c.moveTo(bx - 34, by - 10); c.quadraticCurveTo(bx, by + 30, bx + 34, by - 10); c.fill();
+      snowCap(c, bx, by - 12, 28);
+      c.fillStyle = P.white; c.fillRect(bx - 10, by - 28, 20, 14); c.beginPath(); c.arc(bx, by - 28, 10, Math.PI, 0); c.fill();
+      if (SPR.scope) c.drawImage(SPR.scope, bx - 2, by - 52, 22, 22);
+      break; }
+    case 9: { // Weather Station: a balloon with an instrument box
+      c.fillStyle = P.white; c.beginPath(); c.arc(bx, by - 30 + Math.sin(t) * 2, 14, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = P.white; c.lineWidth = 1; c.beginPath(); c.moveTo(bx, by - 16 + Math.sin(t) * 2); c.lineTo(bx, by - 2); c.stroke();
+      c.fillStyle = P.cyan; c.fillRect(bx - 4, by - 2, 8, 6);
+      break; }
+    case 10: { // Satellite
+      c.save(); c.translate(bx, by - 30); c.rotate(Math.sin(t * 0.3) * 0.2);
+      c.fillStyle = P.cyan; c.fillRect(-26, -5, 16, 10); c.fillRect(10, -5, 16, 10); c.fillStyle = P.white; c.fillRect(-8, -7, 16, 14);
+      c.strokeStyle = P.night; c.lineWidth = 1; for (const sx of [-22, -16, 14, 20]) { c.beginPath(); c.moveTo(sx, -5); c.lineTo(sx, 5); c.stroke(); }
+      c.restore(); break; }
+    case 11: { // The Moon
+      c.fillStyle = P.white; c.beginPath(); c.arc(bx + 4, by - 34, 30, 0, Math.PI * 2); c.fill();
+      c.fillStyle = rgba(P.cyan, 0.35); for (const [cx, cy, r] of [[-8, -40, 6], [12, -26, 8], [14, -46, 4], [-4, -20, 3]]) { c.beginPath(); c.arc(bx + 4 + cx, by - 34 + cy + 6, r, 0, Math.PI * 2); c.fill(); }
+      // a tiny flag, for whoever's maps these were
+      c.strokeStyle = P.navy; c.lineWidth = 1; c.beginPath(); c.moveTo(bx - 14, by - 50); c.lineTo(bx - 14, by - 62); c.stroke(); c.fillStyle = P.blue; c.fillRect(bx - 14, by - 62, 7, 4);
+      break; }
+  }
+  c.restore();
+}
+/** The maps fluttering over a place in reach: the target. */
+function drawMaps(c, i, t, on) {
+  const [x, y] = SPOT[i];
+  if (!SPR.map) return;
+  c.save();
+  if (!on) { c.globalAlpha = 0.25; }
+  const n = on ? 3 : 1;
+  for (let k = 0; k < n; k++) {
+    const fx = x + (k - (n - 1) / 2) * 9 + (reduced ? 0 : Math.sin(t * 1.7 + k * 2 + i) * 3), fy = y + (reduced ? 0 : Math.cos(t * 1.3 + k + i) * 3) - k * 2;
+    const s = 0.62 + 0.08 * Math.sin(t * 2.3 + k);
+    c.save(); c.translate(fx, fy); c.rotate(Math.sin(t * 1.1 + k + i) * 0.25); c.scale(s, s * (0.85 + 0.15 * Math.sin(t * 4 + k)));
+    c.drawImage(SPR.map, -17, -17); c.restore();
+  }
+  if (!on) { c.strokeStyle = rgba(P.white, 0.6); c.setLineDash([3, 3]); c.lineWidth = 1; c.beginPath(); c.arc(x, y, 15, 0, Math.PI * 2); c.stroke(); c.setLineDash([]); }
+  c.restore();
+}
+
+// ---------- Board, sky, props ----------
+const flakes = Array.from({ length: 70 }, (_, i) => ({ x: rnd(i, 1) * W, y: rnd(i, 2) * H, s: 0.6 + rnd(i, 3) * 1.6, v: 8 + rnd(i, 4) * 14 }));
+function drawSky(c, t) {
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, P.night); g.addColorStop(0.6, P.ink); g.addColorStop(1, P.navy);
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.fillStyle = rgba(P.white, 0.6);
+  for (let i = 0; i < 50; i++) { const tw = reduced ? 1 : 0.5 + 0.5 * Math.sin(t * 1.5 + i); c.globalAlpha = 0.3 + 0.5 * tw; c.fillRect(rnd(i, 7) * W, rnd(i, 8) * 200, 1.4, 1.4); }
+  c.globalAlpha = 1;
+}
+// The board and its wings: the main square, the disciples' terrace on the left, the airfield's back corner, the pier.
+const SLABS = [[3, -3, 9, 0], [-4.2, 3, 0, 9], [0, 0, NB, NB], [9, 1, 11, 4]];
+function drawSlab(c, [x0, y0, x1, y1]) {
+  const D = 28, l = iso(x0, y1), b = iso(x1, y1), r = iso(x1, y0);
+  poly(c, [l, b, [b[0], b[1] + D], [l[0], l[1] + D]], P.mid, rgba(P.night, 0.6));
+  poly(c, [b, r, [r[0], r[1] + D], [b[0], b[1] + D]], P.navy, rgba(P.night, 0.6));
+  poly(c, [[l[0], l[1] + 6], [b[0], b[1] + 6], [b[0], b[1] + 9], [l[0], l[1] + 9]], rgba(P.cyan, 0.4));
+  poly(c, [[b[0], b[1] + 6], [r[0], r[1] + 6], [r[0], r[1] + 9], [b[0], b[1] + 9]], rgba(P.cyan, 0.25));
+  for (let gx = x0; gx < x1 - 1e-6; gx++) for (let gy = y0; gy < y1 - 1e-6; gy++) {
+    const ex = Math.min(gx + 1, x1), ey = Math.min(gy + 1, y1), shade = (Math.floor(gx) + Math.floor(gy)) % 2 ? 0.92 : 0.84;
+    poly(c, [iso(gx, gy), iso(ex, gy), iso(ex, ey), iso(gx, ey)], rgba(P.white, shade * 0.9), rgba(P.cyan, 0.12));
+  }
+}
+function drawBoard(c, t) {
+  for (const sl of SLABS) drawSlab(c, sl);
+  // the road the Lost walk in on
+  c.strokeStyle = rgba(P.mid, 0.45); c.lineWidth = 16; c.lineCap = 'round'; c.beginPath(); c.moveTo(ROAD[0][0], ROAD[0][1]); c.lineTo(ROAD[1][0], ROAD[1][1]); c.stroke();
+  c.strokeStyle = rgba(P.white, 0.7); c.lineWidth = 1.5; c.setLineDash([6, 8]); c.beginPath(); c.moveTo(ROAD[0][0], ROAD[0][1]); c.lineTo(ROAD[1][0], ROAD[1][1]); c.stroke(); c.setLineDash([]);
+}
+const ROAD = [[560, 352], [262, 336]];
+const lerp = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+function lostXY(L) { const [x, y] = lerp(ROAD[0], ROAD[1], clamp(L.p, 0, 1)); return [x + (L.lane - 2) * 3, y + (L.lane - 2) * 4]; }
+const BODHI = [196, 318];
+const MAXINE = [420, 398];
+function discXY(k) { const col = k % 5, row = Math.floor(k / 5); return iso(-4.0 + col * 0.42, 5.0 + row * 0.36); }
+function coachXY(k) { const [x, y] = lerp(ROAD[0], ROAD[1], 0.42 + (k % 7) * 0.075); return [x + Math.floor(k / 7) * 6, y - 14 - Math.floor(k / 7) * 11]; }
+
+function drawProps(c, t) {
+  const [x, y] = BODHI;
+  if (E.lv(S, 'cushion')) { c.fillStyle = P.cyan; c.beginPath(); c.ellipse(x, y + 4, 62, 16, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = rgba(P.white, 0.4); c.beginPath(); c.ellipse(x - 10, y, 40, 8, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = P.white; for (const a of [0, 1.6, 3.1, 4.7]) { c.beginPath(); c.arc(x + Math.cos(a) * 58, y + 4 + Math.sin(a) * 14, 3, 0, Math.PI * 2); c.fill(); } }
+  // the font sign: the book's current type size
+  const fx = 372, fy = 214;
+  c.fillStyle = P.white; c.fillRect(fx - 1, fy - 34, 2, 34);
+  c.fillStyle = P.navy; c.fillRect(fx - 36, fy - 52, 72, 22); c.strokeStyle = P.cyan; c.lineWidth = 1.5; c.strokeRect(fx - 36, fy - 52, 72, 22);
+  txt(c, 'LOSE THE MAP', fx, fy - 46, 5.5, P.cyan); txt(c, 'now in ' + E.fontName(S), fx, fy - 37, E.lv(S, 'font') > 6 ? 4 : 6, P.white);
+  // book stacks: copies made (paperbacks thinner, more of them)
+  const stacks = Math.min(6, 1 + Math.floor(Math.log10(Math.max(1, S.total)) / 3));
+  for (let k = 0; k < stacks; k++) {
+    const sx = 270 + k * 12, sy = 376 - k * 3, n = 3 + (k % 3) + (E.lv(S, 'paper') ? 2 : 0);
+    for (let j = 0; j < n; j++) { c.fillStyle = j % 2 ? P.blue : P.white; c.fillRect(sx - 6, sy - j * (E.lv(S, 'paper') ? 2.4 : 3.4), 12, E.lv(S, 'paper') ? 2.2 : 3.2); }
+  }
+  if (E.lv(S, 'thermos')) { c.fillStyle = P.mid; c.fillRect(256, 300, 12, 24); c.fillStyle = P.white; c.fillRect(256, 296, 12, 5); c.fillStyle = P.cyan; c.fillRect(256, 310, 12, 3); }
+  if (E.lv(S, 'audio')) { // a speaker playing the audiobook, slowly
+    box(c, 252, 352, 14, 10, 16, P.navy, P.mid, P.navy); c.fillStyle = P.cyan; c.beginPath(); c.arc(247, 339, 3, 0, Math.PI * 2); c.fill();
+    if (!reduced) { c.strokeStyle = rgba(P.cyan, 0.6); c.lineWidth = 1; for (let k = 1; k <= 2; k++) { c.beginPath(); c.arc(247, 339, 4 + k * 4 + (t * 6 % 4), -0.7, 0.7); c.stroke(); } }
+  }
+  if (E.lv(S, 'vision')) { // the vision board: pins and string. It is a map.
+    const vx = 100, vy = 282;
+    c.strokeStyle = P.white; c.lineWidth = 2; c.beginPath(); c.moveTo(vx, vy); c.lineTo(vx - 8, vy + 30); c.moveTo(vx + 30, vy); c.lineTo(vx + 38, vy + 30); c.stroke();
+    c.fillStyle = P.white; c.fillRect(vx - 4, vy - 28, 38, 30); c.strokeStyle = P.navy; c.strokeRect(vx - 4, vy - 28, 38, 30);
+    const pins = [[2, -22], [14, -12], [26, -20], [8, -4], [24, -6]];
+    c.strokeStyle = P.blue; c.lineWidth = 1; c.beginPath(); pins.forEach(([a, b], k) => c[k ? 'lineTo' : 'moveTo'](vx + a, vy + b)); c.stroke();
+    c.fillStyle = P.cyan; for (const [a, b] of pins) { c.beginPath(); c.arc(vx + a, vy + b, 2, 0, Math.PI * 2); c.fill(); }
+  }
+  if (E.lv(S, 'foreword')) { // the blurb billboard
+    const bx = 120, by = 150;
+    c.fillStyle = P.white; c.fillRect(bx + 20, by + 26, 3, 30);
+    c.fillStyle = P.blue; c.fillRect(bx - 10, by - 4, 66, 32); c.strokeStyle = P.white; c.lineWidth = 1.5; c.strokeRect(bx - 10, by - 4, 66, 32);
+    txt(c, '"Life-changing."', bx + 23, by + 6, 6.5, P.white); txt(c, '— Bodhi', bx + 23, by + 18, 6, P.cyan);
+  }
+}
+function drawMaxineStall(c, t) {
+  const [x, y] = MAXINE;
+  // her stall and sign
+  box(c, x - 46, y + 10, 40, 20, 18, P.cyan, P.blue, P.mid);
+  c.fillStyle = P.white; c.fillRect(x - 62, y - 50, 2, 40); c.fillRect(x - 26, y - 58, 2, 40);
+  poly(c, [[x - 68, y - 60], [x - 18, y - 70], [x - 18, y - 52], [x - 68, y - 42]], P.navy, P.cyan, 1.2);
+  txt(c, 'STAY WHERE', x - 43, y - 60, 5.5, P.white); txt(c, 'YOU ARE', x - 43, y - 52, 5.5, P.cyan);
+  const mood = S.ended ? 1 : 0;
+  drawMaxine(c, x, y, t, mood);
+  if (E.lv(S, 'present')) { // the present, wrapped in the one road map Bodhi couldn't pulp
+    const px = x + 34, py = y - 2;
+    box(c, px, py, 18, 16, 14, P.white, rgba(P.white, 0.85), rgba(P.white, 0.7));
+    c.strokeStyle = P.blue; c.lineWidth = 1; c.beginPath(); c.moveTo(px - 8, py - 8); c.quadraticCurveTo(px - 2, py - 14, px + 4, py - 6); c.moveTo(px + 2, py - 18); c.lineTo(px + 8, py - 10); c.stroke();
+    c.strokeStyle = P.cyan; c.lineWidth = 2; c.beginPath(); c.moveTo(px, py); c.lineTo(px, py - 14); c.lineTo(px - 1, py - 22); c.stroke();
+    c.fillStyle = P.cyan; c.beginPath(); c.ellipse(px - 4, py - 24, 4, 2.5, -0.4, 0, Math.PI * 2); c.ellipse(px + 3, py - 24, 4, 2.5, 0.4, 0, Math.PI * 2); c.fill();
+  }
+}
+
+// ---------- Flying things ----------
+let pearl = null;   // { x, y, vx, vy, state: 'fly' | 'stick' | 'home', place, t }
+const fx = [];      // floating texts and sparkles
+const shots = [];   // disciples' and coaches' little projectiles (visual only)
+const readers = []; // calmed Lost, sitting and reading for a bit
+function floatText(x, y, s, col = P.cyan, size = 13) { fx.push({ x, y, s, col, size, t: 0 }); if (fx.length > 40) fx.shift(); }
+
+function firePearl(vx, vy) {
+  if (pearl || S.ended) return;
+  start();
+  pearl = { x: LAUNCH[0], y: LAUNCH[1], vx, vy, state: 'fly', place: -1, t: 0 };
+  S.shots++;
+  play('fire');
+}
+function stepPearl(dt) {
+  if (!pearl) return;
+  const p = pearl; p.t += dt;
+  if (p.state === 'fly') {
+    const steps = 4;
+    for (let k = 0; k < steps; k++) {
+      const h = dt / steps;
+      p.vy += GRAV * h; p.x += p.vx * h; p.y += p.vy * h;
+      for (let i = 0; i <= E.reach(S); i++) {
+        const [sx, sy] = SPOT[i];
+        if (Math.hypot(p.x - sx, p.y - sy) < 20) { p.state = 'stick'; p.place = i; p.t = 0; landHit(i); return; }
+      }
+      if (p.y > H + 20 || p.x > W + 30 || p.x < -30 || p.y > 440 && p.vy > 0) { p.state = 'home'; p.t = 0; p.from = [p.x, Math.min(p.y, H)]; play('miss'); return; }
+    }
+  } else if (p.state === 'stick') {
+    if (p.t > 0.12) { p.state = 'home'; p.t = 0; p.from = [p.x, p.y]; play('slurp'); }
+  } else if (p.state === 'home') {
+    const k = p.t / E.reel(S);
+    if (k >= 1) { pearl = null; return; }
+    const e = k * k * (3 - 2 * k);
+    [p.x, p.y] = lerp(p.from, LAUNCH, e);
+  }
+}
+function landHit(i) {
+  const c = E.hit(S, i);
+  play('hit', i);
+  floatText(SPOT[i][0], SPOT[i][1] - 18, '+' + fmtS(c));
+  if (S.hits === 1) say(`A map from ${E.PLACES[i].name}, slurped home and soaking. It will be ${fmt(c)} ${c === 1 ? 'copy' : 'copies'} of "Lose the Map". This is how the journey begins: one map at a time.`, 'BODHI');
+  else if (Math.random() < 0.06) say(pick(HIT_LINES).replace('$P', E.PLACES[i].name).replace('$W', E.PLACES[i].what), 'BODHI');
+}
+const HIT_LINES = [
+  'Another map lets go. Bodhi feels it leave the world a little freer.', 'Soaking nicely. Bodhi reminds the map it is "more than its roads".',
+  '$W from $P, now pulp. Bodhi says that is where everyone ends up, eventually, spiritually.', 'Pulped. The tea gets a bit papery. Bodhi calls that "body".',
+  'A clean hit. Bodhi did not aim, it says. It simply intended.', 'Somebody at $P says "hey, that was my map". Bodhi blesses them.',
+];
+
+// ---------- Aim & release ----------
+let aim = null;        // { sx, sy, x, y, t0, stillT, lastX, lastY }
+let keyAim = { ang: -0.6, pow: 0.6 }, keyHeld = false;
+function toCanvas(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
+/** The launch velocity for a drag: pull back from where you pressed, like a slingshot. */
+function aimVel(a) {
+  const dx = a.sx - a.x, dy = a.sy - a.y, len = Math.hypot(dx, dy);
+  if (len < 6) return null;
+  const pow = Math.min(1, len / 150) * vmax();
+  return [dx / len * pow, dy / len * pow];
+}
+function keyVel() { const v = keyAim.pow * vmax(); return [Math.cos(keyAim.ang) * v, Math.sin(keyAim.ang) * v]; }
+function start() { if (!S.started) { S.started = true; save(); } }
+cv.addEventListener('pointerdown', e => {
+  if (S.ended) return;
+  start(); cv.focus({ preventScroll: true });
+  const [x, y] = toCanvas(e);
+  aim = { sx: x, sy: y, x, y, t0: performance.now(), stillT: 0, lastX: x, lastY: y, still: false };
+  try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+});
+cv.addEventListener('pointermove', e => {
+  if (!aim) return;
+  const [x, y] = toCanvas(e);
+  aim.x = x; aim.y = y;
+});
+function release() {
+  if (!aim) return;
+  const v = aimVel(aim), wasStill = aim.still;
+  aim = null; S.stillK = 0;
+  if (v && !wasStill) firePearl(v[0], v[1]);
+  else if (!v && !wasStill && !pearl) { // a tap: a gentle lob at the bus stop, the nearest maps (aim for the far ones)
+    const vel = solveShot(0); if (vel) firePearl(vel[0], vel[1]);
+  }
+}
+cv.addEventListener('pointerup', release); cv.addEventListener('pointercancel', () => { aim = null; S.stillK = 0; });
+cv.addEventListener('keydown', e => {
+  if (S.ended) return;
+  const k = e.key;
+  if (k === 'ArrowLeft' || k === 'ArrowRight') { keyAim.ang = clamp(keyAim.ang + (k === 'ArrowLeft' ? -0.04 : 0.04), -1.5, 0.6); e.preventDefault(); }
+  if (k === 'ArrowUp' || k === 'ArrowDown') { keyAim.pow = clamp(keyAim.pow + (k === 'ArrowUp' ? 0.03 : -0.03), 0.1, 1); e.preventDefault(); }
+  if ((k === ' ' || k === 'Enter') && !keyHeld) { keyHeld = true; start(); aim = { key: true, t0: performance.now(), stillT: 0, still: false }; e.preventDefault(); }
+});
+cv.addEventListener('keyup', e => {
+  if ((e.key === ' ' || e.key === 'Enter') && keyHeld) { keyHeld = false; const was = aim && aim.still; aim = null; S.stillK = 0; if (!was) { const v = keyVel(); firePearl(v[0], v[1]); } }
+});
+cv.addEventListener('blur', () => { keyHeld = false; if (aim && aim.key) aim = null; });
+/** A lob that lands on place i, if one exists at this pressure (for taps and the keyboard). */
+function solveShot(i) {
+  const [tx, ty] = SPOT[i], dx = tx - LAUNCH[0], dy = ty - LAUNCH[1], v = vmax() * 0.98;
+  const g = GRAV, disc = v ** 4 - g * (g * dx * dx - 2 * dy * v * v);
+  if (disc < 0) return null;
+  const ang = Math.atan2(v * v - Math.sqrt(disc), g * dx); // the flatter arc
+  return [Math.cos(ang) * v, -Math.sin(ang) * v];
+}
+function trajectory(vx, vy, n = 26) {
+  const pts = []; let x = LAUNCH[0], y = LAUNCH[1];
+  for (let i = 0; i < n; i++) { const h = 0.045; x += vx * h; vy += GRAV * h; y += vy * h; pts.push([x, y]); if (y > H) break; }
+  return pts;
+}
+
+// ---------- The still tea (hidden: hold your aim, don't let go) ----------
+const STILL_SECS = 3;
+function stepStill(dt) {
+  if (!aim || aim.still) { if (!aim) S.stillK = Math.max(0, (S.stillK || 0) - dt * 2); return; }
+  const moved = aim.key ? 0 : Math.hypot(aim.x - aim.lastX, aim.y - aim.lastY);
+  if (!aim.key) { aim.lastX = aim.x; aim.lastY = aim.y; }
+  if (moved > 2.5) { aim.stillT = 0; S.stillK = Math.max(0, (S.stillK || 0) - dt * 3); return; }
+  aim.stillT += dt; S.stillK = clamp(aim.stillT / STILL_SECS, 0, 1);
+  if (aim.stillT >= STILL_SECS) { aim.still = true; stillMoment(); }
+}
+function stillMoment() {
+  play('still');
+  const first = !S.still; S.still = true;
+  const avail = E.piecesAvail(S);
+  if (S.pieces.length < avail) {
+    const p = S.pieces.length; S.pieces.push(p);
+    floatText(BODHI[0], BODHI[1] - 40, 'a piece of a map', P.white, 12);
+    say(first
+      ? 'You held on and didn\'t let go, and the tea went still. The pulp settled at the bottom of the cup and, for a moment, it looked like… a piece of a map. Bodhi says it is a mandala. (+10% copies from every map, for good.)'
+      : `The tea goes still again. Another piece settles at the bottom, next to the others: ${S.pieces.length} of ${E.NP}. They fit together. Bodhi says that is what mandalas do. (+10% copies.)`, 'STILLNESS');
+  } else say(`The tea goes still. The pieces at the bottom lie quietly where they are (${S.pieces.length} of ${E.NP}). Nothing new yet: more maps from farther away, more to see.`, 'STILLNESS');
+  save(); renderAll();
+}
+
+// ---------- Lines ----------
+function say(s, hd = 'BODHI') { $('logHd').textContent = hd; $('logText').textContent = s; }
+let cardT = 0;
+function showCard(title, lines, ms = 9000) {
+  const cd = $('card'); cd.innerHTML = '';
+  const h = document.createElement('h3'); h.textContent = title; cd.append(h);
+  for (const l of lines) { const p = document.createElement('p'); p.textContent = l; cd.append(p); }
+  cd.hidden = false; cardT = performance.now() + ms;
+}
+const DISC_LINES = ['A disciple fires its straw and whispers "I am enough." It is not quite enough to reach, but it tries again.', 'The disciples chant softly while they slurp. Someone has started a rota.', 'A disciple brings Bodhi a map and asks if it can keep it. Bodhi says, kindly, no.', 'The disciples hold a sharing circle about straws.'];
+const WAVE_LINES = ['Here come the Lost, up the road. They read the book, threw their maps away, and now they can\'t find the bus station.', 'More of the Lost. One of them is holding the book upside down, as if it might be a map that way.', 'A wave of the Lost. They\'d like a refund, and also directions.', 'The Lost again. A few of them were calmed last time and have, regrettably, got lost again since.'];
+
+// ---------- Render ----------
+let shake = 0;
+function render(t) {
+  const c = ctx;
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  drawSky(c, t);
+  // far places first (sky), then the board
+  const r = E.reach(S);
+  for (const i of [11, 10, 9, 8]) { drawPlace(c, i, t, i <= r); }
+  drawBoard(c, t);
+  // a lit path of the vision of pressure: places drawn back to front
+  for (const i of [3, 4, 6, 1, 0, 7, 2, 5]) drawPlace(c, i, t, i <= r);
+  drawProps(c, t);
+  // disciples, behind Bodhi
+  const nd = E.disciples(S), shown = Math.min(nd, 48);
+  for (let k = shown - 1; k >= 0; k--) { const [x, y] = discXY(k); drawDisciple(c, x, y, t, E.lv(S, 'affirm'), E.lv(S, 'bendy'), k); }
+  if (nd > shown) { txt(c, `×${nd}`, 40, 214, 11, P.white); }
+  // Bodhi
+  drawBodhi(c, BODHI[0], BODHI[1], t, false, { still: S.stillK || 0, syrup: E.lv(S, 'syrup'), sticky: E.lv(S, 'sticky'), slurp: E.lv(S, 'slurp'), headset: E.lv(S, 'headset'), badge: E.lv(S, 'badge'), press: E.reach(S), pieces: S.pieces });
+  // coaches by the road
+  const nc = Math.min(E.coaches(S), 18);
+  for (let k = 0; k < nc; k++) { const [x, y] = coachXY(k); drawCoach(c, x, y, E.lv(S, 'pep')); }
+  if (E.coaches(S) > nc) txt(c, `×${E.coaches(S)}`, coachXY(0)[0] + 24, coachXY(0)[1] - 26, 10, P.white);
+  // the Lost
+  for (const L of S.lost) { if (L.p < 0) continue; const [x, y] = lostXY(L); drawLost(c, x, y, L.i, t); c.fillStyle = rgba(P.night, 0.6); c.fillRect(x - 7, y - 40, 14, 3); c.fillStyle = P.cyan; c.fillRect(x - 7, y - 40, 14 * clamp(L.hp / L.max, 0, 1), 3); }
+  for (const R of readers) { c.globalAlpha = clamp(1 - R.t / 4, 0, 1); drawLost(c, R.x, R.y, R.i, t, 1); c.globalAlpha = 1; }
+  if (S.ended) { // the Lost, going home, each with a map
+    for (let k = 0; k < 7; k++) {
+      const L = { p: ((t * 0.04 + k / 7) % 1), lane: k % 5 }; L.p = 1 - L.p; const [x, y] = lostXY(L);
+      drawLost(c, x, y, k + 2, t); if (SPR.map) c.drawImage(SPR.map, x + 2, y - 26, 14, 14);
+    }
+  }
+  drawMaxineStall(c, t);
+  // maps fluttering over the places
+  for (let i = 0; i < E.NP; i++) drawMaps(c, i, t, i <= r);
+  // projectiles
+  for (const s of shots) {
+    const k = clamp(s.t / s.dur, 0, 1), [x, y] = lerp(s.a, s.b, k), arc = Math.sin(k * Math.PI) * s.h;
+    if (s.kind === 'pearl') drawPearl(c, x, y - arc, 2.4); else { c.fillStyle = P.cyan; c.font = "700 9px 'Comfortaa'"; c.fillText('!', x, y - arc); }
+  }
+  // the aim preview
+  if (aim && !S.ended && !pearl) {
+    const v = aim.key ? keyVel() : aimVel(aim);
+    if (v) {
+      const pts = trajectory(v[0], v[1]);
+      c.fillStyle = rgba(P.cyan, 0.8);
+      pts.forEach(([x, y], i) => { if (i % 2) return; c.globalAlpha = 1 - i / pts.length; c.beginPath(); c.arc(x, y, 2.2, 0, Math.PI * 2); c.fill(); });
+      c.globalAlpha = 1;
+      if (!aim.key) { c.strokeStyle = rgba(P.white, 0.4); c.lineWidth = 1.5; c.beginPath(); c.moveTo(aim.sx, aim.sy); c.lineTo(aim.x, aim.y); c.stroke(); c.beginPath(); c.arc(aim.sx, aim.sy, 5, 0, Math.PI * 2); c.stroke(); }
+    }
+  }
+  if (keyHeld === false && document.activeElement === cv && !aim && !pearl && !S.ended) {
+    const v = keyVel(), pts = trajectory(v[0], v[1], 10); c.fillStyle = rgba(P.white, 0.35); for (const [x, y] of pts) { c.beginPath(); c.arc(x, y, 1.6, 0, Math.PI * 2); c.fill(); }
+  }
+  // your pearl
+  if (pearl) {
+    drawPearl(c, pearl.x, pearl.y, 6);
+    if (pearl.state === 'home' && pearl.place >= 0 && SPR.map) { c.save(); c.translate(pearl.x + 6, pearl.y - 4); c.scale(0.5, 0.5); c.drawImage(SPR.map, -17, -17); c.restore(); }
+    if (pearl.state !== 'fly') { c.strokeStyle = rgba(P.cyan, 0.4); c.lineWidth = 1; c.beginPath(); c.moveTo(LAUNCH[0], LAUNCH[1]); c.lineTo(pearl.x, pearl.y); c.stroke(); }
+  }
+  // still tea: a soft ring around the cup while you hold
+  if ((S.stillK || 0) > 0.05) { c.strokeStyle = rgba(P.white, 0.5 * S.stillK); c.lineWidth = 2; c.beginPath(); c.ellipse(BODHI[0], BODHI[1] - 70, 70 + 10 * S.stillK, 90, 0, 0, Math.PI * 2 * S.stillK); c.stroke(); }
+  // floating texts
+  for (const f of fx) { c.globalAlpha = clamp(1 - f.t / 1.4, 0, 1); txt(c, f.s, f.x, f.y - f.t * 22, f.size, f.col); }
+  c.globalAlpha = 1;
+  // snow
+  c.fillStyle = rgba(P.white, 0.8);
+  for (const f of flakes) { c.beginPath(); c.arc(f.x, f.y, f.s, 0, Math.PI * 2); c.fill(); }
+  if (S.ended) drawEndOverlay(c, t);
+}
+function drawEndOverlay(c, t) {
+  // The Map of Everywhere, held up over the town
+  const k = endAnim ? clamp((performance.now() - endAnim) / 4000, 0, 1) : 1;
+  c.save(); c.globalAlpha = k;
+  const x = 360, y = 120, w = 300, h = 130;
+  c.fillStyle = rgba(P.white, 0.94); c.fillRect(x - w / 2, y - h / 2, w, h); c.strokeStyle = P.cyan; c.lineWidth = 3; c.strokeRect(x - w / 2, y - h / 2, w, h);
+  for (let p = 0; p < 12; p++) { const col = p % 4, row = Math.floor(p / 4); const px = x - w / 2 + 12 + col * 69, py = y - h / 2 + 18 + row * 34;
+    c.strokeStyle = P.mid; c.lineWidth = 1.5; c.beginPath(); c.moveTo(px, py + 6 + rnd(p, 1) * 18); c.quadraticCurveTo(px + 34, py + rnd(p, 2) * 30, px + 69, py + 6 + rnd(p, 3) * 18); c.stroke();
+    c.fillStyle = P.blue; c.beginPath(); c.arc(px + 20 + rnd(p, 4) * 30, py + 14, 3, 0, Math.PI * 2); c.fill(); }
+  txt(c, 'THE MAP OF EVERYWHERE', x, y - h / 2 - 12, 13, P.white);
+  txt(c, 'YOU ARE HERE', x - 40, y + 8, 9, P.night); c.fillStyle = P.cyan; c.beginPath(); c.arc(x - 82, y + 8, 4, 0, Math.PI * 2); c.fill();
+  c.restore();
+}
+let endAnim = 0;
+
+// ---------- HUD ----------
+function rateNow() { return E.discIncome(S); }
+function renderHud() {
+  $('copN').textContent = fmt(S.ended ? S.total : S.copies);
+  const inc = rateNow();
+  $('rateN').textContent = S.ended ? '' : inc > 0 ? `+${fmt(inc)} a second from the disciples` : 'drag back from anywhere and let go';
+  const r = E.reach(S), pm = E.perMapAt(S, r), parts = [];
+  parts.push(`Your pearl: ${fmt(E.grab(S))} map${E.grab(S) >= 2 ? 's' : ''} × ${fmt(pm)} at ${E.PLACES[r].name}, back in ${E.reel(S).toFixed(2)}s`);
+  if (E.disciples(S)) parts.push(`${E.disciples(S)} disciples × ${E.discRate(S).toFixed(2)} maps/s`);
+  if (S.wavesOn) parts.push(`${E.coaches(S)} coach${E.coaches(S) === 1 ? '' : 'es'}: ${fmt(E.coachDps(S))} pep/s · next Lost in ${Math.ceil(S.waveT)}s · ${S.calmed} calmed, ${S.refunds} refunds`);
+  if (S.still) parts.push(`still-tea map ${S.pieces.length}/${E.NP} (+${S.pieces.length * 10}%)`);
+  $('stats').replaceChildren(...(S.ended ? [] : parts.map(s => { const e = document.createElement('span'); e.textContent = s; return e; })));
+  const frac = S.ended ? 1 : clamp(E.logT(S) / Math.log10(E.GOAL), 0, 1);
+  $('bar').style.width = (frac * 100).toFixed(1) + '%';
+  $('meterMe').classList.toggle('max', !!S.ended);
+  $('driveR').textContent = S.ended ? 'every shelf' : `${fmtS(S.total)} / ${fmtS(E.GOAL)}`;
+  $('raceRow').hidden = !S.race;
+  if (S.race) {
+    const mf = S.ended ? 0.97 : clamp(S.maxine / Math.log10(E.GOAL), 0, 1);
+    $('barMax').style.width = (mf * 100).toFixed(1) + '%';
+    $('maxR').textContent = S.ended ? 'second' : fmtS(Math.pow(10, S.maxine));
+  }
+  $('sub').textContent = S.ended ? 'New Year\'s Day · every shelf' : S.race ? 'Resolution Week · Maxine is printing' : S.wavesOn ? 'The Lost are coming up the road' : E.disciples(S) ? 'Bodhi has disciples now' : 'Bodhi\'s book launch · December';
+}
+
+// ---------- Shop ----------
+let shopSig = '', newUntil = {}, tipFor = null;
+const shop = $('shop'), topEl = $('top');
+const listShop = () => S.ended ? [] : E.visible(S);
+const affordable = id => S.copies >= E.cost(S, id);
+function makeBtn(u) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'up' + (u.silly ? ' odd' : '') + (u.top ? ' top' : ''); b.dataset.id = u.id;
+  b.innerHTML = '<b></b><em></em>';
+  b.setAttribute('aria-describedby', 'tip');
+  hookTip(b, () => upTip(u.id), () => { if (b.getAttribute('aria-disabled') !== 'true') doBuy(u.id); else play('deny'); });
+  return b;
+}
+function nameOf(id) {
+  if (id === 'press') { const n = E.PLACES[E.reach(S) + 1]; return n ? `Pressure: ${n.name.replace(/^the /, '')}` : 'More Pressure'; }
+  if (id === 'font') return `Font: ${E.FONTS[E.lv(S, 'font') + 1]}`;
+  return E.UBYID[id].name;
+}
+function renderShop() {
+  for (const id of E.reveal(S)) if (S.started) { newUntil[id] = performance.now() + 9000; play('unlock'); unlockLine(id); }
+  const tm = performance.now(), list = listShop();
+  $('purse').hidden = !!S.ended; $('purse').innerHTML = ''; const pb = document.createElement('b'); pb.textContent = fmt(S.copies); $('purse').append(pb, ' copies to spend');
+  const sig = list.map(u => u.id).join('|');
+  if (sig !== shopSig) {
+    shopSig = sig;
+    topEl.replaceChildren(...list.filter(u => u.top).map(makeBtn));
+    shop.replaceChildren(...list.filter(u => !u.top).map(makeBtn));
+  }
+  for (const b of [...topEl.children, ...shop.children]) {
+    const id = b.dataset.id, u = E.UBYID[id], cost = E.cost(S, id), can = affordable(id);
+    b.querySelector('b').textContent = nameOf(id);
+    b.querySelector('em').textContent = `${fmtS(cost)}${u.kind === 'lvl' && !['press', 'font'].includes(id) ? ` · ×${E.lv(S, id)}` : ''}`;
+    b.setAttribute('aria-disabled', String(!can)); b.classList.toggle('can', can);
+    const isNew = (newUntil[id] || 0) > tm;
+    b.classList.toggle('new', isNew);
+    let tag = b.querySelector('.tag');
+    if (isNew && !tag) { tag = document.createElement('i'); tag.className = 'tag'; tag.textContent = 'new'; b.append(tag); }
+    if (!isNew && tag) tag.remove();
+  }
+  const all = list.filter(u => affordable(u.id)).length;
+  $('afford').textContent = all ? `· ${all} affordable` : '';
+  if (tipFor && !tipFor.startsWith('bought:')) { const b = document.querySelector(`#side [data-id="${tipFor}"]`); if (b) showTip(b, upTip(tipFor)); else hideTip(true); }
+  renderShelf();
+}
+function unlockLine(id) {
+  const L = {
+    press: 'Bodhi\'s straw could take more pressure. Physics says the next maps are out of reach. Bodhi says nothing is out of reach. Physics is right, for now.',
+    font: 'The book is one sentence long: "Lose the map." Bodhi realises a smaller font would fit more copies on every map.',
+    disciple: 'The first readers have arrived, little cups who threw their own maps away. They would like to help. They have their own straws.',
+    coach: 'The book is on the bestseller list. Also, here come the Lost: readers who threw away their maps and now can\'t find anything. Life Coaches are available for hire.',
+    cushion: 'A meditation cushion has become available, in Bodhi\'s size, which is enormous.',
+    present: 'It\'s December. Bodhi wonders, briefly, whether to get Maxine something.',
+  };
+  if (L[id]) say(L[id], 'NEW');
+}
+const clone = () => E.load(JSON.parse(JSON.stringify(S)));
+function effect(id) {
+  const T = clone(); T.copies = 1e300; T.lv[id] = E.lv(T, id) + 1;
+  const r = E.reach(S), pl = E.PLACES[r];
+  switch (id) {
+    case 'disciple': return `Disciples: ${E.disciples(S)} → ${E.disciples(T)}. Their copies a second: ${fmt(E.discIncome(S))} → ${fmt(E.discIncome(T))}.`;
+    case 'coach': return `Coaches: ${E.coaches(S)} → ${E.coaches(T)}. Pep talk: ${fmt(E.coachDps(S))} → ${fmt(E.coachDps(T))} a second. A Lost from ${pl.name} needs ${fmt(E.waveHp(S, r))}.`;
+    case 'press': { const n = E.PLACES[r + 1]; return `Reach ${n.name} and its ${n.what}: a map there is ${fmt(E.perMapAt(T, r + 1))} copies (${pl.name}: ${fmt(E.perMapAt(S, r))}). Disciples move there too: ${fmt(E.discIncome(S))} → ${fmt(E.discIncome(T))} a second.`; }
+    case 'font': return `${E.fontName(S)} → ${E.fontName(T)}. A map at ${pl.name}: ${fmt(E.perMapAt(S, r))} → ${fmt(E.perMapAt(T, r))} copies.`;
+    case 'sticky': return `Maps per pearl: ${fmt(E.grab(S))} → ${fmt(E.grab(T))}. A pearl at ${pl.name}: ${fmt(E.grab(S) * E.perMapAt(S, r))} → ${fmt(E.grab(T) * E.perMapAt(T, r))} copies.`;
+    case 'slurp': return `Slurped home in ${E.reel(S).toFixed(2)}s → ${E.reel(T).toFixed(2)}s.`;
+    case 'affirm': case 'bendy': return `Each disciple: ${E.discRate(S).toFixed(2)} → ${E.discRate(T).toFixed(2)} maps a second. All of them: ${fmt(E.discIncome(S))} → ${fmt(E.discIncome(T))} copies a second.`;
+    case 'pep': return `Each coach: ${fmt(E.talk(S))} → ${fmt(E.talk(T))} pep a second. All of them: ${fmt(E.coachDps(S))} → ${fmt(E.coachDps(T))}.`;
+    case 'syrup': case 'paper': case 'foreword': return `A map at ${pl.name}: ${fmt(E.perMapAt(S, r))} → ${fmt(E.perMapAt(T, r))} copies (and everywhere else the same).`;
+    case 'headset': return `The Lost take ${E.walkTime(S)}s → ${E.walkTime(T)}s to walk up the road.`;
+    case 'audio': return `A Lost who reaches the cup takes about ${fmt(E.refundOf(S, r))} → ${fmt(E.refundOf(T, r))} copies back.`;
+    case 'thermos': return `Away from the game: disciples at ${Math.round(E.offRate(S) * 100)}% → ${Math.round(E.offRate(T) * 100)}%, for up to ${E.offCap(S) / 3600} → ${E.offCap(T) / 3600} hours.`;
+  }
+  return 'Changes no numbers. It stays in the picture for good.';
+}
+function upTip(id) {
+  const u = E.UBYID[id];
+  return { id, hd: u.silly ? 'A little something' : u.top ? 'Do it again and again' : u.kind === 'lvl' ? `Level ${E.lv(S, id)} so far` : 'Once', name: nameOf(id), desc: u.does, fx: effect(id), joke: u.joke, foot: `Costs ${fmt(E.cost(S, id))} copies.` };
+}
+const BUY_LINES = {
+  disciple: ['A new disciple sets up its straw. "Where do I aim?" "Within," says Bodhi. It aims at the maps.', 'Another disciple. It has brought its own cushion, and a lot of questions about the cushion.', 'A disciple joins. It used to be an iced coffee. It does not like to talk about it.'],
+  coach: ['A Life Coach takes up a spot by the road, megaphone ready. "You are not lost," it tells a bin. "You are early."', 'Another Life Coach. It has a lanyard and a certificate (printed on a map, now pulp).'],
+  press: ['More pressure. The straw creaks, the pearl flies further, and physics grudgingly allows it.', 'The pressure goes up and a farther place comes into reach. Bodhi says it was always within reach, emotionally.'],
+  font: ['Smaller type. The sentence still fits: "Lose the map." Now it fits more times.', 'The font shrinks again. Bodhi\'s editor squints and approves the proofs on trust.'],
+  sticky: ['Stickier pearls. They pick up more maps, and also a glove, which is returned.', 'More brown sugar in the pearls. They cling to maps like a reader to a quote.'],
+  slurp: ['A stronger slurp. Bodhi says it is "drawing in abundance".', 'Slurps quicker now. A passing pigeon keeps a respectful distance.'],
+  affirm: ['Morning affirmations: the disciples chant and slurp faster. Each wears a new sweatband.', 'More affirmations. Someone has written one on every straw.'],
+  pep: ['Louder pep talks. The megaphones get a size bigger.', 'The coaches practise in the square. Several pigeons feel very good about themselves.'],
+};
+function doBuy(id) {
+  const u = E.UBYID[id];
+  if (!E.buy(S, id)) { play('deny'); return; }
+  if (E.maxed(S, id)) hideTip(true);
+  if (u.silly) { play('silly'); say(u.joke, 'A LITTLE SOMETHING'); }
+  else { play('buy'); say(pick(BUY_LINES[id] || [u.joke]), 'BOUGHT'); }
+  if (id === 'press' && E.reach(S) === E.NP - 1) say('Escape velocity. The pearl leaves the atmosphere, sticks to the Moon\'s landing charts and comes back down with them, slightly cold. Bodhi says nothing is out of reach. This time physics has to agree.', 'PHYSICS');
+  save(); renderAll(); refreshMusic();
+}
+
+// ---------- Tooltips ----------
+function hookTip(b, info, act) {
+  b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showTip(b, info()); });
+  b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
+  b.addEventListener('focus', () => { if (!b.dataset.touch) showTip(b, info()); });
+  b.addEventListener('blur', () => hideTip());
+  b.addEventListener('pointerdown', e => { b.dataset.touch = e.pointerType !== 'mouse' ? '1' : ''; });
+  b.addEventListener('click', () => { const it = info(); if (b.dataset.touch && tipFor !== it.id) { showTip(b, it); return; } act(); });
+}
+function showTip(b, it) {
+  const tip = $('tip'); tipFor = it.id;
+  tip.innerHTML = '<span class="hd"></span><div class="in"><b></b><span class="d"></span><span class="fx"></span><i></i><small></small></div>';
+  tip.querySelector('.hd').textContent = it.hd || '';
+  tip.querySelector('b').textContent = it.name;
+  tip.querySelector('.d').textContent = it.desc;
+  tip.querySelector('.fx').textContent = it.fx || ''; tip.querySelector('.fx').hidden = !it.fx;
+  tip.querySelector('i').textContent = it.joke || ''; tip.querySelector('i').hidden = !it.joke;
+  tip.querySelector('small').textContent = it.foot || ''; tip.querySelector('small').hidden = !it.foot;
+  const inline = !!it.inline || innerWidth <= 760;
+  tip.classList.toggle('inline', inline);
+  if (!it.inline) for (const o of document.querySelectorAll('.bought.on')) o.classList.remove('on');
+  if (inline) { const anchor = it.inline ? shelfEl : shop; if (tip.previousElementSibling !== anchor) anchor.after(tip); }
+  else if (tip.parentElement !== document.body) document.body.append(tip);
+  tip.hidden = false;
+  if (inline) { tip.style.left = tip.style.top = ''; return; }
+  const r = b.getBoundingClientRect(), tr = tip.getBoundingClientRect(), col = $('side').getBoundingClientRect();
+  tip.style.left = `${Math.max(8, col.left - tr.width - 14)}px`;
+  tip.style.top = `${Math.max(8, Math.min(innerHeight - tr.height - 8, r.top + r.height / 2 - tr.height / 2))}px`;
+}
+function hideTip(force) {
+  const tip = $('tip');
+  if (tip.classList.contains('inline') && tipFor && tipFor.startsWith('bought:') && force !== true) return;
+  tip.hidden = true; tipFor = null;
+  for (const b of document.querySelectorAll('.bought.on')) b.classList.remove('on');
+}
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.up, .bought')) hideTip(true); });
+
+// ---------- Bought shelf ----------
+const shelfEl = $('bought');
+shelfEl.open = !!S.boughtOpen;
+shelfEl.addEventListener('toggle', () => { if (!shelfEl.open) hideTip(true); if (!!S.boughtOpen === shelfEl.open) return; S.boughtOpen = shelfEl.open; save(); });
+let shelfSig = null;
+function renderShelf() {
+  const list = E.boughtList(S);
+  const sig = list.map(u => u.id).join('|');
+  if (sig === shelfSig) return;
+  shelfSig = sig; shelfEl.hidden = !list.length; $('boughtN').textContent = list.length;
+  $('shelf').replaceChildren(...list.map(u => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'bought' + (u.silly ? ' odd' : ''); b.textContent = u.name; b.dataset.id = u.id;
+    b.setAttribute('aria-describedby', 'tip');
+    const show = () => { hideTip(true); b.classList.add('on'); showTip(b, { id: 'bought:' + u.id, hd: u.silly ? 'A little something · kept' : 'Bought', name: u.name, desc: u.does, joke: u.joke, foot: 'Bought. It stays in the picture.', inline: true }); };
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
+    b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(true); });
+    b.addEventListener('focus', () => { if (!b.dataset.touch) show(); });
+    b.addEventListener('blur', () => hideTip(true));
+    b.addEventListener('pointerdown', e => { b.dataset.touch = e.pointerType !== 'mouse' ? '1' : ''; });
+    b.addEventListener('click', () => { if (tipFor === 'bought:' + u.id && b.dataset.touch) hideTip(true); else show(); });
+    return b;
+  }));
+}
+function renderAll() { renderHud(); renderShop(); }
+
+// ---------- Events from the economy ----------
+let discSndT = 0, pepT = 0, discShotT = 0, lineT = 0;
+function handle(evs) {
+  for (const e of evs) {
+    if (e.type === 'wavesOn') { showCard('The Lost', ['The book has hit the bestseller list. Readers everywhere threw their maps away, as instructed, and now they can\'t find the station, the shops or home.', 'They\'re coming up the road for a refund. Hire Life Coaches to pep-talk them on the way: a calmed Lost feels wonderful and buys another copy.'], 12000); say('The Lost are coming up the road for their money back. Bodhi says that is "a journey too".', 'THE LOST'); refreshMusic(); }
+    if (e.type === 'wave') { play('wave'); if (S.waves % 3 === 1) say(pick(WAVE_LINES), 'THE LOST'); }
+    if (e.type === 'calm') { const [x, y] = lostXY(e.L); readers.push({ x, y, i: e.L.i, t: 0 }); if (readers.length > 20) readers.shift(); play('calm'); floatText(x, y - 36, '+' + fmtS(e.r), P.white, 10); }
+    if (e.type === 'refund') { play('refund'); floatText(BODHI[0] + 40, BODHI[1] - 20, '−' + fmtS(e.r) + ' refund', P.white, 11); if (S.refunds === 1) say('A Lost reached the cup and asked for a refund. Bodhi gave it, with a hug. The hug was not refundable.', 'THE LOST'); }
+    if (e.type === 'race') { play('race'); showCard('Resolution Week', ['Maxine, the matcha latte across the square, has announced her book: "Stay Where You Are". She is printing it for the same January shelves, and she is ahead.', 'Whoever fills the shelves first gets New Year. Her print run is the second meter.'], 13000); say('Maxine sips. "You don\'t need a map if you never go anywhere," she says. Her presses start. Bodhi\'s straw quivers with purpose.', 'MAXINE'); refreshMusic(); }
+    if (e.type === 'maxineReprint') say('Maxine\'s presses jam on the last pallet: matcha everywhere. She has to reprint a whole warehouse. You still have time.', 'MAXINE');
+    if (e.type === 'goal') endGame(false);
+  }
+}
+function visualShots(dt) {
+  for (const s of shots) s.t += dt;
+  for (let i = shots.length - 1; i >= 0; i--) if (shots[i].t >= shots[i].dur) shots.splice(i, 1);
+  for (const R of readers) R.t += dt;
+  while (readers.length && readers[0].t > 4) readers.shift();
+  if (S.ended || reduced) return;
+  const nd = E.disciples(S);
+  discShotT -= dt;
+  if (nd && discShotT <= 0) {
+    discShotT = Math.max(0.15, 1.2 / Math.sqrt(nd));
+    const k = Math.floor(Math.random() * Math.min(nd, 48)), [x, y] = discXY(k), r = E.reach(S);
+    shots.push({ kind: 'pearl', a: [x + 5, y - 31], b: SPOT[r], t: 0, dur: 0.9, h: 60 });
+    if (performance.now() - discSndT > 600) { discSndT = performance.now(); play('disciple'); }
+  }
+  pepT -= dt;
+  const front = S.lost.filter(L => L.p >= 0).sort((a, b) => b.p - a.p)[0];
+  if (front && E.coaches(S) && pepT <= 0) {
+    pepT = Math.max(0.12, 0.8 / Math.sqrt(E.coaches(S)));
+    const [x, y] = coachXY(Math.floor(Math.random() * Math.min(18, E.coaches(S))));
+    shots.push({ kind: 'pep', a: [x + 14, y - 12], b: lostXY(front), t: 0, dur: 0.35, h: 12 });
+    play('pep');
+  }
+}
+
+// ---------- Ending ----------
+function timeLine() { const h = Math.floor(S.time / 3600), m = Math.floor(S.time % 3600 / 60); return `⏱ ${h ? `${h}h${String(m).padStart(2, '0')}m` : `${m}m`}`; }
+function endGame(resumed) {
+  if (!resumed) { S.ended = true; S.endedAt = Date.now(); hideTip(true); endAnim = performance.now(); play('finale'); aim = null; pearl = null; S.foundAll = S.pieces.length; finishWorld(); }
+  $('card').hidden = true;
+  $('end1').textContent = `Bodhi stocked the last shelf with days to spare: ${fmt(E.GOAL)} copies of "Lose the Map", about one for every grain of sand on Earth, ahead of Maxine's "Stay Where You Are" by a whole warehouse. It was the most successful self-help book in history, and nobody anywhere could find a bookshop.`;
+  $('end2').textContent = `Then Bodhi looked down. Every map that ever went into the cup had settled at the bottom of it, the bus stop boards, the A–Zs, the sea charts, the Moon's, all of it, and the pulp had set into one map: the Map of Everywhere.${(S.foundAll ?? S.pieces.length) >= E.NP ? ' (You had seen it coming, a piece at a time, every time the tea went still.)' : (S.foundAll ?? 0) > 0 ? ' (You had glimpsed pieces of it whenever the tea went still.)' : ' (It had been forming down there the whole time. It only shows when the tea goes still.)'} The Lost had never needed a book. They needed a map. It had been the wrong goal all along.`;
+  $('end3').textContent = 'So Bodhi printed a second chapter on the back of every copy, in 12pt, the only thing in the book you can read without a microscope: "Chapter 2: Here\'s a Map." The Lost went home. Maxine, who had stayed exactly where she was, opened her present, which was wrapped in a road map, and said she would allow it.';
+  $('ending').hidden = false;
+  if (!resumed || (S.endedAt && !S.carded)) {
+    const finish = () => {
+      if (S.carded) return; S.carded = true; save();
+      if (!window.DailyGame) return;
+      DailyGame.finish({ lines: [timeLine(), `🧋 ${fmt(E.GOAL)} copies of "Lose the Map"`, `🍵 beat Maxine to the shelves`, `🗺️ ${S.foundAll ?? S.pieces.length}/${E.NP} pieces found in the still tea`, '📖 Chapter 2: Here\'s a Map'] });
+    };
+    save();
+    if (resumed) finish(); else setTimeout(finish, 5000);
+  }
+  say('Chapter 2: Here\'s a Map. The Lost go home, one at a time, each with a map.', 'THE END');
+  renderAll(); refreshMusic();
+}
+$('shareBtn').addEventListener('click', () => window.DailyGame && DailyGame.share());
+
+// ---------- Main loop ----------
+let lastT = performance.now(), hudT = 0, saveT = 0;
+function advance() {
+  const now = performance.now(); let dt = Math.min(1, (now - lastT) / 1000); lastT = now;
+  for (const f of flakes) { f.y += f.v * dt; f.x += Math.sin(now / 1000 + f.s) * 6 * dt; if (f.y > H) { f.y = -4; f.x = Math.random() * W; } }
+  for (const f of fx) f.t += dt;
+  while (fx.length && fx[0].t > 1.4) fx.shift();
+  if (cardT && now > cardT) { cardT = 0; $('card').hidden = true; }
+  visualShots(dt);
+  stepPearl(dt);
+  if (S.ended || !S.started) return;
+  S.time += dt;
+  stepStill(dt);
+  handle(E.tick(S, dt));
+  if (E.disciples(S) && now - lineT > 70000) { lineT = now; if (Math.random() < 0.5) say(pick(DISC_LINES), 'DISCIPLES'); }
+}
+function loop(nowMs) {
+  advance();
+  render(nowMs / 1000);
+  if (nowMs - hudT > 200) { hudT = nowMs; renderAll(); refreshMusic(); }
+  if (nowMs - saveT > 5000) { saveT = nowMs; if (!S.ended && S.started) save(); }
+  requestAnimationFrame(loop);
+}
+setInterval(() => { if (document.hidden) { advance(); if (!S.ended && S.started) save(); } }, 1000);
+document.addEventListener('visibilitychange', () => { if (document.hidden && !S.ended && S.started) save(); });
+addEventListener('pagehide', () => { if (!S.ended && S.started) save(); });
+
+// ---------- Start ----------
+spritesReady.then(() => { if (Sprites.sheetRequested()) Sprites.showSheet(); });
+if (DEBUG) Object.assign(window.__game, { SPOT, VMIN, vmax, solveShot, firePearl, stillMoment });
+if (S.ended) { endGame(true); }
+else {
+  const gone = S.last ? (Date.now() - S.last) / 1000 : 0;
+  if (S.started && gone > 120) {
+    const o = E.offline(S, gone), hrs = gone / 3600;
+    const away = hrs >= 1 ? `${Math.min(hrs, 99).toFixed(1)} hours` : `${Math.round(gone / 60)} minutes`;
+    if (o.copies > 0) {
+      showCard('While you were away', [`${away}${gone > E.offCap(S) ? ` (the disciples only count ${E.offCap(S) / 3600} hours)` : ''}: the disciples kept slurping, at ${Math.round(E.offRate(S) * 100)}% of their usual pace, with nobody watching.`, `They pulped ${fmt(o.maps)} maps into ${fmt(o.copies)} copies.`, 'The Lost waited politely for you to come back. Bodhi was "visualising".'], 12000);
+      say(`Welcome back. The disciples made ${fmt(o.copies)} copies while you were away.`, 'WELCOME BACK');
+    } else say('Welcome back. Bodhi has been here the whole time, being enormous. Drag back and let go to fire a pearl.', 'WELCOME BACK');
+  } else if (S.started) say('Welcome back. Drag back from anywhere and let go: the pearl flies the other way.', 'WELCOME BACK');
+  else say('Bodhi, an enormous bubble tea and self-help guru, has a book coming out for January: "Lose the Map". It\'s printed on maps. Drag back from anywhere and let go to fling a sticky pearl at one.', 'BODHI');
+}
+renderAll();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

@@ -1877,5 +1877,51 @@
     "tone": "corporate memo",
     "context": "none",
     "palette": "sheltzy32"
+  },
+  {
+    "n": 48,
+    "slug": "off-the-map",
+    "date": "2026-12-09",
+    "title": "Off the Map",
+    "tagline": "Bodhi, an enormous bubble tea and self-help guru, needs its one-line book \"Lose the Map\" on every shelf by January, printed on recycled maps. So it flings sticky pearls across town to fetch them, while readers who took its advice come back lost, wanting refunds, and Maxine the matcha latte prints a rival book across the square.",
+    "emoji": "🧋🗺️",
+    "scale": "absurd",
+    "minutes": "200–300",
+    "seed": 2500980444,
+    "subject": {
+      "text": "an enormous bubble tea",
+      "emoji": "🧋",
+      "name": "bubble tea",
+      "subgroup": "drink",
+      "trait": "enormous {}"
+    },
+    "verb": "recycling",
+    "object": "maps",
+    "interaction": "aim and release",
+    "arc": {
+      "drive": "a deadline",
+      "obstacle": "physics",
+      "turn": "it was the wrong goal all along",
+      "initial": "M"
+    },
+    "length": "story (3–10 hours, over several sittings)",
+    "structure": [
+      "the core action goes obsolete; you manage automation",
+      "auto-battle waves of enemies"
+    ],
+    "twist": "a hidden mechanic to discover",
+    "ending": "outpace a rival's ticking meter",
+    "look": "isometric diorama",
+    "music": {
+      "style": "music box lullaby",
+      "scale": "minor pentatonic"
+    },
+    "tone": "self-help guru",
+    "context": {
+      "kind": "calendar",
+      "nod": "a household ritual of that time of year",
+      "topic": "wrapping presents in early December: Bodhi wraps Maxine's present in the one old road map it couldn't bring itself to pulp"
+    },
+    "palette": "eulbink"
   }
 ]
