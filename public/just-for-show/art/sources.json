@@ -1,0 +1,35 @@
+{
+  "iconoven--tuba.svg": {
+    "icon": "iconoven:tuba",
+    "set": "IconOven",
+    "setUrl": "https://iconoven.com/icons",
+    "author": "Appic Marketing",
+    "license": "MIT",
+    "source": "https://icon-sets.iconify.design/iconoven/tuba/"
+  },
+  "iconoven--trombone.svg": {
+    "icon": "iconoven:trombone",
+    "set": "IconOven",
+    "setUrl": "https://iconoven.com/icons",
+    "author": "Appic Marketing",
+    "license": "MIT",
+    "source": "https://icon-sets.iconify.design/iconoven/trombone/"
+  },
+  "iconoven--trumpet.svg": {
+    "icon": "iconoven:trumpet",
+    "set": "IconOven",
+    "setUrl": "https://iconoven.com/icons",
+    "author": "Appic Marketing",
+    "license": "MIT",
+    "source": "https://icon-sets.iconify.design/iconoven/trumpet/"
+  },
+  "iconaut--hand-bell.svg": {
+    "icon": "iconaut:hand-bell",
+    "set": "Iconaut",
+    "setUrl": "https://github.com/iconaut-design/icons",
+    "author": "Iconaut",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/iconaut-design/icons/blob/main/LICENSE",
+    "source": "https://icon-sets.iconify.design/iconaut/hand-bell/"
+  }
+}

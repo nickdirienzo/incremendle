@@ -1923,5 +1923,47 @@
       "topic": "wrapping presents in early December: Bodhi wraps Maxine's present in the one old road map it couldn't bring itself to pulp"
     },
     "palette": "eulbink"
+  },
+  {
+    "n": 49,
+    "slug": "just-for-show",
+    "date": "2026-12-10",
+    "title": "Just for Show",
+    "tagline": "Dilly, a relentlessly cheerful ghost and TV cook, can't taste a thing, so she dresses pickles for looks: belts, a Mayo Piper, googly eyes, tiny hats, all haunted. Kenneth's Plain Pickles has won the Kettleby Show's vote thirty years running, and the sky has been building all day.",
+    "emoji": "👻🥒",
+    "scale": "hundreds: pickles and fans top out at 999, and the whole village has 600 votes",
+    "minutes": "70–110",
+    "seed": 2491109599,
+    "subject": {
+      "text": "a relentlessly cheerful ghost",
+      "emoji": "👻",
+      "name": "ghost",
+      "subgroup": "face-costume",
+      "trait": "relentlessly cheerful {}"
+    },
+    "verb": "decorating",
+    "object": "pickles",
+    "interaction": "steer something",
+    "arc": {
+      "drive": "rivalry",
+      "obstacle": "the weather",
+      "turn": "everyone else joins in",
+      "initial": "K"
+    },
+    "length": "short (1–3 hours)",
+    "structure": [
+      "a production chain on a small belt grid you lay out",
+      "stacked currencies (A makes B, B makes C)"
+    ],
+    "twist": "random events",
+    "ending": "the game ends itself",
+    "look": "blueprint",
+    "music": {
+      "style": "dub",
+      "scale": "blues"
+    },
+    "tone": "cooking show",
+    "context": "none",
+    "palette": "cryptic-ocean"
   }
 ]

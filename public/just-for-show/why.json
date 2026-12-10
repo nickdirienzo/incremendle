@@ -1,0 +1,103 @@
+{
+ "intro": "The roll handed over a cheerful ghost, pickles that needed decorating, a conveyor belt, a rivalry, bad weather and a cooking show, and asked for one game. Here is how Dilly ended up haunting a Mayo Piper in a damp field.",
+ "rolls": [
+  {
+   "roll": "Subject",
+   "value": "👻 a relentlessly cheerful ghost",
+   "became": "Dilly, a television cook who died in 1988 and never stopped filming. She is cheerful about all of it, including the dying. A ghost can't taste and can't hold anything, and both of those facts turned out to run the whole game."
+  },
+  {
+   "roll": "Verb",
+   "value": "decorating",
+   "became": "If you can't taste, flavour is out, so looks are all Dilly can cook for. Mayonnaise ruff, googly eyes, a tiny hat, a cocktail umbrella, in that order, because eyes need something to stick to and a hat on a pickle with no face is a lid."
+  },
+  {
+   "roll": "Object",
+   "value": "pickles",
+   "became": "The Kettleby Show's People's Vote has gone to Kenneth's Plain Pickles for thirty years. Same jar, some say. So pickles it is: plain ones out of the barrel, dressed ones on the show plate."
+  },
+  {
+   "roll": "Interaction",
+   "value": "steer something",
+   "became": "You steer Dilly. At first she floats each pickle from the barrel to the plate herself. Once there's a belt, steering is a choice: sit in a station and possess it (it works double) or hover over a shower and keep the mayonnaise dry."
+  },
+  {
+   "roll": "Structure",
+   "value": "a production chain on a small belt grid you lay out",
+   "became": "Her hands go through piping bags, so machines do the decorating. A station dresses every belt square beside it, so you snake the belt round the stations for more flair, and the order of the chain (mayo, eyes, hat, brolly) decides where each one can go."
+  },
+  {
+   "roll": "Structure",
+   "value": "stacked currencies (A makes B, B makes C)",
+   "became": "Dressed pickles pull fans. Fans talk the village round into votes. Pickles buy belts and machines, fans can be spent to join in as station hands and awning crews, and every vote Dilly wins is one Kenneth loses."
+  },
+  {
+   "roll": "Arc: drive",
+   "value": "rivalry",
+   "became": "Dilly lost to Kenneth every year she was alive, so this year she's trying something new. The meter is the whole village, 600 votes, sliding from his side to hers. His sign gets shorter as it goes."
+  },
+  {
+   "roll": "Arc: obstacle",
+   "value": "the weather",
+   "became": "It's an outdoor show in a damp field. Showers wash the decorations off any pickle passing under them, and the only cover in the tent is a ghost made of bedsheet."
+  },
+  {
+   "roll": "Twist",
+   "value": "random events",
+   "became": "The forecast board. Showers land on a random patch of belt with a few seconds' warning, and now and then a sunbeam turns up that's worth floating into: a well-lit ghost pulls a crowd."
+  },
+  {
+   "roll": "Arc: initial",
+   "value": "K",
+   "became": "Kenneth, of Kenneth's Plain Pickles, at the Kettleby Show. \"A pickle is already finished.\""
+  },
+  {
+   "roll": "Arc: turn",
+   "value": "everyone else joins in",
+   "spoiler": true,
+   "became": "The fans you spend become helpers all game, which is the turn in small. At a majority the storm breaks, Dilly's tent is the only dry place on the field, and the whole village crowds in and picks up a piping bag. Kenneth comes last and puts the spare tiny hat on one plain pickle. \"For the rain,\" he says."
+  },
+  {
+   "roll": "Ending",
+   "value": "the game ends itself",
+   "spoiler": true,
+   "became": "There's no last button. The moment Dilly has 301 votes the storm that's been building in the corner of the blueprint all day arrives, and the last 299 votes count themselves while the village does the decorating."
+  },
+  {
+   "roll": "Scale",
+   "value": "hundreds",
+   "became": "The tables hold 999 pickles, the field holds 999 fans, and there are 600 people in Kettleby. A good pickle has a flair of about a hundred."
+  },
+  {
+   "roll": "Length",
+   "value": "short (1–3 hours)",
+   "became": "About an hour and a half, in five stretches: the undecided, then Kenneth's regulars, his neighbours, his cousins, and his own mother. The belts tick over while you're away."
+  },
+  {
+   "roll": "Look",
+   "value": "blueprint",
+   "became": "Dilly can't build anything, so she drew it: the tent as a plan, the crowd and Kenneth's stall in elevation, a title block that says TASTED: N/A."
+  },
+  {
+   "roll": "Palette",
+   "value": "Cryptic Ocean",
+   "became": "Six colours from deep purple to mint. The paper is the purple, the ink is the mint, and so is Dilly."
+  },
+  {
+   "roll": "Music",
+   "value": "dub in a blues scale",
+   "became": "Haunted Earlier Dub: a slow steppers riddim in G blues with the tune in the bass, organ chops on the off-beats and a wheezy reed for the melodica. Hire the brass band and it plays along."
+  },
+  {
+   "roll": "Tone",
+   "value": "cooking show",
+   "became": "\"Here's one I haunted earlier.\" \"You can absolutely use shop-bought mayonnaise. I do! I can't open the fridge.\""
+  },
+  {
+   "roll": "Context",
+   "value": "none",
+   "became": "No calendar nod this time. It rains in Kettleby all year."
+  }
+ ],
+ "outro": "Tasted: N/A."
+}

@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Just for Show · Incremendle</title>
+<meta name="description" content="Dilly, a relentlessly cheerful ghost, can't taste a thing, so she dresses pickles for looks and haunts the machines that do it. Incremendle.">
+<meta property="og:site_name" content="Incremendle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Just for Show">
+<meta property="og:description" content="Dilly, a relentlessly cheerful ghost and TV cook, can't taste a thing, so she dresses pickles for looks: belts, a Mayo Piper, googly eyes, tiny hats, all haunted. Kenneth's Plain Pickles has won the Kettleby Show's vote thirty years running, and the sky has been building all day.">
+<meta property="og:url" content="https://incremendle.com/just-for-show/">
+<meta property="og:image" content="https://incremendle.com/just-for-show/og.png?v=e4be2717">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Just for Show: Dilly, a relentlessly cheerful ghost and TV cook, can't taste a thing, so she dresses pickles for looks: belts, a Mayo Piper, googly eyes, tiny hats, all haunted. Kenneth's Plain Pickles has won the Kettleby Show's vote thirty years running, and the sky has been building all day.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared/fonts/cabin-sketch/font.css">
+<link rel="stylesheet" href="/shared/fonts/patrick-hand/font.css">
+<link rel="stylesheet" href="/shared/fonts/ibm-plex-mono/font.css">
+<style>
+  /* Blueprint in Cryptic Ocean (Klafooty): #2a173b #3f2c5f #443f7b #4c5c87 #69809e #95c5ac */
+  :root { --night: #2a173b; --deep: #3f2c5f; --indigo: #443f7b; --slate: #4c5c87; --steel: #69809e; --mint: #95c5ac;
+    --head: 'Cabin Sketch', 'Patrick Hand', sans-serif; --hand: 'Patrick Hand', system-ui, sans-serif; --num: 'IBM Plex Mono', ui-monospace, monospace; color-scheme: dark; }
+  html, body { background: var(--night); color: var(--mint); }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; font: 16px/1.4 var(--hand);
+    background-image: linear-gradient(var(--deep) 1px, transparent 1px), linear-gradient(90deg, var(--deep) 1px, transparent 1px);
+    background-size: 22px 22px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: max(14px, env(safe-area-inset-top, 0px)) max(40px, env(safe-area-inset-bottom, 0px));
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; }
+  header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 0 0 6px; }
+  h1 { font: 700 34px/1 var(--head); margin: 0; letter-spacing: 1px; }
+  #sub { font: 12px var(--num); color: var(--steel); letter-spacing: 1px; text-transform: uppercase; }
+  .game { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 20px; align-items: start; }
+  @media (max-width: 760px) { .game { grid-template-columns: 1fr; } }
+  .sheet { background: var(--deep); border: 1px solid var(--steel); outline: 1px solid var(--slate); outline-offset: 3px; }
+  main { padding: 8px 8px 4px; min-width: 0; }
+  .drive { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; font: 12px var(--num); margin: 0 2px 6px; }
+  .drive b { font-weight: 600; }
+  .meter { position: relative; height: 16px; border: 1px solid var(--mint); background: repeating-linear-gradient(-55deg, var(--slate) 0 2px, transparent 2px 6px); }
+  .meter i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--mint); }
+  .meter s { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 1px dashed var(--mint); opacity: .7; }
+  .meter s.maj { border-left: 2px solid var(--night); top: -5px; bottom: -5px; opacity: 1; outline: 1px solid var(--mint); }
+  #stageBox { position: relative; }
+  #stage { touch-action: none; display: block; width: 100%; height: auto; cursor: crosshair; background: var(--deep); }
+  #stage:focus-visible { outline: 2px dashed var(--mint); outline-offset: 2px; }
+  #card { position: absolute; left: 50%; top: 8%; transform: translateX(-50%); width: min(430px, 86%); background: var(--night); border: 1px solid var(--mint); box-shadow: 5px 5px 0 var(--indigo); padding: 0 0 8px; font-size: 15px; pointer-events: none; }
+  #card h3 { margin: 0 0 6px; padding: 3px 10px; font: 600 11px var(--num); letter-spacing: 2px; text-transform: uppercase; background: var(--mint); color: var(--night); }
+  #card p { margin: 4px 10px; }
+  #tray { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 2px 0; align-items: center; }
+  #tray span.l { font: 11px var(--num); color: var(--steel); letter-spacing: 1px; text-transform: uppercase; }
+  .tool { font: 15px/1 var(--hand); color: var(--mint); background: var(--night); border: 1px solid var(--steel); padding: 6px 9px 7px; cursor: pointer; border-radius: 0; }
+  .tool b { font: 600 12px var(--num); margin-left: 4px; }
+  .tool[aria-pressed="true"] { background: var(--mint); color: var(--night); border-color: var(--mint); }
+  .tool.none { opacity: .55; }
+  .tool:focus-visible { outline: 2px dashed var(--mint); outline-offset: 2px; }
+  #hint { margin: 5px 2px 0; font-size: 14px; color: var(--steel); min-height: 1.4em; }
+  .hud { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 6px 2px 0; font-size: 15px; }
+  .hud b { font: 600 17px var(--num); }
+  .hud .rate { font: 12px var(--num); color: var(--steel); }
+  .log { margin: 6px 2px 8px; font-size: 16px; min-height: 2.9em; }
+  .log b { font: 600 11px var(--num); letter-spacing: 1.5px; color: var(--night); background: var(--steel); padding: 1px 6px; margin-right: 7px; vertical-align: 2px; }
+  aside { position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow: auto; scrollbar-width: thin; padding: 10px 10px 12px; }
+  @media (max-width: 760px) { aside { position: static; max-height: none; overflow: visible; } }
+  aside h2 { font: 700 24px/1.1 var(--head); margin: 0 0 6px; }
+  aside h2 span { font: 12px var(--num); color: var(--steel); }
+  .tabs { display: flex; gap: 4px; margin: 0 0 6px; }
+  .tab { position: relative; font: 15px/1.2 var(--hand); color: var(--mint); background: transparent; border: 1px solid var(--steel); border-bottom-width: 0; padding: 4px 10px 3px; cursor: pointer; border-radius: 0; }
+  .tab[aria-selected="true"] { background: var(--mint); color: var(--night); border-color: var(--mint); }
+  .tab .dot { position: absolute; top: -4px; right: -4px; width: 9px; height: 9px; border-radius: 50%; background: var(--mint); border: 2px solid var(--night); }
+  .purse { font-size: 14px; margin: 0 0 6px; color: var(--steel); }
+  .purse b { font: 600 17px var(--num); color: var(--mint); }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  @media (max-width: 760px) and (min-width: 520px) { .grid2 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .up { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; text-align: left; font: 15px/1.15 var(--hand); color: var(--mint); background: var(--night); border: 1px solid var(--steel); border-radius: 0; padding: 5px 7px 6px; cursor: pointer; }
+  .up b { display: block; width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 400; }
+  .up em { font: 11px var(--num); font-style: normal; color: var(--steel); }
+  .up.can { border-color: var(--mint); box-shadow: 3px 3px 0 var(--slate); }
+  .up.can em { color: var(--mint); }
+  .up[aria-disabled="true"] { cursor: default; border-style: dashed; }
+  .up[aria-disabled="true"] b { opacity: .7; }
+  .up.odd b::before { content: '✎ '; }
+  .up.new { animation: pulse 1.1s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 4px var(--mint); } }
+  .tag { position: absolute; top: -8px; right: -5px; font: 600 10px/1 var(--num); font-style: normal; color: var(--night); background: var(--mint); padding: 2px 5px 3px; letter-spacing: 1px; text-transform: uppercase; }
+  .up:focus-visible, .bought:focus-visible, .tab:focus-visible { outline: 2px dashed var(--mint); outline-offset: 2px; }
+  #bought { margin-top: 10px; font-size: 14px; }
+  #bought summary { cursor: pointer; font: 700 17px var(--head); }
+  .shelf { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .bought { max-width: 128px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 14px/1.2 var(--hand); color: var(--mint); background: transparent; border: 1px dashed var(--steel); border-radius: 0; padding: 3px 6px; cursor: pointer; }
+  .bought.odd::before { content: '✎ '; }
+  .bought.on { background: var(--indigo); }
+  #tip { position: fixed; z-index: 50; width: 276px; pointer-events: none; font: 15px/1.3 var(--hand); color: var(--mint); background: var(--night); border: 1px solid var(--mint); box-shadow: 5px 5px 0 var(--indigo);
+    background-image: linear-gradient(var(--deep) 1px, transparent 1px), linear-gradient(90deg, var(--deep) 1px, transparent 1px); background-size: 11px 11px; }
+  #tip.inline { position: static; width: auto; margin-top: 8px; pointer-events: auto; }
+  #tip .hd { display: block; font: 600 10px/1.3 var(--num); color: var(--night); background: var(--mint); padding: 3px 9px; letter-spacing: 2px; }
+  #tip .in { padding: 6px 10px 10px; }
+  #tip b { display: block; font: 700 21px/1.1 var(--head); margin-bottom: 3px; }
+  #tip .fx { display: block; margin-top: 6px; padding: 4px 7px 5px; border: 1px dashed var(--mint); background: var(--deep); font: 12px/1.4 var(--num); }
+  #tip i { display: block; margin-top: 6px; padding-top: 5px; border-top: 1px dashed var(--steel); color: var(--steel); }
+  #tip small { display: block; margin-top: 6px; font: 11px var(--num); color: var(--steel); }
+  #ending { margin-top: 18px; padding: 14px 18px 18px; }
+  #ending h2 { font: 700 30px/1.1 var(--head); margin: 0 0 6px; }
+  #ending p { max-width: 70ch; margin: 8px 0; }
+  #shareBtn, #againBtn { font: 700 19px/1 var(--head); color: var(--night); background: var(--mint); border: 1px solid var(--mint); border-radius: 0; padding: 9px 16px 10px; cursor: pointer; margin: 4px 8px 0 0; }
+  #againBtn.quiet { color: var(--mint); background: transparent; }
+  @media (prefers-reduced-motion: reduce) { .up.new { animation: none; box-shadow: 0 0 0 3px var(--mint); } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "@strudel/web": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/core": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/webaudio": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/soundfonts": "/shared/lib/@strudel/soundfonts@1.3.0/index.mjs"
+} }
+</script>
+<script src="/shared/daily.js" data-day="49" data-credits data-why></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Just for Show</h1>
+    <span id="sub">Kettleby Show · Tent 7 · plan &amp; elevation</span>
+  </header>
+  <div class="game">
+    <main class="sheet">
+      <div class="drive"><span><b>Dilly</b> <span id="dv">0</span></span><span class="meter" id="meter" role="img" aria-label="The People's Vote"><i id="bar"></i></span><span><span id="kv">600</span> <b>Kenneth</b></span></div>
+      <div id="stageBox">
+        <canvas id="stage" width="760" height="540" tabindex="0" aria-label="A blueprint of Dilly's tent: a grid with a pickle barrel, belts, decorating stations and the show plate. Click or drag on the plan, or use the arrow keys, to steer Dilly the ghost."></canvas>
+        <div id="card" hidden></div>
+      </div>
+      <div id="tray" hidden></div>
+      <p id="hint"></p>
+      <div class="hud">
+        <span><b id="pkN">0</b> pickles <span class="rate" id="pkR"></span></span>
+        <span id="fanBox" hidden><b id="fanN">0</b> fans <span class="rate" id="fanR"></span></span>
+        <span id="flBox" hidden>flair <b id="flN">0</b> <span class="rate">a pickle</span></span>
+        <span id="vtBox" hidden><span class="rate" id="vtR"></span></span>
+        <span id="fcBox" hidden><span class="rate" id="fcR"></span></span>
+      </div>
+      <p class="log" id="log"><b id="logHd">ON AIR</b><span id="logText"></span></p>
+    </main>
+    <aside id="side" class="sheet">
+      <h2>Upgrades <span id="afford"></span></h2>
+      <div class="tabs" id="tabs" role="tablist" hidden></div>
+      <p class="purse" id="purse" hidden></p>
+      <div id="shop" class="grid2"></div>
+      <details id="bought" hidden><summary>Bought · <span id="boughtN">0</span></summary><div class="shelf" id="shelf"></div></details>
+    </aside>
+  </div>
+  <div id="tip" role="tooltip" hidden></div>
+  <section id="ending" class="sheet" hidden>
+    <h2>Best in Show: everybody.</h2>
+    <p id="end1"></p>
+    <p id="end2"></p>
+    <p id="end3"></p>
+    <button id="shareBtn" type="button">Share result</button>
+  </section>
+</div>
+<script type="module">
+import { createAudio, scale } from '/shared/kit/audio.mjs';
+import { createMusic } from '/shared/kit/music.mjs';
+import * as Sprites from '/shared/kit/sprites.mjs';
+import * as E from './economy.mjs';
+
+const $ = id => document.getElementById(id);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DEBUG = location.search.includes('debug');
+const P = { night: '#2a173b', deep: '#3f2c5f', indigo: '#443f7b', slate: '#4c5c87', steel: '#69809e', mint: '#95c5ac' };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const fmt = E.fmt, lv = id => E.lv(S, id);
+
+// ---------- Save ----------
+const KEY = window.DailyGame ? DailyGame.storageKey('save') : 'di:49:save';
+let raw = null;
+try { raw = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+let S = E.load(raw);
+function save() { S.last = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+// ---------- Sound: G blues (G Bb C Db D F), the music's scale ----------
+const A = createAudio({ sfxTrim: 3, musicTrim: 5.3 });
+const N = scale('blues', 55);
+let lastTouch = 0, lastPlate = 0, lastFan = 0;
+const sfx = {
+  grab() { A.tone({ type: 'pluck', freq: N(6), dur: 0.08, vol: 0.2 }); A.tone({ type: 'sine', freq: N(8), dur: 0.05, vol: 0.08, at: A.now + 0.05, glide: 1.2 }); },
+  touch(tier = 1) { const t = Number.isFinite(tier) ? tier : 1; A.tone({ type: 'pluck', freq: N(8 + t * 2), dur: 0.05, vol: 0.12 }); },
+  plate(has = 1) { const h = Number.isFinite(has) ? has : 1; A.tone({ type: 'bell', freq: N(12 + h), dur: 0.16, vol: 0.14 }); A.tone({ type: 'pluck', freq: N(6 + h), dur: 0.08, vol: 0.12 }); },
+  fan() { A.tone({ type: 'sine', freq: N(14), dur: 0.05, vol: 0.1, glide: 1.1 }); A.tone({ type: 'sine', freq: N(16), dur: 0.06, vol: 0.09, at: A.now + 0.07 }); },
+  vote() { A.tone({ type: 'keys', freq: N(10), dur: 0.07, vol: 0.16 }); A.noiseHit('hat', { vol: 0.05 }); },
+  wash() { A.noiseHit('shaker', { vol: 0.12, dur: 0.18 }); A.tone({ type: 'sine', freq: N(9), dur: 0.2, vol: 0.12, glide: 0.5 }); },
+  forecast() { A.tone({ type: 'keys', freq: N(9), dur: 0.1, vol: 0.14 }); A.tone({ type: 'keys', freq: N(8), dur: 0.16, vol: 0.14, at: A.now + 0.14 }); },
+  rain() { A.noiseHit('whoosh', { vol: 0.1, dur: 0.9 }); A.tone({ type: 'pad', freq: N(-3), dur: 0.7, vol: 0.1, attack: 0.2 }); },
+  sun() { [6, 8, 10, 12, 16].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 0.18, vol: 0.13, at: A.now + i * 0.06 })); },
+  place() { A.tone({ type: 'pluck', freq: N(2), dur: 0.07, vol: 0.2 }); A.noiseHit('hat', { vol: 0.08 }); },
+  lift() { A.tone({ type: 'pluck', freq: N(5), dur: 0.07, vol: 0.2 }); A.tone({ type: 'pluck', freq: N(8), dur: 0.06, vol: 0.12, at: A.now + 0.05 }); },
+  turn() { A.tone({ type: 'pluck', freq: N(7), dur: 0.04, vol: 0.16 }); },
+  buy() { [6, 8, 10].forEach((d, i) => A.tone({ type: 'pluck', freq: N(d), dur: 0.09, vol: 0.2, at: A.now + i * 0.06 })); A.tone({ type: 'bell', freq: N(12), dur: 0.3, vol: 0.1, at: A.now + 0.18 }); },
+  unlock() { A.tone({ type: 'bell', freq: N(10), dur: 0.12, vol: 0.14 }); A.tone({ type: 'bell', freq: N(12), dur: 0.2, vol: 0.14, at: A.now + 0.1 }); },
+  deny() { A.tone({ type: 'triangle', freq: N(-2), dur: 0.08, vol: 0.18, cutoff: 900 }); },
+  mile() { [0, 4, 6, 10, 12].forEach((d, i) => A.tone({ type: 'keys', freq: N(d + 6), dur: 0.16, vol: 0.14, at: A.now + i * 0.11 })); A.tone({ type: 'bell', freq: N(18), dur: 0.6, vol: 0.12, at: A.now + 0.6 }); },
+  storm() { A.noiseHit('whoosh', { vol: 0.14, dur: 1.6 }); A.tone({ type: 'pad', freq: N(-6), dur: 1.8, vol: 0.12, attack: 0.4 }); A.noiseHit('kick', { vol: 0.2, at: A.now + 0.9 }); },
+  kenneth() { A.tone({ type: 'pluck', freq: N(0), dur: 0.2, vol: 0.2 }); A.tone({ type: 'bell', freq: N(12), dur: 0.5, vol: 0.14, at: A.now + 0.35 }); },
+  finale() {
+    [0, 1, 2, 4, 5, 6, 7, 8, 10, 12].forEach((d, i) => A.tone({ type: 'pluck', freq: N(d + 6), dur: 0.14, vol: 0.15, at: A.now + i * 0.1 }));
+    [18, 16, 14, 12].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 0.7, vol: 0.12, at: A.now + 1.1 + i * 0.3 }));
+    A.tone({ type: 'pad', freq: N(-6), dur: 3, vol: 0.12, attack: 0.5, at: A.now + 1.1 });
+  },
+};
+// Levelled with npm run mix (effects peak near -10 dBFS; the rapid ones, touch and fan, sit a little under).
+// The very short plucks (touch, turn, place, lift, plate, buy) measure +-5 dB between takes, so they are set from the
+// pluck's level relative to grab, which measures steadily.
+const LEVEL = { grab: 1.58, touch: 1.55, plate: 1.3, fan: 1.3, vote: 0.51, wash: 1.15, forecast: 0.58, rain: 1.97, sun: 0.72, place: 1.3, lift: 1.3, turn: 1.8, buy: 0.75, unlock: 1, deny: 1, mile: 0.34, storm: 0.5, kenneth: 0.85, finale: 0.6 };
+for (const [name, m] of Object.entries(LEVEL)) {
+  const fn = sfx[name];
+  sfx[name] = (...a) => {
+    const tone = A.tone, hit = A.noiseHit;
+    A.tone = o => tone({ ...o, vol: (o.vol ?? 0.3) * m }); A.noiseHit = (k, o = {}) => hit(k, { ...o, vol: (o.vol ?? 0.25) * m });
+    try { fn(...a); } finally { A.tone = tone; A.noiseHit = hit; }
+  };
+}
+if (DEBUG) window.__game = { A, sfx, long: ['finale', 'storm', 'mile', 'rain', 'kenneth'], E, get S() { return S; }, set S(v) { S = v; } };
+const play = (name, ...a) => { if (!document.hidden) sfx[name](...a); };
+
+let music = null, soundtrack = null, makeSoundtrack = null, lastKey = null;
+const musicKey = () => { const k = E.phaseKey(S); return (k === 'crowd' || k === 'full') && lv('band') ? k + '+band' : k; };
+function song() { return (soundtrack ??= makeSoundtrack(music.strudel))(musicKey()); }
+import('./music.mjs').then(m => { makeSoundtrack = m.createSoundtrack; return createMusic(A, { soundfonts: true, song }); })
+  .then(m => { music = m; lastKey = musicKey(); music.update(); if (DEBUG) window.__game.music = m; }).catch(e => console.warn('music', e));
+const refreshMusic = () => { const k = musicKey(); if (k !== lastKey) { lastKey = k; if (music) music.update(); } };
+
+// ---------- Canvas & pens ----------
+const cv = $('stage'), W = 760, H = 540, GX = 22, GY = 118, CS = 66;
+let ctx = cv.getContext('2d'), dpr = 1;
+function fit() { dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; ctx = cv.getContext('2d'); }
+fit(); addEventListener('resize', fit);
+const cx = c => GX + c * CS + CS / 2, cy = r => GY + r * CS + CS / 2;
+function pen(c, col = P.mint, w = 1.4, dash = null, alpha = 1) { c.strokeStyle = col; c.lineWidth = w; c.setLineDash(dash || []); c.globalAlpha = alpha; c.lineCap = 'round'; c.lineJoin = 'round'; }
+function line(c, x1, y1, x2, y2) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); }
+function poly(c, pts, close = false, fill = null) { c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); if (close) c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } c.stroke(); }
+function ring(c, x, y, r, fill = null, rx = 0) { c.beginPath(); if (rx) c.ellipse(x, y, rx, r, 0, 0, 7); else c.arc(x, y, r, 0, 7); if (fill) { c.fillStyle = fill; c.fill(); } c.stroke(); }
+function box(c, x, y, w, h, fill = null) { if (fill) { c.fillStyle = fill; c.fillRect(x, y, w, h); } c.strokeRect(x, y, w, h); }
+function text(c, s, x, y, size = 12, col = P.mint, align = 'center', font = 'num', alpha = 1) {
+  c.save(); c.globalAlpha = alpha; c.setLineDash([]);
+  c.font = font === 'num' ? `600 ${size}px 'IBM Plex Mono', monospace` : font === 'head' ? `700 ${size}px 'Cabin Sketch', sans-serif` : `${size}px 'Patrick Hand', sans-serif`;
+  c.fillStyle = col; c.textAlign = align; c.textBaseline = 'middle'; c.fillText(s, x, y); c.restore();
+}
+// A dimension line with end ticks and a label: the blueprint's favourite thing.
+function dim(c, x1, y1, x2, y2, label) {
+  pen(c, P.steel, 1); line(c, x1, y1, x2, y2);
+  const v = x1 === x2; line(c, x1 - (v ? 4 : 0), y1 - (v ? 0 : 4), x1 + (v ? 4 : 0), y1 + (v ? 0 : 4)); line(c, x2 - (v ? 4 : 0), y2 - (v ? 0 : 4), x2 + (v ? 4 : 0), y2 + (v ? 0 : 4));
+  if (label) { c.save(); c.translate((x1 + x2) / 2, (y1 + y2) / 2); if (v) c.rotate(-Math.PI / 2); text(c, label, 0, -7, 9, P.steel); c.restore(); }
+}
+
+// ---------- Things, drawn by hand ----------
+function drawPickle(c, x, y, s = 1, has = 0, wet = false, t = 0) {
+  c.save(); c.translate(x, y); c.scale(s, s);
+  pen(c, P.night, 1.2); ring(c, 0, 0, 10, wet ? P.slate : P.steel, 6);
+  c.fillStyle = P.indigo; for (const [dx, dy] of [[-2, 5], [2, 1], [-1.5, -5], [2, 7]]) { c.beginPath(); c.arc(dx, dy, .9, 0, 7); c.fill(); }
+  if (wet) { pen(c, P.mint, 1); for (const dx of [-9, 9]) line(c, dx, -4, dx - 1, 3); }
+  if (has >= 1) { pen(c, P.night, 1); const z = [[-7, 2]]; for (let i = 0; i <= 7; i++) z.push([-7 + i * 2, 2 + (i % 2 ? 3.2 : 0)]); z.push([7, 2], [7, -.5], [-7, -.5]); poly(c, z, true, P.mint); }
+  if (has >= 2) { pen(c, P.night, 1); for (const dx of [-2.7, 2.7]) { ring(c, dx, -4.5, 2.5, P.mint); c.fillStyle = P.night; c.beginPath(); c.arc(dx + Math.sin(t * 3 + dx) * .8, -4.1, 1.1, 0, 7); c.fill(); } }
+  if (has >= 3) { pen(c, P.mint, 1.1); c.fillStyle = P.night; c.fillRect(-3.5, -17, 7, 7); c.strokeRect(-3.5, -17, 7, 7); c.fillRect(-6.5, -10.6, 13, 1.6); c.strokeRect(-6.5, -10.6, 13, 1.6); }
+  if (has >= 4) { pen(c, P.mint, 1.1); line(c, 6, 2, 11, -19); c.beginPath(); c.moveTo(3, -18); c.quadraticCurveTo(11, -29, 19, -18); c.closePath(); c.fillStyle = P.night; c.fill(); c.stroke(); line(c, 11, -19, 11, -23); line(c, 11, -24, 11, -18); }
+  c.restore();
+}
+function drawGhost(c, x, y, s = 1, { big = false, carry = null, t = 0, glow = 0 } = {}) {
+  c.save(); c.translate(x, y + (reduced ? 0 : Math.sin(t * 2.2) * 2.5)); c.scale(s, s);
+  const w = big ? 21 : 16, h = big ? 30 : 20;
+  if (glow) { pen(c, P.mint, 1, [2, 4], .5 + .3 * Math.sin(t * 6)); ring(c, 0, 0, w + 9); c.globalAlpha = 1; }
+  c.beginPath(); c.moveTo(-w, h);
+  c.lineTo(-w, -4); c.bezierCurveTo(-w, -30, w, -30, w, -4); c.lineTo(w, h);
+  const n = big ? 6 : 4; for (let i = 0; i < n; i++) { const x0 = w - (2 * w / n) * i, x1 = x0 - (2 * w / n); c.quadraticCurveTo((x0 + x1) / 2, h + (i % 2 ? -7 : 6) + (reduced ? 0 : Math.sin(t * 3 + i) * 2), x1, h); }
+  c.closePath(); c.fillStyle = 'rgba(149,197,172,.28)'; c.fill(); pen(c, P.mint, 1.6); c.stroke();
+  c.fillStyle = P.night; for (const dx of [-5.5, 5.5]) { c.beginPath(); c.ellipse(dx, -8, 2.4, 3.4, 0, 0, 7); c.fill(); }
+  pen(c, P.night, 1.6); c.beginPath(); c.arc(0, -3, 6.5, .15 * Math.PI, .85 * Math.PI); c.stroke();
+  pen(c, P.mint, 1, null, .7); for (const dx of [-10, 10]) { c.beginPath(); c.arc(dx, -2, 2, 0, 7); c.stroke(); }
+  c.globalAlpha = 1; pen(c, P.mint, 1.6);
+  line(c, -w, 2, -w - 6, 7 + Math.sin(t * 4) * 2); line(c, w, 2, w + 6, 7 - Math.sin(t * 4) * 2);
+  c.restore();
+  if (carry) drawPickle(c, x, y + 30 * s, .9 * s, carry.has, false, t);
+}
+// A little person in elevation. opts: cap (Kenneth), hold ('bag', 'pole', 'bell', 'horn'), wave.
+function drawPerson(c, x, y, s = 1, { cap = false, hold = null, wave = 0, cross = false, t = 0 } = {}) {
+  c.save(); c.translate(x, y); c.scale(s, s); pen(c, P.mint, 1.3);
+  ring(c, 0, -22, 4.2, P.deep); line(c, 0, -18, 0, -6); line(c, 0, -6, -4, 0); line(c, 0, -6, 4, 0);
+  if (cap) { c.fillStyle = P.mint; c.beginPath(); c.ellipse(0, -26, 5.5, 2, 0, Math.PI, 0); c.fill(); line(c, 0, -26, 7, -25.5); }
+  if (cross) { line(c, -5, -13, 4, -11); line(c, 5, -13, -4, -11); }
+  else if (hold === 'pole') { line(c, 0, -15, 6, -20); line(c, 0, -15, -5, -11); }
+  else { const a = wave ? Math.sin(t * 9) * 3 : 0; line(c, 0, -15, -6, -10 - (wave ? 8 + a : 0)); line(c, 0, -15, 6, -10 - (hold ? 3 : wave ? 8 - a : 0)); }
+  if (hold === 'bag') { poly(c, [[5, -16], [11, -13], [8, -8]], true, P.slate); line(c, 8, -8, 8.5, -5); }
+  c.restore();
+}
+const ICON = {
+  mayo(c) { poly(c, [[-9, -10], [9, -10], [2, 6], [-2, 6]], true, P.slate); line(c, -2, 6, -1, 11); line(c, 2, 6, 1, 11); const z = []; for (let i = 0; i <= 6; i++) z.push([-6 + i * 2, 14 + (i % 2 ? -2 : 2)]); poly(c, z); },
+  eyes(c) { for (const dx of [-6, 6]) { ring(c, dx, 0, 6, P.mint); c.fillStyle = P.night; c.beginPath(); c.arc(dx + 1.5, 1.5, 2.6, 0, 7); c.fill(); } },
+  hat(c) { c.fillStyle = P.night; c.fillRect(-6, -9, 12, 13); c.strokeRect(-6, -9, 12, 13); line(c, -11, 4, 11, 4); line(c, -6, 0, 6, 0); },
+  brolly(c) { c.beginPath(); c.moveTo(-12, 0); c.quadraticCurveTo(0, -18, 12, 0); c.closePath(); c.fillStyle = P.slate; c.fill(); c.stroke(); line(c, 0, 0, 0, 11); c.beginPath(); c.arc(-2.5, 11, 2.5, 0, Math.PI); c.stroke(); line(c, 0, -9, 0, -12); },
+};
+function drawStation(c, x, y, t, { possessed = false, touches = null, hands = 0, time = 0 } = {}) {
+  const st = E.STN[t];
+  pen(c, P.mint, 1.6); box(c, x - 25, y - 25, 50, 50, P.indigo);
+  pen(c, P.steel, 1); for (const [dx, dy] of [[-21, -21], [21, -21], [-21, 21], [21, 21]]) { c.beginPath(); c.arc(x + dx, y + dy, 1.6, 0, 7); c.stroke(); }
+  c.save(); c.translate(x, y - 3); pen(c, P.mint, 1.4); ICON[t](c); c.restore();
+  for (let i = 0; i < st.tier; i++) { c.fillStyle = P.mint; c.fillRect(x - 21 + i * 6, y + 17, 4, 4); }
+  text(c, '+' + st.val, x + 16, y + 19, 9, P.mint);
+  if (possessed) { pen(c, P.mint, 1.6, [3, 4], .9); c.lineDashOffset = -time * 14; ring(c, x, y, 33); c.lineDashOffset = 0; text(c, '×2', x + 22, y - 27, 11, P.mint); }
+  if (touches != null) { c.fillStyle = P.night; c.fillRect(x - 25, y - 32, 30, 12); text(c, touches + ' side' + (touches === 1 ? '' : 's'), x - 10, y - 26, 8, touches ? P.mint : P.steel); }
+  for (let i = 0; i < hands; i++) drawPerson(c, x - 27 + i * 54, y + 30, .62, { hold: 'bag', t: time });
+}
+function drawBelt(c, x, y, d, time, alpha = 1) {
+  c.save(); c.translate(x, y); c.rotate(d * Math.PI / 2); c.globalAlpha = alpha;
+  c.fillStyle = 'rgba(76,92,135,.45)'; c.fillRect(-33, -20, 66, 40);
+  pen(c, P.steel, 1.2, null, alpha); line(c, -33, -20, 33, -20); line(c, -33, 20, 33, 20);
+  const off = reduced ? 0 : (time * 26) % 22;
+  pen(c, P.mint, 1.3, null, alpha * .75); c.beginPath(); c.rect(-33, -20, 66, 40); c.save(); c.clip();
+  for (let i = -2; i < 3; i++) { const px = i * 22 + off; c.beginPath(); c.moveTo(px - 5, -9); c.lineTo(px + 4, 0); c.lineTo(px - 5, 9); c.stroke(); }
+  c.restore(); c.restore();
+}
+function drawBarrel(c, x, y, d, ready, tapLv, time) {
+  c.save(); c.translate(x, y);
+  pen(c, P.mint, 1.6); ring(c, 0, 0, 24, P.indigo); pen(c, P.steel, 1); ring(c, 0, 0, 19);
+  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; line(c, Math.cos(a) * 19, Math.sin(a) * 19, Math.cos(a) * 24, Math.sin(a) * 24); }
+  c.rotate(d * Math.PI / 2); pen(c, P.mint, 1.6); const tw = 5 + Math.min(8, tapLv * .35);
+  box(c, 22, -tw, 10, tw * 2, P.night); line(c, 27, -tw - 4, 27, -tw); line(c, 23, -tw - 4, 31, -tw - 4);
+  c.restore();
+  if (ready >= 1) drawPickle(c, x, y + (reduced ? 0 : Math.sin(time * 5) * 1.5), .8, 0);
+  else { pen(c, P.mint, 2); c.beginPath(); c.arc(x, y, 12, -Math.PI / 2, -Math.PI / 2 + ready * Math.PI * 2); c.stroke(); }
+}
+function drawPlate(c, x, y, last, time) {
+  pen(c, P.mint, 1.2, [2, 3]); ring(c, x, y, 29);
+  pen(c, P.mint, 1.6); ring(c, x, y, 24, P.indigo); pen(c, P.steel, 1); ring(c, x, y, 17);
+  text(c, 'SHOW', x, y + 28, 8, P.steel);
+  if (last) drawPickle(c, x, y + 2, .95, last.has, false, time);
+}
+function drawCloud(c, x, y, w, alpha = 1, fill = false) {
+  c.save(); c.globalAlpha = alpha; c.beginPath();
+  c.moveTo(x - w / 2, y + 8); c.quadraticCurveTo(x - w / 2 - 10, y - 2, x - w / 3, y - 4); c.quadraticCurveTo(x - w / 4, y - 18, x, y - 10);
+  c.quadraticCurveTo(x + w / 4, y - 20, x + w / 3, y - 4); c.quadraticCurveTo(x + w / 2 + 10, y - 2, x + w / 2, y + 8); c.closePath();
+  if (fill) { c.fillStyle = P.slate; c.fill(); } c.stroke(); c.restore();
+}
+
+// ---------- Sprites: every drawn thing on the ?sprites sheet ----------
+const spr = {};
+function mk(name, w, h, fn) { const c = Sprites.canvas(w * 2, h * 2), g = c.getContext('2d'); g.scale(2, 2); fn(g); spr[name] = Sprites.register(name, c); return c; }
+const spritesReady = (async () => {
+  mk('dilly', 60, 70, g => drawGhost(g, 30, 36, 1, { t: 0 }));
+  mk('dilly-king-size', 70, 80, g => drawGhost(g, 35, 38, 1, { big: true, t: 0 }));
+  mk('dilly-carrying', 60, 86, g => drawGhost(g, 30, 34, 1, { t: 0, carry: { has: 1 } }));
+  for (let i = 0; i <= 4; i++) mk(['pickle-plain', 'pickle-mayo', 'pickle-eyes', 'pickle-hat', 'pickle-brolly'][i], 44, 52, g => drawPickle(g, 18, 34, 1.3, i));
+  mk('pickle-washed', 44, 52, g => drawPickle(g, 22, 30, 1.3, 0, true));
+  for (const t of E.STN_IDS) mk('station-' + t, 70, 86, g => drawStation(g, 35, 38, t, { hands: 2 }));
+  mk('station-possessed', 76, 76, g => drawStation(g, 38, 38, 'mayo', { possessed: true }));
+  mk('belt', 66, 44, g => drawBelt(g, 33, 22, 0, 0.3));
+  mk('barrel', 70, 60, g => drawBarrel(g, 30, 30, 0, 1, 6, 0));
+  mk('show-plate', 66, 66, g => drawPlate(g, 33, 31, { has: 3 }, 0));
+  mk('kenneth', 40, 44, g => drawPerson(g, 20, 40, 1.3, { cap: true, cross: true }));
+  mk('fan', 30, 40, g => drawPerson(g, 15, 36, 1.2, { wave: 1 }));
+  mk('station-hand', 34, 40, g => drawPerson(g, 13, 36, 1.2, { hold: 'bag' }));
+  mk('cloud', 90, 44, g => { pen(g, P.mint, 1.4); drawCloud(g, 45, 26, 60, 1, true); });
+  // Band instruments and the crier's bell: Iconify shapes, redrawn as blueprint outlines (mint line on the paper colour).
+  for (const [name, url] of [['tuba', './art/iconoven--tuba.svg'], ['trombone', './art/iconoven--trombone.svg'], ['trumpet', './art/iconoven--trumpet.svg'], ['bell', './art/iconaut--hand-bell.svg']]) {
+    try {
+      const svg = await Sprites.loadSvg(url);
+      const solid = await Sprites.svgToCanvas(Sprites.recolor(svg, P.deep), 44);
+      spr[name] = Sprites.register('blueprint-' + name, Sprites.outline(solid, P.mint, 1.5));
+    } catch (e) { console.warn('art', name, e); }
+  }
+})();
+
+// ---------- Scene state ----------
+let ghost = { x: cx(S.g.c), y: cy(S.g.r), tx: cx(S.g.c), ty: cy(S.g.r) };
+let tool = null, floats = [], slips = [], lastPlateIt = null, cheer = 0, washFx = [], cardT = 0, quipT = 30, voteFlash = 0;
+const KSIGN = ['PLAIN PICKLES', 'PLAIN. AS INTENDED.', 'STILL PLAIN.', 'NO HATS.', 'NO.'];
+const plotW = () => E.plot(S).w, plotH = () => E.plot(S).h;
+
+function drawScene(time) {
+  const c = ctx; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+  // paper
+  c.fillStyle = P.deep; c.fillRect(0, 0, W, H);
+  pen(c, P.indigo, 1, null, .8); for (let x = 0; x <= W; x += 22) line(c, x, 0, x, H); for (let y = 0; y <= H; y += 22) line(c, 0, y, W, y);
+  c.globalAlpha = 1; pen(c, P.steel, 1); c.strokeRect(5.5, 5.5, W - 11, H - 11);
+  const p = E.plot(S), storm = S.storm != null || S.ended, st = S.ended ? E.STORM_LEN : (S.storm || 0);
+  const stageN = E.stage(S.votes);
+
+  // --- sky: forecast board, gathering clouds, bunting, sign
+  pen(c, P.mint, 1.2); box(c, 20, 14, 176, 44, P.night);
+  text(c, 'FORECAST', 28, 24, 9, P.steel, 'left');
+  const ev = S.wx.ev;
+  let fc = 'fair, for now';
+  if (storm) fc = 'THE BIG ONE';
+  else if (ev && ev.warn > 0) fc = ev.k === 'rain' ? `shower in ${Math.ceil(ev.warn)}s` : `sunbeam in ${Math.ceil(ev.warn)}s`;
+  else if (ev) fc = ev.k === 'rain' ? `shower · ${Math.ceil(ev.left)}s` : `sunbeam · ${Math.ceil(ev.left)}s`;
+  else if (S.delivered < 6) fc = 'dry. suspiciously';
+  text(c, fc, 28, 43, 15, P.mint, 'left', 'hand');
+  pen(c, P.mint, 1.3);
+  const clouds = storm ? 7 : stageN + (S.votes > 280 ? 1 : 0);
+  for (let i = 0; i < clouds; i++) drawCloud(c, 250 + i * 52 + Math.sin(time * .3 + i) * 5, 30 + (i % 2) * 14, 52, storm ? 1 : .55 + .08 * stageN, storm || i < stageN - 1);
+  if (clouds && !storm) text(c, stageN >= 3 ? 'building all day' : 'building', 250, 64, 9, P.steel, 'left');
+  // tent front edge
+  const tx0 = GX - 6, tx1 = GX + p.w * CS + 6, ty0 = GY - 10;
+  pen(c, P.mint, 1.5); line(c, tx0, ty0, tx1, ty0);
+  for (let x = tx0; x < tx1 - 1; x += 22) { c.beginPath(); c.arc(Math.min(x + 11, tx1 - 11), ty0, 11, 0, Math.PI); c.stroke(); }
+  pen(c, P.mint, 1.6); line(c, tx0, ty0 - 4, tx0, GY + p.h * CS + 8); line(c, tx1, ty0 - 4, tx1, GY + p.h * CS + 8);
+  if (lv('bunting')) {
+    pen(c, P.mint, 1.1); const y0 = ty0 - 22;
+    c.beginPath(); c.moveTo(tx0, y0); c.quadraticCurveTo((tx0 + tx1) / 2, y0 + 12, tx1, y0); c.stroke();
+    for (let i = 0; i < 12; i++) { const u = (i + .5) / 12, x = tx0 + (tx1 - tx0) * u, y = y0 + 12 * 2 * u * (1 - u) * 1.0 + 1; poly(c, [[x - 5, y], [x + 5, y], [x, y + 10]], true, i % 2 ? P.slate : P.mint); }
+  }
+
+  // --- the plan: plot, pending plots, squares
+  for (let cc = 0; cc < E.COLS; cc++) for (let r = 0; r < E.ROWS; r++) {
+    const x = GX + cc * CS, y = GY + r * CS, mine = cc < p.w && r < p.h;
+    if (mine) { pen(c, P.steel, 1, [2, 4], .9); c.strokeRect(x + .5, y + .5, CS, CS); }
+    else { pen(c, P.slate, 1, null, .6); c.save(); c.beginPath(); c.rect(x, y, CS, CS); c.clip(); for (let k = -CS; k < CS; k += 11) line(c, x + k, y + CS, x + k + CS, y); c.restore(); }
+  }
+  c.globalAlpha = 1;
+  if (p.i < 2) {
+    const nx = p.i === 0 ? 30 : 160, lx = GX + (p.w + (E.COLS - p.w) / 2) * CS, ly = GY + (p.h + (E.ROWS - p.h) / 2) * CS;
+    c.fillStyle = P.deep; c.fillRect(GX + p.w * CS + 4, GY + 46, (E.COLS - p.w) * CS - 8, 34);
+    text(c, `PLOT ${p.i === 0 ? 'B' : 'C'}`, GX + (p.w + (E.COLS - p.w) / 2) * CS, GY + 56, 10, P.steel);
+    text(c, `at ${nx} votes`, GX + (p.w + (E.COLS - p.w) / 2) * CS, GY + 70, 9, P.steel);
+    c.fillStyle = P.deep; c.fillRect(GX + 60, ly - 9, 200, 18); text(c, 'PENDING · SHOW COMMITTEE', GX + 160, ly, 9, P.steel);
+  }
+  if (!storm) dim(c, GX, GY + p.h * CS + 12, GX + p.w * CS, GY + p.h * CS + 12, `${p.w} SQUARES`);
+  text(c, 'PLAN' + (lv('hands') ? ` · STATION HANDS ×${lv('hands')}` : ''), GX + 2, GY - 34 + (lv('bunting') ? -10 : 0), 9, P.steel, 'left');
+
+  // weather under the pieces: wet squares
+  if (ev && ev.k === 'rain') {
+    const x = GX + ev.c * CS, y = GY + ev.r * CS, w = ev.w * CS, h = ev.h * CS;
+    if (ev.warn > 0) { pen(c, P.mint, 1.4, [5, 5], .5 + .4 * Math.sin(time * 8)); c.strokeRect(x + 3, y + 3, w - 6, h - 6); c.globalAlpha = 1; }
+    else { c.fillStyle = 'rgba(42,23,59,.45)'; c.fillRect(x, y, w, h); }
+  }
+  if (ev && ev.k === 'sun') {
+    const x = cx(ev.c), y = cy(ev.r);
+    if (ev.warn > 0) { pen(c, P.mint, 1.2, [3, 4], .7); ring(c, x, y, 26); c.globalAlpha = 1; }
+    else { c.fillStyle = 'rgba(149,197,172,.3)'; c.beginPath(); c.arc(x, y, 30 + Math.sin(time * 4) * 2, 0, 7); c.fill(); pen(c, P.mint, 1.2, null, .8); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 + time * .5; line(c, x + Math.cos(a) * 33, y + Math.sin(a) * 33, x + Math.cos(a) * 40, y + Math.sin(a) * 40); } c.globalAlpha = 1; text(c, 'BASK HERE', x, y + 2, 9, P.night); }
+  }
+  // pieces
+  const handsLeft = [lv('hands')];
+  const building = !!tool;
+  for (const k of Object.keys(S.grid)) {
+    const g = S.grid[k], [cc, r] = k.split(',').map(Number), x = cx(cc), y = cy(r);
+    if (g.t === 'belt') drawBelt(c, x, y, g.d, storm ? time * 1.5 : time);
+  }
+  for (const k of Object.keys(S.grid)) {
+    const g = S.grid[k], [cc, r] = k.split(',').map(Number), x = cx(cc), y = cy(r);
+    if (g.t === 'barrel') { drawBarrel(c, x, y, g.d || 0, Math.min(1, (S.taps[k] || 0) / E.tapGap(S)), lv('tap'), time); if (!E.outlets(S, cc, r).length && S.delivered > 12 && !storm) text(c, 'no belt', x, y + 32, 8, P.steel); }
+    else if (g.t === 'plate') drawPlate(c, x, y, lastPlateIt, time);
+    else if (E.STN[g.t]) {
+      const n = Math.min(2, handsLeft[0]); handsLeft[0] -= n;
+      const touches = building ? E.DIRS.filter(([dx, dy]) => (S.grid[E.cell(cc + dx, r + dy)] || {}).t === 'belt').length : null;
+      drawStation(c, x, y, g.t, { possessed: !storm && E.possessed(S, cc, r), touches, hands: n, time });
+    }
+  }
+  for (const it of S.items) {
+    const b = S.grid[E.cell(it.c, it.r)]; if (!b) continue;
+    const [dx, dy] = E.DIRS[b.d], x = cx(it.c) + dx * (it.p - .5) * CS, y = cy(it.r) + dy * (it.p - .5) * CS;
+    drawPickle(c, x, y, .82, it.has, !!it.wet && !it.has, time);
+  }
+  // flair read-out by the plate
+  if (!storm && S.delivered > 0) {
+    const r = E.rates(S);
+    const pk = Object.keys(S.grid).find(k => S.grid[k].t === 'plate');
+    if (pk && building) { const [pc, pr] = pk.split(',').map(Number); c.fillStyle = P.night; c.fillRect(cx(pc) - 31, cy(pr) - 42, 62, 13); text(c, r.lines ? `flair ${r.flair.toFixed(1)}` : 'no belt in', cx(pc), cy(pr) - 35, 9, P.mint); }
+  }
+  // rain on top
+  if (ev && ev.k === 'rain') {
+    const x = GX + ev.c * CS, y = GY + ev.r * CS, w = ev.w * CS, h = ev.h * CS;
+    pen(c, P.mint, 1.4, ev.warn > 0 ? [4, 4] : null); drawCloud(c, x + w / 2, y - 2, Math.min(w, 120), ev.warn > 0 ? .6 : 1, ev.warn <= 0);
+    if (ev.warn <= 0) {
+      pen(c, P.mint, 1, null, .7);
+      for (let i = 0; i < ev.w * ev.h * 7; i++) {
+        const rx = x + ((i * 37 + 11) % w), ry = y + ((i * 53 + (reduced ? 0 : time * 190)) % h);
+        const cc = Math.floor((rx - GX) / CS), rr = Math.floor((ry - GY) / CS);
+        if (E.covered(S, cc, rr)) continue;
+        line(c, rx, ry, rx - 2, ry + 7);
+      }
+      c.globalAlpha = 1;
+    } else text(c, Math.ceil(ev.warn) + 's', x + w / 2, y + h / 2, 22, P.mint, 'center', 'head', .8);
+  }
+  for (const f of washFx) { pen(c, P.mint, 1.2, null, 1 - f.age / .6); ring(c, f.x, f.y, 8 + f.age * 40); c.globalAlpha = 1; }
+
+  // --- elevation: cake stand, crowd, crier, ballot box, Kenneth
+  const EX = 500;
+  text(c, 'ELEVATION', EX, GY - 8, 9, P.steel, 'left');
+  // Kenneth's stall
+  const kx = 672, ky = 100;
+  pen(c, P.mint, 1.4); box(c, kx - 62, ky - 86, 124, 20, P.night); text(c, storm && st > 46 ? 'ONE HAT.' : KSIGN[Math.min(4, stageN)], kx, ky - 75, 11, P.mint, 'center', 'num');
+  line(c, kx - 56, ky - 66, kx - 56, ky); line(c, kx + 56, ky - 66, kx + 56, ky);
+  box(c, kx - 62, ky - 16, 124, 16, P.indigo); text(c, "KENNETH'S", kx, ky - 8, 9, P.mint);
+  pen(c, P.mint, 1.2); box(c, kx + 26, ky - 40, 18, 24, P.night); line(c, kx + 24, ky - 40, kx + 46, ky - 40); drawPickle(c, kx + 35, ky - 27, .55, 0);
+  const kIn = storm && st > 32;
+  if (!kIn) drawPerson(c, kx - 8, ky - 16, 1.25, { cap: true, cross: true, t: time });
+  if (lv('sparehat') && !(storm && st > 41)) { c.save(); c.translate(kx - 46, ky - 20); pen(c, P.mint, 1.2); c.fillStyle = P.night; c.fillRect(-3.5, -6, 7, 6); c.strokeRect(-3.5, -6, 7, 6); line(c, -6, 0, 6, 0); c.restore(); }
+  // ballot box and count
+  const bx = 706, by = 176;
+  pen(c, P.mint, 1.5); box(c, bx - 22, by - 14, 44, 34, P.indigo); c.fillStyle = P.night; c.fillRect(bx - 12, by - 11, 24, 4); c.strokeRect(bx - 12, by - 11, 24, 4);
+  text(c, 'VOTE', bx, by + 8, 10, P.mint);
+  text(c, fmt(S.votes), bx - 34, by - 2, 22 + voteFlash * 6, P.mint, 'right', 'head');
+  text(c, storm ? 'of 600' : `${E.WHO[Math.min(4, stageN)]} next`, bx - 34, by + 16, 9, P.steel, 'right');
+  for (const s of slips) { const u = s.age / .7; pen(c, P.mint, 1.2); box(c, s.x + (bx - s.x) * u - 4, s.y + (by - 14 - s.y) * u - 30 * Math.sin(u * Math.PI) - 3, 8, 6, P.mint); }
+  // cake stand
+  const sx = 532, sy = 440, tiers = 1 + Math.min(8, Math.ceil(lv('stand') / 3));
+  pen(c, P.mint, 1.5); line(c, sx, sy, sx, sy - 12 - tiers * 22); line(c, sx - 16, sy, sx + 16, sy);
+  for (let i = 0; i < tiers; i++) { const y = sy - 12 - i * 22, rw = 28 - i * 2.2; pen(c, P.mint, 1.4); ring(c, sx, y, 4, P.indigo, rw); if (S.delivered > i * 3) for (let k = -1; k <= 1; k += 2) drawPickle(c, sx + k * rw * .55, y - 8, .5, lastPlateIt ? Math.max(0, lastPlateIt.has - (i % 2)) : 0, false, time); }
+  text(c, lv('stand') ? `STAND ×${lv('stand')}` : 'STAND', sx, sy + 9, 8, P.steel);
+  // crowd of fans
+  const nFans = S.ended ? 40 : Math.min(40, Math.ceil(S.fans / 25));
+  for (let i = 0; i < nFans; i++) { const col = i % 8, row = Math.floor(i / 8); drawPerson(c, 578 + col * 22 + (row % 2) * 9, 440 - row * 30, .9, { wave: cheer > 0 && (i + Math.floor(time * 3)) % 3 === 0, t: time + i }); }
+  if (!nFans && S.delivered > 3 && !storm) text(c, 'no fans yet: dress a pickle', 660, 430, 13, P.steel, 'center', 'hand');
+  if (S.fans >= 1 || S.ended) text(c, 'FANS', 742, 450, 8, P.steel, 'right');
+  if (lv('sign')) { pen(c, P.mint, 1.4); box(c, 574, 264, 168, 24, P.night); text(c, 'JUST FOR SHOW', 658, 277, 17, P.mint, 'center', 'head'); line(c, 584, 288, 584, 300); line(c, 732, 288, 732, 300); }
+  // town crier
+  if (lv('crier')) {
+    const x = 640, y = 244; drawPerson(c, x, y, 1.2, { t: time, hold: 'bell' });
+    if (spr.bell) c.drawImage(spr.bell, x + 5, y - 30 + (reduced ? 0 : Math.sin(time * 10) * 2), 18, 18);
+    pen(c, P.mint, 1.1, null, .7); for (let i = 0; i < Math.min(4, Math.ceil(lv('crier') / 6)); i++) { c.beginPath(); c.arc(x + 16, y - 22, 12 + i * 6 + ((time * 12) % 6), -.9, .5); c.stroke(); }
+    c.globalAlpha = 1; text(c, `CRIER ×${lv('crier')}`, x, y + 9, 8, P.steel);
+  }
+  
+
+  // --- the bench along the bottom: props you bought
+  const fy = 524;
+  if (lv('earlier')) { pen(c, P.mint, 1.4); box(c, 30, fy - 12, 34, 12, P.indigo); drawPickle(c, 47, fy - 26, .8, 3, false, 0); c.beginPath(); c.arc(47, fy - 14, 19, Math.PI, 0); c.lineTo(66, fy - 12); c.lineTo(28, fy - 12); c.closePath(); c.stroke(); ring(c, 47, fy - 35, 2); text(c, 'EARLIER', 47, fy - 5, 7, P.mint); }
+  if (lv('spoon')) { pen(c, P.mint, 1.4); line(c, 84, fy - 4, 140, fy - 4); c.save(); c.translate(112, fy - 10); c.rotate(-.12); ring(c, -16, 0, 4, P.indigo, 7); line(c, -9, 0, 22, 0); c.restore(); text(c, 'SPOON (UNUSED)', 112, fy + 4, 7, P.steel); }
+  const aw = lv('awning');
+  if (aw) { const x0 = 170; for (let i = 0; i < aw; i++) { const x = x0 + i * 30; drawPerson(c, x, fy, 1, { hold: 'pole', t: time }); pen(c, P.mint, 1.3); line(c, x + 6, fy - 20, x + 6, fy - 50); } pen(c, P.mint, 1.3); c.beginPath(); c.moveTo(x0 - 6, fy - 50); for (let i = 0; i < aw; i++) c.quadraticCurveTo(x0 + i * 30 - 6, fy - 44, x0 + i * 30 + 6, fy - 50); c.lineTo(x0 + aw * 30 - 6, fy - 47); c.stroke(); text(c, 'AWNING CREW', x0 + (aw - 1) * 15, fy + 5, 7, P.steel); }
+  if (lv('band')) {
+    const x0 = 330; ['trombone', 'tuba', 'trumpet'].forEach((n, i) => { const x = x0 + i * 46, b = reduced ? 0 : Math.abs(Math.sin(time * 4.2 + i)) * 3; drawPerson(c, x, fy - b, i === 1 ? .8 : 1.05, { hold: 'horn', t: time }); if (spr[n]) c.drawImage(spr[n], x + 2, fy - 34 - b, 26, 26); });
+    text(c, 'BAND', x0 + 46, fy + 5, 7, P.steel);
+  }
+  // title block
+  pen(c, P.steel, 1); box(c, 500, 462, 248, 66, P.night); line(c, 500, 484, 748, 484); line(c, 640, 484, 640, 528); line(c, 500, 506, 748, 506);
+  text(c, 'DRESSING LINE No. 1', 508, 473, 13, P.mint, 'left', 'head');
+  text(c, 'DRAWN: D. (dec.)', 508, 495, 8, P.steel, 'left'); text(c, 'TASTED: N/A', 646, 495, 8, P.steel, 'left');
+  text(c, 'SCALE: 1 pickle = 1 pickle', 508, 517, 8, P.steel, 'left'); text(c, `REV. ${Object.values(S.lv).reduce((a, b) => a + b, 0)}`, 646, 517, 8, P.steel, 'left');
+
+  // --- the storm: Dilly is the roof, the village crowds in
+  if (storm) {
+    pen(c, P.mint, 1, null, .6);
+    for (let i = 0; i < 90; i++) { const rx = (i * 97 + (reduced ? 0 : time * 60)) % W, ry = (i * 61 + (reduced ? 0 : time * 260)) % H; if (rx > tx0 - 4 && rx < tx1 + 4 && ry > GY - 30 && ry < GY + p.h * CS + 20) continue; line(c, rx, ry, rx - 3, ry + 9); }
+    c.globalAlpha = 1;
+    const k = Math.min(1, st / 8), rw = (tx1 - tx0) / 2 * k + 20, mx = (tx0 + tx1) / 2;
+    c.beginPath(); c.moveTo(mx - rw, GY + 4); c.bezierCurveTo(mx - rw, GY - 60 * k - 10, mx + rw, GY - 60 * k - 10, mx + rw, GY + 4);
+    const n = 9; for (let i = 0; i < n; i++) { const x0 = mx + rw - (2 * rw / n) * i, x1 = x0 - 2 * rw / n; c.quadraticCurveTo((x0 + x1) / 2, GY + 4 + (i % 2 ? -8 : 8), x1, GY + 4); }
+    c.closePath(); c.fillStyle = 'rgba(149,197,172,.3)'; c.fill(); pen(c, P.mint, 1.8); c.stroke();
+    c.fillStyle = P.night; for (const dx of [-9, 9]) { c.beginPath(); c.ellipse(mx + dx, GY - 26 * k - 8, 3.4, 4.6, 0, 0, 7); c.fill(); }
+    pen(c, P.night, 2); c.beginPath(); c.arc(mx, GY - 20 * k - 6, 10, .15 * Math.PI, .85 * Math.PI); c.stroke();
+    const vill = Math.floor(Math.min(1, (S.votes - E.GOAL) / (E.VOTERS - E.GOAL)) * 26);
+    for (let i = 0; i < vill; i++) { const top = i % 2 === 0, u = (Math.floor(i / 2) + .5) / 13; drawPerson(c, tx0 + 8 + (tx1 - tx0 - 16) * u, top ? GY - 12 : GY + p.h * CS + 34, 1, { hold: 'bag', t: time + i }); }
+    if (kIn) { const u = Math.min(1, (st - 32) / 7), x = 620 - (620 - (mx + 30)) * u, y = GY + p.h * CS + 36; drawPerson(c, x, y, 1.25, { cap: true, cross: st < 41, hold: st >= 41 ? 'bag' : null, t: time }); if (st >= 41) drawPickle(c, x + 16, y - 16, .8, st >= 43 ? 3 : 0, false, time); if (st > 46) text(c, '"For the rain."', x + 10, y - 44, 15, P.mint, 'center', 'hand'); }
+  }
+
+  // --- Dilly
+  if (!storm) {
+    const big = !!lv('sheet');
+    if (big) { pen(c, P.mint, 1, [2, 5], .55); c.strokeRect(GX + (S.g.c - 1) * CS + 2, GY + (S.g.r - 1) * CS + 2, CS * 3 - 4, CS * 3 - 4); c.globalAlpha = 1; }
+    else { pen(c, P.mint, 1, [2, 5], .5); c.strokeRect(GX + S.g.c * CS + 2, GY + S.g.r * CS + 2, CS - 4, CS - 4); c.globalAlpha = 1; }
+    drawGhost(c, ghost.x, ghost.y - 6, 1, { big, carry: S.carry, t: time });
+    // callouts for the first minute
+    if (S.delivered < 3 && !E.rates(S).lines) {
+      const find = t => { const k = Object.keys(S.grid).find(k => S.grid[k].t === t); return k ? k.split(',').map(Number) : null; };
+      const tgt = S.carry ? find('plate') : find('barrel');
+      if (tgt) { const x = Math.max(90, cx(tgt[0])), y = cy(tgt[1]) - 40; pen(c, P.mint, 1.3); line(c, cx(tgt[0]), y - 26, cx(tgt[0]), y - 4); poly(c, [[cx(tgt[0]) - 5, y - 10], [cx(tgt[0]), y - 3], [cx(tgt[0]) + 5, y - 10]]); c.fillStyle = P.night; c.fillRect(x - 66, y - 44, 132, 17); text(c, S.carry ? 'now drag her to the plate' : 'drag Dilly onto the barrel', x, y - 35, 12, P.mint, 'center', 'hand'); }
+    }
+  }
+  for (const f of floats) text(c, f.s, f.x, f.y - f.age * 26, f.size || 11, P.mint, 'center', 'num', Math.max(0, 1 - f.age / 1.1));
+  // build mode: square under the pointer
+  if (tool && hover && E.inPlot(S, hover[0], hover[1])) { pen(c, P.mint, 2, [4, 3]); c.strokeRect(GX + hover[0] * CS + 3, GY + hover[1] * CS + 3, CS - 6, CS - 6); }
+  c.setLineDash([]); c.globalAlpha = 1;
+}
+
+// ---------- Steering & building ----------
+let hover = null, drag = null;
+const toCell = (x, y) => [Math.floor((x - GX) / CS), Math.floor((y - GY) / CS)];
+function pt(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
+function steerTo(x, y) {
+  const p = E.plot(S);
+  ghost.tx = Math.max(GX + 8, Math.min(GX + p.w * CS - 8, x)); ghost.ty = Math.max(GY + 8, Math.min(GY + p.h * CS - 8, y));
+  startGame();
+}
+function guessDir(c, r) {
+  for (let d = 0; d < 4; d++) { const [dx, dy] = E.DIRS[d]; if ((S.grid[E.cell(c + dx, r + dy)] || {}).t === 'plate') return d; }
+  for (let d = 0; d < 4; d++) { const [dx, dy] = E.DIRS[d], f = S.grid[E.cell(c - dx, r - dy)]; if (f && ((f.t === 'belt' && f.d === d) || f.t === 'barrel')) return d; }
+  return 0;
+}
+function layoutChanged(snd = 'place') { play(snd); save(); renderAll(); }
+function buildDown(c, r) {
+  if (!E.inPlot(S, c, r)) return;
+  const g = S.grid[E.cell(c, r)];
+  drag = { c, r, moved: false, was: g ? g.t : null };
+  if (tool === 'pick') { if (g) { E.pickUp(S, c, r); layoutChanged('lift'); } return; }
+  if (!g) {
+    if (E.spare(S, tool) <= 0) { play('deny'); say(`No spare ${toolName(tool)} in the tray. ${tool === 'belt' ? 'Belts are in the shop.' : 'Pick one up to move it.'}`, 'PARTS'); return; }
+    E.place(S, tool, c, r, tool === 'belt' || tool === 'barrel' ? guessDir(c, r) : 0);
+    if (tool === 'barrel') { for (let d = 0; d < 4; d++) { const [dx, dy] = E.DIRS[d]; if ((S.grid[E.cell(c + dx, r + dy)] || {}).t === 'belt') { E.aim(S, c, r, d); break; } } }
+    drag.was = null; layoutChanged();
+    if (tool !== 'belt' && E.spare(S, tool) <= 0) setTool(null);
+  }
+}
+function buildMove(c, r) {
+  if (!drag || tool !== 'belt' || (c === drag.c && r === drag.r)) return;
+  if (!E.inPlot(S, c, r) || Math.abs(c - drag.c) + Math.abs(r - drag.r) !== 1) { drag.c = c; drag.r = r; drag.moved = true; return; }
+  const d = E.DIRS.findIndex(([dx, dy]) => dx === c - drag.c && dy === r - drag.r);
+  const from = S.grid[E.cell(drag.c, drag.r)];
+  if (from && (from.t === 'belt' || from.t === 'barrel')) E.aim(S, drag.c, drag.r, d);
+  if (!S.grid[E.cell(c, r)] && E.spare(S, 'belt') > 0) { E.place(S, 'belt', c, r, d); play('place'); }
+  drag.c = c; drag.r = r; drag.moved = true; save();
+}
+function buildUp() {
+  if (drag && !drag.moved && (drag.was === 'belt' || drag.was === 'barrel') && tool !== 'pick') {
+    const g = S.grid[E.cell(drag.c, drag.r)]; if (g) { E.aim(S, drag.c, drag.r, (g.d || 0) + 1); layoutChanged('turn'); }
+  }
+  if (drag && drag.moved) renderAll();
+  drag = null;
+}
+cv.addEventListener('pointerdown', e => {
+  if (S.ended || S.storm != null) return;
+  const [x, y] = pt(e); hover = toCell(x, y);
+  cv.setPointerCapture(e.pointerId); if (tool) buildDown(...hover); else steerTo(x, y);
+});
+cv.addEventListener('pointermove', e => {
+  if (S.ended || S.storm != null) return;
+  const [x, y] = pt(e); hover = toCell(x, y);
+  if (tool) buildMove(...hover); else if (e.buttons || (e.pointerType !== 'mouse' && e.pressure > 0)) steerTo(x, y);   // she follows while you hold, and stays where you let go
+});
+cv.addEventListener('pointerup', buildUp); cv.addEventListener('pointercancel', buildUp);
+cv.addEventListener('pointerleave', () => { hover = null; });
+document.addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input, textarea, [class^="di-"], di-modal')) return;
+  if (e.key === 'Escape' && tool) { setTool(null); return; }
+  const d = { ArrowRight: 0, d: 0, ArrowDown: 1, s: 1, ArrowLeft: 2, a: 2, ArrowUp: 3, w: 3 }[e.key];
+  if (d == null || S.ended || S.storm != null || tool || e.metaKey || e.ctrlKey) return;
+  if (e.key.startsWith('Arrow')) e.preventDefault();
+  const [c0, r0] = toCell(ghost.tx, ghost.ty), [dx, dy] = E.DIRS[d];
+  steerTo(cx(c0 + dx), cy(r0 + dy));
+});
+function moveGhost(dt) {
+  const dx = ghost.tx - ghost.x, dy = ghost.ty - ghost.y, dist = Math.hypot(dx, dy);
+  if (dist > .5) { const v = Math.min(dist, Math.min(430, 60 + dist * 9) * dt); ghost.x += dx / dist * v; ghost.y += dy / dist * v; }
+  const [c, r] = toCell(ghost.x, ghost.y);
+  if (E.inPlot(S, c, r)) handle(E.ghostTo(S, c, r));
+}
+
+// ---------- Parts tray ----------
+const TOOLS = [['belt', 'Belt'], ['mayo', 'Mayo Piper'], ['eyes', 'Eye Gluer'], ['hat', 'Hatter'], ['brolly', 'Brolly Poker'], ['barrel', 'Barrel'], ['plate', 'Plate']];
+const toolName = t => t === 'pick' ? 'pick up' : TOOLS.find(x => x[0] === t)[1].toLowerCase();
+const HINTS = {
+  null: 'Steering: click a square, or press and drag (or use the arrow keys). Dilly floats there and stays put. Pick a part to build.',
+  belt: 'Belt: drag across empty squares to lay belt in that direction. Tap a belt or a barrel to turn it.',
+  pick: 'Pick up: tap any piece to put it back in the tray. Moving things is free.',
+  barrel: 'Barrel: tap an empty square. With the Belt tool, tap a barrel to turn its tap.',
+  plate: 'Plate: tap an empty square. Belts pointing into it deliver.',
+};
+function setTool(t) { tool = tool === t ? null : t; drag = null; renderTray(); }
+let traySig = '';
+function renderTray() {
+  const tray = $('tray');
+  const show = !S.ended && S.storm == null && (lv('mayo') > 0);
+  tray.hidden = !show; $('hint').hidden = !show;
+  if (!show) { tool = null; return; }
+  const list = TOOLS.filter(([t]) => t === 'belt' ? lv('belt') > 0 : (t === 'barrel' || t === 'plate') ? E.spare(S, t) > 0 || tool === t : E.owned(S, t) > 0);
+  const sig = list.map(x => x[0]).join('|');
+  if (sig !== traySig) {
+    traySig = sig; tray.innerHTML = '';
+    const l = document.createElement('span'); l.className = 'l'; l.textContent = 'Parts'; tray.append(l);
+    const mkb = (t, name) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tool'; b.dataset.t = t; b.append(name); if (t !== 'steer' && t !== 'pick') b.append(document.createElement('b')); b.addEventListener('click', () => { if (t === 'steer') { tool = null; renderTray(); } else setTool(t); }); return b; };
+    tray.append(mkb('steer', 'Steer Dilly'), ...list.map(([t, n]) => mkb(t, n)), mkb('pick', 'Pick up'));
+  }
+  for (const b of tray.querySelectorAll('.tool')) {
+    const t = b.dataset.t, on = t === 'steer' ? !tool : tool === t;
+    b.setAttribute('aria-pressed', String(on));
+    if (t !== 'steer' && t !== 'pick') { const n = E.spare(S, t); b.querySelector('b').textContent = '×' + n; b.classList.toggle('none', n <= 0); }
+  }
+  $('hint').textContent = HINTS[tool] || `${TOOLS.find(x => x[0] === tool)[1]}: tap an empty square. It decorates pickles on the belt squares beside it${tool === 'mayo' ? '' : `, if they already wear ${E.STN[E.STN_IDS[E.STN[tool].tier - 2]].wears}`}.`;
+  cv.style.cursor = tool ? 'cell' : 'crosshair';
+}
+
+// ---------- Log, card ----------
+function say(s, hd = 'DILLY') { $('logHd').textContent = hd; $('logText').textContent = s; quipT = 45; }
+function showCard(title, lines, ms = 8000) {
+  const el = $('card'); el.innerHTML = '';
+  const h = document.createElement('h3'); h.textContent = title; el.append(h);
+  for (const l of lines) { const p = document.createElement('p'); p.textContent = l; el.append(p); }
+  el.hidden = false; cardT = performance.now() + ms;
+}
+const QUIPS = [
+  'Now, don\'t worry if yours doesn\'t look like this. Mine doesn\'t either, I can\'t see my hands.',
+  'You can absolutely use shop-bought mayonnaise. I do! I can\'t open the fridge.',
+  'If you don\'t have a conveyor belt at home, a long table and a patient friend will do.',
+  'Presentation is everything. In my case, literally everything.',
+  'Kenneth says a pickle is already finished. Kenneth said that about me, too!',
+  'Lovely. And that\'s another one Kenneth can\'t do.',
+  'We eat with our eyes first. I eat with my eyes only.',
+  'A little tip: if the mayonnaise runs, float over it and look confident.',
+  'Thirty years he\'s won this. Same jar, some say. Same pickle, say others.',
+  'I\'ll just pop that there. Gorgeous.',
+];
+const MILE = [
+  ['PLOT B APPROVED', ['Thirty votes, and the Show Committee grants the tent another row and column.', 'New in the shop: the Eye Gluer (eyes only stick to mayonnaise), and a second barrel.', 'From here it\'s Kenneth\'s regulars. They take more talking round.'], 'Kenneth has added to his sign. It now reads PLAIN. AS INTENDED.'],
+  ['NINETY VOTES', ['The Hatter is in the shop: a tiny hat for any pickle that already has a face.', 'The drips have become showers, two squares by two.', 'Next: Kenneth\'s neighbours.'], 'Kenneth has repainted his sign: STILL PLAIN. He is holding the brush like a grudge.'],
+  ['PLOT C APPROVED', ['One hundred and sixty votes. The tent is seven by five: the whole pitch.', 'New in the shop: the Brolly Poker. A pickle with a cocktail umbrella can\'t be rained on.', 'The showers are three squares by three now. Next: Kenneth\'s cousins, and there are a lot of cousins.'], 'Kenneth\'s sign now says NO HATS. Nobody had offered him one. Yet.'],
+  ['TWO HUNDRED AND THIRTY', ['Seventy-one votes from a majority, and they are all related to Kenneth.', 'The sky has gone the colour of a wet slate. The forecast board has stopped making promises.'], 'Kenneth\'s sign just says NO. His own mother is looking at the pickles with the little hats.'],
+];
+const BUY_LINES = {
+  mayo: ['A Mayo Piper! Place it from the parts tray, next to the belt.', 'Another piper. You can never have too much ruff.'],
+  belt: ['A square of belt for the tray.', 'More belt. Snake it round the stations: every side counts.', 'Belt! I supervise. It\'s my best skill.'],
+  tap: ['A bigger tap on the barrel. Out they come!', 'The tap\'s wider. The pickles are queueing to get out.'],
+  sheet: ['I\'ve let my hem down! King-size. I cover the squares all round me now, and haunt them too.'],
+  eyes: ['An Eye Gluer. Mayonnaise first, mind: eyes need something to stick to.', 'More eyes. They follow you round the tent!'],
+  barrel2: ['A second barrel in the tray. Give it a belt of its own, or join it to the first.'],
+  hat: ['The Hatter! Faces first: a hat on a pickle with no face is just a lid.', 'Another Hatter. Formal wear for all.'],
+  brolly: ['The Brolly Poker. A pickle with an umbrella laughs at the rain. Hats first!', 'More brollies. Let it pour.'],
+  hands: ['A fan has joined in! They straighten the hats as they go by.', 'Another pair of hands at the stations. Welcome to the show!', 'One more fan behind the counter. Wash your hands! I can\'t.'],
+  stand: ['Another tier on the cake stand. They can see us from the car park.', 'The stand grows. Height is flavour, for the eyes.'],
+  crier: ['Oyez! A fan with a bell is telling the whole showground.', 'The crier\'s learned a new verse. It rhymes "gherkin" with "working".'],
+  awning: ['Fans with poles, holding the weather up. Showers won\'t last so long.', 'More hands on the awning. It\'s nearly a roof.'],
+};
+
+// ---------- Events from the rules ----------
+function handle(evs) {
+  const now = performance.now();
+  for (const ev of evs) {
+    if (ev.type === 'grab') play('grab');
+    else if (ev.type === 'touch') { if (now - lastTouch > 90) { lastTouch = now; play('touch', E.STN[ev.t].tier); } const fk = ev.c + ',' + ev.r; if (S.storm == null && !S.ended && (ev.carried || ev.dbl) && !floats.some(f => f.k === fk)) floats.push({ k: fk, s: ev.dbl ? '×2' : E.STN[ev.t].wears.replace(/^a /, ''), x: cx(ev.c) + (ev.dbl ? 0 : 0), y: cy(ev.r) - 34, age: 0, size: 10 }); }
+    else if (ev.type === 'deliver') {
+      lastPlateIt = { has: ev.has };
+      if (ev.show) continue;
+      if (now - lastPlate > 240) { lastPlate = now; play('plate', ev.has); }
+      const pk = Object.keys(S.grid).find(k => S.grid[k].t === 'plate'); const [pc, pr] = pk ? pk.split(',').map(Number) : [0, 0];
+      floats = floats.filter(f => f.k !== 'plate'); floats.push({ k: 'plate', s: ev.fl > 0 ? `flair ${ev.fl.toFixed(ev.fl < 10 ? 1 : 0)}` : 'plain', x: cx(pc), y: cy(pr) - 34, age: 0 });
+      if (ev.fans > 0) { cheer = .6; if (now - lastFan > 1500) { lastFan = now; play('fan'); } }
+      if (S.delivered === 1) say('One pickle on the show plate! Plain, mind. Kenneth does plain. Have a look in the shop.', 'DILLY');
+      if (S.tot.fans >= 1 && !S.fanSaid && ev.fans > 0) { S.fanSaid = 1; say('Our first fan! Dressed pickles pull a crowd, and the crowd talks the village round. Fans can be spent, too: they\'ll join in.', 'DILLY'); }
+    }
+    else if (ev.type === 'vote') { voteFlash = 1; play('vote'); slips.push({ x: 600 + Math.random() * 100, y: 400, age: 0 }); if (ev.n === 1) say('Our first vote! That\'s one Kenneth hasn\'t got. Five hundred and ninety-nine to go, or three hundred if we\'re not greedy.', 'THE VOTE'); else if (ev.n % 25 === 0 && ev.n < 300) say(`${ev.n} votes. ${ev.n < 150 ? 'The village is coming round!' : 'Kenneth has started counting his out loud.'}`, 'THE VOTE'); }
+    else if (ev.type === 'wash') { washFx.push({ x: cx(ev.c), y: cy(ev.r), age: 0 }); play('wash'); if (!S.washSaid) { S.washSaid = 1; say('Oh! The rain\'s had the mayonnaise off that one. Float over the wet squares and I\'ll keep them dry: I\'m a sheet, it\'s what we do.', 'WEATHER'); } }
+    else if (ev.type === 'forecast') { play('forecast'); if (ev.ev.k === 'rain' && S.wx.n < 6) say('The forecast says a shower. Steer me over the dashed squares before it lands, or the pickles go through it plain.', 'WEATHER'); if (ev.ev.k === 'sun' && S.wx.n < 4) say('A sunbeam\'s on its way! Float me into it: a glowing ghost pulls a crowd.', 'WEATHER'); }
+    else if (ev.type === 'rain') play('rain');
+    else if (ev.type === 'sun') { play('sun'); cheer = 1.5; floats.push({ s: `+${ev.n} fans`, x: ghost.x, y: ghost.y - 40, age: 0, size: 14 }); say(pick(['And we bask! The crowd loves a well-lit ghost.', 'Natural light. You can\'t buy it. I\'ve tried.', 'Glowing! Wave, everybody.']) + ` +${ev.n} fans.`, 'WEATHER'); }
+    else if (ev.type === 'mile' && ev.i < 4) { play('mile'); showCard(MILE[ev.i][0], MILE[ev.i][1], 11000); say(MILE[ev.i][2], 'KENNETH'); traySig = ''; }
+    else if (ev.type === 'storm') startStorm();
+  }
+}
+const STORM_CARDS = [[0, 'The storm breaks.', 'The storm that has been building all day breaks over Kettleby, all at once.'], [6, 'King-size.', 'Dilly lets her hem all the way down and spreads out over the whole tent. "Everybody in! Mind the belt."'],
+  [14, 'The only dry place on the field.', 'The show crowds in under one cheerful bedsheet.'], [22, 'Nothing else to do.', 'So Kettleby picks up a piping bag. "Now, don\'t worry if yours doesn\'t look like mine."'],
+  [33, 'Kenneth comes in last.', 'He is very wet. He has brought the jar.'], [41, 'The spare hat.', 'He takes one plain pickle out of the jar, and puts the tiny hat on it.'], [46, '"For the rain," he says.', '']];
+let stormCard = -1;
+function startStorm() { play('storm'); tool = null; hideTip(true); stormCard = -1; say('Three hundred and one! A majority. And here comes the rain.', 'THE VOTE'); refreshMusic(); save(); renderAll(); }
+function stormStep() {
+  let i = -1; for (let k = 0; k < STORM_CARDS.length; k++) if (S.storm >= STORM_CARDS[k][0]) i = k;
+  if (i !== stormCard) { stormCard = i; const [, t, l] = STORM_CARDS[i]; showCard(t, l ? [l] : [], 7500); if (i === 5) play('kenneth'); if (i > 0 && i < 5) play('unlock'); }
+  if (E.done(S)) end(false);
+}
+
+// ---------- HUD ----------
+function renderHud() {
+  $('pkN').textContent = fmt(S.pk); $('fanN').textContent = fmt(S.fans);
+  document.querySelector('.hud').hidden = !!S.ended;
+  const r = E.rates(S), storm = S.storm != null || S.ended;
+  if (r.lines && !S.lineSaid && !storm) { S.lineSaid = 1; say('The line\'s joined up: the belt carries, I supervise! Now park me on a station. A possessed machine works double.', 'DILLY'); }
+  $('pkR').textContent = storm ? '' : S.pk >= E.CAP ? '(table full)' : r.lines ? `+${S.pr.toFixed(2)}/s · a pickle every ${E.tapGap(S).toFixed(1)}s a barrel` : E.placed(S, 'belt') ? 'the belt doesn\'t reach the plate yet (carry by hand meanwhile)' : S.delivered ? 'by hand' : '';
+  $('fanBox').hidden = !(S.tot.fans > 0 || S.ended); $('fanR').textContent = storm ? '' : S.fans >= E.CAP ? '(field full)' : `+${S.fr.toFixed(2)}/s`;
+  $('flBox').hidden = !(lv('mayo') > 0) || storm; $('flN').textContent = r.lines ? r.flair.toFixed(1) : S.best.toFixed(1);
+  $('vtBox').hidden = !(S.tot.fans > 0) || storm; $('vtR').textContent = `votes +${(E.votesPerSec(S) * 60).toFixed(1)}/min (${E.WHO[Math.min(4, E.stage(S.votes))]})`;
+  { const e = S.wx.ev; $('fcBox').hidden = !e || storm; if (e) $('fcR').textContent = e.warn > 0 ? `forecast: ${e.k === 'rain' ? 'shower' : 'sunbeam'} in ${Math.ceil(e.warn)}s` : `${e.k === 'rain' ? 'shower' : 'sunbeam'}: ${Math.ceil(e.left)}s left`; }
+  $('dv').textContent = fmt(S.votes); $('kv').textContent = fmt(E.VOTERS - Math.floor(S.votes + 1e-9));
+  $('bar').style.width = (S.votes / E.VOTERS * 100).toFixed(2) + '%';
+}
+{ const m = $('meter'); for (const v of E.MILES) { const s = document.createElement('s'); s.style.left = (v / E.VOTERS * 100) + '%'; if (v === E.GOAL) s.className = 'maj'; s.title = v === E.GOAL ? 'a majority: 301' : v + ' votes'; m.append(s); } }
+
+// ---------- Shop ----------
+let shopSig = '', newUntil = {}, tipFor = null;
+const shop = $('shop');
+const CUR = { pk: { name: 'Pickles', one: 'pickle' }, fans: { name: 'Fans', one: 'fan' } };
+const tabsOf = () => ['pk', 'fans'].filter(k => k === 'pk' || E.visible(S).some(u => u.cur === 'fans') || E.boughtList(S).some(u => u.cur === 'fans'));
+function curTab() { const t = tabsOf(); if (!t.includes(S.tab)) S.tab = t[0]; return S.tab; }
+const listFor = tab => E.visible(S).filter(u => u.cur === tab);
+const affordable = u => E.canBuy(S, u.id);
+function renderShop() {
+  for (const id of E.reveal(S)) if (S.started) { newUntil[id] = performance.now() + 9000; play('unlock'); }
+  const tabs = tabsOf(), tab = curTab(), tm = performance.now(), off = S.storm != null || S.ended;
+  const tb = $('tabs'); tb.hidden = tabs.length < 2 || off;
+  const tsig = tabs.join('|') + tab;
+  if (tb.dataset.sig !== tsig) {
+    tb.dataset.sig = tsig;
+    tb.replaceChildren(...tabs.map(k => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tab'; b.setAttribute('role', 'tab'); b.dataset.k = k; b.setAttribute('aria-selected', String(k === tab)); b.addEventListener('click', () => { S.tab = k; save(); hideTip(true); renderShop(); }); return b; }));
+  }
+  for (const b of tb.children) {
+    const k = b.dataset.k, list = listFor(k), n = list.filter(affordable).length, isNew = list.some(u => (newUntil[u.id] || 0) > tm);
+    b.textContent = `${CUR[k].name}${n ? ' · ' + n : ''}`;
+    if (isNew && k !== tab) { const d = document.createElement('i'); d.className = 'dot'; b.append(d); }
+  }
+  const list = listFor(tab);
+  $('purse').hidden = off || !list.length; $('purse').innerHTML = ''; const pb = document.createElement('b'); pb.textContent = fmt(S[tab]); $('purse').append(pb, ` ${CUR[tab].name.toLowerCase()} to spend`);
+  const sig = list.map(u => u.id).join('|');
+  if (sig !== shopSig) {
+    shopSig = sig;
+    shop.replaceChildren(...list.map(u => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'up' + (u.silly ? ' odd' : ''); b.dataset.id = u.id;
+      b.innerHTML = '<b></b><em></em>'; b.querySelector('b').textContent = u.name;
+      b.setAttribute('aria-describedby', 'tip');
+      hookTip(b, () => upTip(u.id), () => { if (b.getAttribute('aria-disabled') !== 'true') doBuy(u.id); else play('deny'); });
+      return b;
+    }));
+  }
+  for (const b of shop.children) {
+    const u = E.UBYID[b.dataset.id], cost = E.cost(S, u.id), can = affordable(u);
+    b.querySelector('em').textContent = `${fmt(cost)} ${CUR[u.cur].one}${cost === 1 ? '' : 's'}${u.max > 1 ? ` · ${u.max > 9 ? '×' + lv(u.id) : lv(u.id) + '/' + u.max}` : ''}`;
+    b.setAttribute('aria-disabled', String(!can)); b.classList.toggle('can', can);
+    const isNew = (newUntil[u.id] || 0) > tm;
+    b.classList.toggle('new', isNew);
+    let tag = b.querySelector('.tag');
+    if (isNew && !tag) { tag = document.createElement('i'); tag.className = 'tag'; tag.textContent = 'new'; b.append(tag); }
+    if (!isNew && tag) tag.remove();
+  }
+  const all = E.visible(S).filter(affordable).length;
+  $('afford').textContent = all ? `· ${all} affordable` : '';
+  if (tipFor && E.UBYID[tipFor]) { const b = shop.querySelector(`[data-id="${tipFor}"]`); if (b) showTip(b, upTip(tipFor)); }
+  renderShelf();
+}
+const clone = () => E.load(JSON.parse(JSON.stringify(S)));
+function effect(id) {
+  const T = clone(); T.pk = T.fans = 1e6; E.buy(T, id);
+  const r = E.rates(S), r2 = E.rates(T), u = E.UBYID[id];
+  switch (id) {
+    case 'mayo': case 'eyes': case 'hat': case 'brolly': return `You own ${lv(id)} → ${lv(id) + 1}. Each gives +${E.STN[id].val} flair for every belt square beside it${E.handMul(S) > 1 ? ` (×${E.handMul(S).toFixed(2)} with your station hands)` : ''}.`;
+    case 'belt': return `Belt squares: ${lv('belt')} → ${lv('belt') + 1} (${E.spare(S, 'belt')} spare in the tray).`;
+    case 'tap': return `A pickle every ${E.tapGap(S).toFixed(2)}s → ${E.tapGap(T).toFixed(2)}s from each barrel.`;
+    case 'sheet': return 'Dilly covers and possesses 1 square → 9 squares.';
+    case 'barrel2': return `Barrels 1 → 2. Belted in, that's ${(1 / E.tapGap(S)).toFixed(2)} → ${(2 / E.tapGap(S)).toFixed(2)} pickles a second.`;
+    case 'hands': return `Station flair ×${E.handMul(S).toFixed(2)} → ×${E.handMul(T).toFixed(2)}.${r.lines ? ` Your belt: flair ${r.flair.toFixed(1)} → ${r2.flair.toFixed(1)} a pickle.` : ''}`;
+    case 'stand': { const f = Math.max(1, r.flair || S.best || 1); return `A flair-${f.toFixed(0)} pickle pulls ${(f * E.fanPer(S)).toFixed(2)} → ${(f * E.fanPer(T)).toFixed(2)} fans.`; }
+    case 'crier': return `Votes: ${(E.votesPerSec(S) * 60).toFixed(1)} → ${(E.votesPerSec(T, S.fans) * 60).toFixed(1)} a minute with the ${fmt(S.fans)} fans you have now (before paying).`;
+    case 'awning': return `Showers last ${E.rainLen(S)}s → ${E.rainLen(T)}s.`;
+  }
+  return u.silly ? 'Changes no numbers. It stays in the tent for good.' : '';
+}
+function upTip(id) {
+  const u = E.UBYID[id], l = lv(id);
+  return { id, hd: u.silly ? 'FOR THE TENT' : u.part ? `PART · ${l} OF ${u.max}` : u.max > 1 ? `UPGRADE · ${l} OF ${u.max}` : 'UPGRADE', name: u.name, desc: u.does, fx: effect(id), joke: u.joke || '', foot: `Costs ${fmt(E.cost(S, id))} ${CUR[u.cur].name.toLowerCase()}.${u.cur === 'fans' ? ' Fans you spend stop winning votes: they\'re busy.' : ''}` };
+}
+function doBuy(id) {
+  const u = E.UBYID[id];
+  if (!E.buy(S, id)) { play('deny'); return; }
+  if (E.maxed(S, id)) hideTip(true);
+  play('buy');
+  say(u.silly ? u.joke : pick(BUY_LINES[id] || [u.does]), u.silly ? 'FOR THE TENT' : 'BOUGHT');
+  if (u.part) { traySig = ''; if (id === 'mayo' && lv('mayo') === 1) { say('A Mayo Piper! It\'s in the parts tray under the plan: pick it, then tap a square between the barrel and the plate. I\'ll float the pickles past it.', 'BOUGHT'); } if (id === 'belt' && lv('belt') === 1) say('Belt! Pick Belt in the tray and drag from the barrel towards the plate. Tap a belt to turn it. When the line\'s joined up, I can stop carrying and start haunting.', 'BOUGHT'); }
+  save(); renderAll(); refreshMusic();
+}
+
+// ---------- Tooltips ----------
+function hookTip(b, info, act) {
+  b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showTip(b, info()); });
+  b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
+  b.addEventListener('focus', () => { if (!b.dataset.touch) showTip(b, info()); });
+  b.addEventListener('blur', () => hideTip());
+  b.addEventListener('pointerdown', e => { b.dataset.touch = e.pointerType !== 'mouse' ? '1' : ''; });
+  b.addEventListener('click', () => { const it = info(); if (b.dataset.touch && tipFor !== it.id) { showTip(b, it); return; } act(); });
+}
+function showTip(b, it) {
+  const tip = $('tip'); tipFor = it.id;
+  tip.innerHTML = '<span class="hd"></span><div class="in"><b></b><span class="d"></span><span class="fx"></span><i></i><small></small></div>';
+  tip.querySelector('.hd').textContent = it.hd || '';
+  tip.querySelector('b').textContent = it.name;
+  tip.querySelector('.d').textContent = it.desc;
+  tip.querySelector('.fx').textContent = it.fx || ''; tip.querySelector('.fx').hidden = !it.fx;
+  tip.querySelector('i').textContent = it.joke || ''; tip.querySelector('i').hidden = !it.joke;
+  tip.querySelector('small').textContent = it.foot || ''; tip.querySelector('small').hidden = !it.foot;
+  const inline = !!it.inline || innerWidth <= 760;
+  tip.classList.toggle('inline', inline);
+  if (!it.inline) for (const o of document.querySelectorAll('.bought.on')) o.classList.remove('on');
+  if (inline) { const anchor = it.inline ? shelfEl : shop; if (tip.previousElementSibling !== anchor) anchor.after(tip); }
+  else if (tip.parentElement !== document.body) document.body.append(tip);
+  tip.hidden = false;
+  if (inline) { tip.style.left = tip.style.top = ''; return; }
+  const r = b.getBoundingClientRect(), tr = tip.getBoundingClientRect(), col = $('side').getBoundingClientRect();
+  tip.style.left = `${Math.max(8, col.left - tr.width - 16)}px`;
+  tip.style.top = `${Math.max(8, Math.min(innerHeight - tr.height - 8, r.top + r.height / 2 - tr.height / 2))}px`;
+}
+function hideTip(force) {
+  const tip = $('tip');
+  if (tip.classList.contains('inline') && tipFor && tipFor.startsWith('bought:') && force !== true) return;
+  tip.hidden = true; tipFor = null;
+  for (const b of document.querySelectorAll('.bought.on')) b.classList.remove('on');
+}
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.up, .bought')) hideTip(true); });
+
+// ---------- Bought shelf ----------
+const shelfEl = $('bought');
+shelfEl.open = !!S.boughtOpen;
+shelfEl.addEventListener('toggle', () => { if (!shelfEl.open) hideTip(true); if (!!S.boughtOpen === shelfEl.open) return; S.boughtOpen = shelfEl.open; save(); });
+let shelfSig = null;
+function renderShelf() {
+  const list = S.ended ? [] : E.boughtList(S);
+  const sig = list.map(u => u.id).join('|');
+  if (sig === shelfSig) return;
+  shelfSig = sig; shelfEl.hidden = !list.length; $('boughtN').textContent = list.length;
+  $('shelf').replaceChildren(...list.map(u => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'bought' + (u.silly ? ' odd' : ''); b.textContent = u.max > 1 ? `${u.name} ×${u.max}` : u.name; b.dataset.id = u.id;
+    b.setAttribute('aria-describedby', 'tip');
+    const show = () => { hideTip(true); b.classList.add('on'); showTip(b, { id: 'bought:' + u.id, hd: u.silly ? 'IN THE TENT, FOR GOOD' : u.max > 1 ? `ALL ${u.max} BOUGHT` : 'BOUGHT', name: u.name, desc: u.does, joke: u.joke || '', foot: 'bought', inline: true }); };
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
+    b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(true); });
+    b.addEventListener('focus', () => { if (!b.dataset.touch) show(); });
+    b.addEventListener('blur', () => hideTip(true));
+    b.addEventListener('pointerdown', e => { b.dataset.touch = e.pointerType !== 'mouse' ? '1' : ''; });
+    b.addEventListener('click', () => { if (tipFor === 'bought:' + u.id && b.dataset.touch) hideTip(true); else show(); });
+    return b;
+  }));
+}
+function renderAll() { renderHud(); renderShop(); renderTray(); }
+
+// ---------- The ending ----------
+function end(resumed) {
+  S.ended = true; S.votes = E.VOTERS; hideTip(true); tool = null;
+  $('end1').textContent = 'The storm that had been building all day broke over the Kettleby Show at the exact moment Dilly took the majority, and hers was the only dry tent on the field, because the roof was her. So the whole show crowded in under one cheerful bedsheet, and with nothing else to do, six hundred people picked up a piping bag.';
+  $('end2').textContent = 'Kenneth came in last, very wet, with the jar. He looked at the belt for a long time. Then he took out one plain pickle, the same one, some say, and put the spare tiny hat on it. "For the rain," he said.';
+  $('end3').textContent = 'The judges couldn\'t find a single plain pickle left to compare, so the rosette went to the tent: six hundred votes, six hundred first places. Dilly says it tastes like victory. She is guessing.';
+  $('ending').hidden = false;
+  if (!resumed) {
+    play('finale');
+    if (window.DailyGame) {
+      const h = Math.floor(S.time / 3600), m = Math.floor(S.time % 3600 / 60);
+      DailyGame.finish({ lines: [`⏱ ${h ? `${h}h${String(m).padStart(2, '0')}m` : `${m}m`}`, `🥒 ${S.delivered.toLocaleString('en-GB')} pickles dressed`, `🗳️ 600 of 600`, '🎩 one hat, for the rain'] });
+    }
+    save();
+    $('ending').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+  }
+  say('The belts are still running. Nobody wants to stop. Kenneth is on his fourth hat.', 'THE END');
+  $('sub').textContent = 'Kettleby Show · Tent 7 · as built';
+  renderAll(); refreshMusic();
+}
+$('shareBtn').addEventListener('click', () => window.DailyGame && DailyGame.share());
+
+// ---------- Main loop ----------
+function startGame() { if (S.started) return; S.started = true; save(); }
+let lastT = performance.now(), hudT = 0, saveT = 0;
+function advance() {
+  const now = performance.now(); let dt = Math.min(1, (now - lastT) / 1000); lastT = now;
+  for (const f of floats) f.age += dt; floats = floats.filter(f => f.age < 1.1);
+  for (const f of slips) f.age += dt; slips = slips.filter(f => f.age < .7);
+  for (const f of washFx) f.age += dt; washFx = washFx.filter(f => f.age < .6);
+  cheer = Math.max(0, cheer - dt); voteFlash = Math.max(0, voteFlash - dt * 3);
+  if (cardT && now > cardT) { cardT = 0; $('card').hidden = true; }
+  if (S.ended) { handle(E.step(S, dt)); return; }
+  if (!S.started) { handle(E.step(S, 0)); return; }
+  S.time += dt;
+  if (S.storm == null) moveGhost(dt);
+  // long frames (a background tab) run in small steps so belts behave
+  for (let left = dt; left > 1e-6; left -= 0.1) handle(E.step(S, Math.min(0.1, left)));
+  if (S.storm != null) stormStep();
+  else { quipT -= dt; if (quipT <= 0 && S.delivered > 8) say(pick(QUIPS), 'DILLY'); }
+}
+function loop(nowMs) {
+  advance();
+  drawScene(nowMs / 1000);
+  if (nowMs - hudT > 200) { hudT = nowMs; renderAll(); refreshMusic(); }
+  if (nowMs - saveT > 5000) { saveT = nowMs; if (!S.ended && S.started) save(); }
+  requestAnimationFrame(loop);
+}
+setInterval(() => { if (document.hidden) { advance(); if (!S.ended && S.started) save(); } }, 1000);
+document.addEventListener('visibilitychange', () => { if (document.hidden && !S.ended && S.started) save(); });
+addEventListener('pagehide', () => { if (!S.ended && S.started) save(); });
+
+// ---------- Start ----------
+spritesReady.then(() => { if (Sprites.sheetRequested()) Sprites.showSheet({ zoom: 2 }); });
+if (S.ended) end(true);
+else {
+  const gone = S.last ? (Date.now() - S.last) / 1000 : 0;
+  if (S.storm != null) say('The storm is still breaking. Hold on to your hat.', 'WELCOME BACK');
+  else if (S.started && gone > 120) {
+    const o = E.offline(S, gone), hrs = gone / 3600;
+    const away = hrs >= 1 ? `${Math.min(hrs, 99).toFixed(1)} hours` : `${Math.round(gone / 60)} minutes`;
+    if (o.pk > 0 || o.votes >= 1) {
+      showCard('While you were away', [`${away}${gone > E.OFFLINE_CAP ? ' (the belts only tick over for the first hour)' : ''}: with nobody haunting it, the line ran itself at a crawl.`, `+${fmt(o.pk)} pickles, +${fmt(o.fans)} fans${o.votes >= 1 ? `, +${fmt(o.votes)} votes` : ''}. No weather to speak of.`], 10000);
+      say(`Welcome back to the show! While we were off air the belt dressed ${fmt(o.pk)} pickles on its own${o.votes >= 1 ? ` and the fans won ${fmt(o.votes)} votes` : ''}.`, 'WELCOME BACK');
+    } else say('Welcome back to the show! Nothing ran while we were off air: the barrel needs a belt to the plate.', 'WELCOME BACK');
+    save();
+  } else if (S.started) say('Welcome back to the show! The pickles are exactly where we left them.', 'WELCOME BACK');
+  else say('Welcome to the show! I\'m Dilly, I\'m dead, and today we\'re dressing pickles. Drag me onto the barrel, then over to the show plate.', 'ON AIR');
+}
+renderAll();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
