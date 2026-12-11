@@ -1,0 +1,29 @@
+{
+  "ph--tree-palm-fill.svg": {
+    "icon": "ph:tree-palm-fill",
+    "set": "Phosphor",
+    "setUrl": "https://github.com/phosphor-icons/core",
+    "author": "Phosphor Icons",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "source": "https://icon-sets.iconify.design/ph/tree-palm-fill/"
+  },
+  "uix-solid--leaf-monstera.svg": {
+    "icon": "uix-solid:leaf-monstera",
+    "set": "UIX Icons Solid",
+    "setUrl": "https://github.com/mdrakibshekh/uix-icons",
+    "author": "MD Rakib Shekh",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/mdrakibshekh/uix-icons/blob/main/LICENSE",
+    "source": "https://icon-sets.iconify.design/uix-solid/leaf-monstera/"
+  },
+  "uix-solid--bottlenose-dolphin.svg": {
+    "icon": "uix-solid:bottlenose-dolphin",
+    "set": "UIX Icons Solid",
+    "setUrl": "https://github.com/mdrakibshekh/uix-icons",
+    "author": "MD Rakib Shekh",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/mdrakibshekh/uix-icons/blob/main/LICENSE",
+    "source": "https://icon-sets.iconify.design/uix-solid/bottlenose-dolphin/"
+  }
+}

@@ -1,0 +1,108 @@
+{
+ "intro": "The roll handed over a watermelon who talks to plants, jellybeans that needed printing, a bet, a cactus with opinions and a pirate radio voice, and asked for one game. Here is how Pips ended up rolling across a copy shop's flatbed in a dead mall.",
+ "rolls": [
+  {
+   "roll": "Subject",
+   "value": "🍉 a watermelon who talks to plants",
+   "became": "Pips. In a dead mall the only ones left to talk to are the potted palms, and plants do better when somebody talks to them, so Pips talks to all of them at once: Photosynth FM, pirate radio for anything with leaves."
+  },
+  {
+   "roll": "Verb",
+   "value": "printing",
+   "became": "A melon rolls, and a roller is how you print. Flick Pips across the flatbed at Kwik Print and a row of dots comes out behind it. Nobody was more surprised than Pips."
+  },
+  {
+   "roll": "Object",
+   "value": "jellybeans",
+   "became": "The dots are jellybeans. They go into prize jars (tenth caller wins, and so does the ninth), because the fastest way to a houseplant's loyalty turns out to be a jar of something it cannot eat."
+  },
+  {
+   "roll": "Interaction",
+   "value": "swipe/flick",
+   "became": "Swipe to flick Pips. A longer roll prints a longer row, and a melon has one speed and no opinions about stopping."
+  },
+  {
+   "roll": "Drive",
+   "value": "a bet",
+   "became": "Ambrose, the Atrium's runner bean, counts his eleven beans aloud every morning and bet Pips it would never have ten thousand listeners, because the mall hasn't got ten thousand plants. Loser reads the winner's name on air every hour."
+  },
+  {
+   "roll": "Obstacle",
+   "value": "their own clumsiness",
+   "became": "No brakes. Flick too hard and Pips thuds into the rail and smudges half the row into pink soup. Sorry, rail. Sorry, listeners. Sorry, beans."
+  },
+  {
+   "roll": "Turn",
+   "value": "the obstacle switches sides",
+   "became": "The listeners keep requesting the misprints. Late on, Happy Accident turns every rail bump from a smudge into a two-tone bonus print, and the clumsiest melon in the building becomes the best printer in it. Then there is one last thing to bump into.",
+   "spoiler": true
+  },
+  {
+   "roll": "Initial",
+   "value": "A",
+   "became": "Ambrose, the Arcadia Mall and its Atrium, where the sunny spot is."
+  },
+  {
+   "roll": "Length",
+   "value": "story (3–10 hours, over several sittings)",
+   "became": "Eight shop units, from Kwik Print to the Atrium, and fifteen or so broadcasts. Prue keeps the beans coming while you're away, until the counter fills."
+  },
+  {
+   "roll": "Structure",
+   "value": "reset loop (prestige for a permanent bonus)",
+   "became": "Signing off. The jars go to callers, callers become listeners, and the rig comes down before the floor polisher does its rounds. Kit is gone by morning; listeners stay, and so does everything they paid for."
+  },
+  {
+   "roll": "Structure",
+   "value": "tech tree with exclusive choices",
+   "became": "The rig is bought in either/or pairs: Drip Tray or Gloss Stock, Rerun or Head Start, Tall Aerial or Thin Jars, Night Show or Double Needle. Pick one and the other closes for good."
+  },
+  {
+   "roll": "Structure",
+   "value": "craft: trade many of A for one B",
+   "became": "Many beans for one prize jar, and each jar in a broadcast costs a little more than the last. That is one reason to sign off: tomorrow the jars are cheap again."
+  },
+  {
+   "roll": "Twist",
+   "value": "a helper with opinions",
+   "became": "Prue, a cactus, is the producer. She flicks a spine at Pips every few seconds (ow, a hop, a few beans) and she wants one side of every either/or. Agree and she grows a flower and works faster. Disagree and she goes very still."
+  },
+  {
+   "roll": "Ending",
+   "value": "the number hits its cap and the world crunches",
+   "became": "Every counter in the mall has four digits. The tally board sticks at 9,999, one listener short, so Pips takes a run-up and hits it on purpose. Crunch: the whole mall folds flat, and a fifth digit falls out of the back of the casing.",
+   "spoiler": true
+  },
+  {
+   "roll": "Scale",
+   "value": "thousands",
+   "became": "Nothing here can count past 9,999. Beans stop there, listeners stop there, and a jar that would cost more than the counter can hold cannot be packed at all."
+  },
+  {
+   "roll": "Look",
+   "value": "vaporwave",
+   "became": "A dead mall at permanent sunset: a striped sun in the shop window, a grid floor running off to nowhere, a marble bust in headphones as Station Manager, and every panel a small 1995 window."
+  },
+  {
+   "roll": "Palette",
+   "value": "indecision",
+   "became": "Seventeen colours that cannot settle on teal or pink, which is the correct amount of indecision for a mall."
+  },
+  {
+   "roll": "Music",
+   "value": "bossa nova in harmonic minor",
+   "became": "Hold Music for Houseplants: nylon guitar, soft bass, vibraphone and flute in A harmonic minor, a little fuller and faster with every bigger unit. Every bean plinks on the same scale."
+  },
+  {
+   "roll": "Tone",
+   "value": "pirate radio",
+   "became": "Pips never stops presenting. Shout-outs to the succulents, travel news about the escalator (still stairs), and Ambrose ringing in to say he isn't listening."
+  },
+  {
+   "roll": "Context",
+   "value": "none",
+   "became": "No calendar nod today. The mall has no idea what day it is."
+  }
+ ],
+ "outro": "Jellybeans are not beans. Ambrose is right about that, and it does him no good at all."
+}

@@ -1965,5 +1965,48 @@
     "tone": "cooking show",
     "context": "none",
     "palette": "cryptic-ocean"
+  },
+  {
+    "n": 50,
+    "slug": "spill-the-beans",
+    "date": "2026-12-11",
+    "title": "Spill the Beans",
+    "tagline": "Pips, a watermelon who talks to plants, runs a pirate radio station for the palms of the dead Arcadia Mall, and bet Ambrose the runner bean it could win ten thousand listeners. So it rolls across a copy shop's flatbed printing jellybeans for prize jars, with no brakes, a rail at every edge and a cactus for a producer.",
+    "emoji": "🍉📻",
+    "scale": "thousands: every counter in the mall has four digits, so beans and listeners both stop at 9,999",
+    "minutes": "200–300",
+    "seed": 3608663939,
+    "subject": {
+      "text": "a watermelon who talks to plants",
+      "emoji": "🍉",
+      "name": "watermelon",
+      "subgroup": "food-fruit",
+      "trait": "{} who talks to plants"
+    },
+    "verb": "printing",
+    "object": "jellybeans",
+    "interaction": "swipe/flick",
+    "arc": {
+      "drive": "a bet",
+      "obstacle": "their own clumsiness",
+      "turn": "the obstacle switches sides",
+      "initial": "A"
+    },
+    "length": "story (3–10 hours, over several sittings)",
+    "structure": [
+      "reset loop (prestige for a permanent bonus)",
+      "tech tree with exclusive choices",
+      "craft: trade many of A for one B"
+    ],
+    "twist": "a helper with opinions",
+    "ending": "the number hits its cap and the world crunches",
+    "look": "vaporwave",
+    "music": {
+      "style": "bossa nova",
+      "scale": "harmonic minor"
+    },
+    "tone": "pirate radio",
+    "context": "none",
+    "palette": "indecision"
   }
 ]
