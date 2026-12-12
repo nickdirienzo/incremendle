@@ -1,0 +1,74 @@
+{
+  "mdi--tooth.svg": {
+    "icon": "mdi:tooth",
+    "set": "Material Design Icons",
+    "setUrl": "https://github.com/Templarian/MaterialDesign",
+    "author": "Pictogrammers",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/Templarian/MaterialDesign/blob/master/LICENSE",
+    "source": "https://icon-sets.iconify.design/mdi/tooth/"
+  },
+  "mdi--sunglasses.svg": {
+    "icon": "mdi:sunglasses",
+    "set": "Material Design Icons",
+    "setUrl": "https://github.com/Templarian/MaterialDesign",
+    "author": "Pictogrammers",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/Templarian/MaterialDesign/blob/master/LICENSE",
+    "source": "https://icon-sets.iconify.design/mdi/sunglasses/"
+  },
+  "mdi--headset.svg": {
+    "icon": "mdi:headset",
+    "set": "Material Design Icons",
+    "setUrl": "https://github.com/Templarian/MaterialDesign",
+    "author": "Pictogrammers",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/Templarian/MaterialDesign/blob/master/LICENSE",
+    "source": "https://icon-sets.iconify.design/mdi/headset/"
+  },
+  "mdi--leaf.svg": {
+    "icon": "mdi:leaf",
+    "set": "Material Design Icons",
+    "setUrl": "https://github.com/Templarian/MaterialDesign",
+    "author": "Pictogrammers",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/Templarian/MaterialDesign/blob/master/LICENSE",
+    "source": "https://icon-sets.iconify.design/mdi/leaf/"
+  },
+  "game-icons--ivory-tusks.svg": {
+    "icon": "game-icons:ivory-tusks",
+    "set": "Game Icons",
+    "setUrl": "https://github.com/game-icons/icons",
+    "author": "Delapouite",
+    "license": "CC-BY-3.0",
+    "licenseUrl": "https://github.com/game-icons/icons/blob/master/license.txt",
+    "source": "https://game-icons.net/1x1/delapouite/ivory-tusks.html"
+  },
+  "game-icons--firework-rocket.svg": {
+    "icon": "game-icons:firework-rocket",
+    "set": "Game Icons",
+    "setUrl": "https://github.com/game-icons/icons",
+    "author": "Lorc",
+    "license": "CC-BY-3.0",
+    "licenseUrl": "https://github.com/game-icons/icons/blob/master/license.txt",
+    "source": "https://game-icons.net/1x1/lorc/firework-rocket.html"
+  },
+  "game-icons--fangs.svg": {
+    "icon": "game-icons:fangs",
+    "set": "Game Icons",
+    "setUrl": "https://github.com/game-icons/icons",
+    "author": "Skoll",
+    "license": "CC-BY-3.0",
+    "licenseUrl": "https://github.com/game-icons/icons/blob/master/license.txt",
+    "source": "https://game-icons.net/1x1/skoll/fangs.html"
+  },
+  "ph--boot-fill.svg": {
+    "icon": "ph:boot-fill",
+    "set": "Phosphor",
+    "setUrl": "https://github.com/phosphor-icons/core",
+    "author": "Phosphor Icons",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "source": "https://icon-sets.iconify.design/ph/boot-fill/"
+  }
+}

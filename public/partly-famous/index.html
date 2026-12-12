@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Partly Famous · Incremendle</title>
+<meta name="description" content="Ray is a sun nobody has ever seen, because a curse parked a cloud in front of him. So he mends teeth by mail order on a 3 a.m. infomercial, for the only audience that can look at him. Incremendle.">
+<meta property="og:site_name" content="Incremendle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Partly Famous">
+<meta property="og:description" content="Ray is a sun nobody has ever seen, because a curse parked a cloud called Wendell in front of him for good. So he mends teeth by mail order on a 3 a.m. infomercial, for the vampires, werewolves and trolls who love the only sun they can look at. Sort the fangs, file the warranty cards, sign the Waiver. Operators are standing by.">
+<meta property="og:url" content="https://incremendle.com/partly-famous/">
+<meta property="og:image" content="https://incremendle.com/partly-famous/og.png?v=f20981d2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Partly Famous: Ray is a sun nobody has ever seen, because a curse parked a cloud called Wendell in front of him for good. So he mends teeth by mail order on a 3 a.m. infomercial, for the vampires, werewolves and trolls who love the only sun they can look at. Sort the fangs, file the warranty cards, sign the Waiver. Operators are standing by.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared/fonts/pacifico/font.css">
+<link rel="stylesheet" href="/shared/fonts/jersey-15/font.css">
+<link rel="stylesheet" href="/shared/fonts/averia-serif-libre/font.css">
+<style>
+  :root {
+    --cream: #ddcf99; --tan: #cca87b; --terra: #b97a60; --brick: #9c524e; --plum: #774251; --dark: #4b3d44;
+    --slate: #4e5463; --teal: #5b7d73; --sage: #8e9f7d; --taupe: #645355; --mauve: #8c7c79; --greige: #a99c8d;
+    --olive: #7d7b62; --mustard: #aaa25d; --brown: #846d59; --ochre: #a88a5e;
+    color-scheme: dark;
+  }
+  html, body { background: var(--dark); color: var(--cream); }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; font: 15px/1.45 'Averia Serif Libre', Georgia, serif;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: max(10px, env(safe-area-inset-top, 0px)) max(40px, env(safe-area-inset-bottom, 0px));
+    background-image: repeating-linear-gradient(0deg, #0000 0 2px, #0001 2px 3px), repeating-linear-gradient(90deg, #0000 0 2px, #fff1 2px 3px);
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; }
+  header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 2px 0 8px; }
+  h1 { font: 400 34px/1.1 'Pacifico', cursive; margin: 0; color: var(--cream); text-shadow: 2px 2px 0 var(--brick); }
+  .sub { margin: 0; font: 18px/1 'Jersey 15', monospace; color: var(--mustard); letter-spacing: .04em; }
+  .game { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 20px; align-items: start; }
+  @media (max-width: 760px) { .game { grid-template-columns: 1fr; } }
+  canvas { touch-action: none; display: block; width: 100%; border-radius: 10px; cursor: grab; box-shadow: 0 3px 0 #0004; }
+  .num { font-family: 'Jersey 15', monospace; letter-spacing: .03em; }
+
+  .meter { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 12px; align-items: center; margin-bottom: 8px; }
+  #cash { font-size: 26px; line-height: 1; color: var(--mustard); min-width: 92px; }
+  #fameTxt { font-size: 18px; line-height: 1; text-align: right; grid-column: 3; }
+  .bar { height: 14px; border: 2px dashed var(--greige); border-radius: 8px; padding: 2px; }
+  .bar i { display: block; height: 100%; width: 0; border-radius: 5px; background: repeating-linear-gradient(60deg, var(--mustard) 0 3px, var(--ochre) 3px 6px); }
+  #goalNote { grid-column: 1 / -1; margin: 0; font-size: 13px; color: var(--greige); }
+  #reveal { grid-column: 1 / -1; }
+  .big {
+    font: 20px/1.1 'Jersey 15', monospace; letter-spacing: .04em; color: var(--dark); background: var(--mustard); border: 0; border-radius: 9px;
+    padding: 9px 12px; cursor: pointer; outline: 2px dashed var(--dark); outline-offset: -5px; width: 100%; text-align: center;
+  }
+  .big small { display: block; font: 13px/1.2 'Averia Serif Libre', serif; letter-spacing: 0; margin-top: 2px; }
+  .big[aria-disabled="true"] { background: var(--mauve); cursor: default; }
+  .big:not([aria-disabled="true"]):hover { filter: brightness(1.08); }
+  #reveal { background: var(--brick); color: var(--cream); outline-color: var(--cream); animation: pulse 1.4s infinite; }
+
+  #chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 4px; }
+  .chip { font: 15px/1 'Jersey 15', monospace; letter-spacing: .03em; padding: 4px 7px; border: 1.5px dashed var(--taupe); border-radius: 7px; color: var(--greige); white-space: nowrap; }
+  .chip b { color: var(--cream); font-weight: 400; }
+  #log { min-height: 2.9em; margin: 6px 0 0; color: var(--cream); font-style: italic; }
+  #log.flash { animation: logIn .5s; }
+  @keyframes logIn { from { opacity: .2; transform: translateY(3px); } }
+
+  aside { display: flex; flex-direction: column; gap: 9px; }
+  @media (min-width: 761px) { aside { position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow-y: auto; scrollbar-width: thin; } }
+  aside h2 { font: 20px/1 'Jersey 15', monospace; letter-spacing: .05em; margin: 2px 0 0; color: var(--mustard); display: flex; align-items: baseline; gap: 8px; }
+  aside h2 small { font: 12px/1 'Averia Serif Libre', serif; color: var(--greige); letter-spacing: 0; }
+  #afford { color: var(--cream); font-size: 15px; }
+  #formw h2 { cursor: help; }
+  #orders { list-style: none; margin: 5px 0 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+  #orders li {
+    display: grid; grid-template-columns: 18px 1fr 24px 24px; align-items: center; gap: 4px; height: 25px; padding: 0 3px 0 6px;
+    background: var(--cream); color: var(--dark); border-radius: 5px; font: 16px/1 'Jersey 15', monospace; cursor: grab; touch-action: none; user-select: none;
+    outline: 1.5px dashed var(--brown); outline-offset: -3px;
+  }
+  #orders li.drag { background: var(--mustard); cursor: grabbing; }
+  #orders li i { font-style: normal; color: var(--brick); }
+  #orders li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #orders button { font: 12px/1 system-ui; width: 24px; height: 21px; padding: 0; border: 0; border-radius: 4px; background: var(--tan); color: var(--dark); cursor: pointer; }
+  #orders button[aria-disabled="true"] { opacity: .35; cursor: default; }
+  #shop { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .up {
+    position: relative; min-width: 0; text-align: left; font: inherit; color: var(--dark); background: var(--tan); border: 0; border-radius: 7px;
+    padding: 6px 8px 5px; cursor: pointer; outline: 1.5px dashed var(--brown); outline-offset: -4px;
+  }
+  .up b { display: block; font: 400 17px/1.1 'Jersey 15', monospace; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up span { display: block; font: 15px/1.1 'Jersey 15', monospace; color: var(--plum); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up[aria-disabled="true"] { background: var(--mauve); cursor: default; }
+  .up[aria-disabled="true"] span { color: var(--dark); }
+  .up.silly { background: var(--sage); }
+  .up.silly[aria-disabled="true"] { background: var(--olive); }
+  .up.line { background: var(--cream); }
+  .up.line[aria-disabled="true"] { background: var(--greige); }
+  .up.max { background: var(--taupe); color: var(--greige); outline-color: var(--mauve); cursor: default; }
+  .up.max span { color: var(--greige); }
+  .up.new { animation: pulse 1.2s infinite; }
+  .up.new::after { content: 'new'; position: absolute; top: -5px; right: -3px; font: 13px/1 'Jersey 15', monospace; background: var(--brick); color: var(--cream); padding: 2px 5px; border-radius: 5px; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 4px #aaa25d88; } }
+  #bought summary { cursor: pointer; font: 17px/1 'Jersey 15', monospace; letter-spacing: .04em; color: var(--greige); }
+  #boughtList { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .bought { font: 14px/1 'Jersey 15', monospace; max-width: 138px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 5px 7px; border: 0; border-radius: 6px; background: var(--taupe); color: var(--cream); cursor: help; outline: 1px dashed var(--mauve); outline-offset: -3px; }
+  .bought.silly { background: var(--teal); }
+
+  #tip {
+    position: fixed; z-index: 50; width: 250px; box-sizing: border-box; padding: 11px 13px 10px; background: var(--cream); color: var(--dark); border-radius: 9px;
+    outline: 2px dashed var(--brick); outline-offset: -6px; box-shadow: 0 4px 0 #0005; pointer-events: none; font-size: 14px; line-height: 1.35;
+  }
+  #tip h3 { margin: 0 0 3px; font: 20px/1.05 'Jersey 15', monospace; letter-spacing: .03em; color: var(--brick); }
+  #tip p { margin: 4px 0 0; }
+  #tip .now { font: 16px/1.2 'Jersey 15', monospace; color: var(--teal); }
+  #tip .joke { font-style: italic; color: var(--plum); }
+  #tip .price { font: 16px/1.2 'Jersey 15', monospace; }
+
+  #ending { margin-top: 18px; padding: 16px 18px; background: var(--cream); color: var(--dark); border-radius: 12px; outline: 2px dashed var(--brick); outline-offset: -7px; }
+  #ending h2 { font: 400 30px/1.1 'Pacifico', cursive; margin: 0 0 6px; color: var(--brick); }
+  #ending p { margin: 6px 0; max-width: 62ch; }
+  #endStats { font: 17px/1.3 'Jersey 15', monospace; color: var(--teal); }
+  #shareBtn, #againBtn { font: 20px/1 'Jersey 15', monospace; letter-spacing: .04em; padding: 10px 16px; border: 0; border-radius: 9px; background: var(--brick); color: var(--cream); cursor: pointer; margin: 6px 8px 0 0; }
+  #againBtn { background: var(--taupe); }
+  @media (prefers-reduced-motion: reduce) { .up.new, #reveal, #log.flash { animation: none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "@strudel/web": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/core": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/webaudio": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/soundfonts": "/shared/lib/@strudel/soundfonts@1.3.0/index.mjs"
+} }
+</script>
+<!-- Source shapes, restitched as embroidery in art.mjs: art/mdi--tooth.svg art/game-icons--ivory-tusks.svg art/game-icons--fangs.svg art/mdi--sunglasses.svg art/mdi--headset.svg art/mdi--leaf.svg art/ph--boot-fill.svg art/game-icons--firework-rocket.svg -->
+<script src="/shared/daily.js" data-day="51" data-credits data-why></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Partly Famous</h1>
+    <p class="sub">Brighter Bites with Ray · 3 a.m. · <span id="chan">Channel 1</span></p>
+  </header>
+  <div class="game">
+    <main>
+      <div class="meter">
+        <span id="cash" class="num">$0</span>
+        <div class="bar" role="progressbar" aria-label="Viewers" aria-valuemin="0" aria-valuemax="5000"><i id="fameBar"></i></div>
+        <span id="fameTxt" class="num">0 / 5,000 viewers</span>
+        <button id="reveal" class="big" type="button" hidden>THE BIG REVEAL<small>One night only. Price: everything you own.</small></button>
+      </div>
+      <canvas id="stage" aria-label="The studio, the mail tray and the kiln trays. Drag each tooth into its matching tray."></canvas>
+      <div id="chips"></div>
+      <p id="log" aria-live="polite"></p>
+    </main>
+    <aside id="side">
+      <button id="waiver" class="big" type="button" hidden></button>
+      <section id="formw" hidden>
+        <h2 id="formwHead" tabindex="0">Form W <small>standing orders, top first</small></h2>
+        <ol id="orders"></ol>
+      </section>
+      <h2 id="shopHead" hidden>Upgrades <span id="afford"></span></h2>
+      <div id="shop"></div>
+      <details id="bought" hidden><summary>Bought · 0</summary><div id="boughtList"></div></details>
+    </aside>
+  </div>
+  <section id="ending" hidden>
+    <h2>The best thing they never saw</h2>
+    <p>For one minute and eleven seconds the whole sun was on television. There were fireworks. There was a polka band. Wendell went up on a crane, waving, and apologised to the crane.</p>
+    <p>And every set of fangs in the Wexley Valley looked at the floor, as agreed, because not one of them can look at a sun. That was the whole appeal. The reviews are unanimous: nobody saw a thing, and it was magnificent.</p>
+    <p>Then Wendell slid back into place, said sorry again, and the phones started ringing. Ray has never been so famous. He has also never been seen. Operators are standing by.</p>
+    <p id="endStats"></p>
+    <button id="shareBtn" type="button">Share result</button>
+  </section>
+</div>
+<div id="tip" hidden></div>
+<script type="module">
+import { createAudio, scale } from '/shared/kit/audio.mjs';
+import { createMusic } from '/shared/kit/music.mjs';
+import { createSoundtrack } from './music.mjs';
+import * as Sprites from '/shared/kit/sprites.mjs';
+import * as E from './economy.mjs';
+import * as Art from './art.mjs';
+const { PAL } = Art;
+
+const $ = id => document.getElementById(id);
+const KEY = window.DailyGame ? DailyGame.storageKey('save') : 'di:51:save';
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- save ----------
+let S = E.fresh();
+Object.assign(S, { seen: {}, isNew: {}, boughtOpen: false, waiverSeen: false, milestones: 0 });
+try {
+  const raw = localStorage.getItem(KEY);
+  if (raw) {
+    const got = JSON.parse(raw), base = S;
+    S = Object.assign(base, got);
+    S.lv = Object.assign(E.fresh().lv, got.lv || {});
+    S.lines = Object.assign({ fang: 1 }, got.lines || {});
+    for (const k of ['one', 'off', 'seen', 'isNew']) S[k] = Object.assign({}, got[k] || {});
+    if (!Array.isArray(S.items)) S.items = [];
+    if (!Array.isArray(S.order)) S.order = ['fang', 'form'];
+    E.syncOrder(S);
+  }
+} catch (e) {}
+const save = () => { try { S.last = Date.now(); localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+// ---------- words ----------
+const money = v => '$' + Math.floor(v).toLocaleString('en-US');
+const pay = v => '$' + (v >= 100 || Math.abs(v - Math.round(v)) < 0.05 ? Math.round(v) : v.toFixed(1));
+const x2 = v => '×' + (+v.toFixed(2));
+const per = v => (v >= 10 ? v.toFixed(0) : v.toFixed(2)) + '/s';
+const secs = v => (v >= 10 ? v.toFixed(0) : v.toFixed(1)) + 's';
+const arrow = (a, b) => `${a} → ${b}`;
+const clock = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return h ? `${h}h${String(m).padStart(2, '0')}m` : `${m}m${String(Math.floor(s % 60)).padStart(2, '0')}s`; };
+const ORDER_NAME = k => (k === 'form' ? 'File paperwork' : 'Bake ' + E.KINDS[k].plural);
+
+const UP_TEXT = {
+  heat: { does: 'One more ray pokes out past Wendell. Every tooth bakes hotter and pays more.', now: (S, n) => `Bake ${arrow(x2(E.heatMult(S)), x2(E.heatMult(S, n)))} · a fang ${arrow(pay(2 * E.heatMult(S)), pay(2 * E.heatMult(S, n)))}`, joke: 'Now with more of the sun you can’t see!' },
+  thimble: { does: 'Teeth you sort with your own hand pay more and win more viewers.', now: (S, n) => `By hand ${arrow(x2(E.handMult(S)), x2(E.handMult(S, n)))}`, joke: 'As seen on the host’s actual finger!' },
+  air: { does: 'A taller antenna. Every tooth wins more viewers.', now: (S, n) => `Viewers per tooth ${arrow(x2(E.airMult(S)), x2(E.airMult(S, n)))}`, joke: 'Reaches crypts, caves and the underside of most bridges.' },
+  tray: { does: 'Two more slots in the mail tray, so more can wait its turn.', now: (S, n) => `Tray holds ${arrow(6 + 2 * S.lv.tray, 6 + 2 * n)}`, joke: 'Holds more! Spills less! Still a tray!' },
+  ops: { does: 'Another operator standing by. The mail comes in faster.', now: (S, n) => `Mail ${arrow(per(E.mailRate(S)), per(E.mailRate(S, n)))}`, joke: 'Operators are standing by. They would like to sit.' },
+  clerk: { does: 'Wendell rains you a clerk. Drips sort on their own, by the book: Form W, top to bottom.', now: (S, n) => `Drips ${arrow(S.lv.clerk, n)} · ${arrow(per(E.clerkRate(S)), per(n / E.clerkEvery(S)))} sorted`, joke: 'Wendell: “It’s the least I can do. I checked. It’s the least.”' },
+  mint: { does: 'A sprig of mint on the tray. Teeth last longer before they rot into refund claims.', now: (S, n) => `A fang keeps ${arrow(secs(E.life(S, 'fang')), secs(E.life(S, 'fang', n)))}`, joke: 'Minty! Legally, that is all we can say.' },
+  speed: { does: 'Galoshes for every Drip. They get to the trays quicker.', now: (S, n) => `Each Drip sorts every ${arrow(secs(E.clerkEvery(S)), secs(E.clerkEvery(S, n)))}`, joke: 'Non-slip! Mostly!' },
+  fine: { does: 'Smaller print on the warranty. Less of the mail is paperwork.', now: (S, n) => `Paperwork ${arrow(Math.round(E.formShare(S) * 100) + '%', Math.round(E.formShare(S, n) * 100) + '%')} of the mail`, joke: 'Terms and conditions apply to the terms and conditions.' },
+};
+const LINE_TEXT = {
+  molar: 'Chewed something you shouldn’t have? Who hasn’t!',
+  tusk: 'Bridge work, for bridge people!',
+  gold: 'We don’t ask where the gold came from. Neither should you!',
+  denture: 'Three thousand years old and still under warranty!',
+  wisdom: 'Owls don’t have teeth. They mail them in anyway. We don’t ask!',
+};
+const ONE_TEXT = {
+  letter: { does: 'A fan letter, framed, for the studio wall.', joke: '“Dear Ray, you’re the only sun I can look at. Never change. Yours, V.”' },
+  chatter: { does: 'A wind-up set of teeth for the desk. It chatters whenever a tooth sells.', joke: 'Not a customer. Please stop mailing it in.' },
+  shades: { does: 'Sunglasses for Wendell, who sits closest.', joke: 'Wendell: “Oh, that’s better. Sorry. Is that allowed?”' },
+  sticker: { does: 'A sticker for Wendell: VIEWER DISCRETION ADVISED.', joke: 'The network insisted. Some viewers find a sun upsetting, even the rumour of one.' },
+  accordion: { does: 'A house accordion for the studio. Nobody is assigned to it; it squeezes itself.', joke: 'It plays anyway. We’ve stopped asking.' },
+};
+const IDLE = [
+  'But wait. There’s more mail.', 'Call now. Or howl. We accept howls.', 'Not available in daylight. Nothing is.', 'Results not typical. Teeth are.',
+  'Wendell would like to apologise again.', 'If you can see this sun, please consult your doctor.', 'Baked fresh at three in the morning, like all the best decisions.',
+  'Side effects may include a smile. In the dark. Where it’s safe.', 'Every tooth comes with a lifetime warranty. Whose lifetime is in the fine print.',
+];
+const MILE = [
+  [10, 'Ten viewers! Somebody out there is awake. Several somebodies. Most of them upside down.'],
+  [100, 'A hundred viewers, and not one of them can go outside before dusk.'],
+  [500, 'Five hundred viewers. A bat wrote in: “Finally, a sun for the rest of us.”'],
+  [1000, 'A thousand viewers! They say the best part is the cloud. You’re sure they mean it nicely.'],
+  [2500, 'Half the valley is watching. They love that they can’t see you. Don’t think about it.'],
+  [4000, 'Fan mail, mostly the same question: “The cloud stays, right? Just checking.”'],
+];
+
+// ---------- audio ----------
+const A = createAudio({ sfxTrim: 1, musicTrim: 2.8 });
+const N = scale('major', 60);
+const KI = k => Math.max(0, E.KIND_IDS.indexOf(k));
+let lastClerk = 0, lastRot = 0;
+const play = {
+  sort(i) { A.tone({ type: 'pluck', freq: N(4 + i), dur: 0.12, vol: 0.5 }); A.tone({ type: 'bell', freq: N(11 + i), dur: 0.1, vol: 0.12, at: A.now + 0.05 }); },
+  clerk(i) { if (A.now - lastClerk < 0.16) return; lastClerk = A.now; A.tone({ type: 'pluck', freq: N(i), dur: 0.09, vol: 0.42, cutoff: 1800 }); },
+};
+const sfx = {
+  pick() { A.tone({ type: 'pluck', freq: N(9), dur: 0.05, vol: 0.5 }); },
+  sort() { play.sort(1); },
+  clerk() { lastClerk = 0; play.clerk(2); },
+  file() { A.noiseHit('shaker', { vol: 0.5 }); A.noiseHit('shaker', { vol: 0.4, at: A.now + 0.07 }); A.tone({ type: 'pluck', freq: N(-3), dur: 0.1, vol: 0.5 }); },
+  miss() { A.tone({ type: 'triangle', freq: N(-5), dur: 0.1, vol: 0.5, glide: 0.7, cutoff: 900 }); },
+  rot() { A.tone({ type: 'pluck', freq: N(3), dur: 0.1, vol: 0.4, cutoff: 1400 }); A.tone({ type: 'pluck', freq: N(1), dur: 0.14, vol: 0.4, cutoff: 1400, at: A.now + 0.11 }); },
+  buy() { [4, 6, 9].forEach((d, i) => A.tone({ type: 'keys', freq: N(d), dur: 0.1, vol: 0.15, at: A.now + i * 0.07 })); },
+  unlock() { A.tone({ type: 'bell', freq: N(9), dur: 0.25, vol: 0.4 }); A.tone({ type: 'bell', freq: N(11), dur: 0.3, vol: 0.4, at: A.now + 0.12 }); },
+  line() { [4, 7, 9, 11, 14].forEach((d, i) => A.tone({ type: 'keys', freq: N(d), dur: 0.1, vol: 0.16, at: A.now + i * 0.085 })); },
+  waiver() { A.noiseHit('kick', { vol: 0.5 }); [0, 2, 4, 7, 9].forEach((d, i) => A.tone({ type: 'keys', freq: N(d), dur: 0.14, vol: 0.14, at: A.now + 0.12 + i * 0.09 })); },
+  away() { A.tone({ type: 'bell', freq: N(7), dur: 0.3, vol: 0.4 }); A.tone({ type: 'bell', freq: N(9), dur: 0.4, vol: 0.4, at: A.now + 0.15 }); },
+  finale() {
+    const seq = [0, 2, 4, 7, 4, 7, 9, 11, 7, 9, 11, 14, 11, 14, 16, 18, 21];
+    seq.forEach((d, i) => A.tone({ type: i % 4 === 3 ? 'bell' : 'keys', freq: N(d), dur: 0.2, vol: 0.14, at: A.now + i * 0.16 }));
+    [0, 4, 7, 14].forEach(d => A.tone({ type: 'pad', freq: N(d), dur: 2.6, vol: 0.09, attack: 0.5, release: 1.6, at: A.now + 2.7 }));
+    [14, 18, 21].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 0.9, vol: 0.12, at: A.now + 3 + i * 0.3 }));
+  },
+};
+if (location.search.includes('debug')) window.__game = { A, sfx, long: ['finale'], S: () => S, E, ui: () => ui };
+
+let music = null, soundtrack = null;
+const phaseKey = () => (S.ended ? 'end' : S.channels <= 3 ? 'late' : S.channels <= 8 ? 'syndicated' : S.channels <= 13 ? 'prime' : 'valley');
+function song() {
+  soundtrack ??= createSoundtrack(music.strudel);
+  return soundtrack(phaseKey());
+}
+createMusic(A, { soundfonts: true, song }).then(m => { music = m; music.update(); }).catch(e => console.warn('music', e));
+
+// ---------- log ----------
+let lastSay = 0;
+function say(text) {
+  const el = $('log'); el.textContent = text; lastSay = performance.now();
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+
+// ---------- tooltip ----------
+const tip = $('tip');
+let tipOwner = null, armed = null, lastPointer = 'mouse';
+document.addEventListener('pointerdown', e => { lastPointer = e.pointerType; if (tipOwner && !e.target.closest?.('button, #formwHead')) hideTip(); }, true);
+function showTip(el, html) {
+  tipOwner = el; tip.innerHTML = html; tip.hidden = false;
+  const r = el.getBoundingClientRect(), side = $('side').getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+  let x, y;
+  if (innerWidth > 760 && el.closest('#side')) { x = side.left - tw - 10; y = r.top; }
+  else if (innerWidth > 760) { x = Math.min(r.left, innerWidth - tw - 8); y = r.bottom + 8; }
+  else { x = Math.max(8, Math.min(r.left, innerWidth - tw - 8)); y = r.top - th - 8; if (y < 50) y = r.bottom + 8; }
+  tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, Math.min(y, innerHeight - th - 8)) + 'px';
+}
+function hideTip() { tipOwner = null; armed = null; tip.hidden = true; }
+// html() is built when shown. act() runs on click, unless a touch tap is still on its first (explaining) tap.
+function wire(el, html, act, { once = false } = {}) {
+  const show = () => showTip(el, html());
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
+  el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && tipOwner === el) hideTip(); });
+  el.addEventListener('focus', show);
+  el.addEventListener('blur', () => { if (tipOwner === el) hideTip(); });
+  el.addEventListener('click', () => {
+    if (lastPointer === 'touch' && armed !== el && !(once && wire.told.has(el))) { wire.told.add(el); show(); armed = el; return; }
+    if (act) act();
+    if (tipOwner === el) show();
+  });
+}
+wire.told = new Set();
+const tipHtml = (name, parts) => `<h3>${name}</h3>` + parts.filter(Boolean).join('');
+
+// ---------- shop ----------
+const cells = new Map();   // id -> { el, kind }
+function upTip(id) {
+  const u = E.UP[id], lv = S.lv[id], maxed = lv >= u.max, t = UP_TEXT[id];
+  return tipHtml(`${u.name}${lv ? ` · ${lv}` : ''}`, [`<p>${t.does}</p>`,
+    maxed ? `<p class="now">${t.now(S, lv).split(' → ')[0].replace(/ · .*/, '')} (as far as it goes)</p>` : `<p class="now">${t.now(S, lv + 1)}</p>`,
+    `<p class="joke">${t.joke}</p>`, maxed ? '<p class="price">Sold out. The Waiver will fix that.</p>' : `<p class="price">Price: ${money(E.upCost(S, id))} · ${lv} of ${u.max}</p>`]);
+}
+function lineTip(k, owned) {
+  const d = E.KINDS[k];
+  return tipHtml(`But wait: ${d.plural}!`, [`<p>${owned ? 'Added' : 'Adds'} a kiln tray for the valley’s ${d.who}, and ${d.plural} to the mail.</p>`,
+    `<p class="now">${pay(E.payOf(S, k))} each (a fang is ${pay(E.payOf(S, 'fang'))}) · keeps ${secs(E.life(S, k))}</p>`,
+    `<p class="joke">${LINE_TEXT[k]}</p>`, owned ? '' : `<p class="price">Price: ${money(d.cost)}</p>`]);
+}
+function oneTip(id, owned) {
+  const o = E.ONE[id], t = ONE_TEXT[id];
+  return tipHtml(o.name, [`<p>${t.does}</p>`, `<p class="joke">${t.joke}</p>`, owned ? '' : `<p class="price">Price: ${money(o.cost)}</p>`]);
+}
+function makeCell(id, kind) {
+  const el = document.createElement('button');
+  el.type = 'button'; el.className = 'up' + (kind === 'line' ? ' line' : kind === 'one' ? ' silly' : '');
+  el.innerHTML = '<b></b><span></span>';
+  const html = () => (kind === 'up' ? upTip(id) : kind === 'line' ? lineTip(id, false) : oneTip(id, false));
+  const clear = () => { if (S.isNew[id]) { delete S.isNew[id]; el.classList.remove('new'); } };
+  el.addEventListener('pointerenter', clear); el.addEventListener('focus', clear);
+  wire(el, html, () => buy(id, kind));
+  $('shop').append(el);
+  const c = { el, kind }; cells.set(id, c);
+  return c;
+}
+function buy(id, kind) {
+  A.unlock();
+  let ok = false;
+  const effect = kind === 'up' ? UP_TEXT[id].now(S, S.lv[id] + 1) : '';
+  if (kind === 'up') ok = E.buyUp(S, id);
+  else if (kind === 'line') ok = E.buyLine(S, id);
+  else ok = E.buyOne(S, id);
+  if (!ok) return;
+  delete S.isNew[id];
+  if (kind === 'up') {
+    sfx.buy();
+    if (id === 'clerk' && !S.formSeen) { S.formSeen = true; say('A Drip! It sorts by the book: Form W, in the column, top line first. Drag the lines to tell it what matters. ' + UP_TEXT.clerk.joke); }
+    else say(`${E.UP[id].name}. ${effect}. ${UP_TEXT[id].joke}`);
+  }
+  else if (kind === 'line') { sfx.line(); say(`But wait, there’s more: ${E.KINDS[id].plural}, for the valley’s ${E.KINDS[id].who}! ${LINE_TEXT[id]}`); renderOrders(); }
+  else { sfx.buy(); say(ONE_TEXT[id].joke); }
+  if (id === 'clerk') renderOrders();
+  refresh(); save();
+}
+function shopList() {
+  const out = [];
+  for (const id of E.UP_IDS) out.push([id, 'up', E.upOpen(S, id), E.upCost(S, id), S.lv[id] >= E.UP[id].max]);
+  for (const k of E.KIND_IDS) if (k !== 'fang') out.push([k, 'line', E.lineOpen(S, k), E.KINDS[k].cost, !!S.lines[k]]);
+  for (const id of E.ONE_IDS) out.push([id, 'one', E.oneOpen(S, id), E.ONE[id].cost, !!S.one[id]]);
+  return out;
+}
+function refreshShop() {
+  let afford = 0, shown = 0, fresh = false;
+  for (const [id, kind, open, cost, done] of shopList()) {
+    const owned = kind !== 'up' && done;
+    if (!S.seen[id] && open && !done && S.cash >= cost * 0.5) { S.seen[id] = 1; S.isNew[id] = 1; fresh = true; }
+    const vis = !!S.seen[id] && !owned;
+    let c = cells.get(id);
+    if (!vis) { if (c) c.el.hidden = true; continue; }
+    c ||= makeCell(id, kind);
+    shown++;
+    const can = !done && S.cash >= cost;
+    if (can) afford++;
+    c.el.hidden = false;
+    c.el.setAttribute('aria-disabled', can ? 'false' : 'true');
+    c.el.classList.toggle('new', !!S.isNew[id]);
+    c.el.classList.toggle('max', kind === 'up' && done);
+    const name = kind === 'up' ? E.UP[id].name : kind === 'line' ? 'But wait: ' + E.KINDS[id].plural : E.ONE[id].name;
+    const sub = kind === 'up' ? (done ? `max · ${S.lv[id]}` : `${money(cost)}${S.lv[id] ? ' · ' + S.lv[id] : ''}`) : money(cost) + (kind === 'one' ? ' · silly' : '');
+    if (c.name !== name) { c.el.firstChild.textContent = name; c.name = name; }
+    if (c.sub !== sub) { c.el.lastChild.textContent = sub; c.sub = sub; }
+  }
+  $('shopHead').hidden = !shown;
+  $('afford').textContent = shown ? (afford ? `· ${afford} affordable` : '· saving up') : '';
+  if (fresh) { sfx.unlock(); }
+  // Bought shelf
+  const got = [...E.KIND_IDS.filter(k => k !== 'fang' && S.lines[k]).map(k => [k, 'line']), ...E.ONE_IDS.filter(id => S.one[id]).map(id => [id, 'one'])];
+  const shelf = $('bought');
+  shelf.hidden = !got.length;
+  const sig = got.map(g => g[0]).join();
+  if (shelf.dataset.sig !== sig) {
+    shelf.dataset.sig = sig;
+    shelf.querySelector('summary').textContent = `Bought · ${got.length}`;
+    const list = $('boughtList'); list.textContent = '';
+    for (const [id, kind] of got) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'bought' + (kind === 'one' ? ' silly' : '');
+      b.textContent = kind === 'line' ? E.KINDS[id].name : E.ONE[id].name;
+      wire(b, () => (kind === 'line' ? lineTip(id, true) : oneTip(id, true)), null);
+      list.append(b);
+    }
+  }
+}
+$('bought').open = !!S.boughtOpen;
+$('bought').addEventListener('toggle', () => { S.boughtOpen = $('bought').open; save(); });
+
+// ---------- Form W ----------
+let dragRule = null;
+function renderOrders() {
+  const ol = $('orders'); ol.textContent = '';
+  S.order.forEach((r, i) => {
+    const li = document.createElement('li'); li.dataset.rule = r;
+    li.innerHTML = `<i class="num">${i + 1}</i><span>${ORDER_NAME(r)}</span><button type="button" aria-label="Move ${ORDER_NAME(r)} up">▲</button><button type="button" aria-label="Move ${ORDER_NAME(r)} down">▼</button>`;
+    const [up, down] = li.querySelectorAll('button');
+    up.setAttribute('aria-disabled', i === 0 ? 'true' : 'false'); down.setAttribute('aria-disabled', i === S.order.length - 1 ? 'true' : 'false');
+    up.addEventListener('click', () => moveOrder(r, -1)); down.addEventListener('click', () => moveOrder(r, 1));
+    if (r === dragRule) li.classList.add('drag');
+    li.addEventListener('pointerdown', e => {
+      if (e.target.closest('button') || dragRule) return;
+      e.preventDefault();
+      dragRule = r; li.classList.add('drag');
+      const move = ev => {
+        const rows = [...ol.children], at = S.order.indexOf(dragRule);
+        let to = rows.findIndex(x => { const b = x.getBoundingClientRect(); return ev.clientY < b.top + b.height / 2; });
+        if (to < 0) to = rows.length;
+        if (to > at) to--;
+        if (to === at) return;
+        S.order.splice(at, 1); S.order.splice(to, 0, dragRule);
+        A.tone({ type: 'pluck', freq: N(7 - Math.min(to, 7)), dur: 0.04, vol: 0.2 });
+        renderOrders();
+      };
+      const done = () => {
+        removeEventListener('pointermove', move); removeEventListener('pointerup', done); removeEventListener('pointercancel', done);
+        dragRule = null; renderOrders(); save();
+      };
+      addEventListener('pointermove', move); addEventListener('pointerup', done); addEventListener('pointercancel', done);
+    });
+    ol.append(li);
+  });
+}
+function moveOrder(r, d) {
+  const i = S.order.indexOf(r), j = i + d;
+  if (j < 0 || j >= S.order.length) return;
+  [S.order[i], S.order[j]] = [S.order[j], S.order[i]];
+  A.tone({ type: 'pluck', freq: N(7 - j), dur: 0.05, vol: 0.25 });
+  renderOrders(); save();
+}
+wire($('formwHead'), () => tipHtml('Form W', [
+  '<p>Drips can’t think. Each one reads Form W from the top and does the first line that has something waiting in the mail tray.</p>',
+  '<p>Drag a line, or use the arrows, to say what matters most. “File paperwork” takes the whole stack in one trip.</p>',
+  '<p class="joke">Whatever nobody gets to rots into a refund claim. That’s more paperwork. It’s all in Form W.</p>']), null);
+
+// ---------- the Waiver and the Reveal ----------
+function waiverTip() {
+  const loss = E.waiverLoss(S), gives = E.waiverGives(S), needs = E.waiverNeeds(S);
+  if (S.channels >= E.MAX_CHANNELS) return tipHtml('The Syndication Waiver', ['<p>Brighter Bites is on every channel the valley has. There is nothing left to sign.</p>']);
+  const lost = E.UP_IDS.filter(id => loss[id]).map(id => `${E.UP[id].name} ${S.lv[id]}→${S.lv[id] - loss[id]}`).join(', ');
+  return tipHtml('The Syndication Waiver', [
+    `<p>Sign away half of what you’ve built and the network puts the show on one more channel.</p>`,
+    `<p><b>You give up:</b> half your dollars (${money(S.cash - Math.ceil(S.cash / 2))}) and half of every upgrade’s levels${lost ? `: ${lost}` : ''}.</p>`,
+    `<p><b>You keep:</b> your viewers, your trays, Form W and everything on the Bought shelf.</p>`,
+    `<p class="now">Channel ${S.channels + 1}: viewers per tooth ${arrow(x2(E.chanMult(S)), x2(E.chanMult(S, S.channels + 1)))}, for good</p>`,
+    `<p class="price">The network wants ${needs} levels. You’d hand over ${gives}.</p>`,
+    '<p class="joke">Sign here, here, and where Wendell is pointing. Sorry.</p>']);
+}
+wire($('waiver'), waiverTip, () => {
+  A.unlock();
+  if (!E.canSign(S)) return;
+  const gives = E.waiverGives(S);
+  E.sign(S); sfx.waiver();
+  say(`Signed! ${gives} levels and half the till, gone. Brighter Bites is now on channel ${S.channels}: viewers per tooth ${x2(E.chanMult(S))}. Buy it all back; it’s cheaper the second time.`);
+  flash = 1; if (music) music.update();
+  renderOrders(); refresh(); save();
+}, { once: true });
+wire($('reveal'), () => tipHtml('The Big Reveal', [
+  '<p>One night only: Wendell hauled aside, live on air. Fireworks. A polka band. The whole sun, on television.</p>',
+  `<p><b>Price: everything you own.</b> Every dollar (${money(S.cash)}), every Drip, every ray, every level of everything.</p>`,
+  '<p class="now">This ends the game.</p>', '<p class="joke">Does it mend teeth? No. Does it win viewers? You have them all. But WAIT.</p>']), () => {
+  A.unlock();
+  if (!E.canReveal(S)) return;
+  E.reveal(S); hideTip(); end(false);
+}, { once: true });
+
+// ---------- stage ----------
+const cv = $('stage'), ctx = cv.getContext('2d');
+let W = 760, H = 468, narrow = false, L = null, dpr = 1;
+function layout() {
+  narrow = cv.parentElement.clientWidth < 560;
+  W = narrow ? 420 : 760;
+  const sc = W / 760, studioH = 200 * sc, perRow = narrow ? 6 : 11, rows = narrow ? Math.max(1, Math.ceil((S.ended ? 22 : E.cap(S)) / 6)) : 2, slotW = narrow ? 66 : 62, slotH = 54;
+  const trayY = studioH + (narrow ? 16 : 10), trayH = rows * slotH + 12, trayX = (W - perRow * slotW) / 2;
+  const binsY = trayY + trayH + 14, binPer = narrow ? 4 : 7, binW = narrow ? 98 : 100, binH = 96;
+  H = binsY + (narrow ? 2 : 1) * (binH + 4) + 12;
+  L = { sc, studioH, perRow, slotW, slotH, trayX, trayY, trayH, binsY, binPer, binW, binH };
+  dpr = Math.min(2, devicePixelRatio || 1);
+  layout.cap = S.ended ? 22 : E.cap(S);
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.aspectRatio = `${W} / ${H}`;
+}
+const slotPos = i => ({ x: L.trayX + (i % L.perRow) * L.slotW + L.slotW / 2, y: L.trayY + 6 + Math.floor(i / L.perRow) * L.slotH + L.slotH / 2 - 3 });
+const binIds = () => [...E.lineIds(S), 'form'];
+function binRect(i, n) {
+  const row = Math.floor(i / L.binPer), inRow = Math.min(L.binPer, n - row * L.binPer), col = i % L.binPer;
+  const x0 = (W - inRow * L.binW) / 2;
+  return { x: x0 + col * L.binW, y: L.binsY + row * (L.binH + 4), w: L.binW, h: L.binH };
+}
+const ui = new Map();      // item id -> { slot, x, y, k, shake }
+const flies = [], floats = [], pops = [];
+const binFlash = {};
+let held = null, heldPos = null, downAt = null, moved = false, selected = null, hoverBin = null;
+let flash = 0, chatter = 0, bob = -1, bobT = 0, revealT = S.ended ? 99 : -1, lastFile = -9, T = 0;
+function syncItems() {
+  const live = new Set(S.items.map(it => it.id));
+  for (const [id, u] of ui) if (!live.has(id)) {
+    if (u.k === 'form' && T - lastFile < 0.2 && !u.gone) flyTo(u.claim ? 'claim' : 'form', u.x, u.y, 'form');
+    ui.delete(id);
+  }
+  const used = new Set([...ui.values()].map(u => u.slot));
+  for (const it of S.items) {
+    let u = ui.get(it.id);
+    if (!u) {
+      let s = 0; while (used.has(s)) s++;
+      used.add(s);
+      const p = slotPos(s);
+      u = { slot: s, x: started ? -24 : p.x, y: p.y, shake: 0 }; ui.set(it.id, u);
+    }
+    u.k = it.k; u.claim = !!it.claim;
+  }
+}
+function binCenter(k) {
+  const ids = binIds(), i = ids.indexOf(k); if (i < 0) return { x: W / 2, y: H };
+  const r = binRect(i, ids.length); return { x: r.x + r.w / 2, y: r.y + 34 };
+}
+function flyTo(spr, x, y, k, then) {
+  const b = binCenter(k);
+  if (calm) { then?.(); return; }
+  flies.push({ spr, x0: x, y0: y, x1: b.x, y1: b.y, t: 0, dur: 0.22, then });
+}
+function landed(k, r, hand, n = 1) {
+  binFlash[k] = 1;
+  const b = binCenter(k);
+  if (k === 'form') { floats.push({ text: n > 1 ? `${n} filed` : 'filed', x: b.x, y: b.y - 26, t: 0, color: PAL.greige, size: 15 }); return; }
+  pops.push({ x: b.x, y: b.y - 8, t: 0 });
+  if (floats.length < 26) floats.push({ text: '+' + pay(r.pay), x: b.x + (hand ? 0 : (Math.random() - 0.5) * 30), y: b.y - 30, t: 0, color: hand ? PAL.cream : PAL.mustard, size: hand ? 20 : 14 });
+  if (S.one.chatter) chatter = 0.5;
+}
+
+const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+function itemAt(p) {
+  let best = null, bd = 30;
+  for (const [id, u] of ui) { const d = Math.hypot(u.x - p.x, u.y - p.y); if (d < bd) { bd = d; best = id; } }
+  return best;
+}
+function binAt(p) {
+  const ids = binIds();
+  for (let i = 0; i < ids.length; i++) { const r = binRect(i, ids.length); if (p.x >= r.x && p.x < r.x + r.w && p.y >= r.y - 6 && p.y < r.y + r.h) return ids[i]; }
+  return null;
+}
+let missTold = 0, sortTold = false;
+function trySort(id, bin, from) {
+  const it = S.items.find(x => x.id === id); if (!it) return;
+  const u = ui.get(id), k = it.k, claim = !!it.claim;
+  const n0 = S.items.filter(x => x.k === 'form').length;
+  const r = E.sortItem(S, id, bin, true);
+  if (!r) return;
+  if (!r.ok) {
+    sfx.miss(); if (u) u.shake = 0.35;
+    if (missTold++ < 3 || Math.random() < 0.2) say(k === 'form' ? 'That’s paperwork. It goes in the filing box, with its friends.' : `Wrong tray! That’s a ${E.KINDS[k].name.toLowerCase()}. It lost some freshness on the trip.`);
+    return;
+  }
+  if (u) u.gone = true;
+  if (k === 'form') { lastFile = T; sfx.file(); flyTo(claim ? 'claim' : 'form', from.x, from.y, 'form', () => landed('form', r, true, n0)); if (!S.fileTold) { S.fileTold = true; say('Filed! Paperwork goes in by the stack: one trip takes every form in the tray.'); } }
+  else {
+    play.sort(KI(k)); flyTo(k, from.x, from.y, k, () => landed(k, r, true));
+    if (!sortTold && S.sorted <= 1) { sortTold = true; say('Baked good as new! That’s a dollar or two, and somebody out there just told a friend.'); }
+  }
+  syncItems();
+}
+cv.addEventListener('pointerdown', e => {
+  if (S.ended) return;
+  const p = pos(e), id = itemAt(p);
+  if (id != null) { held = id; heldPos = p; downAt = p; moved = false; try { cv.setPointerCapture(e.pointerId); } catch (err) {} sfx.pick(); cv.style.cursor = 'grabbing'; }
+  else { const b = binAt(p); if (b && selected != null) { const u = ui.get(selected); if (u) trySort(selected, b, { x: u.x, y: u.y }); } selected = null; }
+  e.preventDefault();
+});
+cv.addEventListener('pointermove', e => {
+  if (held == null) return;
+  heldPos = pos(e); if (Math.hypot(heldPos.x - downAt.x, heldPos.y - downAt.y) > 8) moved = true;
+  hoverBin = binAt(heldPos);
+});
+const drop = e => {
+  if (held == null) return;
+  const p = pos(e), b = binAt(p), id = held;
+  held = null; hoverBin = null; cv.style.cursor = 'grab';
+  if (moved && b && e.type === 'pointerup') { selected = null; trySort(id, b, p); }
+  else if (!moved) selected = selected === id ? null : id;
+};
+cv.addEventListener('pointerup', drop); cv.addEventListener('pointercancel', drop);
+
+function view() {
+  if (S.ended) return Art.fullWorld();
+  return { ...S.lv, one: S.one, channels: S.channels, showSets: S.channels > 1 || S.waiverSeen };
+}
+function paint(dt) {
+  T += dt;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  Art.paintCloth(ctx, W, H);
+  const rev = revealT < 0 ? 0 : Math.min(1, revealT / 3);
+  const ease = rev * rev * (3 - 2 * rev);
+  Art.paintStudio(ctx, L.sc, view(), T, { rev: ease, chatter, bob, calm });
+  if (S.ended && rev >= 1 && !calm) Art.paintFireworks(ctx, W, H, T);
+  if (S.ended && calm) Art.paintFireworks(ctx, W, H, 0.4);
+  if (flash > 0) { ctx.fillStyle = PAL.cream; ctx.globalAlpha = flash * 0.35; ctx.fillRect(0, 0, W, L.studioH); ctx.globalAlpha = 1; }
+  // the mail tray
+  const capN = S.ended ? 22 : E.cap(S), rows = Math.ceil(capN / L.perRow);
+  ctx.fillStyle = PAL.taupe; ctx.beginPath(); ctx.roundRect(L.trayX - 8, L.trayY, L.perRow * L.slotW + 16, rows * L.slotH + 10, 10); ctx.fill();
+  ctx.strokeStyle = PAL.mustard; ctx.lineWidth = 1.6; ctx.setLineDash([5, 3.5]); ctx.beginPath(); ctx.roundRect(L.trayX - 4, L.trayY + 4, L.perRow * L.slotW + 8, rows * L.slotH + 2, 7); ctx.stroke();
+  ctx.strokeStyle = PAL.mauve; ctx.lineWidth = 1; ctx.setLineDash([2, 3]);
+  for (let i = 0; i < capN; i++) { const p = slotPos(i); ctx.beginPath(); ctx.roundRect(p.x - 24, p.y - 21, 48, 46, 6); ctx.stroke(); }
+  ctx.setLineDash([]);
+  const mint = S.ended ? 8 : S.lv.mint;
+  for (let i = 0; i < mint; i++) Art.drawSprite(ctx, 'mint', L.trayX + 14 + i * 22, L.trayY - 1, 0.9, -0.5 + (i % 2) * 0.5);
+  if (!S.ended && !S.items.length && S.sorted < 3 && T > 1) Art.label(ctx, 'The mail is on its way...', W / 2, L.trayY + 30, { size: 17, color: PAL.greige });
+  // kiln trays
+  const ids = S.ended ? [...E.KIND_IDS, 'form'] : binIds();
+  ids.forEach((k, i) => {
+    const r = binRect(i, ids.length), cxm = r.x + r.w / 2;
+    Art.drawSprite(ctx, 'tray-' + k, cxm, r.y + 32);
+    const f = binFlash[k] || 0;
+    if (f > 0) { ctx.globalAlpha = f * 0.7; ctx.fillStyle = k === 'form' ? PAL.cream : PAL.mustard; ctx.beginPath(); ctx.roundRect(r.x + 12, r.y + 12, r.w - 24, 40, 5); ctx.fill(); ctx.globalAlpha = 1; binFlash[k] = Math.max(0, f - dt * 3); }
+    Art.drawSprite(ctx, k, cxm, r.y + 32, 0.72, 0, 0.55);
+    if (hoverBin === k || (selected != null && ui.get(selected)?.k === k)) { ctx.strokeStyle = PAL.cream; ctx.lineWidth = 2; ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.roundRect(r.x + 3, r.y + 3, r.w - 6, 58, 10); ctx.stroke(); ctx.setLineDash([]); }
+    Art.label(ctx, k === 'form' ? 'Filing' : E.KINDS[k].name, cxm, r.y + 70, { size: 15 });
+    Art.label(ctx, k === 'form' ? `${(S.filed || 0).toLocaleString('en-US')} filed` : pay(E.payOf(S.ended ? { lv: { heat: 25 } } : S, k)), cxm, r.y + 85, { size: 14, color: k === 'form' ? PAL.greige : PAL.mustard });
+  });
+  // the mail
+  for (const it of S.items) {
+    const u = ui.get(it.id); if (!u) continue;
+    const p = slotPos(u.slot), isHeld = it.id === held;
+    if (isHeld && heldPos) { u.x = heldPos.x; u.y = heldPos.y; }
+    else { const kx = calm ? 1 : Math.min(1, dt * 12); u.x += (p.x - u.x) * kx; u.y += (p.y - u.y) * kx; }
+    if (isHeld) { ctx.strokeStyle = PAL.cream; ctx.lineWidth = 1.2; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(u.x, u.y); ctx.stroke(); ctx.setLineDash([]); }
+    let left = 1;
+    if (it.k !== 'form') left = Math.max(0, 1 - it.age / E.life(S, it.k));
+    u.shake = Math.max(0, u.shake - dt);
+    const wob = (u.shake > 0 ? Math.sin(T * 60) * 4 : 0) + (left < 0.3 && !calm ? Math.sin(T * 18 + it.id) * 1.2 : 0);
+    if (it.id === selected) { ctx.strokeStyle = PAL.cream; ctx.lineWidth = 2; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.arc(u.x, u.y, 25, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+    Art.drawSprite(ctx, it.k === 'form' ? (it.claim ? 'claim' : 'form') : it.k, u.x + wob, u.y - 2, isHeld ? 1.12 : 0.95);
+    if (it.k !== 'form' && !isHeld) {
+      ctx.fillStyle = PAL.dark; ctx.fillRect(u.x - 16, u.y + 20, 32, 3);
+      ctx.fillStyle = left > 0.5 ? PAL.sage : left > 0.25 ? PAL.mustard : PAL.brick; ctx.fillRect(u.x - 16, u.y + 20, 32 * left, 3);
+    }
+  }
+  for (let i = flies.length - 1; i >= 0; i--) {
+    const f = flies[i]; f.t += dt; const a = Math.min(1, f.t / f.dur), e2 = a * a * (3 - 2 * a);
+    Art.drawSprite(ctx, f.spr, f.x0 + (f.x1 - f.x0) * e2, f.y0 + (f.y1 - f.y0) * e2 - Math.sin(a * Math.PI) * 14, 0.95 - a * 0.25);
+    if (a >= 1) { flies.splice(i, 1); f.then?.(); }
+  }
+  for (let i = pops.length - 1; i >= 0; i--) {
+    const p = pops[i]; p.t += dt; const a = p.t / 0.5;
+    if (a >= 1) { pops.splice(i, 1); continue; }
+    Art.drawSprite(ctx, 'fixed', p.x, p.y - a * 16, 0.7 + a * 0.2, 0, 1 - a);
+  }
+  for (let i = floats.length - 1; i >= 0; i--) {
+    const f = floats[i]; f.t += dt; const a = f.t / 0.9;
+    if (a >= 1) { floats.splice(i, 1); continue; }
+    ctx.globalAlpha = 1 - a * a; Art.label(ctx, f.text, f.x, f.y - a * 22, { size: f.size, color: f.color }); ctx.globalAlpha = 1;
+  }
+  if (S.ended && rev >= 1) { Art.label(ctx, 'THE BIG REVEAL', W / 2, L.trayY + 34, { size: narrow ? 34 : 44, color: PAL.cream, shadow: PAL.brick }); Art.label(ctx, 'one night only · nobody looked', W / 2, L.trayY + 70, { size: narrow ? 17 : 20, color: PAL.mustard }); }
+  flash = Math.max(0, flash - dt * 1.5); chatter = Math.max(0, chatter - dt);
+  if (bobT > 0) { bobT -= dt; if (bobT <= 0) bob = -1; }
+  if (revealT >= 0 && revealT < 50) revealT += dt;
+}
+
+// ---------- the economy, live ----------
+let clerkTally = { n: 0, cash: 0, t: 0 }, rotTold = 0, rateLog = [], idleT = 0, started = false;
+function onEvent(type, d) {
+  if (type === 'clerk') {
+    if (!d) return;
+    const u = ui.get(d.item.id), from = u ? { x: u.x, y: u.y } : slotPos(0), k = d.item.k === 'form' ? 'form' : d.item.k;
+    if (u) u.gone = true;
+    bob = Math.floor(Math.random() * S.lv.clerk); bobT = 0.18;
+    if (k === 'form') { lastFile = T; flyTo(d.item.claim ? 'claim' : 'form', from.x, from.y, 'form', () => landed('form', d, false, d.forms)); if (!document.hidden) { lastClerk = 0; A.noiseHit('shaker', { vol: 0.2 }); } }
+    else { flyTo(k, from.x, from.y, k, () => landed(k, d, false)); if (!document.hidden) play.clerk(KI(k)); clerkTally.n++; clerkTally.cash += d.pay; }
+  } else if (type === 'rot') {
+    if (!document.hidden && A.now - lastRot > 0.6) { lastRot = A.now; sfx.rot(); }
+    const u = ui.get(d.id); if (u) u.shake = 0.3;
+    if (rotTold < 2 || (performance.now() - lastSay > 20000 && Math.random() < 0.3)) { rotTold++; say(`A ${E.KINDS[d.claim].name.toLowerCase()} went off in the tray. That’s a refund claim now: more paperwork for the filing box.`); }
+  }
+}
+function step(dt) {
+  if (S.ended) return;
+  E.tick(S, dt, Math.random, onEvent, held);
+  S.time += dt; idleT += dt; clerkTally.t += dt;
+  if (clerkTally.t > 50 && clerkTally.n > 0) {
+    if (performance.now() - lastSay > 12000) say(`The Drips baked ${clerkTally.n} teeth on their own just now: +${money(clerkTally.cash)}. They did not think about it once.`);
+    clerkTally = { n: 0, cash: 0, t: 0 };
+  }
+  if (idleT > 38 && performance.now() - lastSay > 30000) { idleT = 0; say(IDLE[Math.floor(Math.random() * IDLE.length)]); }
+  while (S.milestones < MILE.length && S.viewers >= MILE[S.milestones][0]) { say(MILE[S.milestones][1]); S.milestones++; sfx.unlock(); }
+}
+let lastTick = performance.now();
+setInterval(() => {
+  const now = performance.now(); let dt = (now - lastTick) / 1000; lastTick = now;
+  if (dt > 120) { away(dt); return; }
+  while (dt > 0) { const d = Math.min(0.25, dt); step(d); dt -= d; }
+  syncItems();
+}, 100);
+let lastFrame = performance.now();
+function frame(now) {
+  const dt = Math.min(0.1, (now - lastFrame) / 1000); lastFrame = now;
+  paint(dt);
+  requestAnimationFrame(frame);
+}
+
+// ---------- readouts ----------
+const CHIPS = [
+  ['dpm', () => rate().cash > 0, () => `Till <b>${money(rate().cash)}/min</b>`],
+  ['vpm', () => rate().fame > 0, () => `Viewers <b>+${rate().fame.toFixed(rate().fame < 10 ? 1 : 0)}/min</b>`],
+  ['mail', () => true, () => `Mail <b>${per(E.mailRate(S))}</b>`],
+  ['tray', () => true, () => `Tray <b>${S.items.length}/${E.cap(S)}</b>`],
+  ['paper', () => S.filed > 0 || S.lv.fine > 0, () => `Paperwork <b>${Math.round(E.formShare(S) * 100)}%</b>`],
+  ['heat', () => S.lv.heat > 0, () => `Bake <b>${x2(E.heatMult(S))}</b>`],
+  ['hand', () => S.hand > 0, () => `By hand <b>${x2(E.handMult(S))}</b>`],
+  ['air', () => S.lv.air > 0, () => `Antenna <b>${x2(E.airMult(S))}</b>`],
+  ['chan', () => S.channels > 1, () => `${S.channels} channels <b>${x2(E.chanMult(S))}</b>`],
+  ['fresh', () => S.lv.mint > 0, () => `Fresh <b>${x2(1 + 0.12 * S.lv.mint)}</b>`],
+  ['drips', () => S.lv.clerk > 0, () => `Drips <b>${per(E.clerkRate(S))}</b>`],
+  ['rot', () => S.rotted > 0, () => `Gone off <b>${S.rotted.toLocaleString('en-US')}</b>`],
+];
+const chipEls = {};
+function rate() {
+  if (rateLog.length < 2) return { cash: 0, fame: 0 };
+  const a = rateLog[0], b = rateLog[rateLog.length - 1], span = Math.max(5, b[0] - a[0]);
+  return { cash: (b[1] - a[1]) / span * 60, fame: (b[2] - a[2]) / span * 60 };
+}
+let lastRate = 0;
+function refresh() {
+  if (S.time - lastRate >= 1) { lastRate = S.time; rateLog.push([S.time, S.earned, S.viewers]); while (rateLog.length > 60) rateLog.shift(); }
+  if (narrow && layout.cap !== (S.ended ? 22 : E.cap(S))) layout();
+  $('cash').textContent = money(S.cash);
+  const v = S.ended ? E.GOAL : S.viewers;
+  $('fameTxt').textContent = `${Math.floor(v).toLocaleString('en-US')} / ${E.GOAL.toLocaleString('en-US')} viewers`;
+  $('fameBar').style.width = (v / E.GOAL * 100).toFixed(2) + '%';
+  $('chan').textContent = S.ended ? 'every channel' : `Channel${S.channels > 1 ? 's 1 to ' + S.channels : ' 1'}`;
+  $('reveal').hidden = !E.canReveal(S);
+  if (S.ended) { for (const id of ['waiver', 'formw', 'shopHead', 'shop', 'chips']) $(id).hidden = true; return; }
+  for (const [id, show, text] of CHIPS) {
+    let el = chipEls[id];
+    if (!show()) { if (el) el.hidden = true; continue; }
+    if (!el) { el = chipEls[id] = document.createElement('span'); el.className = 'chip'; $('chips').append(el); }
+    el.hidden = false; const h = text(); if (el._h !== h) { el.innerHTML = h; el._h = h; }
+  }
+  // the Waiver
+  if (!S.waiverSeen && E.waiverOpen(S)) { S.waiverSeen = true; sfx.unlock(); say('The network called. There’s a Syndication Waiver in the column: sign away half of what you’ve built, and the show goes out on one more channel.'); }
+  const w = $('waiver');
+  w.hidden = !S.waiverSeen;
+  if (S.waiverSeen) {
+    const done = S.channels >= E.MAX_CHANNELS, can = E.canSign(S);
+    const h = done ? 'ON EVERY CHANNEL<small>Nothing left to sign.</small>' : `SIGN THE WAIVER<small>Channel ${S.channels + 1} wants ${E.waiverNeeds(S)} levels · you’d give ${E.waiverGives(S)}</small>`;
+    if (w._h !== h) { w.innerHTML = h; w._h = h; }
+    w.setAttribute('aria-disabled', can ? 'false' : 'true');
+  }
+  $('formw').hidden = !(S.lv.clerk > 0 || S.formSeen);
+  refreshShop();
+}
+
+// ---------- time away ----------
+function away(seconds) {
+  const g = E.offlineGain(S, seconds);
+  if (!g) return;
+  const c0 = S.cash; E.applyOffline(S, g);
+  const got = S.cash - c0, full = S.cash >= E.TILL;
+  const h = Math.floor(seconds / 3600), m = Math.floor(seconds / 60) % 60;
+  say(`While you were gone (${h ? h + 'h ' : ''}${m}m) the Drips kept the kiln going at a quarter speed${seconds > E.TUNE.offCap ? ', for the first two hours' : ''}: ${g.teeth.toLocaleString('en-US')} teeth, +${money(got)}${full ? ' (the till is full)' : ''}, +${Math.round(g.viewers)} viewers.`);
+  sfx.away();
+}
+
+// ---------- the ending ----------
+function end(resumed) {
+  S.ended = true; save();
+  hideTip(); held = null; selected = null;
+  if (music) music.update();
+  const show = () => {
+    $('ending').hidden = false;
+    $('endStats').textContent = resumed && !S.sorted ? '' : `On air for ${clock(S.time)} · ${S.sorted.toLocaleString('en-US')} teeth baked · ${S.filed.toLocaleString('en-US')} forms filed · ${S.rotted.toLocaleString('en-US')} refund claims · paid for the Reveal with ${money(S.paid?.cash || 0)} and ${S.paid?.levels || 0} levels of everything.`;
+    if (!resumed) $('ending').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' });
+  };
+  refresh();
+  if (resumed) { revealT = 99; show(); return; }
+  revealT = 0; sfx.finale();
+  say('Ladies, gentlemen and things of the night: for the low, low price of everything he owns... the sun.');
+  setTimeout(show, calm ? 300 : 4200);
+  if (window.DailyGame) DailyGame.finish({ lines: [`⏱ ${clock(S.time)}`, `🦷 ${S.sorted.toLocaleString('en-US')} teeth baked`, `📺 ${S.channels} channels, 5,000 viewers, 0 eyewitnesses`, `📋 ${S.filed.toLocaleString('en-US')} forms filed`] });
+}
+$('shareBtn').addEventListener('click', () => window.DailyGame && DailyGame.share());
+
+// ---------- go ----------
+await Art.makeSprites();
+if (Sprites.sheetRequested()) Sprites.showSheet();
+try { await Promise.race([Promise.all([document.fonts.load('16px "Jersey 15"'), document.fonts.load('30px Pacifico')]), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
+layout(); addEventListener('resize', layout);
+syncItems(); started = true;
+renderOrders();
+if (S.ended) end(true);
+else {
+  if (S.last && (S.sorted || S.earned)) {
+    const gone = (Date.now() - S.last) / 1000;
+    if (gone >= 90 && S.lv.clerk > 0) away(gone);
+    else say(`Back on air: Brighter Bites, channel ${S.channels}. Where were we. Teeth.`);
+  } else say('Chipped fang? Send it in! Drag each tooth into its tray and Ray bakes it good as new. Paperwork goes in the filing box.');
+}
+refresh();
+setInterval(refresh, 250);
+setInterval(() => { if (!S.ended) save(); }, 5000);
+addEventListener('pagehide', () => { if (!S.ended) save(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && !S.ended) save(); });
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

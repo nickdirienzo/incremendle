@@ -1,0 +1,98 @@
+{
+ "intro": "The roll handed over a cursed sun behind a cloud, teeth that needed repairing, a hunger for fame, a pile of paperwork and the voice of a 3 a.m. infomercial, and asked for one game. Here is how Ray ended up baking fangs for people who can't look at him.",
+ "rolls": [
+  {
+   "roll": "Subject",
+   "value": "⛅ a cursed sun behind cloud",
+   "became": "Ray, a sun, and Wendell, the cloud a curse parked in front of him for good. Wendell didn't ask for this either. He feels terrible, he says so constantly, and he does what he can, which is rain clerks."
+  },
+  {
+   "roll": "Verb",
+   "value": "repairing",
+   "became": "Nobody can see Ray, but his heat still gets through a cloud, and heat is how you fire porcelain. A sun is a kiln with ambitions. Drop a broken tooth in the right tray and it comes out good as new."
+  },
+  {
+   "roll": "Object",
+   "value": "teeth",
+   "became": "Who would watch a sun you can't see? Everyone who can't bear to look at one: vampires, werewolves, trolls, goblins, mummies and owls. What they all have is teeth, and what they all do is break them. Chipped fang? Send it in!"
+  },
+  {
+   "roll": "Interaction",
+   "value": "sort into bins",
+   "became": "The teeth arrive by mail, all mixed up, and each kind fires in its own kiln tray. Drag a fang to the fang tray and a molar to the molar tray. Paperwork goes in the filing box, by the stack."
+  },
+  {
+   "roll": "Drive",
+   "value": "fame",
+   "became": "Ray has never once been seen, so he wants to be famous. The meter counts viewers of Brighter Bites, his 3 a.m. show: there are 5,000 night-things in the Wexley Valley, and every mended tooth is somebody telling a friend."
+  },
+  {
+   "roll": "Obstacle",
+   "value": "paperwork",
+   "became": "Mail order means warranty cards, and they sit in the mail tray taking up room until somebody files them. The more famous Ray gets, the more mail there is to get buried under. Fine Print makes less of it. Nothing makes none of it."
+  },
+  {
+   "roll": "Initial",
+   "value": "W",
+   "became": "Wendell, the cloud. Also the Wexley Valley, the warranty cards, the Syndication Waiver and Form W. Once a W gets into the paperwork it's very hard to get out."
+  },
+  {
+   "roll": "Structure",
+   "value": "automation you program (an action queue with priorities)",
+   "became": "Wendell's raindrop clerks, the Drips, sort teeth on their own, but strictly by the book. The book is Form W: one standing order per tray, read from the top. Drag the lines to tell them what matters, because whatever they never get to goes off."
+  },
+  {
+   "roll": "Structure",
+   "value": "sacrifice part of your progress to multiply the rest",
+   "became": "The Syndication Waiver. Sign away half your dollars and half of every upgrade's levels, and the network puts the show on one more channel, so every tooth wins more viewers for good. There are sixteen channels. That's a lot of signing."
+  },
+  {
+   "roll": "Twist",
+   "value": "decay: things break or spoil",
+   "became": "Tooth decay. A tooth left waiting in the tray goes off, and a tooth that goes off becomes a refund claim, which is more paperwork. Mint helps. Getting to it first helps more."
+  },
+  {
+   "roll": "Length",
+   "value": "story (3–10 hours, over several sittings)",
+   "became": "Six product lines, nine upgrades to build up and sign away again, and sixteen channels. The Drips keep the kiln going at a quarter speed while you're away, for up to two hours."
+  },
+  {
+   "roll": "Scale",
+   "value": "thousands",
+   "became": "It's a small valley. Five thousand viewers is everybody, and the till holds $9,999 because nobody at the network has ever needed a fifth digit."
+  },
+  {
+   "roll": "Look",
+   "value": "embroidery",
+   "became": "The whole studio is stitched on dark cloth: satin-stitch teeth, a cross-stitch border, backstitched sunrays. Everything you buy gets sewn into the picture and stays there."
+  },
+  {
+   "roll": "Palette",
+   "value": "Fading 16",
+   "became": "Sixteen faded threads: cream for teeth, mustard for Ray, greige for Wendell, brick for anything that's gone wrong."
+  },
+  {
+   "roll": "Music",
+   "value": "polka, in major",
+   "became": "A sleepy house-band polka in C major: tuba on the beat, accordion off it, and a clarinet that joins once the show is on enough channels. Every sound effect is in the same key."
+  },
+  {
+   "roll": "Tone",
+   "value": "late-night infomercial",
+   "became": "But wait! Every upgrade is a pitch, every new product line starts with \"But wait\", and operators are standing by. They would like to sit."
+  },
+  {
+   "roll": "Ending",
+   "value": "one last purchase that costs everything",
+   "became": "When all 5,000 are watching, one last offer appears: The Big Reveal. The price is everything you own. Every dollar, every Drip, every ray, every level.",
+   "spoiler": true
+  },
+  {
+   "roll": "Turn",
+   "value": "a huge pointless spectacle",
+   "became": "Wendell is hauled aside on a crane, live on air, with fireworks and a polka band, and the whole sun is on television at last. Nobody watches. The audience is vampires; the cloud was the only reason they could look. It's the best thing they never saw, and the fan letter on the wall said so all along.",
+   "spoiler": true
+  }
+ ],
+ "outro": "Nobody chose any of this. A sun behind a cloud plus teeth plus fame turned into late-night television for things with fangs, and the paperwork did the rest."
+}

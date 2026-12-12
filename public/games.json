@@ -2008,5 +2008,47 @@
     "tone": "pirate radio",
     "context": "none",
     "palette": "indecision"
+  },
+  {
+    "n": 51,
+    "slug": "partly-famous",
+    "date": "2026-12-12",
+    "title": "Partly Famous",
+    "tagline": "Ray is a sun nobody has ever seen, because a curse parked a cloud called Wendell in front of him for good. So he mends teeth by mail order on a 3 a.m. infomercial, for the vampires, werewolves and trolls who love the only sun they can look at. Sort the fangs, file the warranty cards, sign the Waiver. Operators are standing by.",
+    "emoji": "⛅🦷",
+    "scale": "thousands: the whole valley is 5,000 viewers, and the till holds $9,999",
+    "minutes": "200–300",
+    "seed": 1917986986,
+    "subject": {
+      "text": "a cursed sun behind cloud",
+      "emoji": "⛅",
+      "name": "sun behind cloud",
+      "subgroup": "sky & weather",
+      "trait": "cursed {}"
+    },
+    "verb": "repairing",
+    "object": "teeth",
+    "interaction": "sort into bins",
+    "arc": {
+      "drive": "fame",
+      "obstacle": "paperwork",
+      "turn": "a huge pointless spectacle",
+      "initial": "W"
+    },
+    "length": "story (3–10 hours, over several sittings)",
+    "structure": [
+      "automation you program (an action queue with priorities)",
+      "sacrifice part of your progress to multiply the rest"
+    ],
+    "twist": "decay: things break or spoil",
+    "ending": "one last purchase that costs everything",
+    "look": "embroidery",
+    "music": {
+      "style": "polka",
+      "scale": "major"
+    },
+    "tone": "late-night infomercial",
+    "context": "none",
+    "palette": "fading-16"
   }
 ]
