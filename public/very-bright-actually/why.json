@@ -1,4 +1,5 @@
 {
+  "setup": "You are Sallow, a nervous lighthouse who wants to prove the Almanac wrong about how bright it is. Move the net under a falling comet to catch it; Sallow keeps them frozen for later.",
   "intro": "Every day the dice roll a premise and a dozen constraints, and the game has to honor all of them. Today's roll was seed 4197351998. Here is each roll and what came of it.",
   "rolls": [
     { "roll": "Premise", "value": "a nervous lighthouse · freezing · comets", "became": "Why would a lighthouse freeze comets? Because a comet is just ice and dust that glows while it melts. Freeze one and it keeps its glow for later, like leftovers. Thaw it in the lamp and you get light. So Sallow catches them and keeps them in the cellar." },

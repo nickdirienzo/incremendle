@@ -1,4 +1,5 @@
 {
+  "setup": "You are Mona, an anxious, root-bound monstera in flat 3B, and the walls of Marrow Court are stuffed with forty years of tangled noodles. Hold the knot to tug a strand loose, and let go when the ring is full.",
   "intro": "Every day the dice roll a premise and a dozen constraints, and the game has to honour all of them. Today's roll was seed 3187176492. Here's each roll and what came of it. Did you HEAR about it? You're about to.",
   "rolls": [
     { "roll": "Premise", "value": "an anxious houseplant · untangling · noodles", "became": "Mona is a monstera, root-bound in a pot two sizes too small in flat 3B of Marrow Court, and anxious about it the way only a cramped plant can be. Marrow Court is above Auntie Ko's ramen shop, and for forty years the landlord has packed its walls with the shop's leftover tangles instead of plaster. Every strand Mona untangles leaves a gap a root can grow into." },

@@ -286,15 +286,18 @@
   }
 
   // ---------- What is even happening ----------
-  // why.json: { intro, rolls: [{ roll, value, became, spoiler? }], outro? }. Rows marked spoiler stay
-  // hidden behind a warning until the player asks for them.
+  // why.json: { setup?, intro, rolls: [{ roll, value, became, spoiler? }], outro? }. The setup (who
+  // you are, what they want, what to try first) leads, so it can be reread any time. Rows marked
+  // spoiler stay hidden behind a warning until the player asks for them.
   let whyEl = null;
   function whyHtml(w, open) {
     const row = r => `<li><span class="di-credit-name">${esc(r.roll)}: ${esc(r.value)}</span><span class="di-why-became">${esc(r.became)}</span></li>`;
     const plain = (w.rolls || []).filter(r => !r.spoiler), spoilers = (w.rolls || []).filter(r => r.spoiler);
     const parts = [];
+    if (w.setup) parts.push(`<h3><span>The setup</span></h3><p class="di-why-intro">${esc(w.setup)}</p>`);
+    if (w.setup && w.intro) parts.push(`<h3><span>How it got here</span></h3>`);
     if (w.intro) parts.push(`<p class="di-why-intro">${esc(w.intro)}</p>`);
-    parts.push(`<h3><span>The dice said</span></h3><ul>${plain.map(row).join('')}</ul>`);
+    if (plain.length) parts.push(`<h3><span>The dice said</span></h3><ul>${plain.map(row).join('')}</ul>`);
     if (spoilers.length) {
       parts.push(`<h3><span>How it ends</span></h3>`);
       parts.push(open
@@ -500,7 +503,7 @@
         a.hidden = false;
       }).catch(() => {});
     };
-    panelLink('data-why', 'why.json', w => (w.rolls || []).length, 'di-why-link', 'What??', openWhy);
+    panelLink('data-why', 'why.json', w => (w.rolls || []).length || w.setup, 'di-why-link', 'What??', openWhy);
     panelLink('data-credits', 'credits.json', c => (c.libs || []).length || (c.art || []).length || c.palette || (c.fonts || []).length, 'di-credits-link', 'Credits', openCredits);
   }
 

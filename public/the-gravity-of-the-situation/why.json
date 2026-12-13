@@ -1,4 +1,5 @@
 {
+  "setup": "You are Waggle, an overconfident honeybee and self-appointed Head of Pearls, sure a pearl is just honey folded like pastry. Hold on a cell to pour; every full cup folds the pearl inside.",
   "intro": "Every game here starts as a roll of the dice: a character, a verb, an object, a shape, a look and a sound, picked from fixed lists so nobody (least of all the robot) can fall back on a favourite idea. Then we go looking for the logic that makes the pile of words make sense. Today's pile said a bee, folding, and pearls. Here's how it became a hive full of memos.",
   "rolls": [
     { "roll": "Subject", "value": "an overconfident honeybee", "became": "Waggle, who appointed herself Head of Pearls (there was no such job) after reading on an old button tin that a pearl is \"thousands of layers\". Thousands. Amateurs. Overconfident is the whole plan: she stamps every warning NOTED without reading it, and tells the jar each pearl is the best one yet." },

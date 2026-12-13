@@ -1,4 +1,5 @@
 {
+  "setup": "You are Clover, a dramatic rabbit with a cooking show, fermenting umbrellas until they float. When one puffs up into a full dome, swipe across the crock to flick it up.",
   "intro": "Every day the dice roll a premise and a dozen constraints, and the game has to honor all of them. Tonight's roll was seed 1517729463. Here is each roll and what came of it, live from Clover's kitchen. Season to taste.",
   "rolls": [
     { "roll": "Subject", "value": "a dramatic rabbit", "became": "Clover, a white rabbit in an apron who narrates every moment of its life like a cooking show, to an audience that isn't there yet. One ear up, one flopped, for drama. It wants to be seen by everyone, and it has a plan." },

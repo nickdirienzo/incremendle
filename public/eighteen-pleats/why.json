@@ -1,4 +1,5 @@
 {
+  "setup": "You are Barnacle, a retired pirate parrot keeping the lighthouse in fog season. The beam can't reach the boats but the smell of dumplings can. Tap to drop the filling basket on the stack.",
   "intro": "Every day the dice roll a premise and a dozen constraints, and the game has to honor all of them. Today's roll was seed 3417333311. Here is each roll and what came of it, as filed with the Harbour Board.",
   "rolls": [
     { "roll": "Premise", "value": "a retired pirate parrot · folding · dumplings", "became": "(The dice first said a nervous lighthouse, but one had just caught comets four days earlier, so a parrot got the job.) Barnacle sailed forty years and retired to the quietest post on the coast: keeper of Skerry Light. In fog a lighthouse is useless: the beam can't reach anybody. But the smell of steamed dumplings carries for miles in wet air, so an old Harbour Board bylaw says a station in fog shall make itself known by any means. Skerry Light's means are dumplings. Every boat that follows its nose in gets fed." },

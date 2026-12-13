@@ -1,4 +1,5 @@
 {
+  "setup": "You are the Unopened Gift, 1911, in the Mineral Hall after closing. It has never been opened and would like to know what's inside. Hold and drag to steer its trolley past the crystals.",
   "intro": "Stop 0. You are looking at the What?? panel. Every day the dice roll a premise and a dozen constraints, and the game has to honour all of them. Today's roll was seed 4273567032. Please proceed through the rolls in order, and do not shake the gift.",
   "rolls": [
     { "roll": "Subject", "value": "🎁 a wrapped gift who hates surprises", "became": "The museum's Unopened Gift, 1911. It hates surprises for the best possible reason: it is one, and it has never been allowed to know what's inside itself. The museum decided the mystery was the exhibit." },

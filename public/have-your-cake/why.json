@@ -1,4 +1,5 @@
 {
+  "setup": "You are Clink, an iron link at the very bottom of the food chain, in Lantern Wood at dusk. A ring can't hold food, so Clink juggles it. Tap to catch the cupcake.",
   "intro": "Every day the dice roll a premise and a dozen constraints, and the game has to honour all of them. Tonight's roll was seed 1110227809: a link who hates surprises, juggling cupcakes, out of hunger. Here's how that became a nature documentary about the bottom of the food chain.",
   "rolls": [
     { "roll": "Subject", "value": "a link who hates surprises", "became": "Clink, a single iron chain link, taken literally. It's the last link of the Food Chain, the bottom one, and in a food chain surprises are how dinner happens: everything is an ambush. So Clink watches everything, counts everything twice, and reads the cards before every decision." },

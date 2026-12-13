@@ -1,4 +1,5 @@
 {
+  "setup": "You are Sunny, a homesick unicorn working off a tab at Tallow & Sons Soap Mine, starting on Level Ten. Drag a chunk of soap onto its twin to press them into a bar. Tallow keeps 9 bits of every 10.",
   "intro": "Every day the dice roll a premise and a dozen constraints, and the game has to honour all of them. Tonight's roll was seed 1842429196: a homesick unicorn, mining soap, desperate to escape. Here's how that became a noir about a unicorn, a toad in a bowler hat and a billion-scrip tab.",
   "rolls": [
     { "roll": "Subject", "value": "a homesick unicorn", "became": "Sunny, a cream clay unicorn from a meadow with a slightly crooked rainbow. It came down a mine for 'clean work for a clean animal' and has been homesick ever since. The postcard from home is the first thing you can buy, and it pins up above the table." },

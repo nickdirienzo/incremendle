@@ -1,4 +1,5 @@
 {
+ "setup": "You are Bartholomew, a chocolate bar and Night Warden of the Ashby Museum. Rule One: no key stays in the building overnight, so he makes his own. Press and hold him to freeze a key in a dented square.",
  "intro": "Every day a pair of dice rolls a pile of unrelated words, and the game has to use all of them. Today: a chocolate bar who never sleeps, freezing, keys, duty, a strict rule, a harpsichord and a museum audio guide. Here is how they all ended up in the Ashby Museum after closing. Today's roll was seed 1807532479.",
  "rolls": [
   { "roll": "Subject", "value": "a chocolate bar who never sleeps", "became": "Bartholomew, Night Warden of the Ashby Museum. Never sleeping is the whole job description for a night warden, and the chocolate bar is the only applicant who meets it." },

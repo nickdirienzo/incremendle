@@ -1,4 +1,5 @@
 {
+  "setup": "You are Hollis, a horse chestnut on Larch Close, bare for December and sick of being ignored. The plan: have a rare bird turn up. Step one is feathers. Tap them as they fall.",
   "intro": "Every day a pair of dice rolls a pile of unrelated words, and the game has to use all of them. Today: a deciduous tree that wants to be famous, carving, feathers, mischief, the neighbours, a market, mission control, an amber terminal. Here is how they all ended up on one cul-de-sac. Today's roll was seed 707038405.",
   "rolls": [
     { "roll": "Subject", "value": "a deciduous tree who wants to be famous", "became": "Hollis, a horse chestnut on Larch Close. It's December, every leaf is gone, and nobody photographs a bare tree. Meanwhile Lionel the lime across the road has a brass plaque, because a waxwing sat in him in 2009." },

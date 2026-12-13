@@ -1,4 +1,5 @@
 {
+  "setup": "You are Clavis, the know-it-all Key to the City of Umberwick, thrown in the moat and swearing revenge. Clavis knows the true name of every umbrella the city throws over the wall. Type one, and it's yours.",
   "intro": "Every day a pair of dice rolls a pile of unrelated words, and the game has to use all of them. Today: a know-it-all key, fishing for umbrellas, typing, revenge, a broken machine, ballpoint doodles and a walking bass. Here is how they all ended up in one moat. Today's roll was seed 1799319017.",
   "rolls": [
     { "roll": "Subject", "value": "a know-it-all key", "became": "Clavis, the ceremonial Key to the City of Umberwick: a big brass key with a face in its bow and one eyebrow permanently raised. It knows everything. It will tell you so." },

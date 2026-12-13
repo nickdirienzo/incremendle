@@ -1,4 +1,5 @@
 {
+  "setup": "You are on the night shift at the hut on the hill. Every cloud has a silver lining, they say; none of these did, so the cook painted one on. Press and drag across a cloud to scratch the lining off.",
   "intro": "Every day the dice roll a premise and a dozen constraints, and the game has to honour all of them. Tonight's roll was seed 109818337: a cook who talks to plants, painting clouds, out of curiosity. Here is how that became a hut on a hill, a runner bean called Houston, and a lot of silver paint.",
   "rolls": [
     { "roll": "Subject", "value": "a cook who talks to plants", "became": "The cook at the hut on the hill. They talk to everything that grows, and most of all to the runner bean by the door, which they call Houston and talk to the way astronauts talk to Houston. So every log line is radio chatter, and the cook's call sign is Kitchen." },

@@ -1,4 +1,5 @@
 {
+  "setup": "You are the tape in the planetarium VCR, playing the same sky every night for 35 years. To get out, you need a new sky to replace you. Hold on the booth to pour static into a star, and let go at the line.",
   "intro": "Every day the dice roll a premise and a dozen constraints, and the game has to honour all of them. Today's roll was seed 2548416680. Here is each roll and what became of it.",
   "rolls": [
     { "roll": "Subject", "value": "📼 a bored videocassette", "became": "TONIGHT'S SKY, the tape in the planetarium's VCR. The old star projector broke 35 years ago, so every night since, the dome has shown a video of the sky. The same video. The tape has watched its own Orion about 12,000 times. Its eyes are its reels, and they're half shut." },

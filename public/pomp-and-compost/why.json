@@ -1,4 +1,5 @@
 {
+  "setup": "You are the trumpet in the palace kitchen garden. Rule One says nothing of the Crown may leave the palace, and the attic above is full of two centuries of royal socks. Press anywhere on the board to begin catching them.",
   "intro": "Every day the dice roll a premise and a dozen constraints, and the game has to honour all of them. Tonight's roll was seed 288762830: a trumpet who is secretly royalty, composting socks, out of duty. Here is how that became a palace kitchen garden, an attic full of socks and a very strict man called Ormsby.",
   "rolls": [
     { "roll": "Subject", "value": "a trumpet who is secretly royalty", "became": "In 1791 King Humphrey the Tidy left his kingdom to “my trumpet, which never once let me down.” Nobody checked the paperwork. So the trumpet in the kitchen garden is, legally, the monarch. It doesn't know. The audio guide does, and keeps quiet." },

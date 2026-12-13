@@ -1,4 +1,5 @@
 {
+  "setup": "You are a wilted flower on Tumble Hill, on your way to seven figures. Kites keep landing caked in mud. Drag across a kite to scratch the mud off, gently.",
   "intro": "Welcome, valued attendee, to the What?? panel: a free bonus session of the seminar. Every day the dice roll a premise and a dozen constraints, and the game has to honour all of them. Today's roll was seed 3133852973. Here is every roll, and what Tumble Hill made of it.",
   "rolls": [
     { "roll": "Premise", "value": "a wilted flower who only speaks in rhyme · recycling · kites", "became": "Tumble Hill is the windiest hill above Lowmarsh. The wind dried out the one flower on top, and the same wind drops every runaway kite in the valley on the hilltop, caked in mud. So the flower recycles them: scratch off the mud, sort the scrap, sell it." },

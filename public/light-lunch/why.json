@@ -1,4 +1,5 @@
 {
+  "setup": "You are Flo, a clumsy seal who sat on the canteen's Igniter. Matches are banned, and Irene from Accounts has bet the canteen can't cope. Turn the magneto's crank in circles to throw a spark and light the cheese wheel.",
   "intro": "MEMO. RE: How this happened. Every day the dice roll a premise and a dozen constraints, and the game has to honour all of them. Today's roll was seed 1319293479. Please find each roll below, with what the canteen made of it. No action required.",
   "rolls": [
     { "roll": "Subject", "value": "a clumsy seal", "became": "Flo, a seal in a chef's toque, who runs the staff canteen on the fourteenth floor. Clumsy is how the whole thing started: Flo sat on the Igniter 9000, the canteen's wheel-lighting machine, and broke it. There is a seal-shaped dent in the lid." },

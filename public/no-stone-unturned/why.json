@@ -1,4 +1,5 @@
 {
+  "setup": "You are Beryl, a flamingo on one leg at the Pebblewick breakwater, after the most pebbles by Tally Day. Trace the rune in the wet sand: drag through the three dots.",
   "intro": "Every day the dice roll a premise and a dozen constraints, and the game has to honor all of them. Tonight's roll was seed 3591245890: a flamingo with a rival, rescuing pebbles. Here's how that became the east window at Pebblewick.",
   "rolls": [
     { "roll": "Subject", "value": "a flamingo with a rival", "became": "Beryl, who blew in on a gale years ago and says she is “between lagoons.” A flamingo stands on one leg all day, which leaves a foot free, and that foot is the whole game. The rival is Portia, a pelican, who has a pouch and has never once put a pebble down." },

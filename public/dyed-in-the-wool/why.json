@@ -1,4 +1,5 @@
 {
+  "setup": "You are the lemon who just moved in at number 9 Vine Street, where the neighbours say lemons are a bit sour. Answer with the sunniest yarn the street has seen: hold the pot to steep it, and let go when it's just right.",
   "intro": "Every day the dice roll a premise and a dozen constraints, and the game has to honour all of them. Tonight's roll was seed 1706211053: a lemon who just moved in, brewing yarn balls, out of pride. Here is how that became a dye pot on the pavement of Vine Street.",
   "rolls": [
     { "roll": "Subject", "value": "a lemon who just moved in", "became": "The lemon at number 9 Vine Street, three days in. Mrs Marrow from number 7 has already said, over the wall, that lemons are “a bit sour”." },

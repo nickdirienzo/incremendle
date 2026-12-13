@@ -1,4 +1,5 @@
 {
+  "setup": "You are Sepia, a squid painter on the neon pier, out to make a duck of legendary size. Drag a ducklet from the ink pot into the pond, then drag a duck onto its twin to make one bigger duck.",
   "intro": "Every day the dice roll a premise and a dozen constraints, and the game has to honor all of them. Today's roll was seed 487038373. Here is each roll and what came of it.",
   "rolls": [
     { "roll": "Premise", "value": "a squid painter · growing · rubber ducks", "became": "A squid paints ducks, sure, but how do you grow a rubber duck? You squish two of them together. Sepia gets eight arms' worth of brushes, and the ducks go from Ducklet to Galleon to Leviathan and keep going." },

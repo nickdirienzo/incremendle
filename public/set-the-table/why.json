@@ -1,4 +1,5 @@
 {
+  "setup": "You are Bumpkin, a cursed volleyball who turned every dish on the Long Table into a lemon. A lemon held up high remembers what it was. Tap to drop a lemon onto the tower, and land it in the middle.",
   "intro": "Once upon a time, a pair of dice rolled a pile of words: a cursed volleyball, repairing, lemons, a promise, the weather, vaporwave, bossa nova, Thanksgiving. The game had to use every one of them. This is the story of how they fit together. Today's roll was seed 3713167204.",
   "rolls": [
     { "roll": "Subject", "value": "a cursed volleyball", "became": "Bumpkin, a volleyball, who won the summer final in Palm Grove against Wilhelmina the West Wind. Every serve sailed straight through her gusts. She sulked, and cursed it: whatever it touches turns sour. That includes Bumpkin, which has been lemon-yellow and puckered ever since." },

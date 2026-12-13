@@ -1,4 +1,5 @@
 {
+  "setup": "You are the Alembic, a witness hidden as a teapot at the Hobbling Arms, who promised Nettle a coat's worth of buttons. A witness may not write, but a teapot may post buttons. Tap the card.",
   "intro": "Every day the dice roll a premise and a dozen constraints, and the game has to honour all of them. Tonight's roll was seed 3301723394. Hear now the chronicle of each roll, and what the Alembic made of it.",
   "rolls": [
     { "roll": "Subject", "value": "an alembic in witness protection", "became": "The Alembic: the great glass still of the Archalchemist's tower, which saw him counterfeit gold and said so in court. The Marshals of the Hidden Road hid it that very night under a false moustache it never takes off. In each hideout it pretends to be something else that is also a pot: a teapot at the inn, a still among stills, a goblet in a hoard." },

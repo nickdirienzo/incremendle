@@ -1,4 +1,5 @@
 {
+  "setup": "You are Nurse Hoo, an owl on the night shift at Bramble Ward, tuning little brass bells to prank the whole hospital. Drag back from the bell on the bench (the further you pull, the higher it rings) and let go on an orange line.",
   "intro": "Every day the dice roll a premise and a dozen constraints, and the game has to honor all of them. Today's roll was seed 3394538433. Here is each roll and what came of it.",
   "rolls": [
     { "roll": "Premise", "value": "an owl night-shift nurse · tuning · bells", "became": "Owls are awake all night anyway, so Nurse Hoo works nights on a children's ward. (The dice first said rubber ducks, but a squid had just squished those four days earlier, so the bells got the job.) Owls and bells go back a long way: belfries. A hospital at 3am is full of things nobody is listening to, a little bell tuned to a note is an instrument, and enough of them hidden in the right places turn the whole building into one." },

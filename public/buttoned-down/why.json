@@ -1,4 +1,5 @@
 {
+  "setup": "You are Trundle, the courier skate of Felt Hall, where the floor is felt fastened down with thousands of bumpy buttons. Hot wheels melt a button into smooth floor. Draw a route through the buttons.",
   "intro": "Every day a pair of dice rolls a pile of unrelated words, and the game has to use all of them. Today: a roller skate who only speaks in rhyme, melting, buttons, comfort, a ticking clock, felt and yarn, chiptune. Here is how they ended up in one very pink building. Today's roll was seed 2505385751.",
   "rolls": [
     { "roll": "Subject", "value": "a roller skate who only speaks in rhyme", "became": "Trundle, Felt Hall's courier skate. It only speaks in couplets, which the Department dutifully enters into the record (\"The skate stated, in rhyme: ...\"). Register its rhyming dictionary as departmental property and it gets confiscated, and the second line of every couplet stops landing." },

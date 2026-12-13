@@ -1,4 +1,5 @@
 {
+  "setup": "You are an empty nest in the gutter of a house, one cold autumn night. Your chicks flew south and you still want to feed something. Trace the rune in your twigs to charge a battery.",
   "intro": "Every day the dice roll a premise and a dozen constraints, and the game has to honor all of them. Tonight's roll was seed 1234969563: an empty nest with a terrible memory for faces, filling batteries. Here's how that became a night in the gutter.",
   "rolls": [
     { "roll": "Subject", "value": "an empty nest with a terrible memory for faces", "became": "A nest in the gutter of a family house. Its chicks fledged and flew south in September, and it can't remember what they looked like. That one flaw explains the whole game: it can't tell a chirping smoke alarm from a hungry chick, or a passing bird from its own kid." },

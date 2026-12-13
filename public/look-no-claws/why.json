@@ -1,4 +1,5 @@
 {
+  "setup": "You are a homesick crab on Channel 61 at 3 a.m., herding runaway paper cranes to win the station van and drive to the sea. Tap on the beat, as each gong reaches CALL NOW, to click your claws.",
   "intro": "Every day the dice roll a premise and a dozen constraints, and the game has to honor all of them. Tonight's roll was seed 3899830539. Here is each roll and what came of it. Operators are standing by.",
   "rolls": [
     { "roll": "Subject", "value": "a homesick crab", "became": "Pinchworth came inland in a seafood restaurant's tank and never found his way back. Now he hosts the 3 a.m. slot on Channel 61, a TV station in the desert, about as far from the sea as a crab can get. He keeps a seashell by the phone. It's for calling home." },

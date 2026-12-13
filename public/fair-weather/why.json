@@ -1,4 +1,5 @@
 {
+  "setup": "You are Tuppence, a little motor boat on Lake Linden, with an intern called Pim and a grudge against the yacht that wins the Pearl Fair every year. Drag a pearl onto its twin and they become one.",
   "intro": "Every day the dice roll a premise and a dozen constraints, and the game has to honour all of them. Today's roll was seed 150807326. Here is each roll and what became of it.",
   "rolls": [
     { "roll": "Subject", "value": "🛥️ a motor boat with an intern", "became": "Tuppence, a little red motor boat on Lake Linden, and Pim, its intern, who is paid in pennies and thanked in nothing. Tuppence can't talk (it's a boat), so Pim does the talking, and the diving, and the dusting, and eventually the needlework." },

@@ -1,4 +1,5 @@
 {
+  "setup": "You are Gamp, an umbrella in Lost Property who must keep shut until the whole school knows its name. Nobody said anything about radio. Drag each marble that drops through the hatch into its own jar to read it out on air.",
   "intro": "Every day a pair of dice rolls a pile of unrelated words, and the game has to use all of them. Today: a closed umbrella who lost a bet, trading, marbles, fame, paperwork, gamelan, pirate radio, paper cutouts. Here is how they ended up in one cupboard. Today's roll was seed 643226831.",
   "rolls": [
     { "roll": "Subject", "value": "a closed umbrella who lost a bet", "became": "Gamp, a chatty umbrella who has lived in the school's Lost Property cupboard for six years. It bet the Recorder that it was the most famous thing in there and that someone would claim it by Friday. Nobody did. The forfeit: keep shut (an umbrella talks by flapping open) until the whole school knows its name. That rose-pink strap round its middle is the forfeit." },

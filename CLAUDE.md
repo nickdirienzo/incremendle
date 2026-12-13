@@ -84,6 +84,17 @@ Every game should have these bones:
     or a trimmed name, the silly marker kept) open the same tooltip as the shop with the name,
     what it did and the purchase joke. On touch one tap shows it; there's nothing to buy.
 - **Straightforward.** One core action you get within five seconds. No tutorial walls.
+  The game opens on one line in the log, as page text rather than drawn on the canvas: who you
+  are, what they want, and what to try first. It stays until the player has done the core action
+  once. Idle flavor lines wait until then, because a player who looks away for twenty seconds
+  otherwise comes back to a joke and no idea what to do. Until that first action, the thing to
+  touch has a visible cue (a pulse, a glow, a pointing hand) so nobody has to guess which part of
+  the scene is clickable. The same setup goes in `why.json`, where it can be reread any time.
+- **Fits a phone.** Portrait on a phone is a first-class way to play. The play area and every
+  control pressed during play fit on one screen without scrolling, at the start and at the busiest
+  point, on a small phone (360×640) as well as a tall one (390×844); the upgrade column may stack
+  below. On a tablet on its side (1024×768) no play button starts below the fold. Phone landscape
+  isn't supported: it would need a second layout. `npm run check` measures all of this.
 - **Simple enough to explain in two sentences.** Each rolled part becomes one mechanic, and
   mechanics the roll didn't ask for count against the budget: at most one, and only if it feeds
   the core action. Hoo's Belfry shipped with call lights, a Matron timer, bells going flat, a
@@ -148,8 +159,10 @@ doesn't become the only kind of satisfaction.
 7. Run `npm run credits -- <slug>` to write the game's credits.
    Then write `public/<slug>/why.json` and add `data-why` to the `daily.js` tag: the top bar's
    "What??" panel explains each roll and what the game made of it, in the game's own names and
-   jokes. Players love the how-did-we-get-here story. Format: `{ intro, rolls: [{ roll, value,
-   became, spoiler? }], outro }`. Mark rows about the ending, and the arc beats that give it away,
+   jokes. Players love the how-did-we-get-here story. Format: `{ setup, intro, rolls: [{ roll,
+   value, became, spoiler? }], outro }`. `setup` leads the panel so players can reread it: a line
+   or two (300 characters at most, no spoilers) saying who you play, what they want and what to
+   try first, in the words of the game's opening line. Mark rows about the ending, and the arc beats that give it away,
    `"spoiler": true`: they stay behind a warning until the player asks.
 8. Add a save for the game's social card to `tools/cards.json`: a busy mid-game moment that
    never shows the ending (the card is the first thing people see, so it must not spoil it).

@@ -1,4 +1,5 @@
 {
+  "setup": "You are Bodhi, an enormous bubble tea and self-help guru, with a book due in January that is printed on recycled maps. Drag back from anywhere and let go to fling a sticky pearl at a map.",
   "intro": "Every game here starts as a roll of the dice: a character, a verb, an object, a shape, a look and a sound, picked from fixed lists so nobody (least of all the robot) can fall back on a favourite idea. Then we go looking for the logic that makes the pile of words make sense. Today's pile said an enormous bubble tea, recycling, and maps. Here's how that became a self-help empire printed on the town's road atlases.",
   "rolls": [
     { "roll": "Subject", "value": "an enormous bubble tea", "became": "Bodhi, a self-help guru the size of a bus shelter. A cup of tea turns out to be a perfectly good paper recycler: recycling paper really is just soaking it into pulp. And being enormous matters, because Bodhi can't go anywhere. It is forty tonnes of milk tea. Whatever it wants has to come to it." },

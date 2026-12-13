@@ -1,4 +1,5 @@
 {
+  "setup": "You are Castle Pardon. Baron Brume called you an eyesore and had your grant cut, so you are planting a rainbow on every grey acre he owns, with compliments. Press on the window, pull back and let go.",
   "intro": "Every day the dice roll a premise and a dozen constraints, and the game has to honour all of them. Tonight's roll was seed 3391490606: a very polite castle, planting rainbows, out of revenge. Here is how that became Form T-1.",
   "rolls": [
     { "roll": "Subject", "value": "a very polite castle", "became": "Castle Pardon, which apologises for everything, including its own revenge. It flies a flag that says SORRY. It does not say what for." },

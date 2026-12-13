@@ -1,4 +1,5 @@
 {
+  "setup": "You are B. Roccoli, a broccoli raised by wolves, who bet Summer it could make the first snow itself. Drag round the lathe to turn the crank; every turn cuts the snowflake.",
   "intro": "Every day the dice pick a few words and the game has to make sense of them. Today's pile: a broccoli raised by wolves, sculpting snowflakes, a crank, a bet, an inspector. Here's how that turned into a snow lathe in the North Woods.",
   "rolls": [
     { "roll": "Subject", "value": "🥦 a broccoli raised by wolves", "became": "B. Roccoli fell off a farm truck as a seedling and was raised by the pack. It has floret ears, it howls when the Flurry goes out, and it learned to read from the filing cabinet of the old snow works in the den, so it only speaks in memos. Broccoli is a cold crop: frost makes it sweet and heat makes it bolt into yellow flowers, which is why it cares so much about snow." },

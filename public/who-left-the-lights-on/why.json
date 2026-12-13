@@ -1,4 +1,5 @@
 {
+  "setup": "You are the bin by the taps at Dobbin's Hollow caravan park, where Mr Dobbin has screwed his LIGHTS OUT AT 10 sign. You are full of fireflies and very sure of your aim. Drag from the bin to a dark window.",
   "intro": "Every day the dice roll a premise and a dozen constraints, and the game has to honor all of them. Tonight's roll was seed 263263292: an overconfident wastebasket, launching fireflies. Here's how that became a night at Dobbin's Hollow.",
   "rolls": [
     { "roll": "Subject", "value": "an overconfident wastebasket", "became": "The bin by the taps at Dobbin's Hollow caravan park. Everything anyone throws lands in it, so it's never once missed, so it's sure it never will. It has button eyes, a half-lidded look, and, eventually, a captain's hat nobody gave it." },

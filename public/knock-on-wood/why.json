@@ -1,4 +1,5 @@
 {
+  "setup": "You are the ledger of Cobwell House, which can't say no and has lent all 99 teacups to the dead. Cornelius, the house map, dared you to get them back. Knock on the door, in time.",
   "intro": "Every day the dice roll a premise and a dozen constraints, and the game has to honour all of them. Tonight's roll was seed 1773262177, and it rolled a ledger who can't say no. Here's how that became a night of knocking on the doors of Cobwell House.",
   "rolls": [
     { "roll": "Subject", "value": "a ledger who can't say no", "became": "The inventory ledger of Cobwell House. Its whole job is writing down where things went, and it can't say no, so for 140 years, whenever anyone asked to borrow a teacup, it said yes and wrote it down. In a house like Cobwell, \"anyone\" was mostly the dead. It can't say no to a dare either, which is how the game starts." },

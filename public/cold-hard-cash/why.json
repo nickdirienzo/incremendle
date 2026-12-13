@@ -1,4 +1,5 @@
 {
+  "setup": "You are Kedge, a retired anchor lodging in Mrs. Bellows' attic, cold for good after fifty years on the seabed, posting snowflakes to hot countries to pay rent by the pound. Scratch a snowflake out of the frost on the window.",
   "intro": "Every day a pair of dice rolls a pile of unrelated words, and the game has to use all of them. Today: a retired anchor, mailing, snowflakes, money, a landlord, scratching, neon signs and lo-fi hip hop. Here is how they all ended up in one attic. Today's roll was seed 1259717216.",
   "rolls": [
     { "roll": "Subject", "value": "a retired anchor", "became": "Kedge, a ship's anchor that retired to Nettleby, a hill town about as far from the sea as you can get. It lodges in Mrs. Bellows' attic and wears a red scarf." },

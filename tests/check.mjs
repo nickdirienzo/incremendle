@@ -10,6 +10,10 @@
 // Every page is also loaded at 390px wide to check nothing scrolls sideways, and any console
 // error or uncaught exception fails the run. The game's busy mid-game save (tools/cards.json) checks the
 // upgrade column and the play area's buttons fit in the window, and a save code from the Save panel loads in a fresh browser.
+// On phones (360x640 and 390x844, at the start and with the mid-game save) the play area and every
+// button pressed during play have to fit on one screen, and on a 1024x768 tablet the buttons do.
+// The opening line has to still be there after 25 seconds untouched, and why.json needs a setup.
+// Games shipped before those rules (n <= BEFORE_RULES) get a warning instead of a failure.
 // Games that use the shared kit also get their credits,
 // sprite sheet (?sprites) checked, and every game's Sound panel. Look at the screenshots too; this can't
 // judge looks.
@@ -25,6 +29,11 @@ const SHOTS = process.env.SHOTS ? path.resolve(process.env.SHOTS) : path.join(RO
 const DESKTOP = { width: 1280, height: 900 };
 const CARDS = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'cards.json'), 'utf8'));
 const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 };
+const SMALL = { viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 };
+const TABLET_WIDE = { viewport: { width: 1024, height: 768 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 };
+// The last game shipped before the phone-fit, opening-line and setup rules. Older games only warn.
+const BEFORE_RULES = 51;
+const UNTOUCHED_MS = 25000;
 
 const results = [];
 function check(name, ok, detail = '') {
@@ -53,6 +62,29 @@ async function open(browser, url, { ctx = { viewport: DESKTOP }, storage = null 
   return { page, context, errors, external };
 }
 
+// A rule newer than some shipped games: fails a new game, warns on one that predates it.
+let warned = 0;
+function rule(game, name, ok, detail = '') {
+  if (ok || !(game.n <= BEFORE_RULES)) return check(name, ok, detail);
+  warned++;
+  console.log(`  warn ${name}${detail ? ` (${detail})` : ''}`);
+}
+
+// Buttons pressed during play (not the shop, the ending or the site chrome) that reach below the window.
+const lowButtons = page => page.evaluate(() => [...document.querySelectorAll('button')]
+  .filter(b => b.offsetParent && !b.closest('#side, #shop, aside, #ending, [class^="di-"], [class*=" di-"]'))
+  .filter(b => b.getBoundingClientRect().bottom > innerHeight)
+  .map(b => (b.id || b.textContent.trim()).slice(0, 30)));
+// How far the play area runs past the bottom of the window, before any scrolling.
+const playAreaOver = page => page.evaluate(() => {
+  const main = document.querySelector('main') || document.querySelector('canvas')?.parentElement;
+  return main ? Math.round(main.getBoundingClientRect().bottom - innerHeight) : 0;
+});
+// The sentences on screen in the play area (the setup and the first instruction), digits dropped so
+// a ticking stat doesn't count as a change.
+const sentences = page => page.evaluate(() => (document.querySelector('main') || document.body).innerText
+  .split('\n').map(l => l.replace(/\d/g, '').replace(/\s+/g, ' ').trim()).filter(l => l.length >= 40));
+
 const sideScroll = page => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 const visibleCount = (page, sel) => page.locator(sel).evaluateAll(els => els.filter(e => e.checkVisibility()).length);
 const shot = (page, name, fullPage = false) => page.screenshot({ path: path.join(SHOTS, name), fullPage });
@@ -68,9 +100,14 @@ async function checkLanding(browser, base) {
   }
 }
 
-async function checkGame(browser, base, game) {
+async function checkGame(browser, idle, base, game) {
   const n = game.n, slug = game.slug, url = `${base}/${slug}/`;
   console.log(`${game.title || slug} (/${slug}/)`);
+
+  // Left untouched while the other checks run and looked at again at the end. It's in a browser of
+  // its own: a page behind another one in the same browser stops animating, and the game with it.
+  const still = await open(idle, url, { ctx: PHONE });
+  const opening = { at: Date.now(), lines: await sentences(still.page) };
 
   // Social card: tags in the page and the image next to it.
   {
@@ -144,6 +181,12 @@ async function checkGame(browser, base, game) {
       if (await link.isVisible()) {
         await link.click(); await page.waitForTimeout(300);
         check('What?? panel opens', await page.locator('.di-why').isVisible());
+        const setup = (why.setup || '').trim();
+        rule(game, 'why.json has a setup (who you are, what they want, what to try first)', setup.length > 0);
+        if (setup) {
+          check('setup is a line or two (300 characters at most)', setup.length <= 300, `${setup.length} characters`);
+          check('What?? panel shows the setup', (await page.locator('.di-why').innerText()).includes(setup.slice(0, 40)));
+        }
         const spoilers = why.rolls.filter(r => r.spoiler);
         if (spoilers.length) check('What?? hides ending spoilers until asked', !(await page.locator('.di-why').innerText()).includes(spoilers[0].became.slice(0, 40)));
         await shot(page, `${slug}-why.png`);
@@ -198,10 +241,7 @@ async function checkGame(browser, base, game) {
     const budget = DESKTOP.height;
     check('upgrade column fits in the window (mid-game save)', m.side <= budget, `${m.side}px tall, window ${budget}px`);
     // Buttons in the play area (a prestige, a booth, a sail) count too: none may start below the fold.
-    const low = await page.evaluate(() => [...document.querySelectorAll('button')]
-      .filter(b => b.offsetParent && !b.closest('#side, #shop, aside, #ending, [class^="di-"], [class*=" di-"]'))
-      .filter(b => b.getBoundingClientRect().bottom > innerHeight)
-      .map(b => (b.id || b.textContent.trim()).slice(0, 30)));
+    const low = await lowButtons(page);
     check('play-area buttons are above the fold (mid-game save)', low.length === 0, low.join(', '));
     // The Bought shelf (CLAUDE.md): closed, opens to a tile per bought one-off, and stays open.
     const shelf = page.locator('details#bought');
@@ -256,6 +296,25 @@ async function checkGame(browser, base, game) {
     await shot(page, `${slug}-390px.png`, true);
     check('no console errors (390px)', errors.length === 0, errors.join(' | '));
     await context.close();
+  }
+
+  // Phones and a tablet on its side: the play area and every button pressed during play fit on one
+  // screen, at the start and at the busy mid-game save (the shop may stack below).
+  for (const [label, ctx] of [['360x640', SMALL], ['390x844', PHONE], ['1024x768', TABLET_WIDE]]) {
+    for (const state of ['start', 'mid-game']) {
+      if (state === 'mid-game' && !CARDS[slug]) continue;
+      const storage = state === 'mid-game' ? { [`di:${n}:save`]: JSON.stringify(CARDS[slug]) } : null;
+      const { page, context } = await open(browser, url, { ctx, storage });
+      await page.waitForTimeout(400);
+      if (ctx !== TABLET_WIDE) {
+        const over = await playAreaOver(page);
+        rule(game, `play area fits one screen (${label}, ${state})`, over <= 0, over > 0 ? `${over}px past the bottom` : '');
+      }
+      const low = await lowButtons(page);
+      rule(game, `play-area buttons are on screen (${label}, ${state})`, low.length === 0, low.join(', '));
+      await shot(page, `${slug}-${label}-${state}.png`);
+      await context.close();
+    }
   }
 
   // Finished save: the ending shows on load and Share opens the share card.
@@ -322,6 +381,17 @@ async function checkGame(browser, base, game) {
     check('no console errors (play again)', errors.length === 0, errors.join(' | '));
     await context.close();
   }
+
+  // The opening line (the setup and what to try first) is in the page, and is still there for a
+  // player who hasn't touched anything yet: idle flavor text mustn't replace it.
+  {
+    await still.page.waitForTimeout(Math.max(0, opening.at + UNTOUCHED_MS - Date.now()));
+    const now = await sentences(still.page);
+    const gone = opening.lines.filter(l => !now.some(n => n.includes(l)));  // includes: a line still typing itself out
+    rule(game, 'opens with a line of setup in the play area', opening.lines.length > 0, opening.lines.length ? '' : 'no sentence in the page at the start');
+    rule(game, `opening line still there after ${UNTOUCHED_MS / 1000}s untouched`, gone.length === 0, gone.map(l => `"${l.slice(0, 50)}…"`).join(', '));
+    await still.context.close();
+  }
 }
 
 const games = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'games.json'), 'utf8'));
@@ -341,14 +411,17 @@ fs.mkdirSync(SHOTS, { recursive: true });
 const server = await serve(PUBLIC);
 const base = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch();
+const idle = await chromium.launch();
 try {
   if (!only.length) await checkLanding(browser, base);
-  for (const g of targets) await checkGame(browser, base, g);
+  for (const g of targets) await checkGame(browser, idle, base, g);
 } finally {
   await browser.close();
+  await idle.close();
   server.close();
 }
 
 const failed = results.filter(r => !r.ok);
+if (warned) console.log(`\n${warned} warning${warned > 1 ? 's' : ''} on games shipped before a newer rule (n <= ${BEFORE_RULES}); a new game fails on these.`);
 console.log(`\n${results.length - failed.length}/${results.length} checks passed. Screenshots: ${path.relative(process.cwd(), SHOTS)}/`);
 process.exit(failed.length ? 1 : 0);

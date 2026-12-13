@@ -1,4 +1,5 @@
 {
+  "setup": "You are the bored keeper of Gannet Rock lighthouse, stacking jars of honey up the spiral stair before the supply boat comes. Type the label to stack the jar.",
   "intro": "Good evening, and welcome to the What?? panel. Every day the dice roll a premise and a dozen constraints, and the game has to honour all of them. Today's roll was seed 698833443. Here's every roll, and the play that came of it.",
   "rolls": [
     { "roll": "Premise", "value": "a bored lighthouse keeper · stacking · honey pots", "became": "Gannet Rock has a lamp to light at dusk and nothing else to do all day, so the keeper took up bees. Bees make far more honey than one keeper can eat, and a round tower has no shelves. So every jar goes on the spiral stair, one on top of another, up toward the lamp." },

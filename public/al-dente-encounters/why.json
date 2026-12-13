@@ -1,4 +1,5 @@
 {
+  "setup": "You are Wibble, a jittery flying saucer who knocked its shrink ray to GROW on live TV. The pot is boiling over with giant noodles and the inspector comes Sunday. Steer the saucer over the noodles to shrink them back to bite size.",
   "intro": "Welcome back to the kitchen, viewers! Every day the dice roll a premise and a dozen constraints, and the game has to use all of them. Today's roll was seed 2285291030. Here's each ingredient, and what we cooked with it.",
   "rolls": [
     { "roll": "Subject", "value": "a jittery flying saucer", "became": "Wibble, a flying saucer who hosts Wibble's Little Kitchen, the top cooking show on a planet where everyone is the size of a peppercorn. Jittery is live-TV nerves: the saucer wobbles, the beam shakes, and the whole week started because Wibble's nerves knocked a dial." },

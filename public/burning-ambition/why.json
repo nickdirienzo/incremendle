@@ -1,4 +1,5 @@
 {
+  "setup": "You are Purl, a very nervous ball of wool, building one enormous candle to lure the moth away. Every ring is one somebody paid for. Type the order on the slip and the ring goes on top. Just start typing.",
   "intro": "Hello. Breathe in. Every day the dice roll a premise and a dozen constraints, and the game has to honour every one of them. Today's roll was seed 2857696965. Here is each roll, and what Purl made of it. You are doing amazing.",
   "rolls": [
     { "roll": "Subject", "value": "a nervous yarn", "became": "Purl, a ball of wool, wound tight, with one loose end it keeps tripping over. Wool has exactly one natural enemy, and it lives on the windowsill. So yes: nervous. Very." },

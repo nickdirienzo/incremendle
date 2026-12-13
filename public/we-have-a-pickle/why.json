@@ -1,4 +1,5 @@
 {
+  "setup": "You are Solar Mission Control on Halloween night. The Sun is hungry and won't get up, and there are pickles adrift. Draw a line from the Sun through the pickles to plot its path.",
   "intro": "Every day the dice roll a premise and a dozen constraints, and the game has to honor all of them. Today's roll was seed 4181033764, and the calendar added one more: it's Halloween. Here is each roll and what came of it.",
   "rolls": [
     { "roll": "Premise", "value": "a lazy sun · rescuing · pickles", "became": "The Sun is the laziest thing in the solar system: it hasn't moved in 4.6 billion years. Everyone else does the going round. So when it gets hungry, the food has to come to it. The food is pickles, because nobody else wants them." },
