@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Please Remain Seated · Incremendle</title>
+<meta name="description" content="Seat 13F is running for mayor of Fallow on a dare: take down every paper moon the old mayors promised. Stop each moon in its window and the shade snips the string. Incremendle.">
+<meta property="og:site_name" content="Incremendle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Please Remain Seated">
+<meta property="og:description" content="Every mayor of Fallow promised the moon, and Fallow made each of them hang one up, so now there are thousands and nobody sleeps. Seat 13F, an aeroplane seat with nothing to promise, is running on a dare from Mayor Fitch: take them down, every last one. Stop each paper moon in its window, drop the shade, and never ask whose hands those are.">
+<meta property="og:url" content="https://incremendle.com/please-remain-seated/">
+<meta property="og:image" content="https://incremendle.com/please-remain-seated/og.png?v=a84adbe9">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Please Remain Seated: Every mayor of Fallow promised the moon, and Fallow made each of them hang one up, so now there are thousands and nobody sleeps. Seat 13F, an aeroplane seat with nothing to promise, is running on a dare from Mayor Fitch: take them down, every last one. Stop each paper moon in its window, drop the shade, and never ask whose hands those are.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared/fonts/londrina-solid/font.css">
+<link rel="stylesheet" href="/shared/fonts/nunito/font.css">
+<style>
+  :root {
+    --night: #2b0f54; --plum: #ab1f65; --coral: #ff4f69; --white: #fff7f8; --orange: #ff8142; --yellow: #ffda45; --blue: #3368dc; --cyan: #49e7ec;
+    --sh: rgba(22, 6, 48, .55);
+    color-scheme: dark;
+  }
+  html, body { background: var(--night); color: var(--white); }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; font: 15px/1.42 'Nunito', system-ui, sans-serif;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: max(8px, env(safe-area-inset-top, 0px)) max(40px, env(safe-area-inset-bottom, 0px));
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; }
+  header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 0 6px; }
+  h1 { font: 900 30px/1.05 'Londrina Solid', sans-serif; margin: 0; color: var(--yellow); text-shadow: 2px 3px 0 var(--sh); letter-spacing: .01em; }
+  .sub { margin: 0; font: 400 16px/1 'Londrina Solid', sans-serif; color: var(--cyan); letter-spacing: .03em; }
+  .game { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 20px; align-items: start; }
+  @media (max-width: 760px) { .game { grid-template-columns: 1fr; } .sub { display: none; } h1 { font-size: 24px; } }
+  canvas { touch-action: none; display: block; width: 100%; border-radius: 12px; cursor: pointer; box-shadow: 3px 4px 0 var(--sh); outline: none; }
+  canvas:focus-visible { box-shadow: 0 0 0 3px var(--cyan); }
+  .num { font-family: 'Londrina Solid', sans-serif; letter-spacing: .02em; }
+
+  .meter { display: grid; grid-template-columns: auto 1fr auto; gap: 3px 12px; align-items: center; margin-bottom: 8px; }
+  #moons { font-size: 38px; line-height: .95; color: var(--yellow); min-width: 64px; text-shadow: 2px 3px 0 var(--sh); }
+  #mapTxt { font: 400 17px/1.1 'Londrina Solid', sans-serif; letter-spacing: .03em; }
+  #mapTxt small { display: block; font: 12.5px/1.25 'Nunito', sans-serif; color: var(--cyan); letter-spacing: 0; }
+  #hands { font-size: 26px; line-height: 1; color: var(--white); text-align: right; white-space: nowrap; }
+  #hands small { display: block; font: 12px/1.2 'Nunito', sans-serif; color: var(--cyan); }
+  .bar { grid-column: 1 / -1; height: 12px; background: var(--plum); border-radius: 3px; box-shadow: 2px 2px 0 var(--sh); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 100%; background: var(--yellow); border-radius: 0 3px 3px 0; }
+  .acts { grid-column: 1 / -1; display: flex; gap: 8px; }
+  .big {
+    flex: 1; font: 900 19px/1.1 'Londrina Solid', sans-serif; letter-spacing: .04em; color: var(--night); background: var(--yellow); border: 0; border-radius: 6px;
+    padding: 8px 10px; cursor: pointer; box-shadow: 3px 4px 0 var(--sh); text-align: center;
+  }
+  .big small { display: block; font: 12.5px/1.2 'Nunito', sans-serif; letter-spacing: 0; margin-top: 1px; }
+  .big[aria-disabled="true"] { background: var(--plum); color: var(--white); cursor: default; }
+  #redraw { animation: pulse 1.4s infinite; }
+  #take { background: var(--coral); }
+  #leave { background: var(--cyan); }
+
+  #chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 4px; }
+  .chip { font: 400 14px/1 'Londrina Solid', sans-serif; letter-spacing: .03em; padding: 4px 7px; background: var(--blue); border-radius: 4px; color: var(--white); white-space: nowrap; box-shadow: 1.5px 2px 0 var(--sh); }
+  .chip b { color: var(--yellow); font-weight: 400; }
+  #log { min-height: 4.3em; margin: 6px 0 0; color: var(--white); }
+  #log.flash { animation: logIn .5s; }
+  @keyframes logIn { from { opacity: .2; transform: translateY(3px); } }
+
+  aside { display: flex; flex-direction: column; gap: 9px; }
+  @media (min-width: 761px) { aside { position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow-y: auto; scrollbar-width: thin; padding: 0 5px 5px 0; } }
+  aside h2 { font: 900 21px/1 'Londrina Solid', sans-serif; letter-spacing: .04em; margin: 2px 0 0; color: var(--yellow); display: flex; align-items: baseline; gap: 8px; }
+  #afford { color: var(--cyan); font: 400 15px/1 'Londrina Solid', sans-serif; }
+  #shop { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .up {
+    position: relative; min-width: 0; text-align: left; font: inherit; color: var(--night); background: var(--white); border: 0; border-radius: 5px;
+    padding: 6px 8px 5px; cursor: pointer; box-shadow: 2.5px 3px 0 var(--sh);
+  }
+  .up b { display: block; font: 400 17px/1.1 'Londrina Solid', sans-serif; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up span { display: block; font: 400 15px/1.1 'Londrina Solid', sans-serif; color: var(--plum); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up.build { background: var(--cyan); }
+  .up.syn { background: var(--yellow); }
+  .up.silly { background: var(--orange); }
+  .up[aria-disabled="true"] { background: var(--blue); color: var(--white); cursor: default; }
+  .up[aria-disabled="true"] span { color: var(--cyan); }
+  .up.max { background: var(--plum); color: var(--white); cursor: default; }
+  .up.max span { color: var(--white); }
+  .up.new { animation: pulse 1.2s infinite; }
+  .up.new::after { content: 'new'; position: absolute; top: -5px; right: -3px; font: 400 13px/1 'Londrina Solid', sans-serif; background: var(--coral); color: var(--white); padding: 2px 5px; border-radius: 3px; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 4px rgba(255, 218, 69, .6); } }
+  #bought summary { cursor: pointer; font: 400 17px/1 'Londrina Solid', sans-serif; letter-spacing: .04em; color: var(--cyan); }
+  #boughtList { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  .bought { font: 400 14px/1 'Londrina Solid', sans-serif; max-width: 136px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 5px 7px; border: 0; border-radius: 4px; background: var(--blue); color: var(--white); cursor: help; box-shadow: 1.5px 2px 0 var(--sh); }
+  .bought.silly { background: var(--plum); }
+
+  #tip {
+    position: fixed; z-index: 50; width: 252px; box-sizing: border-box; padding: 10px 12px 9px; background: var(--white); color: var(--night); border-radius: 6px;
+    box-shadow: 4px 5px 0 var(--sh), 0 0 0 2px var(--night); pointer-events: none; font-size: 14px; line-height: 1.35; transform: rotate(-.6deg);
+  }
+  #tip h3 { margin: 0 0 3px; font: 900 20px/1.05 'Londrina Solid', sans-serif; letter-spacing: .03em; color: var(--plum); }
+  #tip p { margin: 4px 0 0; }
+  #tip .now { font: 400 16px/1.2 'Londrina Solid', sans-serif; color: var(--blue); }
+  #tip .joke { font-style: italic; color: var(--plum); }
+  #tip .price { font: 400 16px/1.2 'Londrina Solid', sans-serif; }
+
+  #ending { margin-top: 18px; padding: 16px 18px; background: var(--white); color: var(--night); border-radius: 8px; box-shadow: 5px 6px 0 var(--sh); }
+  #ending h2 { font: 900 30px/1.1 'Londrina Solid', sans-serif; margin: 0 0 6px; color: var(--plum); }
+  #ending p { margin: 6px 0; max-width: 64ch; }
+  #endStats { font: 400 17px/1.3 'Londrina Solid', sans-serif; color: var(--blue); }
+  #shareBtn, #againBtn { font: 900 20px/1 'Londrina Solid', sans-serif; letter-spacing: .04em; padding: 10px 16px; border: 0; border-radius: 6px; background: var(--coral); color: var(--white); cursor: pointer; margin: 6px 8px 0 0; box-shadow: 3px 4px 0 var(--sh); }
+  #againBtn { background: var(--blue); }
+  @media (prefers-reduced-motion: reduce) { .up.new, #redraw, #log.flash { animation: none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "@strudel/web": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/core": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/webaudio": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/soundfonts": "/shared/lib/@strudel/soundfonts@1.3.0/index.mjs"
+} }
+</script>
+<!-- Source shapes, recut as paper in art.mjs: art/mdi--telescope.svg art/pinhead--market-stall.svg art/tabler--rosette-filled.svg art/uix-solid--life-vest.svg art/iconaut--street-lamp-solid.svg -->
+<script src="/shared/daily.js" data-day="52" data-credits data-why></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Please Remain Seated</h1>
+    <p class="sub">Seat 13F for Mayor of Fallow · no promises</p>
+  </header>
+  <div class="game">
+    <main>
+      <div class="meter">
+        <span id="moons" class="num">60</span>
+        <span id="mapTxt">moons on the map<small id="mapNote">The Green</small></span>
+        <span id="hands" class="num">✋ 0</span>
+        <div class="bar" role="progressbar" aria-label="Moons left on the map of this ward" aria-valuemin="0" aria-valuemax="60"><i id="mapBar"></i></div>
+        <div class="acts" id="acts" hidden>
+          <button id="redraw" class="big" type="button" hidden>REDRAW THE MAP<small>It says there are none left. It has said that before.</small></button>
+          <button id="take" class="big" type="button" hidden>TAKE DOWN THE LAST ONE<small>Every last one. That was the dare.</small></button>
+          <button id="leave" class="big" type="button" hidden>LEAVE IT<small>Lose the dare.</small></button>
+        </div>
+      </div>
+      <canvas id="stage" tabindex="0" aria-label="The sky over Fallow. A paper moon slides back and forth; tap or press Space when it is in Seat 13F's window to drop the shade and snip its string."></canvas>
+      <div id="chips"></div>
+      <p id="log" aria-live="polite"></p>
+    </main>
+    <aside id="side">
+      <h2 id="shopHead" hidden>Upgrades <span id="afford"></span></h2>
+      <div id="shop"></div>
+      <details id="bought" hidden><summary>Bought · 0</summary><div id="boughtList"></div></details>
+    </aside>
+  </div>
+  <section id="ending" hidden>
+    <h2>Left where it was</h2>
+    <p>13F lost the dare. Mayor Fitch announced it from his balcony twice, the second time to an empty square. He hung four thousand of them himself, and he had badly wanted the sky to end up nobody’s.</p>
+    <p>Everyone else was outside with their hands still up, looking at one small moon. It isn’t paper. Nobody promised it. For the first time in a hundred years Fallow went to bed, and it was dark enough to.</p>
+    <p>The show of hands was unanimous. 13F is a window seat. It pulled the shade down all night, and now it leaves it up. Please remain seated.</p>
+    <p id="endStats"></p>
+    <button id="shareBtn" type="button">Share result</button>
+  </section>
+</div>
+<div id="tip" hidden></div>
+<script type="module">
+import { createAudio, scale } from '/shared/kit/audio.mjs';
+import { createMusic } from '/shared/kit/music.mjs';
+import { createSoundtrack } from './music.mjs';
+import * as Sprites from '/shared/kit/sprites.mjs';
+import * as E from './economy.mjs';
+import * as Art from './art.mjs';
+const { PAL } = Art;
+
+const $ = id => document.getElementById(id);
+const KEY = window.DailyGame ? DailyGame.storageKey('save') : 'di:52:save';
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- save ----------
+let S = Object.assign(E.fresh(), { seen: {}, isNew: {}, boughtOpen: false, told: {} });
+try {
+  const raw = localStorage.getItem(KEY);
+  if (raw) {
+    const got = JSON.parse(raw), base = E.fresh();
+    S = Object.assign(S, got);
+    for (const k of ['b', 'made', 'lv']) S[k] = Object.assign(base[k], got[k] || {});
+    for (const k of ['one', 'seen', 'isNew', 'told']) S[k] = Object.assign({}, got[k] || {});
+    if (S.ward < E.WARDS.length) S.left = Math.max(0, Math.min(E.ward(S).moons, Math.floor(S.left)));
+    if (S.left === 0 && !S.lastMoon && !S.ended) S.mapReady = true;
+  }
+} catch (e) {}
+const save = () => { try { S.last = Date.now(); localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+// ---------- words ----------
+const int = v => Math.floor(v + 1e-6).toLocaleString('en-US');
+const hand = v => '✋' + (v >= 100 || Math.abs(v - Math.round(v)) < 0.005 ? Math.round(v).toLocaleString('en-US') : v.toFixed(v < 10 ? 2 : 1).replace(/0$/, ''));
+const one1 = v => (Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : v.toFixed(1));
+const rate = (perSec, what) => { const m = perSec * 60; if (m <= 0) return `0 ${what}/min`; return m >= 1 ? `${m >= 100 ? Math.round(m) : m.toFixed(1)} ${what}/min` : `${(m * 60).toFixed(m * 60 >= 10 ? 0 : 1)} ${what}/hr`; };
+const pct = v => `${Math.round(v * 100)}%`;
+const arrow = (a, b) => `${a} → ${b}`;
+const clock = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return h ? `${h}h${String(m).padStart(2, '0')}m` : `${m}m${String(Math.floor(s % 60)).padStart(2, '0')}s`; };
+const moonRate = (S, d) => E.mothRate(S, d) / E.ward(S).strings;   // moons / s
+
+const BUILD_TEXT = {
+  moth: { does: 'A moth. Moths eat string; it is the one thing everybody knows about them. Each one chews through a string every 20 seconds.',
+    now: (S, n) => `Moths ${arrow(E.count(S, 'moth'), n)} · ${arrow(rate(moonRate(S), 'moons'), rate(moonRate(S, { moth: n }), 'moons'))}`,
+    joke: 'It asks for nothing. It has, on reflection, a great deal of string.' },
+  stall: { does: 'A market stall, where a fallen moon is handed to whoever it was promised to. More stalls, more hands raised for each moon.',
+    now: (S, n) => `A moon trades for ${arrow(hand(E.price(S)), hand(E.price(S, { stall: n })))}`,
+    joke: 'Mrs. Fenn weighs each moon and says “about right.” Her scales have no numbers on them.' },
+  lantern: { does: 'A lantern. Each one lures a new moth every 8 minutes, for nothing, for ever.',
+    now: (S, n) => `Lanterns ${arrow(E.count(S, 'lantern'), n)} · luring ${arrow(rate(E.lanternRate(S), 'moths'), rate(E.lanternRate(S, { lantern: n }), 'moths'))}`,
+    joke: 'The moths know it is not a moon. They come anyway. It’s the thought.' },
+  lighter: { does: 'A lamplighter. Each one lights a new lantern every 25 minutes, and the lanterns lure the moths.',
+    now: (S, n) => `Lamplighters ${arrow(E.count(S, 'lighter'), n)} · lighting ${arrow(rate(E.lighterRate(S), 'lanterns'), rate(E.lighterRate(S, { lighter: n }), 'lanterns'))}`,
+    joke: 'Nobody hired them. They were already walking this way with the pole.' },
+};
+const UP_TEXT = {
+  shade: { does: 'File teeth into the shade’s edge. Every clean stop snips one more string.',
+    now: (S, n) => `A clean stop snips ${arrow(one1(E.snips(S)), one1(E.snips(S, { shade: n })))} strings` + (S.one.follow ? ` · moths bite ${arrow(pct(E.biteMult(S)), pct(E.biteMult(S, { shade: n })))}` : ''),
+    max: S => `A clean stop snips ${one1(E.snips(S))} strings`,
+    joke: 'A window shade should not have teeth. This has been noted, and not acted upon.' },
+  window: { does: 'Bend the fuselage. A wider window is an easier place to stop a moon.',
+    now: (S, n) => `Window ${arrow(E.winHalf(S) * 2, E.winHalf(S, n) * 2)} wide · whole-moon zone ${arrow(Math.round(E.reach(S) * 0.6), Math.round(E.reach(S, n) * 0.6))}`,
+    max: S => `Window ${E.winHalf(S) * 2} wide`,
+    joke: 'Aeroplane windows are small so the sky can’t get in. This one has been reasoned with.' },
+};
+const ONE_TEXT = {
+  lit: { does: 'Hang lanterns on the stalls. The two help each other: every lantern makes a moon trade for 0.5% more, and every stall makes the lanterns lure 3% faster.',
+    now: S => `A moon ${arrow(hand(E.price(S)), hand(E.price(S, { lit: 1 })))} · luring ${arrow(rate(E.lanternRate(S), 'moths'), rate(E.lanternRate(S, { lit: 1 }), 'moths'))}`,
+    joke: 'A moon looks better by lantern light. Everything does. That is the trouble with lantern light.' },
+  follow: { does: 'The moths learn the shade. The two help each other: every 25 moths add a string to each stop, and every tooth on the Sharper Shade makes moths chew 2% faster.',
+    now: S => `A clean stop ${arrow(one1(E.snips(S)), one1(E.snips(S, { follow: 1 })))} strings · moths ${arrow(rate(moonRate(S), 'moons'), rate(moonRate(S, { follow: 1 }), 'moons'))}`,
+    joke: 'They wait by the window now. They have stopped pretending it’s about the light.' },
+  rosette: { does: 'A rosette for the headrest. VOTE 13F.', joke: 'It is the only campaign promise 13F has made: that this is a rosette.' },
+  soapbox: { does: 'A soapbox to stand on, as candidates do.', joke: 'Still a seat. Now a taller seat.' },
+  signs: { does: 'Yard signs for the street: PLEASE REMAIN SEATED.', joke: 'Nobody put them up. They were there in the morning, facing the houses.' },
+  tray: { does: 'Campaign headquarters: the tray table, lowered, with a cup and a flag.', joke: 'The cup was full when it arrived. Nobody has checked what of.' },
+  card: { does: 'A safety card from the seat pocket. It will do as a manifesto.', joke: '“The nearest exit may be behind you.” Fallow found this more honest than anything Fitch has said.' },
+  light: { does: 'A reading light. It lights one small circle.', joke: 'One small circle turns out to be plenty. 13F thinks about this more than a seat should.' },
+  meteors: { does: 'A permit letting shooting stars use the gaps where moons were.', joke: 'Mid-December, and the Geminids come through on schedule. The first anyone in Fallow has seen. Several people waved.' },
+  call: { does: 'A call button. Press it and someone comes.', joke: 'Someone came. They are standing at the end of the street. They haven’t said what for, and you didn’t order anything.' },
+  scope: { does: 'A small telescope, pointed at a gap between two moons.', joke: 'There is something little back there. It’s not on the map. Probably nothing.' },
+  vest: { does: 'A life vest from under the seat.', joke: 'For the flood of support. Fitch says there is no flood. He is looking at the sky when he says it.' },
+};
+const OPENING = 'You are Seat 13F, running for mayor of Fallow on a dare: take down every paper moon the old mayors promised. Tap when the moon is in your window to drop the shade and snip its string.';
+const IDLE = [
+  'Every candidate in Fallow promises the moon. Fallow always made them hang it up.',
+  'Mayor Fitch, from his balcony: “Every last one, mind. That was the dare.” He says it the way you would say it to a ladder.',
+  'A moth lands on your armrest. It looks at the shade for a while. It leaves.',
+  'Nobody in Fallow has had a dark night since before the church. The church isn’t sure when that was.',
+  'Row 13 is the row the airlines leave out. It had to go somewhere. It went to the village hall.',
+  'A hand goes up at the back of the market. No moon fell. It comes down again, embarrassed.',
+  'Mrs. Fenn says there was a little one, once, before the paper ones. She says it to the cheese.',
+  'The map on the hall wall shows a sea to the north. There is no sea. There is a field, and it is fine.',
+  'Fitch has been counting along. He’s enjoying this more than a man who’s losing should.',
+  'Your seat-belt sign is on. It has been on since you got here. You did not get here by flying.',
+  'Somebody tied these on with good knots. They wanted them to stay promised.',
+  'You have promised nothing. It’s polling well.',
+];
+const WARD_SAY = [
+  '',
+  'The map is redrawn. It had missed everything behind the church: 180 more, three strings each. The mapmaker says he drew what he was told to see.',
+  'Redrawn again. Market Row was marked “clouds”. It is 420 moons. The clouds were also moons.',
+  'The Allotments were drawn as a duck pond. 800 moons, thirty strings apiece. There is a duck pond. It’s under them.',
+  'Upper Fallow isn’t on the map because the map stops. The paper goes on; the drawing just stops. 1,400 moons.',
+  'The Heights: on the map, a compass rose with five norths. In the sky, 2,400 moons, tied on by someone who meant it.',
+  'Past the LEAVING FALLOW sign the map says only “no”. 4,738 moons. Most of them are signed F. Fitch.',
+];
+const LAST_SAY = 'You redraw the map yourself this time, properly. It shows one moon. Small. It was never on any map, because nobody ever promised it. It is not moving.';
+const PLEA = [
+  '',
+  'Mrs. Fenn, from the cheese stall, not looking up from her scales: “That one isn’t paper, love. That one was here before the promises.”',
+  'The moths will not go near it. Every moth in Fallow, and not one. They have landed along the street instead, in a row, facing you.',
+  'Mayor Fitch leans right out over his balcony: “Go on. Every last one. That was the dare!” Nobody in Fallow has ever seen him want anything this much.',
+  'Every hand in Fallow goes up. Not for you this time. Between you and it. You were paid in these hands all night and never asked whose. They were the town’s.',
+];
+const JAM = 'The shade does not come down. It has come down all night. 13F is a window seat, and it would like, for once, to use the window.';
+
+// ---------- audio ----------
+const A = createAudio({ sfxTrim: 1, musicTrim: 18.5 });
+const N = scale('lydian', 57);
+let lastMoth = 0, lastFallSfx = 0;
+const snap = () => A.noiseHit('shaker', { vol: 0.3, dur: 0.05 });
+const sfx = {
+  perfect() { snap(); A.tone({ type: 'pluck', freq: N(7), dur: 0.14, vol: 0.6 }); A.tone({ type: 'bell', freq: N(10), dur: 0.2, vol: 0.3, at: A.now + 0.07 }); A.tone({ type: 'bell', freq: N(14), dur: 0.3, vol: 0.28, at: A.now + 0.15 }); },
+  good() { snap(); A.tone({ type: 'pluck', freq: N(7), dur: 0.12, vol: 0.85 }); A.tone({ type: 'pluck', freq: N(9), dur: 0.1, vol: 0.3, at: A.now + 0.06 }); },
+  graze() { snap(); A.tone({ type: 'pluck', freq: N(4), dur: 0.1, vol: 0.85, cutoff: 1600 }); },
+  miss() { snap(); A.tone({ type: 'triangle', freq: N(-3), dur: 0.12, vol: 0.5, glide: 0.75, cutoff: 800 }); },
+  trade() { A.tone({ type: 'keys', freq: N(11), dur: 0.08, vol: 0.2 }); A.tone({ type: 'keys', freq: N(13), dur: 0.1, vol: 0.2, at: A.now + 0.06 }); },
+  moth() { lastMoth = A.now; A.tone({ type: 'pluck', freq: N([0, 2, 4, 6][Math.floor(Math.random() * 4)] + 7), dur: 0.07, vol: 0.8, cutoff: 3000 }); },
+  buy() { [4, 6, 8].forEach((d, i) => A.tone({ type: 'keys', freq: N(d), dur: 0.1, vol: 0.15, at: A.now + i * 0.07 })); },
+  unlock() { A.tone({ type: 'bell', freq: N(8), dur: 0.25, vol: 0.42 }); A.tone({ type: 'bell', freq: N(10), dur: 0.3, vol: 0.42, at: A.now + 0.12 }); },
+  redraw() { A.noiseHit('whoosh', { vol: 0.2, dur: 0.35 }); [0, 2, 3, 4, 6, 7].forEach((d, i) => A.tone({ type: 'keys', freq: N(d + 7), dur: 0.1, vol: 0.15, at: A.now + 0.15 + i * 0.08 })); },
+  plea() { A.tone({ type: 'bell', freq: N(0), dur: 0.5, vol: 0.4 }); A.tone({ type: 'bell', freq: N(3), dur: 0.7, vol: 0.34, at: A.now + 0.22 }); },
+  away() { A.tone({ type: 'bell', freq: N(7), dur: 0.3, vol: 0.4 }); A.tone({ type: 'bell', freq: N(9), dur: 0.4, vol: 0.4, at: A.now + 0.15 }); },
+  finale() {
+    const seq = [7, 6, 4, 2, 0, 2, 3, 4, 7, 9, 10, 11, 14];
+    seq.forEach((d, i) => A.tone({ type: i % 4 === 3 ? 'bell' : 'keys', freq: N(d), dur: 0.26, vol: 0.13, at: A.now + i * 0.22 }));
+    [0, 4, 7, 10].forEach(d => A.tone({ type: 'pad', freq: N(d), dur: 2.6, vol: 0.09, attack: 0.5, release: 1.6, at: A.now + 3 }));
+    [14, 17, 21].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 0.9, vol: 0.14, at: A.now + 3.3 + i * 0.3 }));
+  },
+};
+if (location.search.includes('debug')) window.__game = { A, sfx, long: ['finale'], S: () => S, E, stopAt: px => doStop(px) };
+
+let music = null, soundtrack = null;
+const phaseKey = () => (S.ended ? 'end' : S.lastMoon ? 'last' : S.ward <= 1 ? 'green' : S.ward <= 3 ? 'market' : S.ward <= 5 ? 'heights' : 'sign');
+function song() {
+  soundtrack ??= createSoundtrack(music.strudel);
+  return soundtrack(phaseKey());
+}
+createMusic(A, { soundfonts: true, song }).then(m => { music = m; music.update(); }).catch(e => console.warn('music', e));
+
+// ---------- log ----------
+let lastSay = 0;
+function say(text) {
+  const el = $('log'); el.textContent = text; lastSay = performance.now();
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+
+// ---------- tooltip ----------
+const tip = $('tip');
+let tipOwner = null, armed = null, lastPointer = 'mouse';
+document.addEventListener('pointerdown', e => { lastPointer = e.pointerType; if (tipOwner && !e.target.closest?.('button')) hideTip(); }, true);
+function showTip(el, html) {
+  tipOwner = el; tip.innerHTML = html; tip.hidden = false;
+  const r = el.getBoundingClientRect(), side = $('side').getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+  let x, y;
+  if (innerWidth > 760 && el.closest('#side')) { x = side.left - tw - 12; y = r.top; }
+  else if (innerWidth > 760) { x = Math.min(r.left, innerWidth - tw - 8); y = r.bottom + 10; }
+  else { x = Math.max(8, Math.min(r.left, innerWidth - tw - 8)); y = r.top - th - 10; if (y < 50) y = r.bottom + 10; }
+  tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, Math.min(y, innerHeight - th - 8)) + 'px';
+}
+function hideTip() { tipOwner = null; armed = null; tip.hidden = true; }
+// html() is built when shown. act() runs on click, unless a touch tap is still on its first (explaining) tap.
+function wire(el, html, act, { once = false } = {}) {
+  const show = () => showTip(el, html());
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
+  el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && tipOwner === el) hideTip(); });
+  el.addEventListener('focus', show);
+  el.addEventListener('blur', () => { if (tipOwner === el) hideTip(); });
+  el.addEventListener('click', () => {
+    if (lastPointer === 'touch' && armed !== el && !(once && wire.told.has(el))) { wire.told.add(el); show(); armed = el; return; }
+    if (act) act();
+    if (tipOwner === el && !el.hidden) show(); else if (tipOwner === el) hideTip();
+  });
+}
+wire.told = new Set();
+const tipHtml = (name, parts) => `<h3>${name}</h3>` + parts.filter(Boolean).join('');
+
+// ---------- shop ----------
+const cells = new Map();
+const kindOf = id => (E.BUILD[id] ? 'build' : E.UP[id] ? 'up' : 'one');
+const nameOf = id => (E.BUILD[id] || E.UP[id] || E.ONE[id]).name;
+function tipFor(id, owned) {
+  const kind = kindOf(id);
+  if (kind === 'build') {
+    const t = BUILD_TEXT[id], n = E.count(S, id), free = n - S.b[id];
+    return tipHtml(`${E.BUILD[id].name} · ${int(n)}`, [`<p>${t.does}</p>`, `<p class="now">${t.now(S, n + 1)}</p>`, `<p class="joke">${t.joke}</p>`,
+      `<p class="price">Price: ${hand(E.buildCost(S, id))}${free > 0 ? ` · ${int(free)} came free` : ''}</p>`]);
+  }
+  if (kind === 'up') {
+    const u = E.UP[id], lv = S.lv[id], maxed = lv >= u.max, t = UP_TEXT[id];
+    return tipHtml(`${u.name}${lv ? ` · ${lv}` : ''}`, [`<p>${t.does}</p>`,
+      maxed ? `<p class="now">${t.max(S)} (as far as it goes)</p>` : `<p class="now">${t.now(S, lv + 1)}</p>`,
+      `<p class="joke">${t.joke}</p>`, maxed ? '<p class="price">Done. It goes no further.</p>' : `<p class="price">Price: ${hand(E.upCost(S, id))} · ${lv} of ${u.max}</p>`]);
+  }
+  const o = E.ONE[id], t = ONE_TEXT[id];
+  return tipHtml(o.name, [`<p>${t.does}</p>`, t.now && !owned ? `<p class="now">${t.now(S)}</p>` : '', `<p class="joke">${t.joke}</p>`, owned ? '' : `<p class="price">Price: ${hand(o.cost)}</p>`]);
+}
+function makeCell(id) {
+  const kind = kindOf(id), el = document.createElement('button');
+  el.type = 'button'; el.className = 'up' + (kind === 'build' ? ' build' : kind === 'one' ? (E.ONE[id].real ? ' syn' : ' silly') : '');
+  el.innerHTML = '<b></b><span></span>';
+  const clear = () => { if (S.isNew[id]) { delete S.isNew[id]; el.classList.remove('new'); } };
+  el.addEventListener('pointerenter', clear); el.addEventListener('focus', clear);
+  wire(el, () => tipFor(id, false), () => buy(id));
+  $('shop').append(el);
+  const c = { el, kind }; cells.set(id, c);
+  return c;
+}
+function buy(id) {
+  A.unlock();
+  const kind = kindOf(id);
+  let effect = '';
+  if (kind === 'build') effect = BUILD_TEXT[id].now(S, E.count(S, id) + 1);
+  else if (kind === 'up') effect = UP_TEXT[id].now(S, S.lv[id] + 1);
+  else if (ONE_TEXT[id].now) effect = ONE_TEXT[id].now(S);
+  const ok = kind === 'build' ? E.buyBuild(S, id) : kind === 'up' ? E.buyUp(S, id) : E.buyOne(S, id);
+  if (!ok) return;
+  delete S.isNew[id]; sfx.buy();
+  const first = kind === 'build' ? S.b[id] === 1 : kind === 'up' ? S.lv[id] === 1 : true;
+  const joke = (BUILD_TEXT[id] || UP_TEXT[id] || ONE_TEXT[id]).joke;
+  if (kind === 'one' && !E.ONE[id].real) say(joke);
+  else say(`${nameOf(id)}. ${effect}.${first ? ' ' + joke : ''}`);
+  if (id === 'window') layout();
+  refresh(); save();
+}
+function shopList() {
+  const out = [];
+  for (const id of E.BUILD_IDS) out.push([id, E.buildOpen(S, id), E.buildCost(S, id), false]);
+  for (const id of E.UP_IDS) out.push([id, E.upOpen(S, id), E.upCost(S, id), S.lv[id] >= E.UP[id].max]);
+  for (const id of E.ONE_IDS) out.push([id, E.oneOpen(S, id), E.ONE[id].cost, !!S.one[id]]);
+  return out;
+}
+function refreshShop() {
+  let afford = 0, shown = 0, fresh = false;
+  for (const [id, open, cost, done] of shopList()) {
+    const kind = kindOf(id), owned = kind === 'one' && done;
+    if (!S.seen[id] && open && !done && S.hands >= cost * 0.5) { S.seen[id] = 1; S.isNew[id] = 1; fresh = true; }
+    const vis = !!S.seen[id] && !owned && !S.lastMoon;
+    let c = cells.get(id);
+    if (!vis) { if (c) c.el.hidden = true; continue; }
+    c ||= makeCell(id);
+    shown++;
+    const can = !done && S.hands >= cost;
+    if (can) afford++;
+    c.el.hidden = false;
+    c.el.setAttribute('aria-disabled', can ? 'false' : 'true');
+    c.el.classList.toggle('new', !!S.isNew[id]);
+    c.el.classList.toggle('max', kind === 'up' && done);
+    const name = nameOf(id);
+    const sub = kind === 'build' ? `${hand(cost)} · ${int(E.count(S, id))}` : kind === 'up' ? (done ? `max · ${S.lv[id]}` : `${hand(cost)}${S.lv[id] ? ' · ' + S.lv[id] : ''}`)
+      : hand(cost) + (E.ONE[id].real ? ' · pair' : ' · silly');
+    if (c.name !== name) { c.el.firstChild.textContent = name; c.name = name; }
+    if (c.sub !== sub) { c.el.lastChild.textContent = sub; c.sub = sub; }
+  }
+  $('shopHead').hidden = !shown;
+  $('afford').textContent = shown ? (afford ? `· ${afford} affordable` : '· saving up') : '';
+  if (fresh) sfx.unlock();
+  const got = E.ONE_IDS.filter(id => S.one[id]);
+  const shelf = $('bought');
+  shelf.hidden = !got.length;
+  const sig = got.join();
+  if (shelf.dataset.sig !== sig) {
+    shelf.dataset.sig = sig;
+    shelf.querySelector('summary').textContent = `Bought · ${got.length}`;
+    const list = $('boughtList'); list.textContent = '';
+    for (const id of got) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'bought' + (E.ONE[id].real ? '' : ' silly');
+      b.textContent = E.ONE[id].name;
+      wire(b, () => tipFor(id, true), null);
+      list.append(b);
+    }
+  }
+}
+$('bought').open = !!S.boughtOpen;
+$('bought').addEventListener('toggle', () => { S.boughtOpen = $('bought').open; save(); });
+
+// ---------- the map, and the last one ----------
+wire($('redraw'), () => tipHtml('Redraw the map', [
+  '<p>The official map of the sky says this ward is clear. It was drawn by the Mayor’s office, from memory, indoors.</p>',
+  '<p>Redrawing it shows the moons it left out: the next ward. They hang on more strings. You keep everything you have.</p>',
+  '<p class="joke">The mapmaker stands by his work. He stands quite far back from it.</p>']), () => {
+  A.unlock();
+  if (!E.redraw(S)) return;
+  sfx.redraw(); flash = 1;
+  say(S.lastMoon ? LAST_SAY : WARD_SAY[S.ward]);
+  if (music) music.update();
+  hideTip(); refresh(); save();
+}, { once: true });
+wire($('take'), () => tipHtml('Take down the last one', [
+  '<p>Mayor Fitch’s dare was every last one. This is the last one. Take it down and the dare is done, and so is the game.</p>',
+  '<p class="joke">The town may have something to say first.</p>']), () => {
+  A.unlock();
+  if (S.plea > E.PLEAS) return;
+  const p = E.takeLast(S);
+  sfx.plea(); shadeT = 0.5; shadeTry = true;
+  say(p > E.PLEAS ? JAM : PLEA[p]);
+  hideTip(); refresh(); save();
+}, { once: true });
+wire($('leave'), () => tipHtml('Leave it', [
+  '<p>Leave the small one where it is. You lose the dare. Fitch will say so.</p>', '<p class="now">This ends the game.</p>']), () => {
+  A.unlock();
+  if (!E.leave(S)) return;
+  hideTip(); end(false);
+}, { once: true });
+
+// ---------- stage ----------
+const cv = $('stage'), ctx = cv.getContext('2d');
+let W = 760, H = 440, narrow = false, dpr = 1, L = null;
+function layout() {
+  narrow = cv.parentElement.clientWidth < 560;
+  W = narrow ? 420 : 760; H = narrow ? 330 : 440;
+  dpr = Math.min(2, devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.aspectRatio = `${W} / ${H}`;
+  L = Art.layoutOf(W, H);
+}
+const SPAN = 172;                    // how far the moon swings either side of the window, in scene pixels
+let u = -1, dir = 1, sweep = 1.45, freeze = 0, shadeT = 0, shadeTry = false, glow = 0, flash = 0, T = 0, handsUp = S.ended ? 1 : 0;
+const flies = [], floats = [];
+let grazeTold = 0, missTold = 0;
+const active = () => !S.ended && !S.lastMoon && !S.mapReady;
+function stallPoint() {
+  const n = Math.min(L.stalls.length, Art.mothsDrawn ? Math.max(0, Math.min(L.stalls.length, drawnStalls())) : 0);
+  if (!n) return { x: L.cx + (Math.random() - 0.5) * 120, y: H - 14 };
+  const p = L.stalls[Math.floor(Math.random() * n)]; return { x: p.x, y: p.y - 24 };
+}
+const drawnStalls = () => { const n = E.count(S, 'stall'); return n <= 0 ? 0 : Math.max(Math.min(n, 6), Math.ceil(Math.pow(n, 0.45))); };
+function dropMoon(x0, y0, hands, big) {
+  const to = stallPoint();
+  if (calm || flies.length > 14) { landed(to, hands, big); return; }
+  flies.push({ x0, y0, x1: to.x, y1: to.y, t: 0, dur: big ? 0.5 : 0.7, spin: (Math.random() - 0.5) * 6, hands, big, sc: big ? 1 : 0.5 });
+}
+function landed(to, hands, big) {
+  if (floats.length < 20) floats.push({ text: '+' + hand(hands), x: to.x, y: to.y - 12, t: 0, color: big ? PAL.white : PAL.cyan, size: big ? 19 : 14 });
+  if (big) sfx.trade();
+}
+const WORD = { perfect: 'WHOLE MOON', good: 'clean cut', graze: 'clipped', miss: 'missed' };
+function doStop(px) {
+  if (!active() || freeze > 0) return null;
+  const first = S.stops === 0;
+  const q = E.judge(px, S), r = E.stop(S, q);
+  freeze = 0.42; shadeT = 0.42; idleT = 0;
+  sfx[q]();
+  const wx = L.cx, wy = L.trackY;
+  floats.push({ text: WORD[q] + (q === 'perfect' ? ' x2' : q === 'graze' ? ' (half)' : ''), x: wx, y: wy - 74, t: 0, color: q === 'perfect' ? PAL.yellow : q === 'miss' ? PAL.coral : PAL.white, size: q === 'perfect' ? 21 : 16 });
+  if (r.moons) dropMoon(wx + px * 0.4, wy, r.hands, true);
+  else if (q !== 'miss') floats.push({ text: `snip ${one1(r.snips)}`, x: wx, y: wy + 50, t: 0, color: PAL.cyan, size: 14 });
+  if (first) say('Snip. It falls, and whoever it was promised to raises a hand. That is how Fallow pays. You have not asked whose hands.');
+  else if (q === 'miss' && missTold++ < 2) say('The shade came down on nothing. You have snipped the dark. The dark is not on the map either.');
+  else if (q === 'graze' && grazeTold++ < 1) say('Clipped it: half a snip. Wait until the moon is square in the window. A whole moon snips double.');
+  else if (q === 'perfect' && !S.told.perfect) { S.told.perfect = 1; say('A whole moon, square in the window. That snips double. Mayor Fitch stops clapping.'); }
+  if (S.mapReady) cleared();
+  refresh();
+  return r;
+}
+function cleared() {
+  sfx.unlock();
+  say(S.ward === 0 ? 'Sixty moons, as the map said. The map now says none. You can see more from here. Redraw the map.' : `${E.ward(S).name}: none left on the map. There are plainly more. Redraw it.`);
+  save();
+}
+cv.addEventListener('pointerdown', e => { e.preventDefault(); cv.focus({ preventScroll: true }); A.unlock(); tap(); });
+addEventListener('keydown', e => {
+  if ((e.key === ' ' || e.key === 'Enter') && (document.activeElement === cv || document.activeElement === document.body)) { e.preventDefault(); if (!e.repeat) tap(); }
+});
+function tap() {
+  if (S.ended) return;
+  if (S.mapReady) { say('Nothing left on this map. Redraw it: the button above the sky.'); return; }
+  if (S.lastMoon) { say('It is not moving. It never needed stopping. The buttons are above the sky.'); return; }
+  doStop(u * SPAN);
+}
+
+function view() {
+  if (S.ended) return Art.fullWorld();
+  const w = Math.min(S.ward, E.WARDS.length), total = E.WARDS.length;
+  const share = S.lastMoon ? 0 : (total - w - 1 + S.left / E.ward(S).moons) / total;
+  return { moth: E.count(S, 'moth'), lantern: E.count(S, 'lantern'), lighter: E.count(S, 'lighter'), stall: E.count(S, 'stall'), shade: S.lv.shade, window: S.lv.window, one: S.one, skyShare: share, small: S.lastMoon };
+}
+function paint(dt) {
+  T += dt;
+  if (active()) {
+    if (freeze > 0) freeze -= dt;
+    else {
+      u += dir * dt * 2 / sweep;
+      if (u > 1) { u = 1; dir = -1; sweep = 1.3 + Math.random() * 0.3; } else if (u < -1) { u = -1; dir = 1; sweep = 1.3 + Math.random() * 0.3; }
+    }
+  }
+  if (shadeT > 0) shadeT -= dt;
+  const inZone = active() && Math.abs(u * SPAN) <= E.reach(S) * E.ZONE.perfect;
+  glow += ((inZone ? 1 : 0) - glow) * Math.min(1, dt * 18);
+  if (S.plea >= 4 || S.ended) handsUp = Math.min(1, handsUp + dt * 0.8);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const v = view(), down = shadeT > 0 ? (shadeTry ? Math.min(0.45, shadeT * 1.6) * (S.plea > E.PLEAS ? 0.3 : 1) : Math.min(1, shadeT / 0.3 + 0.2)) : 0;
+  if (shadeT <= 0) shadeTry = false;
+  Art.paintScene(ctx, W, H, v, T, { mx: active() ? L.cx + u * SPAN : null, shade: S.ended ? 0 : down, winHalf: E.winHalf(S.ended ? { lv: { window: 3 } } : S), glow, calm, hands: handsUp });
+  // strings left on the moon in the window
+  if (active() && E.ward(S).strings > 1) {
+    const st = E.ward(S).strings, frac = S.cut / st, bw = 76, bx = L.cx - bw / 2, by = L.trackY + 66;
+    ctx.fillStyle = PAL.night; ctx.fillRect(bx, by, bw, 5); ctx.fillStyle = PAL.cyan; ctx.fillRect(bx, by, bw * Math.min(1, frac), 5);
+    Art.label(ctx, `${Math.floor(S.cut)} / ${st} strings`, L.cx, by + 14, { size: 13, color: PAL.white });
+  }
+  // first-touch cue
+  if (S.stops === 0 && active()) {
+    const p = calm ? 0.5 : (T * 1.1) % 1;
+    ctx.strokeStyle = PAL.yellow; ctx.lineWidth = 3; ctx.globalAlpha = 1 - p; ctx.beginPath(); ctx.roundRect(L.cx - 40 - p * 14, L.trackY - 48 - p * 14, 80 + p * 28, 96 + p * 28, 28 + p * 8); ctx.stroke(); ctx.globalAlpha = 1;
+    Art.drawSprite(ctx, 'hand', L.cx + 58, L.trackY + 30 + (calm ? 0 : Math.sin(T * 5) * 4), 1.15, -0.5);
+    ctx.fillStyle = PAL.night; ctx.beginPath(); ctx.roundRect(L.cx - 118, L.trackY + 63, 236, 23, 5); ctx.fill();
+    Art.label(ctx, 'tap when the moon is in the window', L.cx, L.trackY + 75, { size: 15, color: PAL.yellow });
+  }
+  for (let i = flies.length - 1; i >= 0; i--) {
+    const f = flies[i]; f.t += dt / f.dur;
+    const k = Math.min(1, f.t), e = k * k, x = f.x0 + (f.x1 - f.x0) * k + Math.sin(k * 9) * 10 * (1 - k), y = f.y0 + (f.y1 - f.y0) * e;
+    Art.drawSprite(ctx, f.big ? 'moon' : 'moon-bg', x, y, f.sc * (1 - k * 0.4), f.spin * k);
+    if (f.t >= 1) { flies.splice(i, 1); landed({ x: f.x1, y: f.y1 }, f.hands, f.big); }
+  }
+  for (let i = floats.length - 1; i >= 0; i--) {
+    const f = floats[i]; f.t += dt;
+    Art.label(ctx, f.text, f.x, f.y - f.t * 26, { size: f.size, color: f.color, alpha: Math.max(0, 1 - f.t / 1.1) });
+    if (f.t > 1.1) floats.splice(i, 1);
+  }
+  if (flash > 0) { ctx.fillStyle = PAL.white; ctx.globalAlpha = flash * 0.4; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; flash = Math.max(0, flash - dt * 1.6); }
+}
+
+// ---------- the economy, live ----------
+let tally = { n: 0, hands: 0, t: 0 }, rateLog = [], idleT = 0, fitchTold = 0;
+function onEvent(type, d) {
+  if (type !== 'fall') return;
+  tally.n += d.moons; tally.hands += d.hands;
+  if (!document.hidden) {
+    const m = L.moons[Math.floor(Math.random() * L.moons.length)];
+    dropMoon(m.x, m.y, d.hands, false);
+    if (A.now - lastMoth > 0.28) sfx.moth();
+  }
+  if (S.mapReady) cleared();
+}
+function step(dt) {
+  if (S.ended) return;
+  E.tick(S, dt, onEvent);
+  S.time += dt; idleT += dt; tally.t += dt;
+  if (tally.t > 45 && tally.n > 0) {
+    if (performance.now() - lastSay > 12000) say(`The moths chewed down ${int(tally.n)} moon${tally.n === 1 ? '' : 's'} on their own just now: +${hand(tally.hands)}. They did not look up.`);
+    tally = { n: 0, hands: 0, t: 0 };
+  }
+  if (S.stops > 0 && idleT > 40 && performance.now() - lastSay > 30000 && !S.lastMoon) { idleT = 0; say(IDLE[Math.floor(Math.random() * IDLE.length)]); }
+}
+let lastTick = performance.now();
+setInterval(() => {
+  const now = performance.now(); let dt = (now - lastTick) / 1000; lastTick = now;
+  if (dt > 120) { away(dt); return; }
+  while (dt > 0) { const d = Math.min(0.25, dt); step(d); dt -= d; }
+}, 100);
+let lastFrame = performance.now();
+function frame(now) {
+  const dt = Math.min(0.1, (now - lastFrame) / 1000); lastFrame = now;
+  paint(dt);
+  requestAnimationFrame(frame);
+}
+
+// ---------- readouts ----------
+const handsPerMin = () => {
+  if (rateLog.length < 2) return 0;
+  const a = rateLog[0], b = rateLog[rateLog.length - 1]; return (b[1] - a[1]) / Math.max(5, b[0] - a[0]) * 60;
+};
+const CHIPS = [
+  ['snip', () => S.stops > 0, () => `Clean stop <b>${one1(E.snips(S))} string${E.snips(S) === 1 ? '' : 's'}</b>`],
+  ['trade', () => S.taken > 0, () => `A moon <b>${hand(E.price(S))}</b>`],
+  ['taken', () => S.ward > 0, () => `Taken down <b>${int(S.taken)}</b>`],
+  ['hpm', () => handsPerMin() > 0, () => (S.hands >= E.HANDS ? 'Hands <b>all 9,999 are up</b>' : `Hands <b>+${Math.round(handsPerMin())}/min</b>`)],
+  ['moth', () => E.count(S, 'moth') > 0, () => `Moths <b>${int(E.count(S, 'moth'))}</b> · ${rate(moonRate(S), 'moons')}`],
+  ['lantern', () => E.count(S, 'lantern') > 0, () => `Lanterns <b>${int(E.count(S, 'lantern'))}</b> · +${rate(E.lanternRate(S), 'moths')}`],
+  ['lighter', () => E.count(S, 'lighter') > 0, () => `Lamplighters <b>${int(E.count(S, 'lighter'))}</b> · +${rate(E.lighterRate(S), 'lanterns')}`],
+];
+const chipEls = {};
+let lastRate = -9;
+function refresh() {
+  if (S.time - lastRate >= 1) { lastRate = S.time; rateLog.push([S.time, S.earned]); while (rateLog.length > 60) rateLog.shift(); }
+  const w = E.ward(S), ended = S.ended, last = S.lastMoon || ended;
+  $('moons').textContent = last ? '1' : int(S.left);
+  $('mapTxt').firstChild.textContent = last ? 'moon. Not on any map.' : S.left === 1 ? 'moon on the map' : 'moons on the map';
+  $('mapNote').textContent = ended ? 'Left where it was.' : last ? 'Small. Not paper. Nobody promised it.' : `${w.name} · ${w.strings} string${w.strings === 1 ? '' : 's'} each`;
+  $('hands').firstChild.textContent = hand(Math.floor(S.hands + 1e-6));
+  const bar = $('mapBar'); bar.style.width = (last ? 0.4 : S.left / w.moons * 100).toFixed(2) + '%';
+  bar.parentElement.setAttribute('aria-valuemax', last ? 1 : w.moons); bar.parentElement.setAttribute('aria-valuenow', last ? 1 : S.left);
+  $('redraw').hidden = !S.mapReady || ended;
+  $('take').hidden = !S.lastMoon || ended;
+  $('leave').hidden = !E.canLeave(S);
+  $('acts').hidden = $('redraw').hidden && $('take').hidden;
+  if (S.lastMoon && !ended) {
+    const jam = S.plea > E.PLEAS, t = $('take');
+    t.setAttribute('aria-disabled', jam ? 'true' : 'false');
+    const h = jam ? 'THE SHADE WON’T COME DOWN<small>It has made up its mind.</small>' : S.plea ? 'TAKE IT DOWN ANYWAY<small>Every last one. That was the dare.</small>' : 'TAKE DOWN THE LAST ONE<small>Every last one. That was the dare.</small>';
+    if (t._h !== h) { t.innerHTML = h; t._h = h; }
+  }
+  if (ended) { for (const id of ['shopHead', 'shop', 'chips', 'acts']) $(id).hidden = true; return; }
+  for (const [id, show, text] of CHIPS) {
+    let el = chipEls[id];
+    if (!show() || S.lastMoon) { if (el) el.hidden = true; continue; }
+    if (!el) { el = chipEls[id] = document.createElement('span'); el.className = 'chip'; $('chips').append(el); }
+    el.hidden = false; const h = text(); if (el._h !== h) { el.innerHTML = h; el._h = h; }
+  }
+  refreshShop();
+}
+
+// ---------- time away ----------
+function away(seconds) {
+  const g = E.offline(S, seconds);
+  if (!g || (!g.moons && !g.moths)) return false;
+  const h = Math.floor(seconds / 3600), m = Math.floor(seconds / 60) % 60;
+  say(`While you were gone (${h ? h + 'h ' : ''}${m}m) the moths kept chewing at a quarter speed${g.capped ? ', for the first two hours' : ''}: ${int(g.moons)} moons down, +${hand(g.hands)}${S.hands >= E.HANDS ? ' (that is every hand in Fallow; there are only 9,999)' : ''}${g.moths ? `, and the lanterns lured ${int(g.moths)} more moths` : ''}.${g.cleared ? ' They finished the map and waited. Redraw it.' : ''}`);
+  sfx.away();
+  return true;
+}
+
+// ---------- the ending ----------
+function end(resumed) {
+  S.ended = true; save();
+  hideTip();
+  if (music) music.update();
+  const show = () => {
+    $('ending').hidden = false;
+    $('endStats').textContent = resumed && !S.stops ? '' : `Campaign: ${clock(S.time)} · ${int(S.taken)} of ${int(E.TOTAL)} moons taken down · the shade came down ${int(S.stops)} times (${int(S.perfects)} whole moons) · ${int(E.count(S, 'moth'))} moths · talked out of it after ${Math.min(S.plea, E.PLEAS + 1)} ${S.plea === 1 ? 'try' : 'tries'}.`;
+    if (!resumed) $('ending').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' });
+  };
+  refresh();
+  if (resumed) { show(); return; }
+  sfx.finale(); flash = 0.6;
+  say('You leave it. Fitch shouts that you have lost. Nobody turns round. It is dark in Fallow, properly dark, with one small light in it.');
+  setTimeout(show, calm ? 300 : 3600);
+  if (window.DailyGame) DailyGame.finish({ lines: [`⏱ ${clock(S.time)}`, `🌙 ${int(S.taken)} of ${int(E.TOTAL)} moons taken down`, `💺 lost the dare, on purpose`, `✋ talked out of it after ${Math.min(S.plea, E.PLEAS + 1)} ${S.plea === 1 ? 'try' : 'tries'}`] });
+}
+$('shareBtn').addEventListener('click', () => window.DailyGame && DailyGame.share());
+
+// ---------- go ----------
+await Art.makeSprites();
+if (Sprites.sheetRequested()) Sprites.showSheet();
+try { await Promise.race([document.fonts.load('16px "Londrina Solid"'), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
+layout(); addEventListener('resize', layout);
+if (S.ended) end(true);
+else {
+  const gone = S.last ? (Date.now() - S.last) / 1000 : 0;
+  if (S.stops > 0 && gone >= 90 && away(gone)) { /* said */ }
+  else if (S.lastMoon) say(S.plea ? PLEA[Math.min(S.plea, E.PLEAS)] : LAST_SAY);
+  else if (S.stops > 0 || S.taken > 0) say(`Back in Fallow. ${E.ward(S).name}: ${int(S.left)} on the map. The shade is where you left it.`);
+  else say(OPENING);
+}
+refresh();
+setInterval(refresh, 250);
+setInterval(() => { if (!S.ended) save(); }, 5000);
+addEventListener('pagehide', () => { if (!S.ended) save(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && !S.ended) save(); });
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

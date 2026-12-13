@@ -1,0 +1,104 @@
+{
+ "setup": "You are Seat 13F, an aeroplane seat running for mayor of Fallow on a dare: take down every paper moon the old mayors promised. A moon slides across the sky. Tap when it is in your window to drop the shade and snip its string.",
+ "intro": "The roll handed over a seat running for mayor, moons to be traded, a dare, a bad map, surf rock and a mild sense of dread, and asked for one game. Here is how an aeroplane seat ended up snipping the sky over a town that can't sleep.",
+ "rolls": [
+  {
+   "roll": "Subject",
+   "value": "💺 a seat running for mayor",
+   "became": "Seat 13F. Row 13 is the row airlines leave out, so it had to go somewhere, and it went to the Fallow village hall, window and all. The mayor's job is called the seat. Fallow takes things literally, and 13F was already one."
+  },
+  {
+   "roll": "Verb",
+   "value": "trading",
+   "became": "A promise can't be thrown away, only kept. So every moon that comes down is handed to whoever it was promised to at Mrs. Fenn's stalls, and they raise a hand for it. Hands are how Fallow votes and also how Fallow pays. Nobody asks whose."
+  },
+  {
+   "roll": "Object",
+   "value": "moons",
+   "became": "Every candidate promises the moon. Fallow made each of them hang one up: paper, on string, over the town. A century of elections later there are 9,999, and nobody has had a dark night since before the church."
+  },
+  {
+   "roll": "Interaction",
+   "value": "stop a moving marker at the right moment",
+   "became": "13F can't make a speech. All it can do is pull down its window shade. A moon swings past the window; stop it square in the frame and the shade snips its strings. A whole moon in the window snips double."
+  },
+  {
+   "roll": "Drive",
+   "value": "a dare",
+   "became": "Mayor Fitch, who hung four thousand of them himself, said it to the one seat nobody would sit in: “Too many moons? Take them down, then. Every last one.” The big number at the top is the moons left on the map, and it goes down."
+  },
+  {
+   "roll": "Obstacle",
+   "value": "a bad map",
+   "became": "The official map of the sky was drawn by the Mayor's office, from memory, indoors. It lists sixty moons. Clear them and redraw it, and there turn out to be 180 more behind the church, then 420 marked “clouds”. Seven wards, each tied on with more string."
+  },
+  {
+   "roll": "Turn",
+   "value": "the small thing was the point",
+   "became": "The last map, the one you draw yourself, shows one moon nobody ever promised: small, not paper, there before all of it. The reading light and the little telescope were pointing at it the whole time.",
+   "spoiler": true
+  },
+  {
+   "roll": "Initial",
+   "value": "F",
+   "became": "Fitch, who dared you. Also Fallow, Mrs. Fenn and 13F itself. The roll only asked for one."
+  },
+  {
+   "roll": "Length",
+   "value": "story (3–10 hours, over several sittings)",
+   "became": "About five hours over a few evenings. The moths keep chewing at a quarter speed while you're away, for two hours, and only as far as the map goes."
+  },
+  {
+   "roll": "Structure",
+   "value": "the number goes down: an incremental in reverse",
+   "became": "You start with a sky full and work toward an empty one. Everything you buy makes the count fall faster, and every redrawn map pushes it back up, which is the map's whole personality."
+  },
+  {
+   "roll": "Structure",
+   "value": "producers that make producers (tier 2 makes tier 1)",
+   "became": "Moths eat string, as everybody knows. Lanterns lure new moths for nothing. Lamplighters light new lanterns for nothing. Nobody hired the lamplighters. They were already walking this way with the pole."
+  },
+  {
+   "roll": "Twist",
+   "value": "buildings boost each other (synergies)",
+   "became": "Lit Stalls: lanterns make moons trade for more, and stalls make lanterns lure faster. Shade Followers: moths add strings to every stop, and every tooth filed into the shade makes moths chew faster. They wait by the window now."
+  },
+  {
+   "roll": "Ending",
+   "value": "an ending you have to be talked out of",
+   "became": "The button says TAKE DOWN THE LAST ONE, and that is the dare. Press it and Fallow starts talking: Mrs. Fenn, the moths, a very eager Fitch, and finally every hand in town. The game only ends when you choose to leave it and lose.",
+   "spoiler": true
+  },
+  {
+   "roll": "Look",
+   "value": "paper cutout",
+   "became": "The moons are paper, so everything is: flat sheets with hard shadows, a town cut out of card, a shard of fuselage with a window in it. The shade gets real teeth as you sharpen it."
+  },
+  {
+   "roll": "Palette",
+   "value": "FunkyFuture 8",
+   "became": "Deep violet for a night that is never quite dark, yellow for the promises, coral and magenta for the town, cyan for moths and armrests."
+  },
+  {
+   "roll": "Music",
+   "value": "surf rock in lydian",
+   "became": "A slow, reverby surf instrumental in A Lydian. The raised fourth is the note that makes a beach tune sound like something is standing behind you. It picks up a little each time the map gets bigger, and goes very quiet near the end."
+  },
+  {
+   "roll": "Tone",
+   "value": "mild horror",
+   "became": "Nothing bad happens in Fallow. The yard signs were just there in the morning, facing the houses. Someone answered the call button and hasn't said what for. The scales have no numbers on them."
+  },
+  {
+   "roll": "Scale",
+   "value": "thousands",
+   "became": "9,999 moons, counted down one ward at a time. Hands stay in the hundreds and thousands, mostly because you keep spending them."
+  },
+  {
+   "roll": "Context",
+   "value": "the night sky",
+   "became": "The Meteor Permit. Clear enough sky and, mid-December, the Geminids come through the gaps on schedule. Several people waved."
+  }
+ ],
+ "outro": "13F never did make a promise. It polled well."
+}

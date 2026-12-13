@@ -2050,5 +2050,51 @@
     "tone": "late-night infomercial",
     "context": "none",
     "palette": "fading-16"
+  },
+  {
+    "n": 52,
+    "slug": "please-remain-seated",
+    "date": "2026-12-13",
+    "title": "Please Remain Seated",
+    "tagline": "Every mayor of Fallow promised the moon, and Fallow made each of them hang one up, so now there are thousands and nobody sleeps. Seat 13F, an aeroplane seat with nothing to promise, is running on a dare from Mayor Fitch: take them down, every last one. Stop each paper moon in its window, drop the shade, and never ask whose hands those are.",
+    "emoji": "💺🌙",
+    "scale": "thousands: 9,999 moons hang over Fallow, and the count goes down",
+    "minutes": "240–360",
+    "seed": 702255186,
+    "subject": {
+      "text": "a seat running for mayor",
+      "emoji": "💺",
+      "name": "seat",
+      "subgroup": "transport-air",
+      "trait": "{} running for mayor"
+    },
+    "verb": "trading",
+    "object": "moons",
+    "interaction": "stop a moving marker at the right moment",
+    "arc": {
+      "drive": "a dare",
+      "obstacle": "a bad map",
+      "turn": "the small thing was the point",
+      "initial": "F"
+    },
+    "length": "story (3–10 hours, over several sittings)",
+    "structure": [
+      "the number goes down: an incremental in reverse",
+      "producers that make producers (tier 2 makes tier 1)"
+    ],
+    "twist": "buildings boost each other (synergies)",
+    "ending": "an ending you have to be talked out of",
+    "look": "paper cutout",
+    "music": {
+      "style": "surf rock",
+      "scale": "lydian"
+    },
+    "tone": "mild horror",
+    "context": {
+      "kind": "calendar",
+      "nod": "the night sky (moon phase, meteor shower, solstice)",
+      "topic": "the Geminid meteor shower, peaking on the night of 13–14 December 2026 under a thin crescent moon"
+    },
+    "palette": "funkyfuture-8"
   }
 ]
