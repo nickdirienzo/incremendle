@@ -897,7 +897,7 @@
     "tagline": "Baron Brume had Castle Pardon’s grant cut for being too colourful. The castle is very sorry, and is lobbing a rainbow onto every grey acre he owns, with compliments.",
     "emoji": "🏰🌈",
     "scale": "thousands",
-    "minutes": "60–180",
+    "minutes": "70–110",
     "seed": 3391490606,
     "subject": {
       "text": "a very polite castle",
@@ -985,7 +985,7 @@
     "tagline": "Reg, the pavilion loudspeaker, has called forty seasons of cricket in a tiny knitted hat and its throat is raw. The 1703 almanac says egg oil, and the hens behind the pavilion are right there.",
     "emoji": "📢🥚",
     "scale": "millions",
-    "minutes": "60–180",
+    "minutes": "70–110",
     "seed": 4255480681,
     "subject": {
       "text": "a loudspeaker in a tiny hat",
@@ -1070,7 +1070,7 @@
     "tagline": "Rule One says nothing of the Crown may ever leave the palace. So the trumpet in the kitchen garden (legally the King; nobody checked) catches two centuries of royal socks as they fall from the attic, and composts them.",
     "emoji": "🎺🧦",
     "scale": "tens",
-    "minutes": "60–180",
+    "minutes": "70–110",
     "seed": 288762830,
     "subject": {
       "text": "a trumpet who is secretly royalty",
@@ -2096,5 +2096,46 @@
       "topic": "the Geminid meteor shower, peaking on the night of 13–14 December 2026 under a thin crescent moon"
     },
     "palette": "funkyfuture-8"
+  },
+  {
+    "n": 53,
+    "slug": "tall-order",
+    "date": "2026-12-14",
+    "title": "Tall Order",
+    "tagline": "Once upon a blackboard, Tilda the magnifying glass was hungry, hummed one note all day, and owned three pennies. Noodles come when hummed for, so she stacks them in a bowl that leans left like she does, and eats her way across a smudged-out map to the Stacking, where the tallest pile wins dinner for life.",
+    "emoji": "🔍🍜",
+    "scale": "hundreds: Tilda can carry 999 noodles, and a penny is a good day",
+    "minutes": "70–110",
+    "seed": 4195111852,
+    "subject": {
+      "text": "a magnifying glass tilted left that won't stop humming",
+      "emoji": "🔍",
+      "name": "magnifying glass tilted left",
+      "subgroup": "light & video",
+      "trait": "{} that won't stop humming"
+    },
+    "verb": "summoning",
+    "object": "noodles",
+    "interaction": "stack and balance",
+    "arc": {
+      "drive": "hunger",
+      "obstacle": "a tiny budget",
+      "turn": "they lose and don't mind",
+      "initial": "S"
+    },
+    "length": "short (1–3 hours)",
+    "structure": [
+      "a map you explore and reveal"
+    ],
+    "twist": "nothing extra, keep it pure",
+    "ending": "build one final thing",
+    "look": "chalkboard",
+    "music": {
+      "style": "synthwave",
+      "scale": "phrygian"
+    },
+    "tone": "fairy tale narrator",
+    "context": "none",
+    "palette": "lava-gb"
   }
 ]

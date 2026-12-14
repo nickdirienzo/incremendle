@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tall Order · Incremendle</title>
+<meta name="description" content="Tilda, a hungry magnifying glass with three pennies, hums noodles out of the blackboard, stacks them in her bowl and eats her way across a smudged map to the Stacking. Incremendle.">
+<meta property="og:site_name" content="Incremendle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tall Order">
+<meta property="og:description" content="Once upon a blackboard, Tilda the magnifying glass was hungry, hummed one note all day, and owned three pennies. Noodles come when hummed for, so she stacks them in a bowl that leans left like she does, and eats her way across a smudged-out map to the Stacking, where the tallest pile wins dinner for life.">
+<meta property="og:url" content="https://incremendle.com/tall-order/">
+<meta property="og:image" content="https://incremendle.com/tall-order/og.png?v=d889ea5d">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tall Order: Once upon a blackboard, Tilda the magnifying glass was hungry, hummed one note all day, and owned three pennies. Noodles come when hummed for, so she stacks them in a bowl that leans left like she does, and eats her way across a smudged-out map to the Stacking, where the tallest pile wins dinner for life.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared/fonts/fredericka-the-great/font.css">
+<link rel="stylesheet" href="/shared/fonts/patrick-hand/font.css">
+<style>
+  :root { --board: #051f39; --dim: #4a2480; --pink: #c53a9d; --chalk: #ff8e80; --sh: rgba(2, 12, 24, .6); color-scheme: dark; }
+  html, body { background: var(--board); color: var(--chalk); }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; font: 17px/1.3 'Patrick Hand', system-ui, sans-serif;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: max(6px, env(safe-area-inset-top, 0px)) max(40px, env(safe-area-inset-bottom, 0px));
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; }
+  header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 0 0 4px; }
+  h1 { font: 400 32px/1.05 'Fredericka the Great', serif; margin: 0; color: var(--chalk); letter-spacing: .02em; }
+  .sub { margin: 0; color: var(--pink); font-size: 17px; }
+  .game { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 20px; align-items: start; }
+  canvas { touch-action: none; display: block; width: 100%; box-sizing: border-box; border: 5px solid var(--dim); border-radius: 6px; cursor: pointer; outline: none; background: var(--board); }
+  canvas:focus-visible { border-color: var(--chalk); }
+  .f { font-family: 'Fredericka the Great', serif; }
+
+  .meter { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 2px 14px; align-items: end; margin-bottom: 6px; }
+  .stat { white-space: nowrap; line-height: 1; }
+  .stat b { font: 400 34px/0.95 'Fredericka the Great', serif; }
+  .stat small { font-size: 15px; color: var(--pink); margin-left: 3px; }
+  #goal { min-width: 0; text-align: right; line-height: 1.1; }
+  #goal span { display: block; font-size: 15px; color: var(--pink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar { grid-column: 1 / -1; height: 9px; border: 1.5px solid var(--chalk); border-radius: 5px 3px 6px 3px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: repeating-linear-gradient(115deg, var(--chalk) 0 5px, var(--pink) 5px 7px); }
+  .acts { display: flex; gap: 8px; margin: 6px 0 0; }
+  .big {
+    flex: 1; min-width: 0; font: 400 19px/1.1 'Fredericka the Great', serif; letter-spacing: .03em; color: var(--board); background: var(--chalk);
+    border: 0; border-radius: 9px 5px 10px 5px; padding: 8px 8px 7px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .big small { font: 15px/1 'Patrick Hand', sans-serif; letter-spacing: 0; margin-left: 5px; }
+  .big[aria-disabled="true"] { background: transparent; color: var(--pink); box-shadow: inset 0 0 0 1.5px var(--dim); cursor: default; }
+  #tier { background: var(--pink); color: var(--board); }
+  #tier[aria-disabled="true"] { background: transparent; color: var(--pink); }
+  .big.cue { animation: pulse 1.2s infinite; }
+
+  #chips { display: flex; flex-wrap: wrap; gap: 4px 5px; margin: 6px 0 2px; }
+  .chip { font-size: 14.5px; line-height: 1; padding: 3px 6px; border: 1.2px solid var(--dim); border-radius: 6px 3px 7px 3px; white-space: nowrap; color: var(--pink); }
+  .chip b { color: var(--chalk); font-weight: 400; }
+  #log { min-height: 3.9em; margin: 5px 0 0; max-width: 62ch; }
+  #log.flash { animation: logIn .5s; }
+  @keyframes logIn { from { opacity: .2; transform: translateY(3px); } }
+
+  aside { display: flex; flex-direction: column; gap: 9px; }
+  @media (min-width: 761px) { aside { position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow-y: auto; scrollbar-width: thin; padding: 0 5px 5px 0; } }
+  aside h2 { font: 400 23px/1 'Fredericka the Great', serif; margin: 2px 0 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  #afford { color: var(--pink); font: 16px/1 'Patrick Hand', sans-serif; }
+  #shop { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; padding: 4px; }
+  .up {
+    position: relative; min-width: 0; text-align: left; font: inherit; color: var(--board); background: var(--chalk); border: 0; border-radius: 8px 4px 9px 4px;
+    padding: 5px 8px 4px; cursor: pointer;
+  }
+  .up b { display: block; font: 400 17px/1.15 'Patrick Hand', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up span { display: block; font-size: 15px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .85; }
+  .up.silly { background: var(--pink); }
+  .up[aria-disabled="true"] { background: transparent; color: var(--chalk); box-shadow: inset 0 0 0 1.5px var(--dim); cursor: default; }
+  .up.silly[aria-disabled="true"] { color: var(--pink); }
+  .up.max { background: transparent; color: var(--pink); box-shadow: inset 0 0 0 1.5px var(--dim); cursor: default; }
+  .up.new { animation: pulse 1.2s infinite; }
+  .up.new::after { content: 'new'; position: absolute; top: -6px; right: -3px; font-size: 13px; line-height: 1; background: var(--board); color: var(--chalk); padding: 1px 5px 2px; border-radius: 4px; box-shadow: 0 0 0 1.5px var(--chalk); }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 4px rgba(255, 142, 128, .55); } }
+  #bought summary { cursor: pointer; font: 400 18px/1 'Fredericka the Great', serif; color: var(--pink); }
+  #boughtList { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  .bought { font: 15px/1 'Patrick Hand', sans-serif; max-width: 136px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 4px 7px; border: 0; border-radius: 6px 3px 7px 3px; background: transparent; color: var(--chalk); box-shadow: inset 0 0 0 1.3px var(--chalk); cursor: help; }
+  .bought.silly { color: var(--pink); box-shadow: inset 0 0 0 1.3px var(--pink); }
+
+  #tip {
+    position: fixed; z-index: 50; width: 256px; box-sizing: border-box; padding: 9px 12px 9px; background: var(--board); color: var(--chalk); border: 2px solid var(--chalk); border-radius: 12px 5px 13px 6px;
+    box-shadow: 4px 5px 0 var(--sh); pointer-events: none; font-size: 16px; line-height: 1.25; transform: rotate(-.5deg);
+  }
+  #tip h3 { margin: 0 0 2px; font: 400 21px/1.05 'Fredericka the Great', serif; }
+  #tip p { margin: 4px 0 0; }
+  #tip .now { border-top: 1.5px dashed var(--dim); padding-top: 4px; }
+  #tip .joke { color: var(--pink); font-style: italic; }
+  #tip .price { font-family: 'Fredericka the Great', serif; }
+
+  #ending { margin-top: 18px; padding: 14px 18px 16px; border: 2px solid var(--chalk); border-radius: 14px 6px 16px 7px; }
+  #ending h2 { font: 400 32px/1.1 'Fredericka the Great', serif; margin: 0 0 6px; }
+  #ending p { margin: 6px 0; max-width: 64ch; }
+  #endStats { color: var(--pink); }
+  #shareBtn, #againBtn { font: 400 20px/1 'Fredericka the Great', serif; padding: 10px 16px; border: 0; border-radius: 9px 5px 10px 5px; background: var(--chalk); color: var(--board); cursor: pointer; margin: 6px 8px 0 0; }
+  #againBtn { background: transparent; color: var(--chalk); box-shadow: inset 0 0 0 1.5px var(--chalk); }
+  @media (max-width: 760px) {
+    .game { grid-template-columns: 1fr; } .sub { display: none; } h1 { font-size: 24px; } header { margin-bottom: 2px; }
+    body { font-size: 16px; } .stat b { font-size: 27px; } .meter { margin-bottom: 4px; } .big { font-size: 17px; padding: 7px 6px 6px; } #log { min-height: 5.2em; line-height: 1.22; }
+    .chip { font-size: 13.5px; padding: 2px 5px; } canvas { border-width: 3px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .up.new, .big.cue, #log.flash { animation: none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "@strudel/web": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/core": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/webaudio": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/soundfonts": "/shared/lib/@strudel/soundfonts@1.3.0/index.mjs",
+  "roughjs": "/shared/lib/roughjs@4.6.6/rough.esm.js"
+} }
+</script>
+<!-- Source shapes, redrawn in chalk in art.mjs: art/mdi--kettle-outline.svg art/ph--boot.svg art/tabler--snail.svg art/game-icons--tavern-sign.svg art/iconoven--circus-tent.svg -->
+<script src="/shared/daily.js" data-day="53" data-credits data-why></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Tall Order</h1>
+    <p class="sub">Once upon a blackboard, a hungry magnifying glass</p>
+  </header>
+  <div class="game">
+    <main>
+      <div class="meter">
+        <span class="stat"><b id="noodles">0</b><small>of 999 noodles</small></span>
+        <span class="stat"><b id="pennies">3</b><small id="penniesLbl">pennies</small></span>
+        <span id="goal"><span id="goalName">The road to the Stacking</span><span id="goalNote">0 of 60 squares un-smudged</span></span>
+        <div class="bar" id="goalBarWrap" role="progressbar" aria-label="Progress toward the Stacking" aria-valuemin="0" aria-valuemax="100"><i id="goalBar"></i></div>
+      </div>
+      <canvas id="stage" tabindex="0" aria-label="Tilda's bowl on the left: a nest of noodles swings over it; tap or press Space to drop it on the pile, P to pack the pile up. The map of the Chalk Kingdom on the right: tap a dashed square next to one you know to walk there (arrow keys and E)."></canvas>
+      <div class="acts">
+        <button id="pack" class="big" type="button" aria-disabled="true">Pack up the stack</button>
+        <button id="tier" class="big" type="button" hidden>Add a tier</button>
+      </div>
+      <div id="chips"></div>
+      <p id="log" aria-live="polite"></p>
+    </main>
+    <aside id="side">
+      <h2 id="shopHead" hidden>For sale <span id="afford"></span></h2>
+      <div id="shop"></div>
+      <details id="bought" hidden><summary>Bought · 0</summary><div id="boughtList"></div></details>
+    </aside>
+  </div>
+  <section id="ending" hidden>
+    <h2>Happily, after</h2>
+    <p>The Entry was the tallest stack the fair had ever seen, and at four minutes to sundown it was gone. Rule 1 says the stack must be standing. Dame Semolina measured what was left with the short ruler, and then put the ruler away.</p>
+    <p>Osbert the turnip won the Stacking with a stack of two. He took his seat at the King’s table for life, and was unbearable about it for the same length of time.</p>
+    <p>Tilda did not mind in the least. She sat down in the grass, and something was different, and it took the whole fair a moment to work out what. It was quiet. For the first time since anyone could remember, the humming had stopped. It had been her stomach all along.</p>
+    <p>And she lived full ever after, or at any rate until breakfast.</p>
+    <p id="endStats"></p>
+    <button id="shareBtn" type="button">Share result</button>
+  </section>
+</div>
+<div id="tip" hidden></div>
+<script type="module">
+import { createAudio, scale } from '/shared/kit/audio.mjs';
+import { createMusic } from '/shared/kit/music.mjs';
+import { createSoundtrack } from './music.mjs';
+import * as Sprites from '/shared/kit/sprites.mjs';
+import rough from 'roughjs';
+import * as E from './economy.mjs';
+import * as Art from './art.mjs';
+const { PAL } = Art;
+
+const $ = id => document.getElementById(id);
+const KEY = window.DailyGame ? DailyGame.storageKey('save') : 'di:53:save';
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- save ----------
+let S = Object.assign(E.fresh(), { seen: {}, isNew: {}, boughtOpen: false, told: {}, at: [...E.HOME], next: 0 });
+try {
+  const raw = localStorage.getItem(KEY);
+  if (raw) {
+    const got = JSON.parse(raw), base = E.fresh();
+    S = Object.assign(S, got);
+    S.lv = Object.assign(base.lv, got.lv || {});
+    for (const k of ['one', 'seen', 'isNew', 'told']) S[k] = Object.assign({}, got[k] || {});
+    S.rev = Object.assign(base.rev, got.rev || {});
+    S.stack = Array.isArray(got.stack) ? got.stack.filter(n => E.KINDS[n.k]).slice(0, E.maxHeight(S)) : [];
+    S.noodles = Math.max(0, Math.min(E.CAP, Math.floor(S.noodles || 0)));
+    if (!E.kindsOpen(S).includes(S.next)) S.next = 0;
+  }
+} catch (e) {}
+const save = () => { try { S.last = Date.now(); localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+// A finished save is drawn as the finished world, whatever else it holds.
+const FULL = Object.assign(E.fresh(), { ended: true, tier: E.TIERS.length, rev: Object.fromEntries(E.TILES.map(([x, y]) => [E.key(x, y), 1])),
+  lv: Object.fromEntries(E.UP_IDS.map(id => [id, E.UP[id].max])), one: Object.fromEntries(E.ONE_IDS.map(id => [id, 1])) });
+const V = () => (S.ended && !eating ? FULL : S);
+
+// ---------- words ----------
+const int = v => Math.floor(v + 1e-6).toLocaleString('en-US');
+const p = n => `${n} ${n === 1 ? 'penny' : 'pennies'}`;
+const one1 = v => (Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : v.toFixed(1));
+const two = v => v.toFixed(2).replace(/0$/, '');
+const pct = v => `${Math.round(v * 100)}%`;
+const arrow = (a, b) => `${a} → ${b}`;
+const perMin = r => `${one1(r * 60)}/min`;
+const clock = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return h ? `${h}h${String(m).padStart(2, '0')}m` : `${m}m${String(Math.floor(s % 60)).padStart(2, '0')}s`; };
+const fullMult = (S, d) => 1 + E.bonus(S, d) * (E.maxHeight(S, d) - 1);
+
+const UP_TEXT = {
+  bowl: { does: 'A wider bowl. The pile can lean further before it goes over.',
+    now: (S, n) => `Lean it can take ${arrow(two(E.limit(S)), two(E.limit(S, { bowl: n })))} (the rule under the table)`, max: S => `Lean it can take: ${two(E.limit(S))}`,
+    joke: 'The potter asked what it was for. “Dinner,” said Tilda. The potter made it wider.' },
+  ladder: { does: 'One more rung. The pile may go one nest higher, and every nest up there is worth more.',
+    now: (S, n) => `Stack ${arrow(E.maxHeight(S), E.maxHeight(S, { ladder: n }))} high · a full stack pays ${arrow('×' + two(fullMult(S)), '×' + two(fullMult(S, { ladder: n })))}`, max: S => `Stack up to ${E.maxHeight(S)} high`,
+    joke: 'She cannot climb it. She has no feet. She likes to know it is there.' },
+  hum: { does: 'Hold the note longer and longer noodles answer it: more noodles in every nest, hers and the kettles’.',
+    now: (S, n) => `A nest ${arrow(two(E.avgNest(S)), two(E.avgNest(S, { hum: n })))} noodles, on average`, max: S => `A nest: ${two(E.avgNest(S))} noodles`,
+    joke: 'It is the same note. It has always been the same note. Nobody has asked her why.' },
+  kettle: { does: 'A kettle that hums the note by itself. Noodles come to it too, while you stack and while you are away.',
+    now: (S, n) => `Kettles ${arrow(S.lv.kettle, n)} · ${arrow(perMin(E.kettleRate(S)), perMin(E.kettleRate(S, { kettle: n })))} noodles`, max: S => `Kettles ${S.lv.kettle} · ${perMin(E.kettleRate(S))}`,
+    joke: 'The tinker could not make it stop either. He seemed relieved to see it go.' },
+  manners: { does: 'Eat a tall stack properly and it goes further: more for every nest above the first.',
+    now: (S, n) => `Each nest up ${arrow('+' + one1(E.bonus(S) * 100) + '%', '+' + one1(E.bonus(S, { manners: n }) * 100) + '%')} · a full stack pays ${arrow('×' + two(fullMult(S)), '×' + two(fullMult(S, { manners: n })))}`, max: S => `Each nest up: +${one1(E.bonus(S) * 100)}%`,
+    joke: 'Elbows off the table. Tilda has no elbows, and is therefore perfect at this.' },
+  boot: { does: 'One good boot, for the handle. Smudged squares cost fewer noodles to walk to.',
+    now: (S, n) => `Squares cost ${arrow(pct(E.bootMult(S)), pct(E.bootMult(S, { boot: n })))} of the usual`, max: S => `Squares cost ${pct(E.bootMult(S))} of the usual`,
+    joke: 'The cobbler asked which foot. There followed a silence that both of them still think about.' },
+  wedge: { does: 'A folded beermat under the short leg. The board leans less, so every nest pulls the pile less to the left.',
+    now: (S, n) => `Each nest leans it ${arrow(two(E.tilt(S)), two(E.tilt(S, { wedge: n })))} to the left`, max: S => `Each nest leans it ${two(E.tilt(S))} to the left`,
+    joke: 'The table was never crooked. Tilda leans to the left, and built it to match.' },
+  nose: { does: 'A penny looks like a pound through a good lens, and is easier to spot: one more in every new square.',
+    now: (S, n) => `A new square ${arrow('+' + S.lv.nose, '+' + n)} ${n === 1 ? 'penny' : 'pennies'} extra`, max: S => `A new square: +${S.lv.nose} pennies extra`,
+    joke: 'It still spends like a penny. She checked.' },
+};
+const ONE_TEXT = {
+  floor: { does: 'When a pile goes over, eat half of it off the floor instead of a few strands.', now: S => `A spilled pile: keep ${arrow(pct(E.floorShare(S)), pct(E.floorShare(S, { floor: 1 })))}`,
+    joke: 'Five seconds is a long time if you are hungry and already looking closely.' },
+  squint: { does: 'Squint at the smudges: see what is in a dashed square before you walk there.', now: () => 'Dashed squares show what they hold',
+    joke: 'She is a magnifying glass. This is the one thing on the list that is simply her job.' },
+  napkin: { does: 'A napkin, tucked in where a collar would be.', joke: 'It has never once been needed. Nothing has ever got as far as her chin.' },
+  muffs: { does: 'Earmuffs for Mab the snail, who lives next door to the humming.', joke: 'Mab says thank you. Mab says it has been eleven years.' },
+  fork: { does: 'A fork.', joke: 'Tilda has no hands. She leans it on the bowl, where it can watch.' },
+  cap: { does: 'A lens cap, worn as a hat.', joke: 'Pulled down, it would stop her seeing dinner. She has never pulled it down.' },
+  card: { does: 'A good-luck card for Osbert the turnip, who is practising for the Stacking.', joke: '“Best of luck with both nests.” He has stood it where his stack can see it.' },
+  form: { does: 'The entry form for the Stacking, to pin up over the bowl.', joke: 'Rule 1: the stack must be standing at sundown. Rule 2: a tier of every noodle in the kingdom. Rule 3: no eating the entries. Somebody has underlined Rule 3. It was not Tilda.' },
+  sign: { does: 'A stern sign, to stand beside the Entry.', joke: 'DO NOT EAT. She chalked it herself, and reads it often, and so far it has worked.' },
+};
+const OPENING = 'You are Tilda, a hungry magnifying glass with three pennies, and noodles come when you hum. Tap the bowl side to drop the swinging nest on your pile, stack a few, then pack them up and eat your way across the map.';
+const IDLE = [
+  'Tilda hums. It is one note. It has been one note since before the board was last wiped.',
+  'Through a magnifying glass every supper looks like a feast. Then one eats it, and it is the usual size. This is the whole of Tilda’s trouble.',
+  'On a blackboard any wavy line is a noodle, if somebody holds the right note at it. Glass holds a note very well.',
+  'Somebody’s sleeve went across the kingdom years ago. Nobody owned up. The smudge is still there.',
+  'The table leans to the left. Tilda leans to the left. From where she stands it is the rest of the world that is crooked.',
+  'A penny rolled past, once. That was a good year.',
+  'Mab the snail next door bangs on the wall. It takes her a while to get to the wall.',
+  'Every inn in the Chalk Kingdom chalks its prices up large. Tilda reads them larger.',
+  'They say the King’s table has a chair for whoever wins the Stacking, and that the chair is never, ever hungry.',
+  'Tilda has never in her life saved a noodle for later. Later has always seemed such a long way off.',
+  'A nest that lands a little to the right pulls the pile back up straight. Tilda finds this deeply unfair to the left.',
+];
+const SPRING_SAY = [null,
+  'A spring of ribbons, wide and flat and easy to land. They come when hummed for now: two noodles to the nest.',
+  'Here the curly ones live. Nobody has ever seen one straight. Three to the nest.',
+  'Glass noodles. Tilda is glass herself and felt she ought to say hello. They are hard to see, even for her. Four to the nest.',
+  'Fat udon, five to the nest, and heavy with it: a nest of udon leans the pile half as hard again.',
+  'Angel hair: six to the nest, light as anything, and narrow. Mind where it lands.',
+];
+const PLACE = {
+  H: 'Home: a bowl, a crooked table, and a hum you can hear from the river.',
+  K: 'A tinker, mending a kettle that will not stop humming. “Takes one to know one,” he says, and offers to sell it.',
+  C: 'A cobbler. Tilda has no feet; she has a handle. “One boot, then,” says the cobbler, who is a professional.',
+  T: 'A turnip named Osbert, practising for the Stacking. His stack is two nests high. He is very proud of it, and you can see why: both nests.',
+  F: 'The fair, and the Stacking. Rule 1: the stack must be standing at sundown. Rule 2: a tier of every noodle in the kingdom. Tilda has never in her life saved a noodle. She begins.',
+  '4,5': 'The Spoon & Ladle. Noodles, forty pennies the bowl. Tilda counted hers twice, and went on humming.',
+  '1,1': 'The Second Helping. Fifty pennies the bowl, and a notice in the window: THE STACKING, at the fair, at sundown. Tallest standing stack of noodles wins a seat at the King’s table for life.',
+  '2,4': 'The toll bridge. “Six pennies,” says the troll, “and not in noodles. I am on a diet.” North of the river the squares are dearer and the pennies thicker on the ground.',
+  '4,2': 'The second bridge: fourteen pennies. It is the troll’s brother. Same diet; they are doing it together. The fair is on this side.',
+};
+const MEADOW = ['A meadow.', 'Grass, drawn quickly.', 'A quiet square.', 'A field with nothing in it but the view.', 'A patch somebody once began to colour in.'];
+const HILL = ['A hill. Hills cost more to look at; there is more of them.', 'Uphill. The pennies roll down here and stay.', 'A hill with a good view of more smudge.'];
+const TIER_SAY = [
+  'A tier of plain string. Tilda puts it down and does not eat it. This is new.',
+  'Ribbons on top. She hums at it. It is, she notices, a very good-looking tier.',
+  'The curly tier. She has counted it twice. Counting is not eating.',
+  'The glass tier. You can see straight through it to the tiers underneath, which does not help.',
+  'The udon tier. Osbert comes over to admire it. Tilda admires it too, from very close.',
+];
+
+// ---------- audio ----------
+const A = createAudio({ sfxTrim: 1, musicTrim: 18.5 });
+const N = scale('phrygian', 52);
+let lastKettle = 0;
+const sfx = {
+  land(n = 1) { A.tone({ type: 'pluck', freq: N(6 + Math.min(n, 12)), dur: 0.12, vol: 0.68 }); A.noiseHit('shaker', { vol: 0.08, dur: 0.04 }); },
+  miss() { A.tone({ type: 'triangle', freq: N(3), dur: 0.16, vol: 0.5, glide: 0.6, cutoff: 900 }); },
+  topple() { [11, 9, 8, 6, 4, 1, 0].forEach((d, i) => A.tone({ type: 'pluck', freq: N(d), dur: 0.1, vol: 0.34, at: A.now + i * 0.06 })); A.noiseHit('shaker', { vol: 0.12, dur: 0.25 }); },
+  pack(n = 3) { [7, 9, 11, 14].slice(0, Math.max(2, Math.min(4, n - 1))).forEach((d, i) => A.tone({ type: 'keys', freq: N(d), dur: 0.09, vol: 0.14, at: A.now + i * 0.055 })); },
+  penny() { A.tone({ type: 'bell', freq: N(18), dur: 0.16, vol: 0.35, at: A.now + 0.2 }); A.tone({ type: 'bell', freq: N(21), dur: 0.26, vol: 0.35, at: A.now + 0.29 }); },
+  reveal() { A.noiseHit('whoosh', { vol: 0.12, dur: 0.22 }); A.tone({ type: 'pluck', freq: N(4), dur: 0.14, vol: 0.4, at: A.now + 0.08 }); A.tone({ type: 'pluck', freq: N(9), dur: 0.18, vol: 0.4, at: A.now + 0.17 }); },
+  spring() { [7, 9, 11, 14, 16].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 0.26, vol: 0.3, at: A.now + i * 0.09 })); },
+  cant() { A.tone({ type: 'triangle', freq: N(0), dur: 0.09, vol: 0.5, cutoff: 700 }); },
+  buy() { [2, 4, 7].forEach((d, i) => A.tone({ type: 'keys', freq: N(d + 7), dur: 0.1, vol: 0.145, at: A.now + i * 0.07 })); },
+  unlock() { A.tone({ type: 'bell', freq: N(11), dur: 0.25, vol: 0.34 }); A.tone({ type: 'bell', freq: N(14), dur: 0.3, vol: 0.34, at: A.now + 0.12 }); },
+  kettle() { lastKettle = A.now; A.tone({ type: 'pluck', freq: N([14, 16, 18][Math.floor(Math.random() * 3)]), dur: 0.07, vol: 0.5, cutoff: 3200 }); },
+  tier() { [0, 2, 4].forEach(d => A.tone({ type: 'pad', freq: N(d + 7), dur: 0.7, vol: 0.12, attack: 0.05, release: 0.5 })); [14, 16, 18].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 0.3, vol: 0.16, at: A.now + 0.1 + i * 0.1 })); },
+  slurp() { A.tone({ type: 'triangle', freq: N(2), dur: 0.16, vol: 0.5, glide: 1.9, cutoff: 1500 }); },
+  away() { A.tone({ type: 'bell', freq: N(7), dur: 0.3, vol: 0.34 }); A.tone({ type: 'bell', freq: N(9), dur: 0.4, vol: 0.34, at: A.now + 0.15 }); },
+  finale() {
+    [14, 12, 11, 9, 8, 7, 4, 2, 1, 0].forEach((d, i) => A.tone({ type: i % 3 === 2 ? 'bell' : 'keys', freq: N(d + 7), dur: 0.28, vol: 0.14, at: A.now + i * 0.24 }));
+    [0, 2, 4, 7].forEach(d => A.tone({ type: 'pad', freq: N(d + 7), dur: 2.4, vol: 0.07, attack: 0.5, release: 1.6, at: A.now + 2.6 }));
+    [14, 16, 18, 21].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 0.9, vol: 0.12, at: A.now + 2.9 + i * 0.28 }));
+  },
+};
+if (location.search.includes('debug')) window.__game = { A, sfx, long: ['finale'], S: () => S, E, drop: x => doDrop(x), pack: () => doPack(), reveal: (x, y) => tapTile(x, y) };
+
+let music = null, soundtrack = null, eating = false, eatLeft = 0, humOff = S.ended;
+const phaseKey = () => (humOff ? 'end' : ['south', 'north', 'east', 'entry'][E.region(S)]);
+function song() {
+  soundtrack ??= createSoundtrack(music.strudel);
+  return soundtrack(phaseKey());
+}
+createMusic(A, { song }).then(m => { music = m; music.update(); }).catch(e => console.warn('music', e));
+
+// ---------- log ----------
+let lastSay = 0;
+function say(text) {
+  const el = $('log'); el.textContent = text; lastSay = performance.now();
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+
+// ---------- tooltip ----------
+const tip = $('tip');
+let tipOwner = null, armed = null, lastPointer = 'mouse';
+document.addEventListener('pointerdown', e => { lastPointer = e.pointerType; if (tipOwner && !e.target.closest?.('button')) hideTip(); }, true);
+function showTip(el, html) {
+  tipOwner = el; tip.innerHTML = html; tip.hidden = false;
+  const r = el.getBoundingClientRect(), side = $('side').getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+  let x, y;
+  if (innerWidth > 760 && el.closest('#side')) { x = side.left - tw - 12; y = r.top; }
+  else if (innerWidth > 760) { x = Math.min(r.left, innerWidth - tw - 8); y = r.top - th - 10; if (y < 50) y = r.bottom + 10; }
+  else { x = Math.max(8, Math.min(r.left, innerWidth - tw - 8)); y = r.top - th - 10; if (y < 50) y = r.bottom + 10; }
+  tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, Math.min(y, innerHeight - th - 8)) + 'px';
+}
+function hideTip() { tipOwner = null; armed = null; tip.hidden = true; }
+// html() is built when shown. act() runs on click, unless a touch tap is still on its first (explaining) tap.
+function wire(el, html, act, { once = false } = {}) {
+  const show = () => showTip(el, html());
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
+  el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && tipOwner === el) hideTip(); });
+  el.addEventListener('focus', show);
+  el.addEventListener('blur', () => { if (tipOwner === el) hideTip(); });
+  el.addEventListener('click', () => {
+    if (lastPointer === 'touch' && armed !== el && !(once && wire.told.has(el))) { wire.told.add(el); show(); armed = el; return; }
+    if (act) act();
+    if (once && lastPointer === 'touch') hideTip();
+    else if (tipOwner === el && !el.hidden) show(); else if (tipOwner === el) hideTip();
+  });
+}
+wire.told = new Set();
+const tipHtml = (name, parts) => `<h3>${name}</h3>` + parts.filter(Boolean).join('');
+
+// ---------- shop ----------
+const cells = new Map();
+const isUp = id => !!E.UP[id];
+const nameOf = id => (E.UP[id] || E.ONE[id]).name;
+function tipFor(id, owned) {
+  if (isUp(id)) {
+    const u = E.UP[id], l = S.lv[id], maxed = l >= u.max, t = UP_TEXT[id];
+    return tipHtml(`${u.name}${l ? ` · ${l}` : ''}`, [`<p>${t.does}</p>`,
+      maxed ? `<p class="now">${t.max(S)} (as far as it goes)</p>` : `<p class="now">${t.now(S, l + 1)}</p>`,
+      `<p class="joke">${t.joke}</p>`, maxed ? '<p class="price">Done. It goes no further.</p>' : `<p class="price">Price: ${p(E.upCost(S, id))} · ${l} of ${u.max}</p>`]);
+  }
+  const o = E.ONE[id], t = ONE_TEXT[id];
+  return tipHtml(o.name, [`<p>${t.does}</p>`, t.now && !owned ? `<p class="now">${t.now(S)}</p>` : '', `<p class="joke">${t.joke}</p>`, owned ? '' : `<p class="price">Price: ${p(o.cost)}${o.real ? '' : ' · does nothing, lovingly'}</p>`]);
+}
+function makeCell(id) {
+  const el = document.createElement('button');
+  el.type = 'button'; el.className = 'up' + (isUp(id) || E.ONE[id].real ? '' : ' silly');
+  el.innerHTML = '<b></b><span></span>';
+  const clear = () => { if (S.isNew[id]) { delete S.isNew[id]; el.classList.remove('new'); } };
+  el.addEventListener('pointerenter', clear); el.addEventListener('focus', clear);
+  wire(el, () => tipFor(id, false), () => buy(id));
+  $('shop').append(el);
+  const c = { el }; cells.set(id, c);
+  return c;
+}
+function buy(id) {
+  A.unlock();
+  const up = isUp(id), t = up ? UP_TEXT[id] : ONE_TEXT[id];
+  const effect = up ? (S.lv[id] < E.UP[id].max ? t.now(S, S.lv[id] + 1) : '') : t.now ? t.now(S) : '';
+  const ok = up ? E.buyUp(S, id) : E.buyOne(S, id);
+  if (!ok) { sfx.cant(); return; }
+  delete S.isNew[id]; sfx.buy();
+  const first = up ? S.lv[id] === 1 : true;
+  if (!up && !E.ONE[id].real) say(t.joke);
+  else say(`${nameOf(id)}. ${effect}.${first ? ' ' + t.joke : ''}`);
+  refresh(); save();
+}
+function shopList() {
+  const out = [];
+  for (const id of E.UP_IDS) out.push([id, E.UP[id].open(S), E.upCost(S, id), S.lv[id] >= E.UP[id].max]);
+  for (const id of E.ONE_IDS) out.push([id, E.ONE[id].open(S), E.ONE[id].cost, !!S.one[id]]);
+  return out;
+}
+function refreshShop() {
+  let afford = 0, shown = 0, fresh = false;
+  for (const [id, open, cost, done] of shopList()) {
+    const up = isUp(id), owned = !up && done;
+    if (!S.seen[id] && open && !done) { S.seen[id] = 1; S.isNew[id] = 1; fresh = true; }
+    const vis = !!S.seen[id] && !owned;
+    let c = cells.get(id);
+    if (!vis) { if (c) c.el.hidden = true; continue; }
+    c ||= makeCell(id);
+    shown++;
+    const can = !done && S.pennies >= cost;
+    if (can) afford++;
+    c.el.hidden = false;
+    c.el.setAttribute('aria-disabled', can ? 'false' : 'true');
+    c.el.classList.toggle('new', !!S.isNew[id]);
+    c.el.classList.toggle('max', up && done);
+    const name = nameOf(id);
+    const sub = up ? (done ? `as far as it goes` : `${cost}p${S.lv[id] ? ' · has ' + S.lv[id] : ''}`) : `${cost}p${E.ONE[id].real ? '' : ' · silly'}`;
+    if (c.name !== name) { c.el.firstChild.textContent = name; c.name = name; }
+    if (c.sub !== sub) { c.el.lastChild.textContent = sub; c.sub = sub; }
+  }
+  $('shopHead').hidden = !shown;
+  $('afford').textContent = shown ? (afford ? `· ${afford} affordable` : '· saving pennies') : '';
+  if (fresh) sfx.unlock();
+  const got = E.ONE_IDS.filter(id => S.one[id]);
+  const shelf = $('bought');
+  shelf.hidden = !got.length;
+  const sig = got.join();
+  if (shelf.dataset.sig !== sig) {
+    shelf.dataset.sig = sig;
+    shelf.querySelector('summary').textContent = `Bought · ${got.length}`;
+    const list = $('boughtList'); list.textContent = '';
+    for (const id of got) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'bought' + (E.ONE[id].real ? '' : ' silly');
+      b.textContent = E.ONE[id].name;
+      wire(b, () => tipFor(id, true), null);
+      list.append(b);
+    }
+  }
+}
+$('bought').open = !!S.boughtOpen;
+$('bought').addEventListener('toggle', () => { S.boughtOpen = $('bought').open; save(); });
+
+// ---------- stage ----------
+const cv = $('stage'), ctx = cv.getContext('2d');
+let W = 760, H = 572, narrow = false, dpr = 1, L = null;
+const layers = {};
+function layout() {
+  narrow = cv.parentElement.clientWidth < 560;
+  W = narrow ? 360 : 760; H = narrow ? 318 : 572;
+  dpr = Math.min(2, devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.aspectRatio = `${W} / ${H}`;
+  L = Art.layoutOf(W, H, narrow);
+  for (const k in layers) delete layers[k];
+}
+// A cached layer: repainted only when its signature changes.
+function layer(name, sig, paint) {
+  let l = layers[name];
+  if (!l) { const c = document.createElement('canvas'); c.width = W * dpr; c.height = H * dpr; l = layers[name] = { c, q: c.getContext('2d'), sig: null }; }
+  if (l.sig !== sig) { l.sig = sig; l.q.setTransform(dpr, 0, 0, dpr, 0, 0); l.q.clearRect(0, 0, W, H); Art.use(l.q); paint(); Art.use(ctx); }
+  ctx.drawImage(l.c, 0, 0, W, H);
+}
+let T = 0, phase = -Math.PI / 2, wait = 0, cursor = null, hover = null, wobble = 0, flashT = 0;
+const floats = [], debris = [];
+const PERIOD = 2.3;
+const swingX = () => E.SWING * Math.sin(phase);
+const active = () => !S.ended;
+function float(text, x, y, color = PAL.chalk, size = narrow ? 14 : 18) { if (floats.length < 16) floats.push({ text, x, y, t: 0, color, size }); }
+const pileTop = () => ({ x: L.bowlX, y: L.bowlY - S.stack.length * L.nestH - 14 });
+
+function doDrop(x = swingX()) {
+  if (!active() || wait > 0) return null;
+  const first = S.drops === 0, k = S.next, before = S.stack.slice(), hy = Art.swingY(L, S.stack.length);
+  if (S.stack.length >= E.maxHeight(S)) { say(`That is as high as the stepladder goes: ${E.maxHeight(S)} nests. Pack it up.`); sfx.cant(); return { what: 'full' }; }
+  const r = E.drop(S, x, k);
+  wait = 0.32; idleT = 0;
+  S.next = E.pickKind(S, Math.random());
+  phase = (Math.random() < 0.5 ? -1 : 1) * Math.PI / 2;
+  if (r.what === 'land') {
+    sfx.land(r.n); wobble = 1;
+    if (first) say('It lands. Drop a few more: every nest on the pile makes the whole pile worth more. Mind the rule under the table, though. The board leans left, so the pile does.');
+    else if (r.n === E.maxHeight(S) && !S.told.full) { S.told.full = 1; say('Top of the stepladder! Pack a full-height stack and somebody watching always tips a penny.'); }
+    else if (Math.abs(r.lean) > E.limit(S) * 0.7 && !S.told.lean) { S.told.lean = 1; say(`It is leaning ${r.lean < 0 ? 'left' : 'right'}. Land the next nest a little to the ${r.lean < 0 ? 'right' : 'left'} to pull it back, or pack it up while it stands.`); }
+  } else if (r.what === 'miss') {
+    sfx.miss(); debris.push({ k, x: L.bowlX + x * L.u, y: hy, vx: x * 14, vy: 30, t: 0, i: 99 });
+    if (!S.told.miss) { S.told.miss = 1; say(before.length ? 'It missed the pile and went on the floor. A nest has to land on the one below it.' : 'It missed the bowl. The first nest has to land in the bowl; the bowl is not large.'); }
+  } else if (r.what === 'topple') {
+    sfx.topple(); flashT = 0.5;
+    [...before, { k, x }].forEach((n, i) => debris.push({ k: n.k, x: L.bowlX + n.x * L.u, y: L.bowlY - (i + 0.5) * L.nestH, vx: r.side * (60 + i * 26) * (L.u / 27), vy: -40 - i * 6, t: 0, i }));
+    float(`+${r.got}`, L.bowlX + r.side * 40, L.bowlY - 30, PAL.pink);
+    say(S.topples === 1 ? `Over it goes, to the ${r.side < 0 ? 'left' : 'right'}. Tilda eats what she can off the floor: ${r.got === 1 ? 'one noodle' : r.got + ' noodles'}. A leaning pile wants its next nest on the other side.`
+      : `Over it goes: ${r.n} nests on the floor, ${r.got} noodles saved${S.one.floor ? ' (the five-second rule)' : ''}.`);
+  }
+  refresh();
+  return r;
+}
+function doPack() {
+  if (!active()) return;
+  A.unlock();
+  const stack = S.stack.slice(), first = S.packs === 0, r = E.pack(S);
+  if (!r) { say('There is nothing in the bowl to pack. Tap the bowl side of the board to drop a nest in.'); sfx.cant(); return; }
+  sfx.pack(r.n); idleT = 0;
+  stack.forEach((n, i) => debris.push({ k: n.k, x: L.bowlX + n.x * L.u, y: L.bowlY - (i + 0.5) * L.nestH, to: [L.tx, L.ty], t: -i * 0.03, i }));
+  float(`+${r.worth}`, L.bowlX, L.bowlY - r.n * L.nestH - 20, PAL.chalk, narrow ? 17 : 22);
+  if (r.penny) { sfx.penny(); float('+1p', L.bowlX + (narrow ? 30 : 60), L.bowlY - r.n * L.nestH - 6, PAL.pink); }
+  if (r.got < r.worth && !S.told.cap) { S.told.cap = 1; say(`Tilda can carry 999 noodles. The other ${r.worth - r.got} she ate on the spot, which is not the same as being full. Spend some: walk somewhere.`); }
+  else if (first) say(`Packed: ${r.worth} noodles. Now look at the map. Tap a dashed square next to home: looking closely at a smudge costs noodles, eaten on the way, and there are lost pennies under it.`);
+  refresh(); save();
+}
+wire($('pack'), () => {
+  const n = S.stack.length;
+  return tipHtml('Pack up the stack', [
+    `<p>Tilda packs the pile away to eat on the road. Every nest above the first makes the whole pile worth ${one1(E.bonus(S) * 100)}% more, so taller is better, if it stands.</p>`,
+    n ? `<p class="now">${n} ${n === 1 ? 'nest' : 'nests'}: ${one1(E.plain(S))} noodles × ${two(1 + E.bonus(S) * (n - 1))} = ${E.packValue(S)}</p>` : '',
+    `<p class="now">A full-height stack (${E.maxHeight(S)} nests) also earns a penny from whoever was watching.</p>`,
+    '<p class="joke">If it goes over first, she eats what she can off the floor.</p>']);
+}, doPack, { once: true });
+wire($('tier'), () => {
+  const i = S.tier, need = E.tierNeedsKind(S);
+  return tipHtml('The Entry', [
+    '<p>Tilda’s entry for the Stacking: one tier of every noodle in the kingdom, standing at sundown. Each tier is noodles she puts down and does not eat.</p>',
+    i < E.TIERS.length ? `<p class="now">Tier ${i + 1} of ${E.TIERS.length}: ${E.KINDS[i].name}, ${E.TIERS[i]} noodles${need ? '. She has not found where they come from yet: look for their spring on the map' : ''}.</p>` : '',
+    i === E.TIERS.length - 1 ? '<p class="joke">The last tier finishes it, and the story.</p>' : '<p class="joke">She has never saved a noodle before. She is finding it very interesting.</p>']);
+}, () => {
+  A.unlock();
+  if (E.tierNeedsKind(S)) { sfx.cant(); say(`Rule 2: a tier of every noodle in the kingdom. The next tier is ${E.KINDS[S.tier].name}, and Tilda has not found where they come from. There is a spring of them somewhere under the smudge.`); return; }
+  const i = S.tier;
+  if (!E.buildTier(S)) { sfx.cant(); say(`The ${E.KINDS[i].name} tier wants ${E.TIERS[i]} noodles, all at once, uneaten. Tilda has ${int(S.noodles)}.`); return; }
+  sfx.tier(); flashT = 0.3;
+  if (E.done(S)) { hideTip(); end(false); return; }
+  say(TIER_SAY[i]); refresh(); save();
+}, { once: true });
+
+// ---------- the map ----------
+function tapTile(x, y) {
+  if (!active()) return;
+  const c = E.at(x, y), k = E.key(x, y);
+  if (!c) return;
+  if (c === '~') { say('The river. It was drawn in with the good chalk and no sleeve has ever shifted it. Tilda cannot swim. There is a bridge.'); return; }
+  if (E.has(S, x, y)) { const sk = E.springKind(x, y); say(sk > 0 ? SPRING_SAY[sk] : PLACE[k] || PLACE[c] || (c === '^' ? 'A hill she has already looked at, closely.' : 'A meadow she has already looked at, closely.')); return; }
+  if (!E.canReach(S, x, y)) { sfx.cant(); say(c === 'F' ? 'The fair. You can make out the tent from anywhere, but Tilda can only walk to a square next to one she has already looked at.' : 'Too smudged to make out from here. Tilda can only look closely at a square next to one she already knows: the dashed ones.'); return; }
+  const toll = E.tollOf(x, y), cost = E.tileCost(S, x, y);
+  if (!E.canAfford(S, x, y)) {
+    sfx.cant();
+    say(toll ? `The toll is ${p(toll)}, and the troll does not take noodles. Tilda has ${p(S.pennies)}. A full-height stack earns one; so does every new square.` : `That square is a ${cost}-noodle walk, and Tilda has ${int(S.noodles)}. Stack some more.`);
+    return;
+  }
+  const reg = E.region(S), r = E.reveal(S, x, y);
+  S.at = [x, y];
+  const px = L.mx + (x + 0.5) * L.tile, py = L.my + (y + 0.5) * L.tile;
+  if (r.pennies) float(`+${r.pennies}p`, px, py - 6, PAL.chalk);
+  if (r.kind > 0) sfx.spring(); else sfx.reveal();
+  const pen = r.pennies ? ` ${r.pennies === 1 ? 'A penny' : p(r.pennies).replace(/^\w/, m => m.toUpperCase())} in the grass.` : '';
+  if (r.kind > 0) say(SPRING_SAY[r.kind] + pen);
+  else if (PLACE[k] || (PLACE[c] && c !== 'H')) say((PLACE[k] || PLACE[c]) + (toll ? '' : pen));
+  else if (E.found(S) === 1) say(`Un-smudged! ${pen.trim()} Pennies buy things, over on the right. They are only ever found: under smudges, and from whoever watches a full-height stack.`);
+  else { const list = c === '^' ? HILL : MEADOW; say(list[(x * 7 + y * 3) % list.length] + pen); }
+  if (E.region(S) !== reg && music) music.update();
+  refresh(); save();
+}
+function local(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; }
+cv.addEventListener('pointerdown', e => {
+  e.preventDefault(); cv.focus({ preventScroll: true }); A.unlock();
+  const [x, y] = local(e);
+  if (x < L.mx - 3) { doDrop(); return; }
+  const t = Art.tileAt(L, x, y);
+  if (t) { cursor = null; tapTile(...t); }
+});
+cv.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const [x, y] = local(e); hover = x >= L.mx ? Art.tileAt(L, x, y) : null; });
+cv.addEventListener('pointerleave', () => { hover = null; });
+addEventListener('keydown', e => {
+  if (document.activeElement !== cv && document.activeElement !== document.body) return;
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); A.unlock(); if (!e.repeat) doDrop(); }
+  else if (e.key === 'p' || e.key === 'P') { doPack(); }
+  else if (e.key.startsWith('Arrow')) {
+    e.preventDefault(); cursor ||= [...S.at];
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (E.at(cursor[0] + d[0], cursor[1] + d[1])) cursor = [cursor[0] + d[0], cursor[1] + d[1]];
+  } else if ((e.key === 'e' || e.key === 'E') && cursor) { A.unlock(); tapTile(...cursor); }
+});
+
+function paint(dt) {
+  T += dt;
+  const v = V(), ended = S.ended && !eating;
+  if (active() && !calm) { if (wait > 0) wait -= dt; else phase += dt * Math.PI * 2 / PERIOD; }
+  else if (active()) { if (wait > 0) wait -= dt; else phase += dt * Math.PI * 2 / (PERIOD * 1.6); }
+  wobble = Math.max(0, wobble - dt * 2.2);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = PAL.board; ctx.fillRect(0, 0, W, H);
+  Art.use(ctx);
+  // the map
+  const fr = ended ? '' : E.frontier(S).map(([x, y]) => (E.canAfford(S, x, y) ? 1 : 0) + ':' + (E.tollOf(x, y) || E.tileCost(S, x, y))).join();
+  const cur = cursor || (hover && !ended && E.canReach(S, ...hover) ? hover : null);
+  layer('map', [Object.keys(v.rev).length, fr, v.one.squint, v.one.card, S.at, cur, ended, Art.SPR.tent ? 1 : 0].join('|'), () => Art.paintMap(L, {
+    rev: v.rev, noodles: S.noodles, pennies: S.pennies, cost: (x, y) => E.tileCost(S, x, y), reach: (x, y) => !ended && E.canReach(S, x, y),
+    squint: !!v.one.squint, at: S.at, one: v.one, ended, cursor: cur }));
+  // the bowl side: props
+  layer('props', [JSON.stringify(v.lv), Object.keys(v.one).join(), v.tier, ended, eating, eatLeft, Art.SPR.kettle ? 1 : 0].join('|'), () => Art.paintProps(L, { lv: v.lv, one: v.one, tier: v.tier, ended: S.ended, eating, eatLeft }));
+  Art.tilda(L.tx, L.ty, L.tr, { t: T, full: ended, cap: v.one.cap, napkin: v.one.napkin, boot: v.lv.boot, nose: v.lv.nose, squint: !!v.one.squint && !ended });
+  if (!humOff) Art.humMarks(L.tx, L.ty, L.tr, T, 2 + Math.ceil((v.lv.hum || 0) / 2), calm);
+  if (ended) { Art.label('full', L.tx + L.tr * 1.5, L.ty - L.tr * 1.2, { size: narrow ? 13 : 18, color: PAL.pink, font: 'Fredericka the Great' }); }
+  if (!S.ended) {
+    const lean = E.lean(S), lim = E.limit(S), n = S.stack.length;
+    Art.paintLean(L, lean, lim);
+    const ang = (lean / lim) * 0.13 + (calm ? 0 : Math.sin(T * 3.1) * 0.006 * n + Math.sin(T * 30) * 0.02 * wobble);
+    Art.paintPile(L, S.stack, ang);
+    // the nest she is humming up, and the thread of the hum it hangs from
+    if (wait <= 0 && n < E.maxHeight(S)) {
+      const nx = L.bowlX + swingX() * L.u, ny = Art.swingY(L, n);
+      ctx.globalAlpha = 0.55; Art.seed(70); Art.curve([[L.tx + L.tr * 0.7, L.ty - L.tr * 0.5], [(L.tx + nx) / 2, Math.min(L.ty, ny) - L.tr * (0.9 + 0.12 * Math.sin(T * 6))], [nx, ny - L.nestH * 0.6]], PAL.dim, 1.6, 0); ctx.globalAlpha = 1;
+      Art.nest(nx, ny, S.next, L.u, L.nestH * 1.05, 98);
+      // a faint mark of where it would land
+      if (n) { const top = S.stack.at(-1), ok = E.lands(S, swingX(), S.next); ctx.globalAlpha = ok ? 0.5 : 0.15; Art.seed(71); Art.line([[nx, ny + L.nestH * 0.7], [nx, L.bowlY - n * L.nestH - 10]], ok ? PAL.chalk : PAL.dim, 1.2, 0); ctx.globalAlpha = 1; }
+    } else if (n >= E.maxHeight(S)) Art.label('as high as it goes: pack it', L.bowlX, Art.swingY(L, n) + L.nestH * 0.6, { size: narrow ? 12 : 16, color: PAL.pink, back: true });
+    // first-touch cue
+    if (S.drops === 0) {
+      const q = calm ? 0.5 : (T * 1.1) % 1, cy = L.bowlY - L.nestH * 2.2, rw = narrow ? 56 : 104, rh = narrow ? 58 : 100;
+      ctx.strokeStyle = PAL.chalk; ctx.lineWidth = 3; ctx.globalAlpha = 1 - q; ctx.beginPath(); ctx.ellipse(L.bowlX, cy, rw + q * 12, rh + q * 12, 0, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
+      Art.label('tap here to drop it', L.bowlX, L.bowlY - L.nestH * 0.2 - (narrow ? 26 : 44) + (calm ? 0 : Math.sin(T * 5) * 3), { size: narrow ? 14 : 19, color: PAL.chalk, back: true });
+    }
+  }
+  for (let i = debris.length - 1; i >= 0; i--) {
+    const d = debris[i]; d.t += dt; if (d.t < 0) { Art.nest(d.x, d.y, d.k, L.u, L.nestH, d.i); continue; }
+    if (d.to) { const k = Math.min(1, d.t / 0.34), e = k * k; Art.nest(d.x + (d.to[0] - d.x) * e, d.y + (d.to[1] - d.y) * e, d.k, L.u * (1 - 0.7 * e), L.nestH * (1 - 0.7 * e), d.i, 1 - e * 0.5); if (k >= 1) debris.splice(i, 1); }
+    else { d.vy += 620 * dt * (L.u / 27); d.x += d.vx * dt; d.y += d.vy * dt; Art.nest(d.x, d.y, d.k, L.u, L.nestH, d.i, Math.max(0, 1 - d.t / 0.9)); if (d.t > 0.9 || d.y > H) debris.splice(i, 1); }
+  }
+  for (let i = floats.length - 1; i >= 0; i--) {
+    const f = floats[i]; f.t += dt;
+    Art.label(f.text, f.x, f.y - f.t * 24, { size: f.size, color: f.color, alpha: Math.max(0, 1 - f.t / 1.2), font: 'Fredericka the Great' });
+    if (f.t > 1.2) floats.splice(i, 1);
+  }
+  if (flashT > 0) { ctx.fillStyle = PAL.chalk; ctx.globalAlpha = flashT * 0.25; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; flashT = Math.max(0, flashT - dt * 1.6); }
+}
+
+// ---------- the economy, live ----------
+let tally = { n: 0, t: 0 }, idleT = 0;
+function step(dt) {
+  if (S.ended) return;
+  const got = E.tick(S, dt);
+  S.time += dt; idleT += dt; tally.t += dt;
+  if (got) {
+    tally.n += got;
+    if (!document.hidden && L) { float(`+${got}`, L.kettle.x + Math.random() * L.kettle.dx * Math.max(1, S.lv.kettle - 1), L.kettle.y - L.kettle.size * 0.7, PAL.pink, narrow ? 11 : 14); if (A.now - lastKettle > 0.9) sfx.kettle(); }
+  }
+  if (tally.t > 60 && tally.n > 0) {
+    if (performance.now() - lastSay > 14000) say(`The ${S.lv.kettle === 1 ? 'kettle has' : 'kettles have'} hummed up ${int(tally.n)} noodles by ${S.lv.kettle === 1 ? 'itself' : 'themselves'} in the last minute.${S.noodles >= E.CAP ? ' Tilda is carrying all she can; the rest she ate.' : ''}`);
+    tally = { n: 0, t: 0 };
+  }
+  if (S.drops > 0 && idleT > 40 && performance.now() - lastSay > 30000) { idleT = 0; say(IDLE[Math.floor(Math.random() * IDLE.length)]); }
+}
+let lastTick = performance.now();
+setInterval(() => {
+  const now = performance.now(); let dt = (now - lastTick) / 1000; lastTick = now;
+  if (dt > 120) { away(dt); return; }
+  while (dt > 0) { const d = Math.min(0.25, dt); step(d); dt -= d; }
+}, 100);
+let lastFrame = performance.now();
+function frame(now) {
+  const dt = Math.min(0.1, (now - lastFrame) / 1000); lastFrame = now;
+  paint(dt);
+  requestAnimationFrame(frame);
+}
+
+// ---------- readouts ----------
+const CHIPS = [
+  ['nest', () => S.packs > 0, () => `A nest <b>${two(E.avgNest(S))} noodles</b>`],
+  ['high', () => S.packs > 0, () => `Stack <b>${S.stack.length} of ${E.maxHeight(S)} high</b>`],
+  ['bonus', () => S.packs > 0, () => `Each nest up <b>+${one1(E.bonus(S) * 100)}%</b>`],
+  ['lean', () => S.packs > 0, () => `Lean <b>${two(Math.abs(E.lean(S)))} of ${two(E.limit(S))}</b> · ${two(E.tilt(S))} left a nest`],
+  ['kettle', () => S.lv.kettle > 0, () => `Kettles <b>${S.lv.kettle}</b> · ${perMin(E.kettleRate(S))}`],
+  ['boot', () => S.lv.boot > 0, () => `Squares cost <b>${pct(E.bootMult(S))}</b>`],
+  ['nose', () => S.lv.nose > 0, () => `New square <b>+${S.lv.nose}p</b>`],
+  ['floor', () => S.topples > 0 || S.one.floor, () => `Spilled: keep <b>${pct(E.floorShare(S))}</b>`],
+];
+const chipEls = {};
+function refresh() {
+  const ended = S.ended && !eating;
+  $('noodles').textContent = int(S.noodles);
+  $('pennies').textContent = int(S.pennies); $('penniesLbl').textContent = S.pennies === 1 ? 'penny' : 'pennies';
+  const fair = E.has(S, ...E.FAIR) || ended, tier = ended ? E.TIERS.length : S.tier;
+  $('goalName').textContent = ended ? 'The Entry: eaten' : fair ? 'The Entry, for the Stacking' : 'The road to the Stacking';
+  $('goalNote').textContent = ended ? 'Osbert won. She does not mind.' : fair ? `tier ${tier} of ${E.TIERS.length} standing, uneaten` : `${E.found(S)} of ${E.LAND - 1} squares un-smudged`;
+  const frac = ended ? 1 : fair ? tier / E.TIERS.length : (E.depthOf(...S.at) >= 0 ? Math.max(...Object.keys(S.rev).map(k => E.DEPTH[k] || 0)) / E.depthOf(...E.FAIR) : 0);
+  $('goalBar').style.width = (frac * 100).toFixed(1) + '%'; $('goalBarWrap').setAttribute('aria-valuenow', Math.round(frac * 100));
+  const pk = $('pack'), n = S.stack.length;
+  pk.hidden = ended; pk.setAttribute('aria-disabled', n ? 'false' : 'true');
+  const short = narrow && E.tierOpen(S);
+  const ph = n ? `${short ? 'Pack up' : 'Pack up the stack'} <small>+${E.packValue(S)}${n >= E.maxHeight(S) ? (short ? ' +1p' : ' and a penny') : ''}</small>` : short ? 'Pack up' : 'Pack up the stack';
+  if (pk._h !== ph) { pk.innerHTML = ph; pk._h = ph; }
+  pk.classList.toggle('cue', S.packs === 0 && n >= 3);
+  const tb = $('tier'); tb.hidden = ended || !E.tierOpen(S);
+  if (!tb.hidden) {
+    const can = !E.tierNeedsKind(S) && S.noodles >= E.TIERS[S.tier];
+    tb.setAttribute('aria-disabled', can ? 'false' : 'true');
+    const th = `${narrow ? 'Tier' : 'Add tier'} ${S.tier + 1} <small>${E.tierNeedsKind(S) ? 'needs ' + E.KINDS[S.tier].name : E.TIERS[S.tier] + (narrow ? '' : ' noodles')}</small>`;
+    if (tb._h !== th) { tb.innerHTML = th; tb._h = th; }
+  }
+  if (S.ended) { for (const id of ['shopHead', 'shop', 'chips', 'bought']) $(id).hidden = true; $('pack').parentElement.hidden = true; if (!$('log').textContent) $('log').style.minHeight = '0'; return; }
+  for (const [id, show, text] of CHIPS) {
+    let el = chipEls[id];
+    if (!show()) { if (el) el.hidden = true; continue; }
+    if (!el) { el = chipEls[id] = document.createElement('span'); el.className = 'chip'; $('chips').append(el); }
+    el.hidden = false; const h = text(); if (el._h !== h) { el.innerHTML = h; el._h = h; }
+  }
+  refreshShop();
+}
+
+// ---------- time away ----------
+function away(seconds) {
+  const g = E.offline(S, seconds);
+  if (!g) return false;
+  const h = Math.floor(seconds / 3600), m = Math.floor(seconds / 60) % 60;
+  say(`While you were gone (${h ? h + 'h ' : ''}${m}m) the ${S.lv.kettle === 1 ? 'kettle' : 'kettles'} went on humming at half strength${g.capped ? ', for the first three hours' : ''}, and ${int(g.made)} noodles came. ${g.got < g.made ? `Tilda could carry ${int(g.got)} of them (she holds 999); the rest she ate, and is hungry anyway.` : 'Tilda has packed every one.'}`);
+  sfx.away();
+  return true;
+}
+
+// ---------- the ending ----------
+// Called once per run, when the tale has been told (or on the next visit, if the tab closed mid-sentence).
+function finish() {
+  if (S.fin) return;
+  S.fin = 1; save();
+  if (window.DailyGame) DailyGame.finish({ lines: [`⏱ ${clock(S.time)}`, `🍜 ${int(S.earned)} noodles hummed up`, `🔍 tallest stack: ${S.best} nests`, `🥈 lost to a turnip, didn’t mind`] });
+}
+function end(resumed) {
+  S.ended = true; save();
+  hideTip();
+  const show = () => {
+    $('ending').hidden = false;
+    $('endStats').textContent = resumed && !S.drops ? '' : `The whole tale: ${clock(S.time)} · ${int(S.earned)} noodles hummed up · ${int(S.drops)} nests dropped, ${int(S.topples)} piles on the floor · tallest stack ${S.best} · ${E.found(S)} squares un-smudged · ${int(S.pennies)} ${S.pennies === 1 ? 'penny' : 'pennies'} left over.`;
+    if (!resumed) $('ending').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' });
+  };
+  if (resumed) { humOff = true; refresh(); show(); if (S.drops > 0) finish(); return; }
+  eating = true; eatLeft = E.TIERS.length; S.stack = [];
+  refresh();
+  const k = calm ? 0.25 : 1, at = (ms, fn) => setTimeout(fn, ms * k);
+  say('The angel hair goes on top, and there it is: the tallest stack the fair has ever seen. Dame Semolina sends for the long ruler.');
+  at(4200, () => say('Sundown is in four minutes. Tilda looks at the Entry. She is a magnifying glass. It looks enormous.'));
+  for (let i = 0; i < E.TIERS.length; i++) at(7600 + i * 520, () => { eatLeft--; sfx.slurp(); });
+  at(7600 + 6 * 520 + 500, () => {
+    eating = false; humOff = true; if (music) music.update();
+    sfx.finale(); flashT = 0.5; refresh();
+    say('And then, for the first time since anyone can remember, it is quiet. The humming has stopped. Osbert the turnip wins the Stacking with a stack of two.');
+  });
+  at(7600 + 6 * 520 + 4600, () => { show(); finish(); });
+}
+$('shareBtn').addEventListener('click', () => window.DailyGame && DailyGame.share());
+
+// ---------- go ----------
+Art.makeSprites(rough).then(() => { if (Sprites.sheetRequested()) Sprites.showSheet(); });
+try { await Promise.race([Promise.all([document.fonts.load('16px "Fredericka the Great"'), document.fonts.load('16px "Patrick Hand"')]), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
+layout(); addEventListener('resize', layout);
+if (S.ended) end(true);
+else {
+  const gone = S.last ? (Date.now() - S.last) / 1000 : 0;
+  if (S.drops > 0 && gone >= 90 && away(gone)) { /* said */ }
+  else if (E.tierOpen(S)) say(`Back at the fair. The Entry stands ${S.tier} ${S.tier === 1 ? 'tier' : 'tiers'} high, uneaten. Tilda has been very good.`);
+  else if (S.drops > 0) say(`Back at the bowl. ${E.found(S)} of ${E.LAND - 1} squares un-smudged, ${int(S.noodles)} noodles packed, and the hum exactly where you left it.`);
+  else say(OPENING);
+}
+refresh();
+setInterval(refresh, 250);
+setInterval(() => { if (!S.ended) save(); }, 5000);
+addEventListener('pagehide', () => { if (!S.ended) save(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && !S.ended) save(); });
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

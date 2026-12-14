@@ -1,0 +1,99 @@
+{
+ "setup": "You are Tilda, a hungry magnifying glass with three pennies, and noodles come when you hum. Tap the bowl side to drop the swinging nest on your pile, stack a few, then pack them up and eat your way across the smudged map to the fair.",
+ "intro": "A roll of the dice picked every part of this game from fixed lists, and nothing was swapped out. Here is the pile of words that came up, and how they turned into a fairy tale about a magnifying glass who is never full.",
+ "rolls": [
+  {
+   "roll": "Subject",
+   "value": "🔍 a magnifying glass tilted left that won't stop humming",
+   "became": "Tilda. She leans left, so she built her table to match, and so every pile on it leans left too. She hums because glass holds a note very well. Nobody has asked her why she never stops."
+  },
+  {
+   "roll": "Verb",
+   "value": "summoning",
+   "became": "On a blackboard any wavy line is a noodle if somebody holds the right note at it. Tilda holds it. The noodles come down in nests, and a kettle that hums the same note gets them too."
+  },
+  {
+   "roll": "Object",
+   "value": "noodles",
+   "became": "Plain string, ribbons, curly ones, glass noodles (relatives, she feels), fat udon and angel hair: six kinds, each from its own spring on the map, each landing a little differently."
+  },
+  {
+   "roll": "Interaction",
+   "value": "stack and balance",
+   "became": "The nest swings, you drop it, the pile leans. A rule under the table shows how far. A taller pile is worth more when packed up, a full-height one earns a penny, and one that goes over gets eaten off the floor."
+  },
+  {
+   "roll": "Drive",
+   "value": "hunger",
+   "became": "Through a magnifying glass every supper looks like a feast, and then it is the usual size. Noodles are what she walks on: looking closely at a smudged square costs a walk's worth, eaten on the way."
+  },
+  {
+   "roll": "Obstacle",
+   "value": "a tiny budget",
+   "became": "Three pennies, and every inn chalks up forty. Pennies are only ever found, under smudges and from whoever watches a full stack, so every upgrade is a choice and the trolls on the bridges take nothing else."
+  },
+  {
+   "roll": "Initial",
+   "value": "S",
+   "became": "The Stacking, at the fair: tallest standing stack of noodles at sundown wins a seat at the King's table for life. Dame Semolina judges. Osbert the turnip is practising."
+  },
+  {
+   "roll": "Turn",
+   "value": "they lose and don't mind",
+   "became": "She builds the tallest entry the fair has ever seen, and eats it four minutes before the judging. Osbert wins with a stack of two. Tilda is full for the first time in her life, which was the prize anyway.",
+   "spoiler": true
+  },
+  {
+   "roll": "Length",
+   "value": "short (1–3 hours)",
+   "became": "About an hour and a half, in a sitting or two. The kettles go on humming at half strength while you're away, but she can only carry 999 noodles, so there is always a reason to come back and walk somewhere."
+  },
+  {
+   "roll": "Structure",
+   "value": "a map you explore and reveal",
+   "became": "The Chalk Kingdom, most of it wiped out by somebody's sleeve. A magnifying glass is exactly the tool for reading a smudge: sixty squares, two rivers, two toll bridges, five springs, two inns she can't afford, and the fair in the far corner."
+  },
+  {
+   "roll": "Twist",
+   "value": "nothing extra, keep it pure",
+   "became": "So nothing extra: a bowl, a map and a purse with almost nothing in it."
+  },
+  {
+   "roll": "Ending",
+   "value": "build one final thing",
+   "became": "The Entry: one tier of every noodle in the kingdom, six tiers, the only noodles Tilda has ever put down and not eaten. The sign beside it is in her own handwriting.",
+   "spoiler": true
+  },
+  {
+   "roll": "Scale",
+   "value": "hundreds",
+   "became": "She can carry 999 noodles and not one more. The whole kingdom has a few hundred pennies in it, and one of them is a good day."
+  },
+  {
+   "roll": "Look",
+   "value": "chalkboard",
+   "became": "Everything is chalk on a blackboard, which is why the noodles come out of it, why the map smudges, and why the river (drawn with the good chalk) never did."
+  },
+  {
+   "roll": "Palette",
+   "value": "Lava-GB",
+   "became": "Four sticks of chalk: the board, a purple for smudges, a pink and a peach. Glass noodles are drawn in the purple, so they really are hard to see."
+  },
+  {
+   "roll": "Music",
+   "value": "synthwave, in Phrygian",
+   "became": "A gentle, mid-tempo synthwave tune in E Phrygian: a soft arpeggio, a round bass and a lead that keeps stepping from E up to the flat second and back, all over one low held E. That held note is Tilda. Drums and a pad join as she crosses each bridge, and every pluck and chime in the game is on the same scale."
+  },
+  {
+   "roll": "Tone",
+   "value": "fairy tale narrator",
+   "became": "Once upon a blackboard. The narrator reports everything Tilda does with a straight face, including the fork."
+  },
+  {
+   "roll": "Context",
+   "value": "none",
+   "became": "No calendar nod today. It is always nearly sundown at the fair."
+  }
+ ],
+ "outro": "The hum under the music is hers. Listen for what happens to it at the very end."
+}
