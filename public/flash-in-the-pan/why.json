@@ -1,0 +1,110 @@
+{
+ "setup": "You are a place setting, a dramatic species that lives for one breakfast, and you would like to be remembered. Drag a pancake onto your plate and set it alight. When breakfast ends the table is cleared, but the tales people tell are kept.",
+ "intro": "A roll of the dice picked every part of this game from fixed lists, and nothing was swapped out. Here is the pile of words that came up, and how it turned into a nature documentary about cutlery.",
+ "rolls": [
+  {
+   "roll": "Subject",
+   "value": "🍽️ a dramatic fork and knife with plate",
+   "became": "A place setting: one plate with a fork and a knife for arms, held away from the body. The narrator calls this display behaviour. Its natural lifespan is one breakfast, which is why it is in such a hurry to be noticed."
+  },
+  {
+   "roll": "Verb",
+   "value": "lighting",
+   "became": "The most dramatic thing a table can do is flambé. The knife strikes the fork, there is a spark, and the pancake goes up. Later the same flame gets a second job, with much smaller fires."
+  },
+  {
+   "roll": "Object",
+   "value": "pancakes",
+   "became": "Nine kinds come off the griddle, from Plain to The Works. A pancake has no natural defences. It has syrup, which is the opposite."
+  },
+  {
+   "roll": "Interaction",
+   "value": "drag-and-drop",
+   "became": "Pick a pancake off the board and drop it on the plate. Spoons are dragged between jobs the same way, and in the Back Room it is the flame you carry."
+  },
+  {
+   "roll": "Scale",
+   "value": "thousands",
+   "became": "Crumble has 8,000 residents. The Legacy meter counts how many of them will remember Table Nine. A breakfast might run to thousands of gasps, and only the square root of them gets retold."
+  },
+  {
+   "roll": "Drive",
+   "value": "legacy",
+   "became": "A thing that lives for one breakfast wants to outlast it. Gasps die with the table, but people retell them, and a tale is kept. The tales bring more people in, so breakfast is served longer."
+  },
+  {
+   "roll": "Obstacle",
+   "value": "a misunderstanding",
+   "became": "Cordelia Crisp saw one lit pancake go past a table that happened to be singing Happy Birthday. Her review says the café puts a candle in your pancake. It was never a candle. All of Crumble turns up anyway, with a birthday."
+  },
+  {
+   "roll": "Turn",
+   "value": "it works far too well",
+   "became": "The meter fills and keeps going: more people remember than live there. Breakfast lasts until dark, every day is somebody’s birthday, and the place setting becomes good china, which is to say too precious to eat off.",
+   "spoiler": true
+  },
+  {
+   "roll": "Initial",
+   "value": "C",
+   "became": "Cordelia Crisp, the critic. Also the Clearing, when the Hand takes the table, and Crumble, the town. The last C is where good china goes.",
+   "spoiler": true
+  },
+  {
+   "roll": "Length",
+   "value": "story (3–10 hours, over several sittings)",
+   "became": "About four or five hours, a breakfast at a time. Leave, and the spoons carry on at their own pace, which is slow. After three hours they sit down."
+  },
+  {
+   "roll": "Structure",
+   "value": "a forced reset on a timer; runs grow longer as you learn",
+   "became": "The Clearing. When breakfast ends the Hand takes the table, the gasps and everything they bought. A new place setting is laid, and it inherits the traditions: a longer breakfast, a head start, a few spoons. It believes it invented fire this morning."
+  },
+  {
+   "roll": "Structure",
+   "value": "workers you assign between jobs",
+   "became": "Teaspoons, a social species. They hear the tales and turn up. Drag them out of the Drawer to Flip at the griddle, Carry pancakes to the plate, or mind the Candles."
+  },
+  {
+   "roll": "Structure",
+   "value": "a second, parallel game that opens midway",
+   "became": "The Back Room, which opens when the review is printed. Birthdays: drag the flame to every candle on a stack and the guest makes a wish. It runs alongside the Table and nobody ever clears it."
+  },
+  {
+   "roll": "Twist",
+   "value": "demand or a picky critic to please",
+   "became": "Cordelia Crisp points at the pancake she wants lit next. Her pick is worth triple, and enough of them earn a star on her review, which means more tales from that breakfast. She has not blinked since the lemon."
+  },
+  {
+   "roll": "Ending",
+   "value": "a send-off parade",
+   "became": "The last Clearing, done properly: a parade down the high street with the fire brigade (regulars by now), the spoons carrying torches and Cordelia conducting, all the way to the China Cabinet.",
+   "spoiler": true
+  },
+  {
+   "roll": "Look",
+   "value": "soft clay",
+   "became": "Everything is a rounded lump with a thumb-shine on it: the plate, the pancakes, the Hand. Even the buttons."
+  },
+  {
+   "roll": "Palette",
+   "value": "Citrink",
+   "became": "White china, yellow pancakes, lime and green for anything that isn’t, and teal to navy for the room. There is no orange in it, so the fire is yellow and white, as fire is when it is hot enough."
+  },
+  {
+   "roll": "Music",
+   "value": "sea shanty in hirajoshi",
+   "became": "The spoons’ work song, for hauling pancakes rather than rope, in a five-note Japanese scale that makes every heave sound a little worried."
+  },
+  {
+   "roll": "Tone",
+   "value": "nature documentary",
+   "became": "A calm voice explains the place setting’s habits as if from behind a bush. It is fond of the spoons. It declines to intervene at the Clearing."
+  },
+  {
+   "roll": "Context",
+   "value": "none",
+   "became": "No calendar nod today. It is always somebody’s birthday in Crumble, but that is the café’s doing."
+  }
+ ],
+ "outro": "Put together: a mortal plate sets breakfast on fire to be remembered, a critic gets it wrong in print, and the wrong version is the one that lasts."
+}

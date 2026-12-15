@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flash in the Pan · Incremendle</title>
+<meta name="description" content="A place setting lives for one breakfast and wants to be remembered, so it sets the pancakes on fire. Drag one onto the plate. Incremendle.">
+<meta property="og:site_name" content="Incremendle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Flash in the Pan">
+<meta property="og:description" content="A place setting lives for exactly one breakfast, and this one would like to be remembered, so it strikes knife on fork and sets the pancakes alight. The gasps are cleared away with the table; the tales people tell afterwards are not. Then Cordelia Crisp, critic, takes the whole thing for a birthday candle, and all of Crumble turns up with a birthday.">
+<meta property="og:url" content="https://incremendle.com/flash-in-the-pan/">
+<meta property="og:image" content="https://incremendle.com/flash-in-the-pan/og.png?v=1735c821">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Flash in the Pan: A place setting lives for exactly one breakfast, and this one would like to be remembered, so it strikes knife on fork and sets the pancakes alight. The gasps are cleared away with the table; the tales people tell afterwards are not. Then Cordelia Crisp, critic, takes the whole thing for a birthday candle, and all of Crumble turns up with a birthday.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared/fonts/fraunces/font.css">
+<link rel="stylesheet" href="/shared/fonts/lilita-one/font.css">
+<style>
+  :root {
+    --white: #ffffff; --yellow: #fcf660; --lime: #b2d942; --green: #52c33f; --teal: #166e7a; --blue: #254d70; --navy: #252446; --dark: #201533;
+    --sh: rgba(12, 6, 24, .5);
+    color-scheme: dark;
+  }
+  html, body { background: var(--dark); color: var(--white); }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; font: 15px/1.4 'Fraunces', Georgia, serif;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: max(8px, env(safe-area-inset-top, 0px)) max(40px, env(safe-area-inset-bottom, 0px));
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; }
+  header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 0 6px; }
+  h1 { font: 400 30px/1.05 'Lilita One', sans-serif; margin: 0; color: var(--yellow); text-shadow: 0 3px 0 var(--teal); letter-spacing: .01em; }
+  .sub { margin: 0; color: var(--lime); font-size: 14px; }
+  .game { display: grid; grid-template-columns: minmax(0, 720px) 290px; gap: 22px; align-items: start; justify-content: center; }
+  @media (max-width: 760px) { .game { grid-template-columns: 1fr; } .sub { display: none; } h1 { font-size: 23px; } header { margin-bottom: 4px; } }
+  .game > * { min-width: 0; }
+  canvas { touch-action: none; display: block; width: 100%; aspect-ratio: 720 / 600; border-radius: 22px; cursor: grab; box-shadow: 0 5px 0 var(--sh), inset 0 0 0 2px var(--navy); outline: none; background: var(--navy); }
+  .num, .lil { font-family: 'Lilita One', sans-serif; font-weight: 400; letter-spacing: .02em; }
+
+  /* soft clay: lumps with a pressed-in light */
+  .clay { border: 0; border-radius: 14px; box-shadow: inset 2px 3px 0 rgba(255, 255, 255, .28), inset -2px -4px 0 rgba(32, 21, 51, .25), 0 4px 0 var(--sh); }
+  .meters { display: grid; gap: 5px; margin-bottom: 6px; }
+  .meter { display: grid; grid-template-columns: 1fr auto; gap: 1px 10px; align-items: baseline; font-size: 13px; }
+  .meter b { font: 400 14px/1.2 'Lilita One', sans-serif; letter-spacing: .03em; color: var(--lime); }
+  .meter span { font: 400 14px/1.2 'Lilita One', sans-serif; color: var(--white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .bar { grid-column: 1 / -1; height: 11px; background: var(--navy); border-radius: 8px; overflow: hidden; box-shadow: inset 0 2px 0 rgba(0, 0, 0, .3); }
+  .bar i { display: block; height: 100%; width: 0; background: var(--yellow); border-radius: 8px; box-shadow: inset 0 3px 0 rgba(255, 255, 255, .5), inset 0 -3px 0 rgba(82, 195, 63, .6); }
+  #clearBar { background: var(--lime); }
+  #legBar.over { background: var(--white); }
+  .row { display: flex; gap: 7px; align-items: stretch; flex-wrap: wrap; }
+  .purse { flex: 1 1 auto; display: flex; gap: 6px; min-width: 0; }
+  .coin { flex: 1; padding: 3px 9px 4px; background: var(--blue); color: var(--white); font: 400 12px/1.15 'Fraunces', serif; white-space: nowrap; border-radius: 12px; }
+  .coin b { display: block; font: 400 19px/1 'Lilita One', sans-serif; color: var(--yellow); }
+  .views { display: flex; gap: 6px; }
+  .view { font: 400 14px/1.1 'Lilita One', sans-serif; letter-spacing: .03em; padding: 5px 11px; background: var(--navy); color: var(--lime); cursor: pointer; }
+  .view small { display: block; font: 11px/1.2 'Fraunces', serif; letter-spacing: 0; color: var(--white); opacity: .85; }
+  .view[aria-pressed="true"] { background: var(--teal); color: var(--yellow); }
+  .view.ping { animation: pulse 1.2s infinite; }
+  #sendoff { width: 100%; font: 400 20px/1.1 'Lilita One', sans-serif; letter-spacing: .04em; padding: 9px 12px; background: var(--yellow); color: var(--navy); cursor: pointer; animation: pulse 1.3s infinite; }
+  #sendoff small { display: block; font: 12.5px/1.2 'Fraunces', serif; letter-spacing: 0; }
+
+  #chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 9px 0 4px; }
+  .chip { font: 12.5px/1 'Fraunces', serif; padding: 4px 8px 5px; background: var(--navy); border-radius: 10px; color: var(--white); white-space: nowrap; }
+  .chip b { font: 400 13px/1 'Lilita One', sans-serif; color: var(--yellow); letter-spacing: .02em; }
+  #log { min-height: 4.2em; margin: 6px 0 0; color: var(--white); font-size: 15px; }
+  #log.flash { animation: logIn .5s; }
+  @keyframes logIn { from { opacity: .2; transform: translateY(3px); } }
+  @media (max-width: 760px) {
+    #chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 7px 0 2px; }
+    #log { font-size: 14px; line-height: 1.32; min-height: 5.3em; margin-top: 4px; }
+    .coin { font-size: 11px; padding: 2px 7px 3px; } .coin b { font-size: 17px; }
+    .view { padding: 4px 8px; font-size: 13px; } .view small { display: none; }
+    canvas { border-radius: 14px; }
+  }
+
+  aside { display: flex; flex-direction: column; gap: 9px; }
+  @media (min-width: 761px) { aside { position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow-y: auto; scrollbar-width: thin; padding: 0 5px 6px 0; } }
+  aside h2 { font: 400 21px/1 'Lilita One', sans-serif; letter-spacing: .03em; margin: 2px 0 0; color: var(--yellow); display: flex; align-items: baseline; gap: 8px; }
+  #afford { color: var(--lime); font: 14px/1 'Fraunces', serif; }
+  #tabs { display: flex; gap: 5px; }
+  .tab { position: relative; flex: 1; font: 400 14px/1.1 'Lilita One', sans-serif; letter-spacing: .03em; padding: 6px 4px 7px; background: var(--navy); color: var(--lime); cursor: pointer; border-radius: 12px; }
+  .tab[aria-selected="true"] { background: var(--teal); color: var(--yellow); }
+  .tab i { font: 12px/1 'Fraunces', serif; font-style: normal; color: var(--white); }
+  .tab.dot::after { content: ''; position: absolute; top: -3px; right: -2px; width: 11px; height: 11px; border-radius: 50%; background: var(--yellow); box-shadow: 0 2px 0 var(--sh); }
+  #shop { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .up { position: relative; min-width: 0; text-align: left; color: var(--navy); background: var(--lime); padding: 7px 9px 7px; cursor: pointer; font: inherit; }
+  .up b { display: block; font: 400 15.5px/1.1 'Lilita One', sans-serif; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up span { display: block; font: 600 13px/1.2 'Fraunces', serif; color: var(--teal); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up.tales { background: var(--yellow); }
+  .up.wishes { background: var(--white); }
+  .up.silly { background: var(--green); }
+  .up.silly span { color: var(--navy); }
+  .up[aria-disabled="true"] { background: var(--blue); color: var(--white); cursor: default; }
+  .up[aria-disabled="true"] span { color: var(--lime); }
+  .up.max { background: var(--navy); color: var(--lime); cursor: default; }
+  .up.max span { color: var(--white); }
+  .up.new { animation: pulse 1.2s infinite; }
+  .up.new::after { content: 'new'; position: absolute; top: -6px; right: -3px; font: 400 12px/1 'Lilita One', sans-serif; background: var(--white); color: var(--teal); padding: 2px 6px 3px; border-radius: 8px; box-shadow: 0 2px 0 var(--sh); }
+  @keyframes pulse { 50% { box-shadow: inset 2px 3px 0 rgba(255, 255, 255, .28), inset -2px -4px 0 rgba(32, 21, 51, .25), 0 4px 0 var(--sh), 0 0 0 5px rgba(252, 246, 96, .55); } }
+  #bought summary { cursor: pointer; font: 400 16px/1 'Lilita One', sans-serif; letter-spacing: .03em; color: var(--lime); }
+  #boughtList { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .bought { font: 400 13px/1 'Lilita One', sans-serif; max-width: 134px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 5px 8px 6px; background: var(--blue); color: var(--white); cursor: help; border-radius: 10px; }
+  .bought.silly { background: var(--teal); color: var(--yellow); }
+
+  #tip { position: fixed; z-index: 50; width: 256px; box-sizing: border-box; padding: 11px 13px 10px; background: var(--white); color: var(--navy); border-radius: 18px; box-shadow: inset -3px -5px 0 rgba(37, 77, 112, .18), 0 6px 0 var(--sh), 0 0 0 3px var(--teal); pointer-events: none; font-size: 14px; line-height: 1.35; }
+  #tip h3 { margin: 0 0 3px; font: 400 19px/1.05 'Lilita One', sans-serif; letter-spacing: .02em; color: var(--teal); }
+  #tip p { margin: 4px 0 0; }
+  #tip .now { font: 400 14.5px/1.25 'Lilita One', sans-serif; color: var(--blue); letter-spacing: .01em; }
+  #tip .joke { color: var(--teal); font-weight: 600; }
+  #tip .price { font: 400 15px/1.2 'Lilita One', sans-serif; }
+
+  #ending { margin-top: 18px; padding: 16px 20px 18px; background: var(--white); color: var(--navy); border-radius: 22px; box-shadow: inset -4px -6px 0 rgba(37, 77, 112, .18), 0 6px 0 var(--sh); }
+  #ending h2 { font: 400 30px/1.1 'Lilita One', sans-serif; margin: 0 0 6px; color: var(--teal); }
+  #ending p { margin: 7px 0; max-width: 66ch; }
+  #endStats { font: 400 16px/1.3 'Lilita One', sans-serif; color: var(--blue); }
+  #shareBtn, #againBtn { font: 400 19px/1 'Lilita One', sans-serif; letter-spacing: .03em; padding: 10px 17px 11px; border: 0; border-radius: 14px; background: var(--green); color: var(--white); cursor: pointer; margin: 6px 8px 0 0; box-shadow: inset 2px 3px 0 rgba(255, 255, 255, .28), inset -2px -4px 0 rgba(32, 21, 51, .25), 0 4px 0 var(--sh); }
+  #againBtn { background: var(--blue); }
+  @media (prefers-reduced-motion: reduce) { .up.new, #sendoff, .view.ping, #log.flash { animation: none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "@strudel/web": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/core": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/webaudio": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/soundfonts": "/shared/lib/@strudel/soundfonts@1.3.0/index.mjs"
+} }
+</script>
+<!-- Source shapes, re-modelled as clay in art.mjs: art/mdi--balloon.svg art/mdi--trumpet.svg art/mdi--fire-truck.svg art/mdi--smoke-detector.svg art/mingcute--spatula-fill.svg -->
+<script src="/shared/daily.js" data-day="54" data-credits data-why></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Flash in the Pan</h1>
+    <p class="sub">Table Nine, Crumble · one breakfast only</p>
+  </header>
+  <div class="game">
+    <main>
+      <div class="meters">
+        <div class="meter" id="legMeter" hidden>
+          <b>LEGACY</b><span id="legTxt"></span>
+          <div class="bar" role="progressbar" aria-label="Townsfolk of Crumble who will remember" aria-valuemin="0" aria-valuemax="8000"><i id="legBar"></i></div>
+        </div>
+        <button id="sendoff" class="clay" type="button" hidden>BEGIN THE SEND-OFF<small>All of Crumble will remember. Rather more than all, in fact.</small></button>
+        <div class="meter" id="clearMeter">
+          <b id="clearLbl">BREAKFAST</b><span id="clearTxt"></span>
+          <div class="bar" role="progressbar" aria-label="Time left before the table is cleared" aria-valuemin="0" aria-valuemax="100"><i id="clearBar"></i></div>
+        </div>
+        <div class="row">
+          <div class="purse">
+            <div class="coin clay" id="cGasps">gasps<b class="num">0</b></div>
+            <div class="coin clay" id="cTales" hidden>tales<b class="num">0</b></div>
+            <div class="coin clay" id="cWishes" hidden>wishes<b class="num">0</b></div>
+          </div>
+          <div class="views" id="views" hidden>
+            <button class="view clay" id="vTable" type="button" aria-pressed="true">THE TABLE<small></small></button>
+            <button class="view clay" id="vRoom" type="button" aria-pressed="false">BACK ROOM<small></small></button>
+          </div>
+        </div>
+      </div>
+      <canvas id="stage" tabindex="0" aria-label="Table Nine. Pancakes come off the griddle onto a board on the left; drag one onto the plate on the right and the knife strikes the fork to set it alight."></canvas>
+      <div id="chips"></div>
+      <p id="log" aria-live="polite"></p>
+    </main>
+    <aside id="side">
+      <h2 id="shopHead" hidden>Upgrades <span id="afford"></span></h2>
+      <div id="tabs" role="tablist" hidden></div>
+      <div id="shop"></div>
+      <details id="bought" hidden><summary>Bought · 0</summary><div id="boughtList"></div></details>
+    </aside>
+  </div>
+  <section id="ending" hidden>
+    <h2>Too good to eat off</h2>
+    <p>It asked for one thing: to outlast its breakfast. <span id="endCount">Crumble has 8,000 residents and now records rather more birthdays than that a year, nearly all of them here.</span> Breakfast is served until dark. The smoke alarm has a hat.</p>
+    <p>So the last Clearing was done properly. The fire brigade led, sirens off. The spoons carried torches. Cordelia Crisp conducted, and has still not been told it was never a candle. They walked the place setting the length of the high street to the China Cabinet, which is where good china goes: to be admired through glass, and never meet a pancake again.</p>
+    <p>It is the only place setting on record to survive a Clearing. It has a view of Table Nine. Every morning out there a new knife strikes a new fork, and the room gasps, and inside the cabinet a plate goes very still, like an actor hearing somebody else get the laugh. That, the narrator regrets to report, is what a legacy looks like from the inside.</p>
+    <p id="endStats"></p>
+    <button id="shareBtn" type="button">Share result</button>
+  </section>
+</div>
+<div id="tip" hidden></div>
+<script type="module">
+import { createAudio, scale } from '/shared/kit/audio.mjs';
+import { createMusic } from '/shared/kit/music.mjs';
+import { createSoundtrack } from './music.mjs';
+import * as Sprites from '/shared/kit/sprites.mjs';
+import * as E from './economy.mjs';
+import * as Art from './art.mjs';
+const { PAL, LAY } = Art, { UP, TUNE, KINDS } = E;
+
+const $ = id => document.getElementById(id);
+const KEY = window.DailyGame ? DailyGame.storageKey('save') : 'di:54:save';
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- save ----------
+let S = Object.assign(E.fresh(), { seen: {}, isNew: {}, told: {}, boughtOpen: false, tab: 'gasps', view: 'table' });
+let bare = false;   // a save that is only { ended: true }: show the finished world
+try {
+  const raw = localStorage.getItem(KEY);
+  if (raw) {
+    const got = JSON.parse(raw), base = E.fresh();
+    bare = !!got.ended && got.lit == null;
+    if (bare) S = Object.assign(S, E.fullWorld(), { tab: 'tales' });
+    else {
+      S = Object.assign(S, got);
+      S.lv = Object.assign(base.lv, got.lv || {});
+      S.job = Object.assign(base.job, got.job || {});
+      for (const k of ['seen', 'isNew', 'told']) S[k] = Object.assign({}, got[k] || {});
+      S.board = Array.isArray(got.board) ? got.board.filter(k => KINDS[k]).slice(0, TUNE.boardCap) : [];
+      S.stacks = Array.isArray(got.stacks) ? got.stacks.filter(s => s && typeof s.need === 'number') : [];
+      while (E.idle(S) < 0) { const j = E.JOBS.find(j => S.job[j] > 0); if (!j) break; S.job[j]--; }
+      if (!S.room) { S.job.candle = 0; S.view = 'table'; }
+    }
+  }
+} catch (e) {}
+if (!S.lit && !S.svc && !S.board.length) S.board = [0, 0, 0];
+const save = () => { try { S.last = Date.now(); localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+// ---------- words ----------
+const int = v => Math.floor(v + 1e-6).toLocaleString('en-US');
+const one = v => (Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : v.toFixed(1));
+const two = v => (v >= 10 ? one(v) : v.toFixed(2).replace(/0$/, ''));
+const arrow = (a, b) => `${a} → ${b}`;
+const mmss = s => { s = Math.max(0, Math.ceil(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+const clock = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return h ? `${h}h${String(m).padStart(2, '0')}m` : `${m}m${String(Math.floor(s % 60)).padStart(2, '0')}s`; };
+const CUR = { gasps: 'gasps', tales: 'tales', wishes: 'wishes' };
+const menuNames = (S, d) => E.pool(S, d).map(k => KINDS[k].name).join(' · ');
+const startTxt = (S, d) => `Flame ${E.startLv(S, 'flame', d)} · Griddle ${E.startLv(S, 'griddle', d)} · Menu ${E.startLv(S, 'menu', d)}`;
+
+const TEXT = {
+  flame: { does: 'Strike harder. A bigger flame gets a bigger gasp out of every pancake.',
+    now: (S, n) => `Every pancake ×${arrow(one(E.flameMult(S)), one(E.flameMult(S, { flame: n })))} gasps`,
+    joke: 'The flame can now be seen from the car park. The car park has started to gasp.' },
+  griddle: { does: 'Turn the griddle up. Pancakes come off it faster.',
+    now: (S, n) => `A pancake every ${arrow(two(E.griddleEvery(S)) + 's', two(E.griddleEvery(S, { griddle: n })) + 's')}`,
+    joke: 'The cook has not been consulted. At this altitude the cook is a rumour.' },
+  menu: { does: 'A fancier pancake joins the board, worth more gasps, and the plainest one retires.',
+    now: (S, n) => `${KINDS[n].name} joins, worth ${KINDS[n].v} (best so far ${KINDS[n - 1].v})`,
+    joke: 'Nobody asks what it tastes like on fire. Smoky. They all taste smoky.' },
+  notes: { does: 'Read Cordelia’s notes upside down. Her pick is worth even more.',
+    now: (S, n) => `Cordelia’s pick ×${arrow(one(E.matchMult(S)), one(E.matchMult(S, { notes: n })))} gasps`,
+    joke: 'The notes say “theatrical.” It is not clear this is a complaint.' },
+  long: { does: 'The tales bring people in, so the café serves breakfast longer before the Clearing.',
+    now: (S, n) => `Breakfast lasts ${arrow(mmss(E.svcLen(S)), mmss(E.svcLen(S, { long: n })))}`,
+    joke: 'Breakfast now ends at an hour most authorities would call lunch.' },
+  spoon: { does: 'A teaspoon heard the tales and came to help. It waits in the Drawer under the table: drag it to a job. Flip speeds the griddle; Carry lights pancakes for you.',
+    now: (S, n) => `Spoons ${arrow(S.lv.spoon, n)} · a flipper: griddle +${Math.round(TUNE.flipSpoon * 100)}% · a carrier: a pancake every ${TUNE.carry}s`,
+    joke: 'It has no experience with fire. It has a great deal of enthusiasm, which near fire is the same hazard.' },
+  word: { does: 'People retell it better. Every breakfast leaves more tales behind.',
+    now: (S, n) => `Tales from a breakfast ×${arrow(one(E.wordMult(S)), one(E.wordMult(S, { word: n })))}`,
+    joke: 'In the latest version the flame was nine feet tall and spoke French.' },
+  hand: { does: 'Each new place setting is laid already knowing some of it: free levels at the start of every breakfast.',
+    now: (S, n) => `Starts with ${startTxt(S)} → ${startTxt(S, { hand: n })}`,
+    joke: 'Nobody teaches a fork. It arrives knowing, like a duckling, only on fire.' },
+  trained: { does: 'The carrying spoons learn to read Cordelia. They bring her pick to the plate first.',
+    now: S => `Carried pancakes: whatever is nearest → Cordelia’s pick first (×${one(E.matchMult(S))}, and it counts toward her stars)`,
+    joke: 'They watch her pencil. When it stops, they run.' },
+  curtains: { does: 'Tiny curtains for the plate.', joke: 'It has always felt the table lacked a proscenium. The curtains do not close. Nothing here has ever wanted them to.' },
+  birthday: { does: 'A birthday, at the next table along.', joke: 'The next table is singing to someone in a paper hat. A lit pancake goes past at that exact moment. Cordelia Crisp writes something down.' },
+  alarm: { does: 'A smoke alarm for the ceiling, as the insurers suggested.', joke: 'It goes off every forty seconds. The regulars have learned to clap on the beat.' },
+  brigade: { does: 'A loyalty card for the fire brigade, and somewhere to park the engine.', joke: 'Tenth call-out free. They come most mornings now, sirens off, and order the lemon.' },
+  plaque: { does: 'A brass plaque for the table edge: ON THIS SPOT.', joke: 'The rest is to be engraved later, when it is clearer what happened on this spot. The place setting has suggestions.' },
+  stand: { does: 'A display stand, the kind good china sits on.', joke: 'It is marked “for later.” The plate looks at it the way you would look at a very comfortable chair with a lock on it.' },
+  match: { does: 'A longer match reaches more of the candle. Every finished stack is worth more wishes.',
+    now: (S, n) => `Wishes ×${arrow(one(E.wishMult(S)), one(E.wishMult(S, { match: n })))} · a full stack of ${E.maxCandles(S)}: ${arrow(two(E.wishFor(S, E.maxCandles(S))), two(E.wishFor(S, E.maxCandles(S), { match: n })))}`,
+    joke: 'The match is now longer than the person holding it. This has been described as “festive.”' },
+  tall: { does: 'Guests bring taller stacks with room for more candles. A stack with more candles is worth more wishes for each one.',
+    now: (S, n) => `Up to ${arrow(E.maxCandles(S), E.maxCandles(S, { tall: n }))} candles · a wish per candle, on average ${arrow(two(E.avgWish(S)), two(E.avgWish(S, { tall: n })))}`,
+    joke: 'Nobody is checking ages. A man of fifty has nine candles and no questions.' },
+  chairs: { does: 'Another chair at the long table: one more birthday going at once.',
+    now: (S, n) => `Birthdays at a time ${arrow(E.seats(S), E.seats(S, { chairs: n }))}`,
+    joke: 'The chair was borrowed from Table Nine. Table Nine has been told.' },
+  banner: { does: 'A banner: HAPPY BIRTHDAY, and then a blank.', joke: 'The blank saves time. The staff point at it, and then at you.' },
+  balloons: { does: 'Balloons, kept well back.', joke: 'They are tied at the far ends of the room. Everything else in here is on fire.' },
+  alarmhat: { does: 'A party hat for the smoke alarm.', joke: 'It still goes off. It now seems to mean it kindly.' },
+  pell: { does: 'Mr. Pell’s third birthday this week.', joke: 'He wears all three hats. “You only turn thirty-nine once,” he says, on the third occasion.' },
+};
+const OPENING = 'You are a place setting, a dramatic species that lives for one breakfast. You would like to be remembered. Drag a pancake onto your plate and set it alight.';
+const IDLE = [
+  'The place setting does not migrate. It waits for breakfast to come to it, and breakfast, so far, always has.',
+  'Note the fork, held away from the body. This is display behaviour. There is nobody to display to. It displays anyway.',
+  'A pancake has no natural defences. It has syrup, which is the opposite.',
+  'Somewhere below the table a napkin has fallen. It will not be recovered. Nature is not sentimental.',
+  'The knife strikes the fork: a spark. No other tableware has learned this, or wanted to.',
+  'In the wild a gasp lasts under a second. Retold, it can last for years, and gets a little bigger each time.',
+  'Every place setting believes it is the first to think of fire. So far, every one has been right.',
+  'The Hand is not a predator. It simply arrives at the end, as hands do.',
+  'Observe the plate: quite still, quite round, entirely convinced of an audience.',
+  'A place setting cannot have a birthday. It is here for one breakfast. It has not noticed what it is missing.',
+];
+const IDLE_CRITIC = [
+  'Cordelia Crisp has not blinked since the lemon. A critic can go a whole sitting on one blink.',
+  'The critic is an apex diner. She has no predators, only deadlines.',
+];
+const IDLE_SPOON = [
+  'Teaspoons are a social species. A lone teaspoon will stand beside a sugar bowl for hours, hoping.',
+  'A spoon in the Drawer is not idle. It is resting. Ask it.',
+];
+const IDLE_ROOM = [
+  'The Back Room. Forty-one people are turning a year older at once. Statistically this should happen less.',
+  'Crumble’s registrar has stopped writing birthdays down and started writing “see café.”',
+  'A guest blows out the candles and wishes. The wish is to come back tomorrow. It is, the narrator notes, their birthday tomorrow as well.',
+];
+const RAVE = 'CRISP ON SUNDAY: “They bring your pancake with a candle in it, alight. Charming. It must have been somebody’s birthday. Go on yours.” It was never a candle. All of Crumble has a birthday coming, though, and the Back Room opens for them: it has its own flame.';
+
+// ---------- audio ----------
+const A = createAudio({ sfxTrim: 1, musicTrim: 23 });
+const N = scale('hirajoshi', 57);
+let lastAuto = 0, lastCandle = 0;
+const sfx = {
+  light() { A.noiseHit('whoosh', { vol: 0.1, dur: 0.22 }); A.tone({ type: 'pluck', freq: N(5 + Math.floor(Math.random() * 3)), dur: 0.13, vol: 0.47 }); },
+  pick() { A.noiseHit('whoosh', { vol: 0.2, dur: 0.3 }); A.tone({ type: 'pluck', freq: N(7), dur: 0.13, vol: 0.5 }); A.tone({ type: 'bell', freq: N(10), dur: 0.2, vol: 0.34, at: A.now + 0.07 }); A.tone({ type: 'bell', freq: N(12), dur: 0.26, vol: 0.3, at: A.now + 0.15 }); },
+  star() { [5, 7, 8, 10, 12].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 0.22, vol: 0.3, at: A.now + i * 0.07 })); },
+  back() { A.tone({ type: 'triangle', freq: N(0), dur: 0.1, vol: 0.5, glide: 0.8, cutoff: 900 }); },
+  carry() { lastAuto = A.now; A.tone({ type: 'pluck', freq: N([0, 2, 3, 5][Math.floor(Math.random() * 4)] + 5), dur: 0.13, vol: 0.5, cutoff: 2600 }); },
+  candle() { lastCandle = A.now; A.tone({ type: 'bell', freq: N(8 + Math.floor(Math.random() * 4)), dur: 0.12, vol: 0.42 }); },
+  wish() { A.noiseHit('whoosh', { vol: 0.1, dur: 0.25 }); [7, 10, 12].forEach((d, i) => A.tone({ type: 'keys', freq: N(d), dur: 0.12, vol: 0.18, at: A.now + i * 0.07 })); },
+  spoon() { A.tone({ type: 'pluck', freq: N(9), dur: 0.08, vol: 0.62 }); A.tone({ type: 'pluck', freq: N(12), dur: 0.08, vol: 0.5, at: A.now + 0.06 }); },
+  buy() { [5, 7, 9].forEach((d, i) => A.tone({ type: 'keys', freq: N(d), dur: 0.1, vol: 0.15, at: A.now + i * 0.07 })); },
+  unlock() { A.tone({ type: 'bell', freq: N(10), dur: 0.25, vol: 0.32 }); A.tone({ type: 'bell', freq: N(12), dur: 0.3, vol: 0.32, at: A.now + 0.12 }); },
+  clear() { A.noiseHit('whoosh', { vol: 0.12, dur: 0.6 }); [12, 10, 8, 7, 5].forEach((d, i) => A.tone({ type: 'keys', freq: N(d), dur: 0.16, vol: 0.13, at: A.now + 0.1 + i * 0.13 })); A.tone({ type: 'bell', freq: N(5), dur: 0.6, vol: 0.2, at: A.now + 0.85 }); },
+  begin() { A.tone({ type: 'keys', freq: N(5), dur: 0.12, vol: 0.26 }); A.tone({ type: 'keys', freq: N(8), dur: 0.16, vol: 0.26, at: A.now + 0.12 }); },
+  room() { [5, 7, 8, 10, 12, 15].forEach((d, i) => A.tone({ type: i % 2 ? 'bell' : 'keys', freq: N(d), dur: 0.2, vol: 0.19, at: A.now + i * 0.1 })); },
+  away() { A.tone({ type: 'bell', freq: N(7), dur: 0.3, vol: 0.4 }); A.tone({ type: 'bell', freq: N(10), dur: 0.4, vol: 0.4, at: A.now + 0.15 }); },
+  finale() {
+    const seq = [5, 7, 8, 10, 8, 7, 5, 7, 10, 12, 13, 12, 15];
+    seq.forEach((d, i) => A.tone({ type: i % 4 === 3 ? 'bell' : 'keys', freq: N(d), dur: 0.26, vol: 0.13, at: A.now + i * 0.22 }));
+    [0, 3, 5, 8].forEach(d => A.tone({ type: 'pad', freq: N(d), dur: 2.6, vol: 0.07, attack: 0.5, release: 1.6, at: A.now + 3 }));
+    [10, 13, 15].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 0.9, vol: 0.12, at: A.now + 3.3 + i * 0.3 }));
+  },
+};
+if (location.search.includes('debug')) window.__game = { A, sfx, long: ['finale'], S: () => S, E, light: i => doLight(i), candle: i => doCandle(i) };
+
+let music = null, soundtrack = null;
+const phaseKey = () => (S.ended ? 'end' : (E.legacy(S) >= TUNE.goal * 0.7 ? 'allday' : S.room ? 'party' : 'table'));
+function song() {
+  soundtrack ??= createSoundtrack(music.strudel);
+  return soundtrack(phaseKey());
+}
+createMusic(A, { soundfonts: true, song }).then(m => { music = m; music.update(); }).catch(e => console.warn('music', e));
+let lastPhase = phaseKey();
+const musicCheck = () => { const p = phaseKey(); if (p !== lastPhase) { lastPhase = p; if (music) music.update(); } };
+
+// ---------- log ----------
+let lastSay = 0, holdUntil = 0;
+function say(text, hold = 0) {
+  const el = $('log'); el.textContent = text; lastSay = performance.now(); holdUntil = lastSay + hold * 1000;
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+// Before the first pancake the opening line stays put; a hint is added after it.
+const hint = text => say(S.drops === 0 && S.svc === 0 ? `${OPENING} (${text})` : text);
+const quiet = (ms = 9000) => performance.now() - lastSay > ms && performance.now() > holdUntil;
+
+// ---------- tooltip ----------
+const tip = $('tip');
+let tipOwner = null, armed = null, lastPointer = 'mouse';
+document.addEventListener('pointerdown', e => { lastPointer = e.pointerType; if (tipOwner && !e.target.closest?.('button')) hideTip(); }, true);
+function showTip(el, html) {
+  tipOwner = el; tip.innerHTML = html; tip.hidden = false;
+  const r = el.getBoundingClientRect(), side = $('side').getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+  let x, y;
+  if (innerWidth > 760 && el.closest('#side')) { x = side.left - tw - 14; y = r.top; }
+  else if (innerWidth > 760) { x = Math.min(r.left, innerWidth - tw - 8); y = r.bottom + 12; }
+  else { x = Math.max(8, Math.min(r.left, innerWidth - tw - 8)); y = r.top - th - 12; if (y < 50) y = r.bottom + 12; }
+  tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, Math.min(y, innerHeight - th - 8)) + 'px';
+}
+function hideTip() { tipOwner = null; armed = null; tip.hidden = true; }
+function wire(el, html, act, { once = false } = {}) {
+  const show = () => showTip(el, html());
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
+  el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && tipOwner === el) hideTip(); });
+  el.addEventListener('focus', show);
+  el.addEventListener('blur', () => { if (tipOwner === el) hideTip(); });
+  el.addEventListener('click', () => {
+    if (lastPointer === 'touch' && armed !== el && !(once && wire.told.has(el.id))) { wire.told.add(el.id); show(); armed = el; return; }
+    if (act) act();
+    if (tipOwner === el && !el.hidden) show(); else if (tipOwner === el) hideTip();
+  });
+}
+wire.told = new Set();
+const tipHtml = (name, parts) => `<h3>${name}</h3>` + parts.filter(Boolean).join('');
+
+// ---------- shop ----------
+const cells = new Map();
+const isOne = id => UP[id].max === 1;
+const price = (id, c = E.cost(S, id)) => `${int(c)} ${CUR[UP[id].cur]}`;
+function tipFor(id, owned) {
+  const u = UP[id], t = TEXT[id], lv = S.lv[id], maxed = lv >= u.max;
+  const reset = u.cur === 'gasps' ? '<p>Lasts this breakfast. The Clearing takes it with the table.</p>' : '';
+  if (isOne(id)) return tipHtml(u.name, [`<p>${t.does}</p>`, t.now && !owned ? `<p class="now">${t.now(S, 1)}</p>` : '', `<p class="joke">${t.joke}</p>`, owned ? '' : `<p class="price">Price: ${price(id)}${u.silly ? ' · does nothing useful' : ''}</p>`]);
+  return tipHtml(`${u.name}${lv ? ` · ${lv}` : ''}`, [`<p>${t.does}</p>`,
+    maxed ? '<p class="now">As far as it goes.</p>' : `<p class="now">${t.now(S, lv + 1)}</p>`, reset,
+    `<p class="joke">${t.joke}</p>`, maxed ? '<p class="price">Done.</p>' : `<p class="price">Price: ${price(id)} · ${lv} of ${u.max}</p>`]);
+}
+function makeCell(id) {
+  const u = UP[id], el = document.createElement('button');
+  el.type = 'button'; el.className = `up clay ${u.cur}` + (u.silly ? ' silly' : '');
+  el.innerHTML = '<b></b><span></span>';
+  const clear = () => { if (S.isNew[id]) { delete S.isNew[id]; el.classList.remove('new'); } };
+  el.addEventListener('pointerenter', clear); el.addEventListener('focus', clear);
+  wire(el, () => tipFor(id, false), () => buy(id));
+  $('shop').append(el);
+  const c = { el }; cells.set(id, c);
+  return c;
+}
+function buy(id) {
+  A.unlock();
+  const u = UP[id], t = TEXT[id];
+  if (S.lv[id] >= u.max) return;
+  const effect = t.now ? t.now(S, S.lv[id] + 1) : '';
+  if (!E.buy(S, id)) return;
+  delete S.isNew[id]; sfx.buy();
+  const first = S.lv[id] === 1 && !S.told['b_' + id];
+  S.told['b_' + id] = 1;
+  if (u.silly) say(t.joke, 6);
+  else say(`${u.name}. ${effect}.${first ? ' ' + t.joke : ''}`, first ? 5 : 0);
+  if (id === 'spoon') { if (!S.told.spoonCue) spoonCue = true; }
+  refresh(); save();
+}
+const TABS = ['gasps', 'tales', 'wishes'];
+const tabOpen = c => c === 'gasps' || (c === 'tales' ? S.svc >= 1 || S.talesEver > 0 : S.room);
+const tabEls = {};
+for (const c of TABS) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'tab clay'; b.setAttribute('role', 'tab'); b.hidden = true;
+  b.addEventListener('click', () => { S.tab = c; hideTip(); refresh(); save(); });
+  $('tabs').append(b); tabEls[c] = b;
+}
+function refreshShop() {
+  const afford = { gasps: 0, tales: 0, wishes: 0 }, fresh = { gasps: false, tales: false, wishes: false };
+  let shown = 0, chime = false;
+  if (!tabOpen(S.tab)) S.tab = 'gasps';
+  for (const id of E.UP_IDS) {
+    const u = UP[id], cost = E.cost(S, id), done = S.lv[id] >= u.max, owned = isOne(id) && done;
+    if (!S.seen[id] && !done && E.isOpen(S, id) && S[u.cur] >= cost * 0.5) { S.seen[id] = 1; S.isNew[id] = 1; chime = true; }
+    const vis = !!S.seen[id] && !owned;
+    let c = cells.get(id);
+    if (!vis) { if (c) c.el.hidden = true; continue; }
+    c ||= makeCell(id);
+    shown++;
+    const can = !done && S[u.cur] + 1e-6 >= cost;
+    if (can) afford[u.cur]++;
+    if (S.isNew[id]) fresh[u.cur] = true;
+    c.el.hidden = u.cur !== S.tab;
+    c.el.setAttribute('aria-disabled', can ? 'false' : 'true');
+    c.el.classList.toggle('new', !!S.isNew[id]);
+    c.el.classList.toggle('max', done);
+    const sub = done ? `max · ${S.lv[id]}` : isOne(id) ? `${int(cost)}${u.silly ? ' · silly' : ''}` : `${int(cost)}${S.lv[id] ? ' · ' + S.lv[id] : ''}`;
+    if (c.name !== u.name) { c.el.firstChild.textContent = u.name; c.name = u.name; }
+    if (c.sub !== sub) { c.el.lastChild.textContent = sub; c.sub = sub; }
+  }
+  const open = TABS.filter(tabOpen), total = afford.gasps + afford.tales + afford.wishes;
+  $('shopHead').hidden = !shown;
+  $('tabs').hidden = !shown || open.length < 2;
+  for (const c of TABS) {
+    const b = tabEls[c]; b.hidden = !tabOpen(c);
+    b.setAttribute('aria-selected', c === S.tab ? 'true' : 'false');
+    b.classList.toggle('dot', fresh[c] && c !== S.tab);
+    const h = `${c[0].toUpperCase() + c.slice(1)} <i>${afford[c] || ''}</i>`;
+    if (b._h !== h) { b.innerHTML = h; b._h = h; }
+  }
+  $('afford').textContent = shown ? (total ? `· ${total} affordable` : '· saving up') : '';
+  if (chime) sfx.unlock();
+  const got = E.UP_IDS.filter(id => isOne(id) && S.lv[id] >= 1);
+  const shelf = $('bought');
+  shelf.hidden = !got.length;
+  const sig = got.join();
+  if (shelf.dataset.sig !== sig) {
+    shelf.dataset.sig = sig;
+    shelf.querySelector('summary').textContent = `Bought · ${got.length}`;
+    const list = $('boughtList'); list.textContent = '';
+    for (const id of got) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'bought clay' + (UP[id].silly ? ' silly' : '');
+      b.textContent = UP[id].name;
+      wire(b, () => tipFor(id, true), null);
+      list.append(b);
+    }
+  }
+}
+$('bought').open = !!S.boughtOpen;
+$('bought').addEventListener('toggle', () => { S.boughtOpen = $('bought').open; save(); });
+
+// ---------- views, and the send-off ----------
+function setView(v) { if (v === 'room' && !S.room) return; S.view = v; drag = null; S.told.roomSeen = S.told.roomSeen || v === 'room'; refresh(); save(); }
+wire($('vTable'), () => tipHtml('The Table', ['<p>Table Nine. Drag pancakes onto the plate for gasps. It is cleared when breakfast ends, and the gasps become tales.</p>', '<p class="now">It keeps going while you are in the Back Room: carrying spoons light what they can.</p>']), () => setView('table'), { once: true });
+wire($('vRoom'), () => tipHtml('The Back Room', ['<p>Birthdays. Drag the flame onto a stack to light a candle; light them all and the guest makes a wish.</p>', '<p class="now">Wishes are never cleared. It keeps going while you are at the Table if spoons are on Candles.</p>']), () => setView('room'), { once: true });
+wire($('sendoff'), () => tipHtml('The Send-off', [
+  '<p>The last Clearing, done properly: a parade down the high street, carrying the place setting to the China Cabinet.</p>',
+  '<p class="now">This ends the game. There is no hurry: the meter will go on past full.</p>',
+  '<p class="joke">Good china is too precious to eat off. Everybody knows that. Nobody has told the plate.</p>']), () => {
+  A.unlock();
+  if (!E.sendOff(S)) return;
+  hideTip(); end(false);
+}, { once: true });
+
+// ---------- stage ----------
+const cv = $('stage'), ctx = cv.getContext('2d');
+const W = Art.W, H = Art.H;
+let narrow = false;
+function layout() {
+  const w = cv.clientWidth || 720, dpr = Math.min(2, devicePixelRatio || 1);
+  narrow = w < 520;
+  cv.width = Math.round(w * dpr); cv.height = Math.round(w * H / W * dpr);
+}
+let T = 0, drag = null, onPlate = null, strike = 0, mood = '', moodT = 0, wantPop = 0, clearing = null, spoonCue = false, flash = 0;
+const floats = [];
+const ts = () => (narrow ? 1.7 : 1);
+const float = (text, x, y, color = PAL.white, size = 17) => { if (floats.length < 24) floats.push({ text, x, y, t: 0, color, size }); };
+const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+const inStrip = p => E.spoons(S) > 0 && p.y >= LAY.strip - 6;
+const overPlate = p => Math.hypot(p.x - LAY.plate.x, (p.y - LAY.plate.y) * 1.1) < LAY.plate.r + 34;
+const slotAt = p => { let best = -1, d = 1e9; S.board.forEach((k, i) => { const [sx, sy] = LAY.slots[i], q = Math.hypot((p.x - sx) / 50, (p.y - sy - 4) / 44); if (q < 1 && q < d) { d = q; best = i; } }); return best; };
+const seatAt = (p, r = 78) => { let best = -1, d = 1e9; S.stacks.forEach((s, i) => { const [sx, sy] = LAY.seats[i], q = Math.hypot(p.x - sx, p.y - sy + 14); if (q < r && q < d) { d = q; best = i; } }); return best; };
+const stationOk = id => id && (id !== 'candle' || S.room);
+const countAt = id => (id === 'idle' ? E.idle(S) : S.job[id]);
+
+function doLight(i) {
+  const first = S.drops === 0;
+  const r = E.light(S, i, false, onEvent);
+  if (!r) return null;
+  if (first) say('Whoosh. The room gasps. Gasps buy a bigger flame, on the right. Mind the bar above: when breakfast ends, the table is cleared.', 8);
+  refresh();
+  return r;
+}
+function doCandle(i) {
+  const r = E.candle(S, i, false, onEvent);
+  if (r && !S.told.candle) { S.told.candle = 1; say('A candle, lit. Light every candle on a stack and its guest makes a wish. Wishes are kept: nobody clears the Back Room.', 8); }
+  if (r) refresh();
+  return r;
+}
+cv.addEventListener('pointerdown', e => {
+  e.preventDefault(); A.unlock();
+  if (S.ended || clearing && S.view === 'table' && !inStrip(pos(e))) return;
+  const p = pos(e);
+  try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+  if (inStrip(p)) {
+    const st = Art.stationAt(p.x, p.y);
+    if (stationOk(st)) drag = { type: 'spoon', from: st, has: countAt(st) > 0, x: p.x, y: p.y, x0: p.x, y0: p.y };
+    return;
+  }
+  if (S.view === 'table') {
+    const i = slotAt(p);
+    if (i >= 0) drag = { type: 'cake', idx: i, kind: S.board[i], x: p.x, y: p.y, x0: p.x, y0: p.y };
+    else if (overPlate(p) && S.board.length && quiet(4000)) hint('The plate is ready. The pancakes are on the board to the left: drag one over.');
+  } else {
+    const t = LAY.taper;
+    if (Math.hypot(p.x - t.x, p.y - t.y + 10) < 70) drag = { type: 'flame', x: p.x, y: p.y, x0: p.x, y0: p.y };
+    else if (seatAt(p) >= 0 && quiet(4000)) say('The flame is in the middle of the table. Drag it to the candles.');
+  }
+});
+cv.addEventListener('pointermove', e => { if (drag) { const p = pos(e); drag.x = p.x; drag.y = p.y; } });
+function drop(e) {
+  if (!drag) return;
+  const p = e.type === 'pointercancel' ? { x: -99, y: -99 } : pos(e), d = drag; drag = null;
+  const moved = Math.hypot(p.x - d.x0, p.y - d.y0) > 14;
+  if (d.type === 'cake') {
+    if (overPlate(p) && S.board[d.idx] === d.kind) doLight(d.idx);
+    else { sfx.back(); if (!moved && quiet(3000)) hint('Drag it: pick the pancake up and let go over the plate.'); }
+  } else if (d.type === 'flame') {
+    const i = seatAt(p);
+    if (i >= 0 && doCandle(i)) { /* lit */ } else if (moved) sfx.back();
+  } else if (d.type === 'spoon') {
+    const to = inStrip(p) ? Art.stationAt(p.x, p.y) : null;
+    let ok = false;
+    if (stationOk(to) && to !== d.from && d.has) ok = E.assign(S, d.from, to);
+    else if (to === d.from && !moved && d.from !== 'idle' && E.idle(S) > 0) ok = E.assign(S, 'idle', d.from);   // a tap on a job calls a spoon out of the Drawer
+    else if (to === d.from && !moved && d.from === 'idle' && quiet(3000)) say('Drag a spoon from the Drawer to a job. Or tap a job to call one over.');
+    if (ok) { sfx.spoon(); spoonCue = false; S.told.spoonCue = 1; refresh(); save(); }
+  }
+}
+cv.addEventListener('pointerup', drop); cv.addEventListener('pointercancel', drop);
+// Keyboard: with the scene focused, Space or Enter carries Cordelia's pick (or the nearest pancake) to the plate, or lights the next candle.
+cv.addEventListener('keydown', e => {
+  if ((e.key !== ' ' && e.key !== 'Enter') || e.repeat || S.ended) return;
+  e.preventDefault();
+  if (S.view === 'room') { const i = S.stacks.findIndex(s => s.wait <= 0 && s.need > s.lit); if (i >= 0) doCandle(i); }
+  else if (S.board.length) doLight(Math.max(0, S.board.indexOf(S.want)));
+});
+
+function view() {
+  const dropAt = !drag ? null : drag.type === 'spoon' ? (inStrip(drag) ? Art.stationAt(drag.x, drag.y) : null) : drag.type === 'flame' ? seatAt(drag) : null;
+  return {
+    lv: S.lv, svc: S.svc, pickMult: E.matchMult(S), calm, narrow, critic: E.hasCritic(S), want: S.want, stars: S.stars, wantPop, board: S.board, gAcc: S.gAcc, paused: S.pause > 0,
+    day: S.pause > 0 ? 0 : Math.min(1, S.t / E.svcLen(S)), dragIdx: drag && drag.type === 'cake' ? drag.idx : -1, onPlate, strike, mood, pilot: true,
+    spoons: E.spoons(S), idle: E.idle(S), job: S.job, room: S.room, dropAt, dragFrom: drag && drag.type === 'spoon' && drag.has ? drag.from : null,
+    spoonCue: spoonCue && E.idle(S) > 0, stacks: S.stacks, dragFlame: drag && drag.type === 'flame', clearText: clearing && clearing.text,
+  };
+}
+function cue(from, to, text) {
+  const p = calm ? 0.5 : (T * 0.55) % 1, k = Math.min(1, p / 0.7), e = k * k * (3 - 2 * k);
+  const x = from[0] + (to[0] - from[0]) * e, y = from[1] + (to[1] - from[1]) * e - Math.sin(e * Math.PI) * 40;
+  ctx.strokeStyle = PAL.yellow; ctx.lineWidth = 4; ctx.setLineDash([2, 12]); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(from[0], from[1]); ctx.quadraticCurveTo((from[0] + to[0]) / 2, Math.min(from[1], to[1]) - 80, to[0], to[1]); ctx.stroke(); ctx.setLineDash([]);
+  const q = calm ? 0.5 : (T * 1.2) % 1;
+  ctx.globalAlpha = 1 - q * 0.8; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(from[0], from[1], 46 + q * 12, 30 + q * 10, 0, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
+  Art.drawSprite(ctx, 'hand', x + 16, y + 30, 1.25, -0.3);
+  const size = 19 * (narrow ? 1.5 : 1), w = text.length * size * 0.5 + 28;
+  ctx.fillStyle = PAL.dark; ctx.beginPath(); ctx.roundRect(W / 2 - w / 2, 450 - size, w, size * 2, size); ctx.fill();
+  Art.label(ctx, text, W / 2, 450, { size, color: PAL.yellow, shadow: null });
+}
+function paint(dt) {
+  T += dt;
+  if (strike > 0) strike = Math.max(0, strike - dt * 3.2);
+  if (moodT > 0) { moodT -= dt; if (moodT <= 0) mood = ''; }
+  if (wantPop > 0) wantPop = Math.max(0, wantPop - dt * 3);
+  if (onPlate) { onPlate.t += dt; if (onPlate.t > 0.75) onPlate = null; }
+  ctx.setTransform(cv.width / W, 0, 0, cv.width / W, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  const v = view();
+  if (S.ended && !clearing) { Art.paintParade(ctx, T, v); }
+  else if (S.view === 'room' && !S.ended) {
+    Art.paintRoom(ctx, T, v); Art.paintStrip(ctx, T, v);
+    if (drag && drag.type === 'flame') Art.flame(ctx, drag.x, drag.y - 4, 30, T, 4);
+    if (!S.told.candle && !drag) { const i = S.stacks.findIndex(s => s.wait <= 0 && s.need > s.lit); if (i >= 0) cue([LAY.taper.x, LAY.taper.y - 30], [LAY.seats[i][0], LAY.seats[i][1] - 20], 'drag the flame to a candle'); }
+  } else {
+    if (clearing && clearing.k > 0.45) { v.board = []; v.onPlate = null; v.mood = 'woe'; }
+    Art.paintTable(ctx, T, v); Art.paintStrip(ctx, T, v);
+    if (drag && drag.type === 'cake') {
+      if (overPlate(drag)) { ctx.strokeStyle = PAL.yellow; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(LAY.plate.x, LAY.plate.y, 100, 90, 0, 0, Math.PI * 2); ctx.stroke(); }
+      Art.drawSprite(ctx, 'pancake-' + KINDS[drag.kind].id, drag.x, drag.y - 6, 1.2, 0.08);
+    }
+    if (S.drops === 0 && S.svc === 0 && !drag && S.board.length) cue(LAY.slots[0], [LAY.plate.x, LAY.plate.y], 'drag a pancake onto the plate');
+    if (clearing) Art.paintClearing(ctx, T, clearing.k, v);
+  }
+  if (drag && drag.type === 'spoon' && drag.has) Art.drawSprite(ctx, 'spoon', drag.x, drag.y - 20, 1.25, 0.15);
+  for (let i = floats.length - 1; i >= 0; i--) {
+    const f = floats[i]; f.t += dt;
+    Art.label(ctx, f.text, f.x, f.y - f.t * 34, { size: f.size * ts(), color: f.color, alpha: Math.max(0, 1 - f.t / 1.1) });
+    if (f.t > 1.1) floats.splice(i, 1);
+  }
+  if (clearing) { clearing.k += dt / (clearing.dur || TUNE.pause); if (clearing.k >= 1) clearing = null; }
+  if (flash > 0) { ctx.fillStyle = PAL.white; ctx.globalAlpha = flash * 0.5; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; flash = Math.max(0, flash - dt * 1.5); }
+}
+
+// ---------- the economy, live ----------
+let tally = { cakes: 0, gasps: 0, candles: 0, wishes: 0, t: 0 }, idleT = 0, warned = false;
+function onEvent(type, d) {
+  if (type === 'lit') {
+    if (drag && drag.type === 'cake') { if (d.idx < drag.idx) drag.idx--; else if (d.idx === drag.idx && d.auto) drag = null; }
+    if (d.auto) { tally.cakes++; tally.gasps += d.gasps; }
+    if (S.view !== 'table' || document.hidden) return;
+    onPlate = { kind: d.kind, t: 0, match: d.match }; strike = 1; mood = 'gasp'; moodT = 0.5;
+    float('+' + one(d.gasps), LAY.plate.x + (Math.random() - 0.5) * 60, LAY.plate.y - 96, d.match ? PAL.yellow : PAL.white, d.match ? 24 : 18);
+    if (d.match) { wantPop = 1; float('her pick!', LAY.bubble.x, LAY.bubble.y - 54, PAL.yellow, 16); }
+    if (d.auto) { if (A.now - lastAuto > 0.3) sfx.carry(); } else (d.match ? sfx.pick : sfx.light)();
+  } else if (type === 'star') {
+    sfx.star();
+    say(d.stars === 1 ? `Cordelia Crisp adds a star to her review. Each star means ${Math.round(TUNE.starMult * 100)}% more tales from this breakfast.` : d.stars === 5 ? 'Five stars. Cordelia Crisp closes the notebook. She has run out of scale.' : `A ${['', '', 'second', 'third', 'fourth'][d.stars]} star. She writes it the way one admits a mistake.`, 4);
+  } else if (type === 'candle') {
+    if (d.auto) { tally.candles++; tally.wishes += d.wishes; }
+    if (S.view !== 'room' || document.hidden) return;
+    const [x, y] = LAY.seats[d.seat];
+    if (d.done) { float('+' + two(d.wishes), x, y - 70, PAL.yellow, 20); sfx.wish(); }
+    else if (!d.auto || A.now - lastCandle > 0.3) sfx.candle();
+  } else if (type === 'clear') {
+    const first = d.svc === 1;
+    sfx.clear(); clearing = { k: 0, text: `${int(d.gasps)} gasps  ➜  ${int(d.tales)} tale${d.tales === 1 ? '' : 's'}` };
+    drag = drag && drag.type === 'cake' ? null : drag; warned = false; onPlate = null;
+    if (first) { S.tab = 'tales'; say(`The Clearing. The Hand takes the table, the gasps, and everything they bought. But ${int(d.gasps)} gasps were retold as ${int(d.tales)} tales, and tales are kept. Spend them on the right: a tradition outlasts the table. The Legacy bar counts everyone in Crumble who will remember.`, 14); }
+    else if (d.opened) { S.tab = 'wishes'; sfx.room(); say(RAVE, 16); }
+    else if (d.svc === 2) say(`Cleared again: ${int(d.tales)} tales. The new place setting inherits every tradition, and does not know it. It believes it invented fire this morning.`, 8);
+    else say(`The Clearing. ${int(d.gasps)} gasps, ${d.stars ? d.stars + (d.stars === 1 ? ' star' : ' stars') + ', ' : ''}${int(d.tales)} tales to keep. Place setting number ${int(d.svc + 1)} is laid, already knowing ${E.startLv(S, 'flame') ? 'a little' : 'nothing'}.`, 5);
+    musicCheck(); refresh(); save();
+  } else if (type === 'begin') {
+    sfx.begin();
+    if (d.svc === 1) say('A critic has heard the tales. Cordelia Crisp points at the pancake she wants lit next: light her pick and it is worth triple. Enough picks and she adds a star.', 10);
+  }
+}
+function step(dt) {
+  if (S.ended) return;
+  if (S.drops === 0 && S.svc === 0) return;          // breakfast starts with the first pancake
+  E.tick(S, dt, onEvent);
+  S.time += dt; idleT += dt; tally.t += dt;
+  const left = E.svcLen(S) - S.t;
+  if (!warned && S.svc === 0 && left < 30 && S.pause <= 0) { warned = true; say('In thirty seconds the Hand will clear this table. It is not personal. The gasps go; what people retell is kept.', 8); }
+  if (tally.t > 50) {
+    if ((tally.cakes || tally.candles) && quiet(12000)) {
+      const a = tally.cakes ? `carried ${int(tally.cakes)} pancakes to the plate (+${int(tally.gasps)} gasps)` : '', b = tally.candles ? `lit ${int(tally.candles)} candles (+${two(tally.wishes)} wishes)` : '';
+      say(`The spoons, unprompted, ${[a, b].filter(Boolean).join(' and ')}. Nobody thanked them. Spoons do not expect it.`);
+    }
+    tally = { cakes: 0, gasps: 0, candles: 0, wishes: 0, t: 0 };
+  }
+  if (idleT > 45 && quiet(32000)) {
+    idleT = 0;
+    const pool = IDLE.concat(E.hasCritic(S) ? IDLE_CRITIC : [], E.spoons(S) ? IDLE_SPOON : [], S.room ? IDLE_ROOM : []);
+    say(pool[Math.floor(Math.random() * pool.length)]);
+  }
+  if (E.canSendOff(S) && !S.told.full) { S.told.full = 1; sfx.room(); say('Every one of Crumble’s 8,000 residents will now remember Table Nine. The meter is full. It has not stopped. The Send-off is ready, above, whenever the place setting is.', 12); }
+}
+let lastTick = performance.now();
+setInterval(() => {
+  const now = performance.now(); let dt = (now - lastTick) / 1000; lastTick = now;
+  if (dt > 120) { if (away(dt)) { refresh(); save(); } return; }
+  while (dt > 0) { const d = Math.min(0.2, dt); step(d); dt -= d; }
+}, 100);
+let lastFrame = performance.now();
+function frame(now) {
+  const dt = Math.min(0.1, (now - lastFrame) / 1000); lastFrame = now;
+  paint(dt);
+  requestAnimationFrame(frame);
+}
+
+// ---------- readouts ----------
+const CHIPS = [
+  ['flame', () => S.lv.flame > 0, () => `Flame <b>×${one(E.flameMult(S))}</b>`],
+  ['menu', () => S.lit > 0, () => `On the board <b>${menuNames(S)}</b> · best worth <b>${one(KINDS[S.lv.menu].v * E.flameMult(S))}</b>`],
+  ['pick', () => E.hasCritic(S), () => `Cordelia’s pick <b>×${one(E.matchMult(S))}</b>${E.nextStar(S) != null ? ` · next star in <b>${E.nextStar(S) - S.picks}</b>` : ' · <b>5 stars</b>'}`],
+  ['grid', () => S.lv.griddle > 0 || S.job.flip > 0, () => `Griddle <b>one per ${two(E.griddleEvery(S))}s</b>`],
+  ['carry', () => S.job.carry > 0, () => `Spoons carry <b>${one(E.carryRate(S) * 60)}/min</b>${S.lv.trained ? ' · her pick first' : ''}`],
+  ['tales', () => S.svc >= 1, () => `This breakfast so far <b>${int(E.talesFor(S))} tales</b> (word ×${one(E.wordMult(S))}${S.stars ? `, stars ×${one(E.starMult(S))}` : ''})`],
+  ['start', () => S.lv.hand > 0, () => `Laid with <b>${startTxt(S)}</b>`],
+  ['wish', () => S.room, () => `Stacks up to <b>${E.maxCandles(S)} candles</b> · a candle ≈ <b>${two(E.avgWish(S))} wishes</b>`],
+  ['cand', () => S.room && S.job.candle > 0, () => `Spoons light <b>${one(E.candleRate(S) * 60)} candles/min</b>`],
+];
+const chipEls = {};
+const setTxt = (el, h) => { if (el._h !== h) { el.innerHTML = h; el._h = h; } };
+function refresh() {
+  const leg = E.legacy(S), goal = TUNE.goal, ended = S.ended;
+  $('legMeter').hidden = !(S.svc >= 1 || leg > 0);
+  setTxt($('legTxt'), `${narrow ? '' : 'remembered by '}${int(leg)} of ${int(goal)} in Crumble${narrow && leg < goal ? ' will remember' : ''}${leg >= goal ? ` (${Math.round(leg / goal * 100)}%)` : ''}`);
+  const lb = $('legBar'); lb.style.width = Math.min(100, leg / goal * 100).toFixed(2) + '%'; lb.classList.toggle('over', leg >= goal);
+  lb.parentElement.setAttribute('aria-valuenow', leg);
+  $('sendoff').hidden = !E.canSendOff(S);
+  const len = E.svcLen(S), left = len - S.t, started = S.drops > 0 || S.svc > 0;
+  $('clearMeter').hidden = ended;
+  setTxt($('clearLbl'), S.pause > 0 ? 'THE CLEARING' : `BREAKFAST${S.svc ? ' ' + int(S.svc + 1) : ''}`);
+  setTxt($('clearTxt'), S.pause > 0 ? 'a new place is being laid' : started ? `${narrow ? 'cleared' : 'the Hand clears the table'} in ${mmss(left)}` : `lasts ${mmss(len)}, once you begin`);
+  $('clearBar').style.width = (S.pause > 0 ? 0 : Math.max(0, left / len * 100)).toFixed(2) + '%';
+  setTxt($('cGasps').lastChild, int(S.gasps)); setTxt($('cTales').lastChild, int(S.tales)); setTxt($('cWishes').lastChild, int(S.wishes));
+  $('cTales').hidden = !(S.svc >= 1 || S.talesEver > 0); $('cWishes').hidden = !S.room;
+  $('cGasps').hidden = ended; if (ended) { $('cTales').hidden = true; $('cWishes').hidden = true; }
+  $('views').hidden = !S.room || ended;
+  $('vTable').setAttribute('aria-pressed', S.view === 'table' ? 'true' : 'false'); $('vRoom').setAttribute('aria-pressed', S.view === 'room' ? 'true' : 'false');
+  $('vRoom').classList.toggle('ping', S.room && !S.told.roomSeen);
+  setTxt($('vTable').lastChild, S.pause > 0 ? 'being laid' : `clears in ${mmss(left)}`);
+  setTxt($('vRoom').lastChild, `${S.stacks.filter(s => s.wait <= 0 && s.need > s.lit).length} waiting`);
+  if (ended) { for (const id of ['shopHead', 'shop', 'tabs', 'chips', 'sendoff']) $(id).hidden = true; $('bought').hidden = bare ? true : $('bought').hidden; return; }
+  for (const [id, show, text] of CHIPS) {
+    let el = chipEls[id];
+    if (!show()) { if (el) el.hidden = true; continue; }
+    if (!el) { el = chipEls[id] = document.createElement('span'); el.className = 'chip'; $('chips').append(el); }
+    el.hidden = false; setTxt(el, text());
+  }
+  refreshShop();
+  musicCheck();
+}
+
+// ---------- time away ----------
+function away(seconds) {
+  const g = E.offline(S, seconds);
+  if (!g) return false;
+  const h = Math.floor(seconds / 3600), m = Math.floor(seconds / 60) % 60;
+  const bits = [g.services ? `served ${int(g.services)} breakfast${g.services === 1 ? '' : 's'} for ${int(g.tales)} tales` : '', g.wishes ? `lit candles for ${int(g.wishes)} wishes` : ''].filter(Boolean).join(' and ');
+  say(`While you were away (${h ? h + 'h ' : ''}${m}m) the spoons carried on at their own pace, which is slow${g.capped ? ', and after three hours they sat down' : ''}. They ${bits}.${g.services ? ' A fresh place is laid.' : ''}${g.opened ? ' ' + RAVE : ''}`, 14);
+  sfx.away(); musicCheck();
+  return true;
+}
+
+// ---------- the ending ----------
+function end(resumed) {
+  S.ended = true; save();
+  hideTip(); drag = null;
+  if (music) music.update();
+  const leg = E.legacy(S), pct = Math.round(leg / TUNE.goal * 100);
+  const show = () => {
+    $('ending').hidden = false;
+    if (!bare) {
+      $('endCount').textContent = `Crumble has ${int(TUNE.goal)} residents, and ${int(leg)} of them will remember Table Nine, which is ${pct}%. The registrar has stopped asking.`;
+      $('endStats').textContent = `${clock(S.time)} at the table · ${int(S.svc + 1)} place settings · ${int(S.lit)} pancakes lit · ${int(S.talesEver)} tales and ${int(S.wishesEver)} wishes · ${int(E.spoons(S))} spoons · remembered by ${pct}% of Crumble.`;
+    }
+    if (!resumed) $('ending').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' });
+  };
+  refresh();
+  if (resumed) { show(); return; }
+  sfx.finale(); S.view = 'table';
+  clearing = { k: 0, dur: 2.6, text: 'the last one, done properly' };
+  setTimeout(() => { flash = 0.7; }, calm ? 0 : 2500);
+  say('The last Clearing. The Hand comes in slowly this time, and it is wearing a glove. Outside, somebody has started a band.', 20);
+  setTimeout(show, calm ? 400 : 5200);
+  if (window.DailyGame) DailyGame.finish({ lines: [`⏱ ${clock(S.time)}`, `🍽️ remembered by ${pct}% of Crumble`, `🔥 ${int(S.lit)} pancakes lit over ${int(S.svc + 1)} breakfasts`, `🎂 too good to eat off`] });
+}
+$('shareBtn').addEventListener('click', () => window.DailyGame && DailyGame.share());
+
+// ---------- go ----------
+await Art.makeSprites();
+if (Sprites.sheetRequested()) Sprites.showSheet();
+try { await Promise.race([document.fonts.load('16px "Lilita One"'), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
+layout(); addEventListener('resize', layout);
+if (S.ended) end(true);
+else {
+  const gone = S.last ? (Date.now() - S.last) / 1000 : 0;
+  if (S.drops > 0 && gone >= 90 && away(gone)) { /* said */ }
+  else if (S.drops > 0 || S.svc > 0) say(`Back at Table Nine. Breakfast ${int(S.svc + 1)}: the Hand clears the table in ${mmss(E.svcLen(S) - S.t)}. ${int(E.legacy(S))} of Crumble will remember, so far.`);
+  else say(OPENING);
+}
+refresh();
+setInterval(refresh, 250);
+setInterval(() => { if (!S.ended) save(); }, 5000);
+addEventListener('pagehide', () => { if (!S.ended) save(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && !S.ended) save(); });
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

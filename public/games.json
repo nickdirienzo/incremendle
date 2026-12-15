@@ -2137,5 +2137,48 @@
     "tone": "fairy tale narrator",
     "context": "none",
     "palette": "lava-gb"
+  },
+  {
+    "n": 54,
+    "slug": "flash-in-the-pan",
+    "date": "2026-12-15",
+    "title": "Flash in the Pan",
+    "tagline": "A place setting lives for exactly one breakfast, and this one would like to be remembered, so it strikes knife on fork and sets the pancakes alight. The gasps are cleared away with the table; the tales people tell afterwards are not. Then Cordelia Crisp, critic, takes the whole thing for a birthday candle, and all of Crumble turns up with a birthday.",
+    "emoji": "🍽️🔥",
+    "scale": "thousands: Crumble has 8,000 residents, and every one of them has to remember Table Nine",
+    "minutes": "240–360",
+    "seed": 2626248214,
+    "subject": {
+      "text": "a dramatic fork and knife with plate",
+      "emoji": "🍽️",
+      "name": "fork and knife with plate",
+      "subgroup": "dishware",
+      "trait": "dramatic {}"
+    },
+    "verb": "lighting",
+    "object": "pancakes",
+    "interaction": "drag-and-drop",
+    "arc": {
+      "drive": "legacy",
+      "obstacle": "a misunderstanding",
+      "turn": "it works far too well",
+      "initial": "C"
+    },
+    "length": "story (3–10 hours, over several sittings)",
+    "structure": [
+      "a second, parallel game that opens midway",
+      "workers you assign between jobs",
+      "a forced reset on a timer (a season, a lifespan); runs grow longer as you learn"
+    ],
+    "twist": "demand or a picky critic to please",
+    "ending": "a send-off parade",
+    "look": "soft clay",
+    "music": {
+      "style": "sea shanty",
+      "scale": "hirajoshi"
+    },
+    "tone": "nature documentary",
+    "context": "none",
+    "palette": "citrink"
   }
 ]
