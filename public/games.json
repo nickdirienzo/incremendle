@@ -2180,5 +2180,47 @@
     "tone": "nature documentary",
     "context": "none",
     "palette": "citrink"
+  },
+  {
+    "n": 55,
+    "slug": "deemed-a-duck",
+    "date": "2026-12-16",
+    "title": "Deemed a Duck",
+    "tagline": "Left, a flip-flop on holiday at the Hotel Splendide, has noticed that nobody ever stands on a duck. Footwear is barred from the pool, but Regulation 9(c) says whoever supplies it with 500 ducks shall be deemed one. So she knits rubber ducks for the guests at the Duck Desk, each order due before its guest checks out, with the bored espadrilles, slippers and brogues by the pool knitting alongside.",
+    "emoji": "🩴🦆",
+    "scale": "hundreds: Regulation 9(c) asks for 500 ducks in the pool, and a good order pays a hundred vouchers",
+    "minutes": "80–130",
+    "seed": 3156046065,
+    "subject": {
+      "text": "a thong sandal on vacation",
+      "emoji": "🩴",
+      "name": "thong sandal",
+      "subgroup": "clothing",
+      "trait": "{} on vacation"
+    },
+    "verb": "knitting",
+    "object": "rubber ducks",
+    "interaction": "tap",
+    "arc": {
+      "drive": "comfort",
+      "obstacle": "a ticking clock",
+      "turn": "the roles reverse",
+      "initial": "R"
+    },
+    "length": "short (1–3 hours)",
+    "structure": [
+      "a collection to complete",
+      "orders with deadlines (fill contracts for rewards)"
+    ],
+    "twist": "milestones: every 25 owned doubles it",
+    "ending": "hit a target",
+    "look": "art deco poster",
+    "music": {
+      "style": "gamelan",
+      "scale": "dorian"
+    },
+    "tone": "deadpan bureaucratic",
+    "context": "none",
+    "palette": "ink"
   }
 ]

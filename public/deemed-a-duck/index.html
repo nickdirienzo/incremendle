@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deemed a Duck · Incremendle</title>
+<meta name="description" content="Left, a flip-flop on holiday at the Hotel Splendide, knits rubber ducks for the guests until Regulation 9(c) applies. Incremendle.">
+<meta property="og:site_name" content="Incremendle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deemed a Duck">
+<meta property="og:description" content="Left, a flip-flop on holiday at the Hotel Splendide, has noticed that nobody ever stands on a duck. Footwear is barred from the pool, but Regulation 9(c) says whoever supplies it with 500 ducks shall be deemed one. So she knits rubber ducks for the guests at the Duck Desk, each order due before its guest checks out, with the bored espadrilles, slippers and brogues by the pool knitting alongside.">
+<meta property="og:url" content="https://incremendle.com/deemed-a-duck/">
+<meta property="og:image" content="https://incremendle.com/deemed-a-duck/og.png?v=85cbaf1c">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deemed a Duck: Left, a flip-flop on holiday at the Hotel Splendide, has noticed that nobody ever stands on a duck. Footwear is barred from the pool, but Regulation 9(c) says whoever supplies it with 500 ducks shall be deemed one. So she knits rubber ducks for the guests at the Duck Desk, each order due before its guest checks out, with the bored espadrilles, slippers and brogues by the pool knitting alongside.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared/fonts/limelight/font.css">
+<link rel="stylesheet" href="/shared/fonts/josefin-sans/font.css">
+<style>
+  :root { --ink: #1f1f29; --plum: #413a42; --slate: #596070; --mist: #96a2b3; --paper: #eaf0d8; color-scheme: dark; }
+  html, body { background: var(--ink); color: var(--paper); }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; font: 16px/1.35 'Josefin Sans', system-ui, sans-serif;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: max(6px, env(safe-area-inset-top, 0px)) max(40px, env(safe-area-inset-bottom, 0px));
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; }
+  header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 0 0 4px; }
+  h1 { font: 400 30px/1.05 Limelight, serif; margin: 0; letter-spacing: .06em; text-transform: uppercase; }
+  .sub { margin: 0; color: var(--mist); font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
+  .game { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 20px; align-items: start; }
+  canvas { touch-action: none; display: block; width: 100%; box-sizing: border-box; border: 4px double var(--paper); cursor: pointer; outline: none; background: var(--plum); }
+  canvas:focus-visible { border-color: var(--mist); }
+
+  .meter { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr); gap: 2px 16px; align-items: end; margin-bottom: 5px; }
+  .stat { white-space: nowrap; line-height: 1; }
+  .stat b { font: 400 30px/0.95 Limelight, serif; }
+  .stat small { font-size: 14px; color: var(--mist); margin-left: 4px; letter-spacing: .04em; }
+  #goal { min-width: 0; text-align: right; line-height: 1.15; }
+  #goal span { display: block; font-size: 14px; color: var(--mist); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #regBtn { font: 600 14px/1 'Josefin Sans', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); background: var(--mist); border: 0; padding: 4px 8px 2px; cursor: help; margin-left: 4px; }
+  .bar { grid-column: 1 / -1; height: 8px; border: 1.5px solid var(--paper); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: repeating-linear-gradient(90deg, var(--paper) 0 6px, var(--mist) 6px 8px); }
+
+  #desk { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 6px 0 0; min-height: 58px; }
+  .ticket {
+    position: relative; min-width: 0; text-align: left; font: inherit; color: var(--ink); background: var(--paper); border: 0; padding: 5px 8px 9px; cursor: pointer;
+    box-shadow: 3px 3px 0 var(--slate); overflow: hidden;
+  }
+  .ticket .r { display: block; font-size: 13px; line-height: 1.1; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ticket .n { display: block; font: 400 19px/1.1 Limelight, serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ticket .t { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--slate); }
+  .ticket.gold { background: var(--mist); outline: 2px solid var(--paper); outline-offset: -5px; }
+  .ticket[aria-disabled="true"] { background: transparent; color: var(--paper); box-shadow: inset 0 0 0 1.5px var(--slate); cursor: default; }
+  .ticket.gold[aria-disabled="true"] { box-shadow: inset 0 0 0 2px var(--mist); }
+  .ticket[aria-disabled="true"] .t { background: var(--mist); }
+  .ticket.late .t { background: var(--paper); animation: blink .5s steps(2) infinite; }
+  .ticket.empty { background: transparent; box-shadow: inset 0 0 0 1px var(--plum); color: var(--slate); cursor: default; }
+  @keyframes blink { 50% { opacity: .3; } }
+
+  #chips { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 7px 0 2px; }
+  .chip { font-size: 13.5px; line-height: 1; padding: 4px 7px 2px; border: 1px solid var(--slate); white-space: nowrap; color: var(--mist); letter-spacing: .02em; }
+  .chip b { color: var(--paper); font-weight: 600; }
+  #log { min-height: 3.9em; margin: 6px 0 0; max-width: 64ch; }
+  #log.flash { animation: logIn .5s; }
+  @keyframes logIn { from { opacity: .2; transform: translateY(3px); } }
+
+  aside { display: flex; flex-direction: column; gap: 9px; }
+  @media (min-width: 761px) { aside { position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow-y: auto; scrollbar-width: thin; padding: 0 5px 5px 0; } }
+  aside h2 { font: 400 20px/1 Limelight, serif; margin: 2px 0 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; letter-spacing: .05em; text-transform: uppercase; }
+  #afford { color: var(--mist); font: 14px/1 'Josefin Sans', sans-serif; letter-spacing: .02em; text-transform: none; }
+  #shop { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; padding: 4px; }
+  .up { position: relative; min-width: 0; text-align: left; font: inherit; color: var(--ink); background: var(--paper); border: 0; padding: 6px 8px 3px; cursor: pointer; box-shadow: 3px 3px 0 var(--slate); }
+  .up b { display: block; font: 600 15px/1.15 'Josefin Sans', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up span { display: block; font-size: 14px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .85; }
+  .up.foot { background: var(--mist); }
+  .up.silly { background: var(--paper); box-shadow: 3px 3px 0 var(--slate), inset 0 0 0 2px var(--ink), inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--ink); }
+  .up[aria-disabled="true"] { background: transparent; color: var(--paper); box-shadow: inset 0 0 0 1.5px var(--slate); cursor: default; }
+  .up.silly[aria-disabled="true"] { color: var(--mist); box-shadow: inset 0 0 0 1px var(--slate), inset 0 0 0 3px var(--ink), inset 0 0 0 4px var(--slate); }
+  .up.max { background: transparent; color: var(--mist); box-shadow: inset 0 0 0 1.5px var(--slate); cursor: default; }
+  .up.new { animation: pulse 1.2s infinite; }
+  .up.new::after { content: 'new'; position: absolute; top: -7px; right: -3px; font: 600 12px/1 'Josefin Sans', sans-serif; letter-spacing: .08em; text-transform: uppercase; background: var(--ink); color: var(--paper); padding: 3px 5px 1px; box-shadow: 0 0 0 1.5px var(--paper); }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 4px rgba(234, 240, 216, .5); } }
+  #bought summary { cursor: pointer; font: 400 17px/1 Limelight, serif; color: var(--mist); letter-spacing: .05em; text-transform: uppercase; }
+  #boughtList { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  .bought { font: 14px/1 'Josefin Sans', sans-serif; max-width: 136px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 5px 7px 3px; border: 0; background: transparent; color: var(--paper); box-shadow: inset 0 0 0 1.3px var(--paper); cursor: help; }
+  .bought.silly { color: var(--mist); box-shadow: inset 0 0 0 1px var(--mist), inset 0 0 0 3px var(--ink), inset 0 0 0 4px var(--mist); }
+
+  #tip {
+    position: fixed; z-index: 50; width: 262px; box-sizing: border-box; padding: 10px 13px 9px; background: var(--ink); color: var(--paper); border: 4px double var(--paper);
+    box-shadow: 5px 5px 0 var(--slate); pointer-events: none; font-size: 15px; line-height: 1.3;
+  }
+  #tip h3 { margin: 0 0 3px; font: 400 19px/1.1 Limelight, serif; letter-spacing: .04em; }
+  #tip p { margin: 5px 0 0; }
+  #tip .now { border-top: 1px solid var(--slate); padding-top: 5px; }
+  #tip .joke { color: var(--mist); font-style: italic; }
+  #tip .price { font-weight: 600; letter-spacing: .03em; }
+  #tip ul { margin: 4px 0 0; padding: 0 0 0 16px; }
+  #tip li { margin: 1px 0; }
+  #tip li.no { color: var(--slate); }
+
+  #ending { margin-top: 18px; padding: 16px 20px 18px; border: 4px double var(--paper); }
+  #ending h2 { font: 400 30px/1.1 Limelight, serif; margin: 0 0 6px; letter-spacing: .06em; text-transform: uppercase; }
+  #ending p { margin: 7px 0; max-width: 66ch; }
+  #endStats { color: var(--mist); }
+  #shareBtn, #againBtn { font: 400 18px/1 Limelight, serif; letter-spacing: .05em; padding: 11px 16px 9px; border: 0; background: var(--paper); color: var(--ink); cursor: pointer; margin: 6px 8px 0 0; box-shadow: 3px 3px 0 var(--slate); }
+  #againBtn { background: transparent; color: var(--paper); box-shadow: inset 0 0 0 1.5px var(--paper); }
+  @media (max-width: 760px) {
+    .game { grid-template-columns: 1fr; } .sub { display: none; } h1 { font-size: 22px; } header { margin-bottom: 2px; }
+    body { font-size: 15px; } .stat b { font-size: 24px; } .meter { gap: 2px 10px; margin-bottom: 4px; } .stat small { font-size: 13px; }
+    .meter { grid-template-columns: auto auto minmax(0, 1fr); } #regWrap { text-align: right; }
+    #goal { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 8px; text-align: left; }
+    #goal span { font-size: 13px; } #regBtn { font-size: 12.5px; padding: 3px 6px 1px; }
+    #desk { grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 5px; min-height: 0; }
+    .ticket { padding: 3px 7px 7px; } .ticket .n { font-size: 16px; } .ticket .r { font-size: 12px; }
+    #log { min-height: 4.1em; line-height: 1.25; margin-top: 4px; } #chips { margin-top: 5px; gap: 3px 4px; } .chip { font-size: 12px; padding: 2px 5px 1px; }
+    canvas { border-width: 3px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .up.new, #log.flash, .ticket.late .t { animation: none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "@strudel/web": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/core": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/webaudio": "/shared/lib/@strudel/web@1.3.0/index.mjs"
+} }
+</script>
+<!-- Source shape, recoloured and printed flat in art.mjs: art/uix-solid--rubber-duck.svg -->
+<script src="/shared/daily.js" data-day="55" data-credits data-why></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Deemed a Duck</h1>
+    <p class="sub">Hotel Splendide · Lido Regulations, revised 1931</p>
+  </header>
+  <div class="game">
+    <main>
+      <div class="meter">
+        <span class="stat"><b id="ducks">0</b><small id="ducksLbl">ducks in the basket</small></span>
+        <span class="stat"><b id="vouchers">0</b><small>vouchers</small></span>
+        <span class="stat" id="regWrap" hidden><button id="regBtn" type="button">Register 1/12</button></span>
+        <span id="goal"><span id="goalName">Regulation 9(c)</span><span id="goalNote">0 of 500 ducks in the pool</span></span>
+        <div class="bar" id="goalBarWrap" role="progressbar" aria-label="Ducks in the pool, of the 500 Regulation 9(c) asks for" aria-valuemin="0" aria-valuemax="500"><i id="goalBar"></i></div>
+      </div>
+      <canvas id="stage" tabindex="0" aria-label="The Hotel Splendide lido. Tap anywhere, or press Space, to knit a stitch; every few stitches a duck comes off the needles."></canvas>
+      <div id="desk" aria-label="Orders at the Duck Desk"></div>
+      <div id="chips"></div>
+      <p id="log" aria-live="polite"></p>
+    </main>
+    <aside id="side">
+      <h2 id="shopHead" hidden>Leisure Desk <span id="afford"></span></h2>
+      <div id="shop"></div>
+      <details id="bought" hidden><summary>Bought · 0</summary><div id="boughtList"></div></details>
+    </aside>
+  </div>
+  <section id="ending" hidden>
+    <h2>Deemed a Duck</h2>
+    <p>Regulation 9(c) of the Hotel Splendide Lido Regulations (revised 1931): any party who has supplied the pool with five hundred ducks shall, for the purposes of these Regulations, be deemed a duck. The Lido Office has checked. It has checked twice. Left is a duck.</p>
+    <p>She floats in the warm water among five hundred others, and nobody stands on her. Right, who did the paperwork, was deemed a duck under 9(d), Accompanying Persons, and floats beside her, still reading.</p>
+    <p>At eleven on Sunday the Guest in Room 312 checked out in a pair of knitted duck slippers, size 7. Her feet were warm all the way home. Somebody was standing on a duck at last, and the duck did not mind in the least. It had been knitted for the purpose.</p>
+    <p id="endStats"></p>
+    <button id="shareBtn" type="button">Share result</button>
+  </section>
+</div>
+<div id="tip" hidden></div>
+<script type="module">
+import { createAudio, scale } from '/shared/kit/audio.mjs';
+import { createMusic } from '/shared/kit/music.mjs';
+import { createSoundtrack } from './music.mjs';
+import * as Sprites from '/shared/kit/sprites.mjs';
+import * as E from './economy.mjs';
+import * as Art from './art.mjs';
+const { PAL } = Art;
+
+const $ = id => document.getElementById(id);
+const KEY = window.DailyGame ? DailyGame.storageKey('save') : 'di:55:save';
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PATS = E.PATTERNS.map(p => p.id);
+
+// ---------- save ----------
+let S = Object.assign(E.fresh(), { seen: {}, isNew: {}, boughtOpen: false, told: {}, poolList: [] });
+try {
+  const raw = localStorage.getItem(KEY);
+  if (raw) {
+    const got = JSON.parse(raw), base = E.fresh();
+    S = Object.assign(S, got);
+    S.knit = Object.assign(base.knit, got.knit || {});
+    S.lv = Object.assign(base.lv, got.lv || {});
+    for (const k of ['one', 'seen', 'isNew', 'told']) S[k] = Object.assign({}, got[k] || {});
+    S.reg = Object.assign({ plain: 1 }, got.reg || {});
+    S.orders = Array.isArray(got.orders) ? got.orders.filter(o => E.PAT[o.pat]).map(o => (o.pat === 'slipper' ? { ...o, t: Infinity, T: Infinity } : o)) : [];
+    S.pool = Math.max(0, Math.min(E.TARGET, Math.floor(S.pool || 0)));
+    S.poolList = Array.isArray(got.poolList) ? got.poolList.filter(p => E.PAT[p]).slice(0, S.pool) : [];
+    while (S.poolList.length < S.pool) S.poolList.push(PATS[S.poolList.length % 11]);
+  }
+} catch (e) {}
+const save = () => { try { S.last = Date.now(); localStorage.setItem(KEY, JSON.stringify(S, (k, v) => (v === Infinity ? 1e9 : v))); } catch (e) {} };
+S.orders.forEach(o => { if (o.t >= 1e9) { o.t = Infinity; o.T = Infinity; } });
+// A finished save is drawn as the finished world, whatever else it holds.
+const FULL = () => Object.assign(E.fresh(), { ended: true, pool: E.TARGET, poolList: Array.from({ length: E.TARGET }, (_, i) => PATS[(i * 5) % 11]),
+  reg: Object.fromEntries(PATS.map(p => [p, 1])), knit: { esp: 50, slip: 30, brog: 20, fins: 12 }, lv: Object.fromEntries(E.UP_IDS.map(id => [id, E.upMax(id)])),
+  one: Object.fromEntries(E.ONE_IDS.map(id => [id, 1])), missed: S.missed || 18 });
+let FULLS = null;
+const V = () => (S.ended && !finale ? (FULLS ||= FULL()) : S);
+
+// ---------- words ----------
+const int = v => Math.floor(v + 1e-6).toLocaleString('en-US');
+const one1 = v => (Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : v.toFixed(1));
+const two = v => (Math.abs(v - Math.round(v)) < 0.005 ? String(Math.round(v)) : v.toFixed(2).replace(/0$/, ''));
+const pct = v => `${Math.round(v * 100)}%`;
+const arrow = (a, b) => `${a} → ${b}`;
+const perMin = r => `${r < 10 ? r.toFixed(1) : Math.round(r)}/min`;
+const vv = n => `${int(n)} ${n === 1 ? 'voucher' : 'vouchers'}`;
+const dk = n => `${int(n)} ${n === 1 ? 'duck' : 'ducks'}`;
+const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const clock = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return h ? `${h}h${String(m).padStart(2, '0')}m` : `${m}m${String(Math.floor(s % 60)).padStart(2, '0')}s`; };
+const patName = id => E.PAT[id].name;
+
+const KNIT_TEXT = {
+  esp: { does: 'A pair of espadrilles joins the knitting circle. Their owner, Room 207, does the backstroke for an hour after lunch.', joke: 'They knit in rope. They were made of it, and feel they have a head start.' },
+  slip: { does: 'A pair of the hotel’s own towelling slippers, issued at check-in. They have nowhere else to be.', joke: 'They have never once been worn outside. They are delighted to be asked.' },
+  brog: { does: 'The brogues of the man in Room 9, who will not swim. He reads in a deckchair all day. The brogues are bored stiff.', joke: 'He has been asked to remove them under Regulation 4. He has declined, in writing.' },
+  fins: { does: 'Swim fins: the only footwear exempt from Regulation 4 (sub-clause 4a). They knit fastest. They have the reach.', joke: 'Left does not resent the fins. Left has filed a note to say so.' },
+};
+const UP_TEXT = {
+  needles: { does: 'Longer needles: more stitches with every tap.', now: (S, n) => `A tap knits ${arrow(two(E.tapStitches(S)), two(E.tapStitches(S, { needles: n })))} stitches (${E.STITCHES} make a duck)`, max: S => `A tap knits ${two(E.tapStitches(S))} stitches`,
+    joke: 'She holds them in her toe post. It turns out that is what the toe post was for.' },
+  bell: { does: 'A bell on the Duck Desk. Guests notice it sooner, so orders turn up more often.', now: (S, n) => `A new order every ${arrow('~' + Math.round(E.orderGap(S)) + 's', '~' + Math.round(E.orderGap(S, { bell: n })) + 's')} (when a window is free)`, max: S => `A new order every ~${Math.round(E.orderGap(S))}s`,
+    joke: 'Ring once for service. Ring twice for a complaint form.' },
+  checkout: { does: 'Form 22b, Late Checkout, pinned up at the Desk. Guests who file it leave later, so every new order lasts longer.', now: (S, n) => `Orders last ${arrow('×' + two(E.timeMult(S)), '×' + two(E.timeMult(S, { checkout: n })))} as long`, max: S => `Orders last ×${two(E.timeMult(S))} as long`,
+    joke: 'Form 22b must be submitted no later than checkout.' },
+  window: { does: 'Another window at the Duck Desk: one more order open at a time.', now: (S, n) => `Orders open at once ${arrow(E.windows(S), E.windows(S, { window: n }))}`, max: S => `Orders open at once: ${E.windows(S)}`,
+    joke: 'Window 2 is closed for lunch. Window 3 is Window 2, after lunch.' },
+};
+const ONE_TEXT = {
+  pageboy: { does: 'Patent page-boy shoes, whose page boy is on his break. They hand over any order the basket can fill, the soonest checkout first, while you knit.', now: () => 'Orders fill themselves the moment the basket has enough',
+    joke: 'His break began in 1931. The shoes have kept the Desk going since.' },
+  hat: { does: 'A sun hat, for Left.', joke: 'She has no head. It sits where a head would be, and has a lovely time.' },
+  cocktail: { does: 'A cocktail, with an umbrella in it, on a little table by the deckchair.', joke: 'She cannot drink it. It is the principle of the thing.' },
+  regs: { does: 'A bound copy of the Lido Regulations, for Right to read.', joke: 'Right has read Regulation 9(c) four times and underlined it. Right does not underline things.' },
+  towel: { does: 'A towel over the deckchair, so nobody else takes it.', joke: 'Regulation 17 forbids reserving a deckchair with a towel. Left has reserved it with a form, and put the towel on top.' },
+  postcard: { does: 'A postcard, to the Guest’s office, from the Guest’s feet.', joke: '“Weather fine. Wish you were here. Wish we weren’t coming back.” Propped on the Desk, waiting for a stamp.' },
+};
+const PAT_TEXT = {
+  plain: ['The standard duck, as issued since 1931.', null],
+  mallard: ['Footwear knits 10% faster.', 'The Lido Office was concerned it looked too much like a duck. It was filed under protest.'],
+  sailor: ['Orders last 15% longer.', 'Room 214 salutes it every morning. Nobody has asked him to stop.'],
+  cap: ['A tap knits a quarter-stitch more.', 'A bathing cap is compulsory under Regulation 6. The duck is now compliant.'],
+  shades: ['Orders pay 15% more.', 'Approved for the pool on condition it does not look at anyone.'],
+  lifeguard: ['Orders last 15% longer.', 'It cannot swim. It floats, which the Lido Office has accepted as equivalent.'],
+  snorkel: ['Footwear knits 10% faster.', 'Breathing apparatus must be declared at the Desk. It has been declared.'],
+  pirate: ['Orders pay 15% more.', 'Room 9 has complained that it is a pirate. It is noted that Room 9 complains about everything.'],
+  flamingo: ['A tap knits a quarter-stitch more.', 'A flamingo is not a duck. A knitted flamingo in a duck’s pattern is, the Office ruled, close enough.'],
+  bellhop: ['Orders turn up 15% sooner.', 'It carries nothing. It is on its break. Its break began in 1931.'],
+  gilt: ['Footwear knits 15% faster; orders pay 20% more.', 'Gilt-edged, as in the hotel’s own posters. The Register now looks very smart.'],
+  slipper: ['Two ducks with a hole in each, for a foot. Pays nothing.', 'Room 312 is the Guest. Left is knitting her own replacement, and knows it.'],
+};
+const OPENING = 'You are Left, a flip-flop on holiday at the Hotel Splendide, and Regulation 9(c) says whoever puts 500 knitted ducks in the pool shall be deemed a duck. Nobody stands on a duck. Tap the knitting to make the first one.';
+const IDLE = [
+  'Regulation 1: the pool is for guests. Regulation 2: the Desk is closed when unattended. Regulation 3 is missing. Nobody has asked.',
+  'The Guest in Room 312 does another length. She keeps count on a form.',
+  'Right says being stood on is what flip-flops are for. Right has always said so. Right is the right one.',
+  'The Incident of 1931 is not discussed. It involved a solid rubber duck and the main drain, and the pool was shut for a week.',
+  'Since 1931 every duck in the pool must be knitted, of rubber thread, so the water can get through it.',
+  'A duck in the pool is never stood on. Left has watched all week. Not once.',
+  'The man in Room 9 turns a page. His brogues sigh.',
+  'Fifty-one weeks a year Left goes to the office on the Guest’s left foot. She would rather not talk about the office.',
+  'The Lido Office stamps something. It is not clear what. It is stamped now.',
+  'The Guest’s feet are always cold. She says so at breakfast, to nobody in particular.',
+  'Checkout is at eleven on Sunday. It is printed on the back of the door, and on the sole of Left.',
+  'Right has filed Left’s Regulation 9(c) application in triplicate. Left did not ask. Right did not ask either.',
+];
+const DAY_SAY = [null,
+  'Tuesday. Thirty ducks in the pool. The lifeguard has started counting them, and does not look pleased about it.',
+  'Wednesday. The Lido Office sends round a memo about the ducks. It is noted that the memo is about ducks.',
+  'Thursday. The pool is a fifth ducks. The Guest swims round them, politely.',
+  'Friday. A coach party arrives. Coach parties order ducks in bulk.',
+  'Saturday. The pool is more ducks than water, by area. The Lido Office has checked, by area.',
+  'Sunday. Checkout is at eleven. The Guest in Room 312 has started packing. Left has not.',
+];
+const FILED_SAY = {
+  mallard: 'The Mallard is entered in the Register of Approved Ducks. Footwear, encouraged, knits 10% faster.',
+  sailor: 'The Sailor is filed. Guests in sailor moods file Form 22b more often: orders last 15% longer.',
+  cap: 'The Bathing Cap is filed. Knitting a cap, Left finds a quicker stitch: a quarter-stitch more a tap.',
+  shades: 'The Sunglasses are filed. Guests pay 15% more for a duck that looks like it is on holiday.',
+  lifeguard: 'The Lifeguard is filed. Guests feel safer, and stay 15% longer before checking out.',
+  snorkel: 'The Snorkel is filed. The footwear take it as a challenge: 10% faster.',
+  pirate: 'The Pirate is filed. Guests pay 15% more. Room 9 complains. It is filed with the others.',
+  flamingo: 'The Flamingo is filed, after some discussion. A quarter-stitch more a tap.',
+  bellhop: 'The Bellhop is filed. Word gets round: orders turn up 15% sooner.',
+  gilt: 'The Gilt is filed. The whole Register looks smarter. Footwear 15% faster, orders 20% dearer.',
+  slipper: 'Slippers, duck, one pair, size 7, for Room 312. Very warm. Left has knitted her own replacement, and knows it.',
+};
+
+// ---------- audio ----------
+const A = createAudio({ sfxTrim: 1.5, musicTrim: 35 });
+const N = scale('dorian', 62);   // D dorian, the soundtrack's notes
+let lastFoot = 0, lastTick = 0;
+const sfx = {
+  stitch(f = 0) { const d = 7 + Math.min(7, Math.floor(f * 8)); A.tone({ type: 'pluck', freq: N(d), dur: 0.08, vol: 0.45 }); },
+  duck() { A.tone({ type: 'bell', freq: N(11), dur: 0.2, vol: 0.32 }); A.tone({ type: 'bell', freq: N(14), dur: 0.3, vol: 0.3, at: A.now + 0.09 }); },
+  fill(n = 3) { [7, 9, 11, 14].slice(0, Math.max(2, Math.min(4, Math.ceil(n / 3)))).forEach((d, i) => A.tone({ type: 'keys', freq: N(d), dur: 0.12, vol: 0.12, at: A.now + i * 0.06 })); A.noiseHit('whoosh', { vol: 0.06, dur: 0.3, at: A.now + 0.12 }); },
+  filed() { [7, 9, 11, 14, 16].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 0.3, vol: 0.18, at: A.now + i * 0.1 })); A.tone({ type: 'sine', freq: N(-7), dur: 0.9, vol: 0.2, attack: 0.01, release: 1.4, at: A.now + 0.5 }); },
+  lapse() { A.tone({ type: 'triangle', freq: N(4), dur: 0.14, vol: 0.25, cutoff: 1100 }); A.tone({ type: 'triangle', freq: N(1), dur: 0.22, vol: 0.25, cutoff: 900, at: A.now + 0.13 }); A.noiseHit('shaker', { vol: 0.08, dur: 0.12, at: A.now + 0.3 }); },
+  tick() { A.tone({ type: 'triangle', freq: N(14), dur: 0.03, vol: 0.4 }); },
+  arrive(gold) { A.tone({ type: 'bell', freq: N(gold ? 16 : 14), dur: 0.35, vol: 0.28 }); if (gold) A.tone({ type: 'bell', freq: N(18), dur: 0.4, vol: 0.24, at: A.now + 0.14 }); },
+  cant() { A.tone({ type: 'triangle', freq: N(0), dur: 0.09, vol: 0.4, cutoff: 700 }); },
+  buy() { [2, 4, 7].forEach((d, i) => A.tone({ type: 'keys', freq: N(d + 7), dur: 0.1, vol: 0.13, at: A.now + i * 0.07 })); },
+  unlock() { A.tone({ type: 'bell', freq: N(11), dur: 0.25, vol: 0.26 }); A.tone({ type: 'bell', freq: N(13), dur: 0.3, vol: 0.26, at: A.now + 0.12 }); },
+  quorum() { A.tone({ type: 'sine', freq: N(-7), dur: 1.2, vol: 0.18, attack: 0.01, release: 1.8 }); [7, 11, 14, 18].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 0.35, vol: 0.12, at: A.now + 0.15 + i * 0.12 })); },
+  foot() { lastFoot = A.now; A.tone({ type: 'pluck', freq: N([9, 11, 12, 14][Math.floor(Math.random() * 4)]), dur: 0.06, vol: 0.4 }); },
+  away() { A.tone({ type: 'bell', freq: N(9), dur: 0.3, vol: 0.26 }); A.tone({ type: 'bell', freq: N(11), dur: 0.4, vol: 0.26, at: A.now + 0.15 }); },
+  splash() { A.noiseHit('whoosh', { vol: 0.16, dur: 0.6 }); A.tone({ type: 'sine', freq: N(-7), dur: 1.4, vol: 0.32, attack: 0.01, release: 2 }); },
+  finale() {
+    [0, 2, 4, 6, 7, 9, 11, 14].forEach((d, i) => A.tone({ type: i % 2 ? 'bell' : 'keys', freq: N(d + 7), dur: 0.3, vol: 0.09, at: A.now + i * 0.2 }));
+    [0, 2, 4].forEach(d => A.tone({ type: 'pad', freq: N(d + 7), dur: 2.6, vol: 0.045, attack: 0.5, release: 1.8, at: A.now + 1.8 }));
+    A.tone({ type: 'sine', freq: N(-7), dur: 2.4, vol: 0.18, attack: 0.01, release: 2.6, at: A.now + 1.8 });
+    [14, 16, 18, 21].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 0.9, vol: 0.08, at: A.now + 2.2 + i * 0.3 }));
+  },
+};
+if (location.search.includes('debug')) window.__game = { A, sfx, long: ['finale', 'quorum', 'splash'], S: () => S, E, knit: () => doKnit(), fillAll: () => S.orders.slice().forEach(o => doFill(o.id)) };
+
+let music = null, soundtrack = null, finale = false;
+const phaseKey = () => {
+  if (S.ended) return 'end';
+  const d = E.day(S);
+  return d <= 1 ? 'early' : d <= 3 ? 'mid' : d <= 5 ? 'late' : 'sun';
+};
+let lastPhase = phaseKey();
+function song() {
+  soundtrack ??= createSoundtrack(music.strudel);
+  return soundtrack(phaseKey());
+}
+createMusic(A, { song }).then(m => { music = m; music.update(); }).catch(e => console.warn('music', e));
+function phaseCheck() { const k = phaseKey(); if (k !== lastPhase) { lastPhase = k; if (music) music.update(); } }
+
+// ---------- log ----------
+let lastSay = 0;
+function say(text) {
+  const el = $('log'); el.textContent = text; lastSay = performance.now();
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+
+// ---------- tooltip ----------
+const tip = $('tip');
+let tipOwner = null, armed = null, lastPointer = 'mouse';
+document.addEventListener('pointerdown', e => { lastPointer = e.pointerType; if (tipOwner && !e.target.closest?.('button')) hideTip(); }, true);
+function showTip(el, html) {
+  tipOwner = el; tip.innerHTML = html; tip.hidden = false;
+  const r = el.getBoundingClientRect(), side = $('side').getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+  let x, y;
+  if (innerWidth > 760 && el.closest('#side')) { x = side.left - tw - 12; y = r.top; }
+  else { x = Math.max(8, Math.min(r.left, innerWidth - tw - 8)); y = r.top - th - 10; if (y < 50) y = r.bottom + 10; }
+  tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, Math.min(y, innerHeight - th - 8)) + 'px';
+}
+function hideTip() { tipOwner = null; armed = null; tip.hidden = true; }
+function wire(el, html, act, { once = false } = {}) {
+  const show = () => showTip(el, html());
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
+  el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && tipOwner === el) hideTip(); });
+  el.addEventListener('focus', show);
+  el.addEventListener('blur', () => { if (tipOwner === el) hideTip(); });
+  el.addEventListener('click', () => {
+    if (lastPointer === 'touch' && armed !== el && !(once && wire.told.has(el.dataset.tipKey || el))) { wire.told.add(el.dataset.tipKey || el); show(); armed = el; return; }
+    if (act) act();
+    if (once && lastPointer === 'touch') hideTip();
+    else if (tipOwner === el && !el.hidden && el.isConnected) show(); else if (tipOwner === el) hideTip();
+  });
+}
+wire.told = new Set();
+const tipHtml = (name, parts) => `<h3>${name}</h3>` + parts.filter(Boolean).join('');
+
+// ---------- the Register ----------
+wire($('regBtn'), () => tipHtml('The Register of Approved Ducks', [
+  '<p>Every pattern the Lido Office will issue. A gold ticket at the Desk asks for a new one; fill it and the pattern is filed, with a standing provision.</p>',
+  '<ul>' + E.PATTERNS.map((p, i) => S.reg[p.id] ? `<li><b>${p.name}</b>${p.val ? ` · ${p.val}v a duck` : ''} · ${PAT_TEXT[p.id][0]}</li>` : `<li class="no">${i + 1}. not yet issued</li>`).join('') + '</ul>',
+  `<p class="joke">${E.filedCount(S) >= 12 ? 'The Register is complete. The Lido Office has had it framed.' : 'The Register is kept in a drawer at the Lido Office. The drawer is locked. Left has the key; it was in the Regulations.'}</p>`]), null, { once: true });
+
+// ---------- the Desk ----------
+const tickets = new Map();
+function ticketTip(o) {
+  const p = E.PAT[o.pat];
+  return tipHtml(o.gold ? (o.pat === 'slipper' ? 'Room 312: the Guest' : `Gold ticket · Room ${o.room}`) : `Room ${o.room}`, [
+    o.pat === 'slipper' ? '<p>Slippers, duck, one pair, size 7. “My feet are always cold.” She is not in a hurry; she checks out on Sunday, the same as you.</p>'
+      : `<p>${dk(o.n)}, ${p.name} pattern, before Room ${o.room} checks out.${o.gold ? ' The Lido Office has never issued a ' + p.name + '; fill this and it goes in the Register.' : ''}</p>`,
+    o.pat === 'slipper' ? '' : `<p class="now">Pays ${vv(o.pay)}${o.gold ? ` and files the ${p.name}: ${PAT_TEXT[o.pat][0].toLowerCase()}` : ''} · the ducks go in the pool</p>`,
+    `<p class="now">Basket: ${dk(S.ducks)}${S.ducks < o.n ? ` · ${dk(o.n - S.ducks)} short` : ''}</p>`,
+    `<p class="joke">${o.pat === 'slipper' ? 'It pays nothing. It is the Guest.' : 'Miss it and a complaint is filed. The complaints go on a pile. The pile is the only thing they do.'}</p>`]);
+}
+function renderDesk() {
+  const box = $('desk');
+  if (S.ended) { box.hidden = true; return; }
+  box.hidden = !S.made && !S.orders.length;
+  const ids = new Set(S.orders.map(o => o.id));
+  for (const [id, el] of tickets) if (!ids.has(id)) { if (tipOwner === el) hideTip(); el.remove(); tickets.delete(id); }
+  for (const o of S.orders) {
+    let el = tickets.get(o.id);
+    if (!el) {
+      el = document.createElement('button'); el.type = 'button'; el.className = 'ticket' + (o.gold ? ' gold' : ''); el.dataset.tipKey = 'ticket';
+      el.innerHTML = '<span class="r"></span><span class="n"></span><i class="t"></i>';
+      wire(el, () => ticketTip(o), () => doFill(o.id), { once: true });
+      tickets.set(o.id, el);
+    }
+    const can = E.canFill(S, o);
+    el.setAttribute('aria-disabled', can ? 'false' : 'true');
+    el.classList.toggle('late', o.t < 12);
+    const r = o.pat === 'slipper' ? 'Room 312 · Slippers' : `Rm ${o.room} · ${E.PAT[o.pat].name}`;
+    const n = o.pat === 'slipper' ? `×2 · size 7` : `×${o.n} · +${o.pay}v${o.t < 1e8 ? ' · ' + mmss(o.t) : ''}`;
+    if (el._r !== r) { el.children[0].textContent = r; el._r = r; }
+    if (el._n !== n) { el.children[1].textContent = n; el._n = n; }
+    el.children[2].style.width = (o.T < 1e8 ? Math.max(0, o.t / o.T) * 100 : 100).toFixed(1) + '%';
+  }
+  // keep ticket order: oldest first, and empty windows as blanks
+  const want = S.orders.map(o => tickets.get(o.id));
+  for (let i = 0; i < E.windows(S); i++) {
+    let el = want[i];
+    if (!el) { el = box.querySelector(`.ticket.empty[data-i="${i}"]`) || Object.assign(document.createElement('div'), { className: 'ticket empty' }); el.dataset.i = i; el.innerHTML = '<span class="r">Window ' + (i + 1) + '</span><span class="n">open</span>'; }
+    if (box.children[i] !== el) box.insertBefore(el, box.children[i] || null);
+  }
+  while (box.children.length > E.windows(S)) box.lastChild.remove();
+}
+function doFill(id) {
+  if (S.ended) return;
+  A.unlock();
+  const o = S.orders.find(x => x.id === id); if (!o) return;
+  if (!E.canFill(S, o)) { sfx.cant(); say(`Room ${o.pat === 'slipper' ? 312 : o.room} wants ${dk(o.n)}; the basket has ${dk(S.ducks)}. Keep knitting${S.knit.esp ? ', and the footwear will keep knitting with you' : ''}.`); return; }
+  const r = E.fill(S, id);
+  delivered(r, false);
+}
+function delivered(r, byPage) {
+  const { o, filed } = r;
+  if (o.pat !== 'slipper') { for (let i = 0; i < o.n && S.poolList.length < S.pool; i++) S.poolList.push(o.pat); flyFrom(o); }
+  if (filed) { sfx.filed(); flash = 0.35; say(FILED_SAY[filed]); }
+  else { sfx.fill(o.n); if (S.filled === 1) say(`Filled: Room ${o.room} pays ${vv(o.pay)}, and ${dk(o.n)} go in the pool. Vouchers buy things on the right. ${E.TARGET - S.pool} to go before Regulation 9(c) applies.`); else if (!byPage && Math.random() < 0.25 && performance.now() - lastSay > 8000) say(`Room ${o.room}: ${dk(o.n)}, ${E.PAT[o.pat].name}, delivered. ${vv(o.pay)} received with thanks, and a form.`); }
+  if (S.ended) { end(false); return; }
+  phaseCheck(); refresh(); save();
+}
+
+// ---------- shop ----------
+const cells = new Map();
+const kind = id => (E.KNIT[id] ? 'knit' : E.UP[id] ? 'up' : 'one');
+const nameOf = id => (E.KNIT[id] || E.UP[id] || E.ONE[id]).name;
+const quorumLine = (id, n) => { const q = E.quorums(n), next = (q + 1) * E.QUORUM; return `Quorums ${q} (×${2 ** q}) · the next at ${next}, ${next - n} to go`; };
+function tipFor(id, owned) {
+  const k = kind(id);
+  if (k === 'knit') {
+    const n = S.knit[id], t = KNIT_TEXT[id];
+    return tipHtml(`${nameOf(id)}${n ? ` · ${n}` : ''}`, [`<p>${t.does}</p>`,
+      `<p class="now">${nameOf(id)}: ${arrow(perMin(E.kindRate(S, id)), perMin(E.kindRate(S, id, n + 1)))} ducks${(n + 1) % E.QUORUM === 0 ? ' · a quorum: the whole row knits twice as fast' : ''}</p>`,
+      `<p class="now">Every ${E.QUORUM} of a kind is a quorum (sub-clause 25), and a quorum knits twice as fast. ${quorumLine(id, n)}</p>`,
+      `<p class="joke">${t.joke}</p>`, `<p class="price">Price: ${vv(E.knitCost(S, id))}</p>`]);
+  }
+  if (k === 'up') {
+    const u = E.UP[id], l = S.lv[id], maxed = l >= E.upMax(id), t = UP_TEXT[id];
+    return tipHtml(`${u.name}${l ? ` · ${l}` : ''}`, [`<p>${t.does}</p>`,
+      maxed ? `<p class="now">${t.max(S)} (as far as the Regulations allow)</p>` : `<p class="now">${t.now(S, l + 1)}</p>`,
+      `<p class="joke">${t.joke}</p>`, maxed ? '' : `<p class="price">Price: ${vv(E.upCost(S, id))} · ${l} of ${E.upMax(id)}</p>`]);
+  }
+  const o = E.ONE[id], t = ONE_TEXT[id];
+  return tipHtml(o.name, [`<p>${t.does}</p>`, t.now && !owned ? `<p class="now">${t.now(S)}</p>` : '', `<p class="joke">${t.joke}</p>`, owned ? '' : `<p class="price">Price: ${vv(o.cost)}${o.real ? '' : ' · does nothing, officially'}</p>`]);
+}
+function makeCell(id) {
+  const el = document.createElement('button');
+  const k = kind(id);
+  el.type = 'button'; el.className = 'up' + (k === 'knit' ? ' foot' : k === 'one' && !E.ONE[id].real ? ' silly' : '');
+  el.innerHTML = '<b></b><span></span>';
+  const clear = () => { if (S.isNew[id]) { delete S.isNew[id]; el.classList.remove('new'); } };
+  el.addEventListener('pointerenter', clear); el.addEventListener('focus', clear);
+  wire(el, () => tipFor(id, false), () => buy(id));
+  $('shop').append(el);
+  const c = { el }; cells.set(id, c);
+  return c;
+}
+function buy(id) {
+  A.unlock();
+  const k = kind(id), t = k === 'knit' ? KNIT_TEXT[id] : k === 'up' ? UP_TEXT[id] : ONE_TEXT[id];
+  let effect = '';
+  if (k === 'knit') effect = `${nameOf(id)} knit ${arrow(perMin(E.kindRate(S, id)), perMin(E.kindRate(S, id, S.knit[id] + 1)))}`;
+  else if (k === 'up' && S.lv[id] < E.upMax(id)) effect = t.now(S, S.lv[id] + 1);
+  else if (k === 'one' && t.now) effect = t.now(S);
+  const ok = k === 'knit' ? E.buyKnit(S, id) : k === 'up' ? E.buyUp(S, id) : E.buyOne(S, id);
+  if (!ok) { sfx.cant(); return; }
+  delete S.isNew[id];
+  if (k === 'knit' && S.knit[id] % E.QUORUM === 0) {
+    sfx.quorum(); flash = 0.3;
+    say(`Sub-clause 25: ${S.knit[id]} ${nameOf(id).toLowerCase()} constitute a quorum. A quorum knits twice as fast. ${nameOf(id)}: ${perMin(E.kindRate(S, id))} ducks.`);
+  } else {
+    sfx.buy();
+    const first = k === 'knit' ? S.knit[id] === 1 : k === 'up' ? S.lv[id] === 1 : true;
+    if (k === 'one' && !E.ONE[id].real) say(t.joke);
+    else say(`${nameOf(id)}. ${effect}.${first ? ' ' + t.joke : ''}`);
+  }
+  refresh(); save();
+}
+function shopList() {
+  const out = [];
+  for (const id of E.KNIT_IDS) out.push([id, E.KNIT[id].open(S), E.knitCost(S, id), false]);
+  for (const id of E.UP_IDS) out.push([id, E.UP[id].open(S), S.lv[id] < E.upMax(id) ? E.upCost(S, id) : 0, S.lv[id] >= E.upMax(id)]);
+  for (const id of E.ONE_IDS) out.push([id, E.ONE[id].open(S), E.ONE[id].cost, !!S.one[id]]);
+  return out;
+}
+function refreshShop() {
+  let afford = 0, shown = 0, fresh = false;
+  for (const [id, open, cost, done] of shopList()) {
+    const k = kind(id), owned = k === 'one' && done;
+    if (!S.seen[id] && open && !done) { S.seen[id] = 1; S.isNew[id] = 1; fresh = true; }
+    const vis = !!S.seen[id] && !owned;
+    let c = cells.get(id);
+    if (!vis) { if (c) c.el.hidden = true; continue; }
+    c ||= makeCell(id);
+    shown++;
+    const can = !done && S.vouchers >= cost;
+    if (can) afford++;
+    c.el.hidden = false;
+    c.el.setAttribute('aria-disabled', can ? 'false' : 'true');
+    c.el.classList.toggle('new', !!S.isNew[id]);
+    c.el.classList.toggle('max', k === 'up' && done);
+    const name = nameOf(id);
+    const sub = k === 'knit' ? `${cost}v · has ${S.knit[id]}` : k === 'up' ? (done ? 'as far as it goes' : `${cost}v${S.lv[id] ? ' · has ' + S.lv[id] : ''}`) : `${cost}v${E.ONE[id].real ? '' : ' · silly'}`;
+    if (c.name !== name) { c.el.firstChild.textContent = name; c.name = name; }
+    if (c.sub !== sub) { c.el.lastChild.textContent = sub; c.sub = sub; }
+  }
+  $('shopHead').hidden = !shown;
+  $('afford').textContent = shown ? (afford ? `· ${afford} affordable` : '· saving up') : '';
+  if (fresh && S.made) sfx.unlock();
+  const got = E.ONE_IDS.filter(id => S.one[id]);
+  const shelf = $('bought');
+  shelf.hidden = !got.length;
+  const sig = got.join();
+  if (shelf.dataset.sig !== sig) {
+    shelf.dataset.sig = sig;
+    shelf.querySelector('summary').textContent = `Bought · ${got.length}`;
+    const list = $('boughtList'); list.textContent = '';
+    for (const id of got) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'bought' + (E.ONE[id].real ? '' : ' silly');
+      b.textContent = E.ONE[id].name;
+      wire(b, () => tipFor(id, true), null);
+      list.append(b);
+    }
+  }
+}
+$('bought').open = !!S.boughtOpen;
+$('bought').addEventListener('toggle', () => { S.boughtOpen = $('bought').open; save(); });
+
+// ---------- stage ----------
+const cv = $('stage'), ctx = cv.getContext('2d');
+let W = 760, H = 470, narrow = false, dpr = 1, L = null;
+const layers = {};
+function layout() {
+  narrow = cv.parentElement.clientWidth < 560;
+  W = narrow ? 360 : 760; H = narrow ? 280 : 470;
+  dpr = Math.min(2, devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.aspectRatio = `${W} / ${H}`;
+  L = Art.layoutOf(W, H, narrow);
+  for (const k in layers) delete layers[k];
+}
+function layer(name, sig, paint) {
+  let l = layers[name];
+  if (!l) { const c = document.createElement('canvas'); c.width = W * dpr; c.height = H * dpr; l = layers[name] = { c, q: c.getContext('2d'), sig: null }; }
+  if (l.sig !== sig) { l.sig = sig; l.q.setTransform(dpr, 0, 0, dpr, 0, 0); l.q.clearRect(0, 0, W, H); Art.use(l.q); paint(); Art.use(ctx); }
+  ctx.drawImage(l.c, 0, 0, W, H);
+}
+let T = 0, knitPulse = 0, flash = 0, idleT = 0, outT = 0;
+const floats = [], flyers = [];
+function float(text, x, y, color = PAL.paper, size = narrow ? 13 : 17) { if (floats.length < 16) floats.push({ text, x, y, t: 0, color, size }); }
+function flyFrom(o) {
+  if (!L || document.hidden) return;
+  const k = Math.min(o.n, 8);
+  for (let i = 0; i < k; i++) flyers.push({ x: L.deskX + L.deskW * 0.5, y: L.deskY + L.deckH * 0.4, tx: L.poolX + L.poolW * (0.15 + Math.random() * 0.7), ty: L.poolY + L.poolH * (0.25 + Math.random() * 0.5), t: -i * 0.06, pat: o.pat });
+  float(`+${o.pay}v`, L.deskX + L.deskW * 0.5, L.deskY - L.deckH * 0.1);
+}
+function doKnit() {
+  if (S.ended) return;
+  const first = S.taps === 0;
+  const got = E.tap(S); knitPulse = 1; idleT = 0;
+  sfx.stitch(S.stitch / E.STITCHES);
+  if (got) {
+    sfx.duck(); float('+1 duck', L.knitX, L.knitY - L.knitW * 0.2);
+    if (S.made === 1) say('A duck: knitted, of rubber thread, regulation pattern. Orders for ducks come to the Duck Desk; one is turning up below the poster now. Fill it before the guest checks out.');
+  } else if (first) say(`A stitch. ${E.STITCHES} stitches make a duck. Keep tapping.`);
+  refresh();
+}
+function local(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; }
+cv.addEventListener('pointerdown', e => { e.preventDefault(); cv.focus({ preventScroll: true }); A.unlock(); doKnit(); });
+addEventListener('keydown', e => {
+  if (document.activeElement !== cv && document.activeElement !== document.body) return;
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); A.unlock(); if (!e.repeat) doKnit(); }
+  else if (/^[1-4]$/.test(e.key)) { const o = S.orders[+e.key - 1]; if (o) doFill(o.id); }
+});
+
+function paint(dt) {
+  T += dt; knitPulse = Math.max(0, knitPulse - dt * 4); if (finale) outT += dt;
+  const v = V(), ended = S.ended && !finale;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  Art.use(ctx);
+  layer('back', 'b', () => Art.paintBack(L, {}));
+  const near = S.orders.filter(o => o.T < 1e8).sort((a, b) => a.t - b.t)[0];
+  Art.clock(L, E.DAYS[E.day(v)].name, near ? 1 - near.t / near.T : 0, S.ended);
+  layer('frieze', PATS.map(p => v.reg[p] ? 1 : 0).join('') + (Art.SPR.duck_plain ? 's' : ''), () => Art.frieze(L, v.reg, PATS));
+  Art.poolDucks(L, v.poolList, T, calm);
+  Art.swimmer(L, T, calm, S.ended);
+  // the ending: Left and Right afloat among the ducks
+  if (S.ended && (!finale || outT > 3)) {
+    const fx = L.poolX + L.poolW * 0.42, fy = L.poolY + L.poolH * 0.5, s = L.poolH * 0.42, bob = calm ? 0 : Math.sin(T * 1.4) * s * 0.03;
+    Art.flipflop(fx, fy + bob, s, { left: true, t: T, hat: true, lean: Math.PI / 2 - 0.2 });
+    Art.flipflop(fx + s * 0.75, fy - bob, s * 0.9, { left: false, t: T + 2, specs: true, lean: Math.PI / 2 + 0.2 });
+    Art.label('DEEMED A DUCK', fx + s * 0.35, L.poolY + L.poolH * 0.12, { size: narrow ? 11 : 15, back: true });
+  }
+  Art.footRows(L, v.knit, T, calm, E.KNIT_IDS);
+  Art.desk(L, { windows: E.windows(v), busy: S.orders.length, bell: v.lv.bell, checkout: v.lv.checkout, missed: v.missed, pageboy: v.one.pageboy, postcard: v.one.postcard });
+  Art.deck(L, { t: T, calm, hat: v.one.hat, regs: v.one.regs, towel: v.one.towel, cocktail: v.one.cocktail, needles: v.lv.needles, ducks: S.ended ? 0 : S.ducks,
+    stitchFrac: S.stitch / E.STITCHES, knitT: T, knitPulse, ended: S.ended, out: S.ended && (!finale || outT > 3) });
+  if (S.ended && (!finale || outT > 8)) Art.guestFeet(L, T, calm);
+  for (let i = flyers.length - 1; i >= 0; i--) {
+    const f = flyers[i]; f.t += dt; if (f.t < 0) continue;
+    const k = Math.min(1, f.t / 0.6), x = f.x + (f.tx - f.x) * k, y = f.y + (f.ty - f.y) * k - Math.sin(k * Math.PI) * L.deckH * 0.6;
+    Art.duck(x, y, narrow ? 12 : 18, f.pat);
+    if (k >= 1) flyers.splice(i, 1);
+  }
+  // first-touch cue: a pulsing ring round the knitting and a pointing label
+  if (S.taps === 0 && !S.ended) {
+    const q = calm ? 0.5 : (T * 1.1) % 1, r = L.knitW * 0.75;
+    ctx.strokeStyle = PAL.paper; ctx.lineWidth = 3; ctx.globalAlpha = 1 - q; ctx.beginPath(); ctx.arc(L.knitX, L.knitY + L.knitW * 0.3, r + q * 14, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
+    Art.label('TAP TO KNIT', L.knitX + (narrow ? 0 : L.knitW * 0.2), L.knitY - L.knitW * 0.55 + (calm ? 0 : Math.sin(T * 5) * 3), { size: narrow ? 13 : 17, back: true });
+  }
+  for (let i = floats.length - 1; i >= 0; i--) {
+    const f = floats[i]; f.t += dt;
+    Art.label(f.text, f.x, f.y - f.t * 22, { size: f.size, color: f.color, alpha: Math.max(0, 1 - f.t / 1.2) });
+    if (f.t > 1.2) floats.splice(i, 1);
+  }
+  if (flash > 0) { ctx.fillStyle = PAL.paper; ctx.globalAlpha = flash * 0.3; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; flash = Math.max(0, flash - dt * 1.4); }
+}
+
+// ---------- the economy, live ----------
+let tally = { n: 0, t: 0 };
+function step(dt) {
+  if (S.ended) return;
+  const ev = E.tick(S, dt);
+  S.time += dt; idleT += dt; tally.t += dt;
+  if (ev.knitted) {
+    tally.n += ev.knitted;
+    if (!document.hidden && L) { float('+' + ev.knitted, L.rowX + L.rowW * Math.random(), L.rowY, PAL.mist, narrow ? 11 : 14); if (A.now - lastFoot > 0.8) sfx.foot(); }
+  }
+  for (const o of ev.arrived) {
+    sfx.arrive(o.gold);
+    if (o.pat === 'slipper') say('A gold ticket from Room 312: the Guest. “Slippers, duck, one pair, size 7. My feet are always cold.” It pays nothing. Left will knit it anyway.');
+    else if (o.gold) say(`A gold ticket: Room ${o.room} requests ${dk(o.n)} in the ${E.PAT[o.pat].name} pattern, which the Lido Office has never issued. Fill it and it goes in the Register.`);
+    else if (S.seq === 1) say(`An order: Room ${o.room} wants ${dk(o.n)} before checking out. Tap the ticket when the basket has enough.`);
+  }
+  for (const o of ev.lapsed) {
+    sfx.lapse();
+    say(o.gold ? `Room ${o.room} has checked out without the ${E.PAT[o.pat].name}. The pattern stays unissued for now; someone else will ask. A complaint has been filed.` : `Room ${o.room} has checked out. A complaint (Form C) has been filed. It is on the pile.${S.missed === 1 ? ' The pile does nothing; that is what makes it a pile.' : ''}`);
+  }
+  for (const r of ev.filledBy) delivered(r, true);
+  if (S.ended) return;
+  // the ticking clock: a soft tick for any order in its last ten seconds
+  if (S.orders.some(o => o.t < 10) && performance.now() - lastTick > 1000) { lastTick = performance.now(); sfx.tick(); }
+  if (tally.t > 60 && tally.n > 0) {
+    if (performance.now() - lastSay > 15000) say(`The footwear knitted ${dk(tally.n)} in the last minute, unsupervised, as permitted under sub-clause 25.`);
+    tally = { n: 0, t: 0 };
+  }
+  if (S.taps > 0 && idleT > 40 && performance.now() - lastSay > 30000) { idleT = 0; say(IDLE[Math.floor(Math.random() * IDLE.length)]); }
+  const d = E.day(S);
+  if ((S.dayTold || 0) < d) { S.dayTold = d; if (DAY_SAY[d]) say(DAY_SAY[d]); phaseCheck(); }
+}
+let lastStep = performance.now();
+setInterval(() => {
+  const now = performance.now(); let dt = (now - lastStep) / 1000; lastStep = now;
+  if (dt > 120) { away(dt); return; }
+  while (dt > 0) { const d = Math.min(0.25, dt); step(d); dt -= d; }
+  renderDesk();
+}, 100);
+let lastFrame = performance.now();
+function frame(now) {
+  const dt = Math.min(0.1, (now - lastFrame) / 1000); lastFrame = now;
+  if (L) paint(dt);
+  requestAnimationFrame(frame);
+}
+
+// ---------- readouts ----------
+const CHIPS = [
+  ['tap', () => S.taps > 0, () => `A tap <b>${two(E.tapStitches(S))} stitches</b> · ${E.STITCHES} a duck`],
+  ['foot', () => E.knitRate(S) > 0, () => `Footwear <b>${perMin(E.knitRate(S))}</b> ducks`],
+  ['orders', () => S.seq > 0, () => `Orders <b>every ~${Math.round(E.orderGap(S))}s</b> · ${E.windows(S)} at once`],
+  ['time', () => E.timeMult(S) > 1, () => `Orders last <b>×${two(E.timeMult(S))}</b>`],
+  ['pay', () => E.payMult(S) > 1, () => `Pay <b>×${two(E.payMult(S))}</b>`],
+  ['missed', () => S.missed > 0, () => `Complaints <b>${S.missed}</b>`],
+];
+const chipEls = {};
+function refresh() {
+  const ended = S.ended && !finale;
+  $('ducks').textContent = int(S.ducks); $('ducksLbl').textContent = narrow ? (S.ducks === 1 ? 'duck' : 'ducks') : S.ducks === 1 ? 'duck in the basket' : 'ducks in the basket';
+  $('vouchers').textContent = int(S.vouchers);
+  const pool = ended ? E.TARGET : S.pool;
+  $('regWrap').hidden = !(E.filedCount(V()) > 1 || S.orders.some(o => o.gold));
+  $('regBtn').textContent = `Register ${E.filedCount(V())}/12`;
+  $('goalName').textContent = ended ? 'Regulation 9(c): applied' : narrow ? `Reg. 9(c) · ${E.DAYS[E.day(S)].name}` : `Regulation 9(c) · ${E.DAYS[E.day(S)].name}`;
+  $('goalNote').textContent = ended ? 'Left is a duck. It is official.' : `${pool} of ${E.TARGET} ducks in the pool`;
+  $('goalBar').style.width = (pool / E.TARGET * 100).toFixed(1) + '%'; $('goalBarWrap').setAttribute('aria-valuenow', pool);
+  if (S.ended) { for (const id of ['shopHead', 'shop', 'chips', 'bought', 'desk']) $(id).hidden = true; return; }
+  for (const [id, show, text] of CHIPS) {
+    let el = chipEls[id];
+    if (!show()) { if (el) el.hidden = true; continue; }
+    if (!el) { el = chipEls[id] = document.createElement('span'); el.className = 'chip'; $('chips').append(el); }
+    el.hidden = false; const h = text(); if (el._h !== h) { el.innerHTML = h; el._h = h; }
+  }
+  refreshShop();
+}
+
+// ---------- time away ----------
+function away(seconds) {
+  const g = E.offline(S, seconds);
+  if (!g) return false;
+  const h = Math.floor(seconds / 3600), m = Math.floor(seconds / 60) % 60;
+  say(`While you were away (${h ? h + 'h ' : ''}${m}m) the Desk was closed, under Regulation 2, so no orders came or went. The footwear went on knitting at a quarter speed${g.capped ? ' for the first two hours' : ''}, unsupervised: ${dk(g.n)} in the basket.`);
+  sfx.away(); refresh(); save();
+  return true;
+}
+
+// ---------- the ending ----------
+function finish() {
+  if (S.fin) return;
+  S.fin = 1; save();
+  if (window.DailyGame) DailyGame.finish({ lines: [`⏱ ${clock(S.time)}`, `🦆 500 knitted ducks in the pool`, `📋 ${S.filled} orders filled, ${S.missed} complaints`, `🩴 deemed a duck under Reg. 9(c)`] });
+}
+function end(resumed) {
+  S.ended = true; S.orders = []; save();
+  hideTip(); renderDesk();
+  const show = () => {
+    $('ending').hidden = false;
+    $('endStats').textContent = resumed && !S.taps ? '' : `The record: ${clock(S.time)} · ${int(S.made)} ducks knitted (${int(S.knitted)} by the footwear) · ${S.filled} orders filled · ${S.missed} complaints, on the pile · Register ${E.filedCount(S)} of 12.`;
+    if (!resumed) $('ending').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' });
+  };
+  if (resumed) { refresh(); show(); if (S.taps > 0) finish(); return; }
+  finale = true; outT = 0; refresh();
+  if (music) music.update();
+  const k = calm ? 0.3 : 1, at = (ms, fn) => setTimeout(fn, ms * k);
+  say('Duck number five hundred goes in. The Lido Office sends a man with a clipboard.');
+  at(3200, () => { sfx.splash(); flash = 0.4; say('He reads Regulation 9(c) aloud, twice, and stamps the sole of Left: DEEMED A DUCK. She slides into the warm water. Right, who did the paperwork, follows under 9(d).'); });
+  at(8200, () => {
+    if (!S.reg.slipper) { S.reg.slipper = 1; say('One last thing: on the way in, Left knits Room 312 a pair of duck slippers, size 7. At eleven the Guest checks out in them, and her feet are warm.'); }
+    else say('Nobody stands on her. Nobody is going to. At eleven the Guest checks out in duck slippers, and her feet are warm.');
+    sfx.finale();
+  });
+  at(12600, () => { finale = false; refresh(); show(); finish(); });
+}
+$('shareBtn').addEventListener('click', () => window.DailyGame && DailyGame.share());
+
+// ---------- go ----------
+Art.makeSprites().then(() => { if (Sprites.sheetRequested()) Sprites.showSheet(); }).catch(e => console.warn('sprites', e));
+try { await Promise.race([Promise.all([document.fonts.load('16px Limelight'), document.fonts.load('16px "Josefin Sans"')]), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
+layout(); addEventListener('resize', () => { layout(); refresh(); });
+if (S.ended) end(true);
+else {
+  const gone = S.last ? (Date.now() - S.last) / 1000 : 0;
+  if (S.taps > 0 && gone >= 90 && away(gone)) { /* said */ }
+  else if (S.taps > 0) say(`Back at the deckchair. ${dk(S.pool)} in the pool, ${dk(S.ducks)} in the basket, and Regulation 9(c) exactly where you left it.`);
+  else say(OPENING);
+}
+refresh(); renderDesk();
+setInterval(refresh, 250);
+setInterval(() => { if (!S.ended) save(); }, 5000);
+addEventListener('pagehide', () => { if (!S.ended) save(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && !S.ended) save(); });
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

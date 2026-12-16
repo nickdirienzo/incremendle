@@ -1,0 +1,98 @@
+{
+ "setup": "You are Left, a flip-flop on holiday at the Hotel Splendide. Regulation 9(c) says whoever puts 500 knitted ducks in the pool shall be deemed a duck, and nobody stands on a duck. Tap the knitting to make one, then fill the orders at the Duck Desk.",
+ "intro": "A roll of the dice picked every part of this game from fixed lists, and nothing was swapped out. Here is the pile of words that came up, and how they became a holiday spent filling in forms to become a duck.",
+ "rolls": [
+  {
+   "roll": "Subject",
+   "value": "🩴 a thong sandal on vacation",
+   "became": "Left, the left flip-flop of the Guest in Room 312. Fifty-one weeks a year she goes to the office underfoot. This week the Guest swims lengths all day and leaves her by the pool, which is the first time off she has ever had."
+  },
+  {
+   "roll": "Verb",
+   "value": "knitting",
+   "became": "The tap. She holds the needles in her toe post, which it turns out is what the toe post was for. Twenty-four stitches to a duck at first; longer needles make it quicker."
+  },
+  {
+   "roll": "Object",
+   "value": "rubber ducks",
+   "became": "Since the Incident of 1931 (a solid rubber duck, the main drain, a week with the pool shut) every pool duck must be knitted, of rubber thread, so the water can get through it. The hotel's knitter retired. The Duck Desk has orders and nobody to fill them."
+  },
+  {
+   "roll": "Interaction",
+   "value": "tap",
+   "became": "Tap anywhere on the poster to knit a stitch; tap a ticket to hand over an order. That is the whole of it."
+  },
+  {
+   "roll": "Drive",
+   "value": "comfort",
+   "became": "Left has watched the pool all week, and nobody ever stands on a duck. Not once. That is the most comfortable life she can imagine, and she would like it."
+  },
+  {
+   "roll": "Obstacle",
+   "value": "a ticking clock",
+   "became": "Every order is due before its guest checks out, and its ticket ticks down (and ticks out loud for its last ten seconds). Miss one and a complaint is filed on a pile by the Desk. Behind all of them is the big clock: the Guest checks out at eleven on Sunday, and Left goes home with her."
+  },
+  {
+   "roll": "Initial",
+   "value": "R",
+   "became": "Regulation 9(c), the loophole the whole game runs on, and Right, the other flip-flop of the pair, who says being stood on is what flip-flops are for, reads the Regulations once there is a copy to read, and files Left's application in triplicate without being asked."
+  },
+  {
+   "roll": "Turn",
+   "value": "the roles reverse",
+   "became": "The duck that floats and the shoe that gets stood on swap places. Left goes into the pool; a knitted duck goes on the Guest's foot, as a slipper. The last gold ticket at the Desk is the Guest's own order: duck slippers, size 7. Left knits her own replacement, and knows it.",
+   "spoiler": true
+  },
+  {
+   "roll": "Length",
+   "value": "short (1–3 hours)",
+   "became": "About an hour and a half, Monday to Sunday by the hotel's clock. The days turn as the pool fills, the orders get bigger, and the footwear knits on (more slowly) while you're away."
+  },
+  {
+   "roll": "Structure",
+   "value": "a collection to complete",
+   "became": "The Register of Approved Ducks: twelve patterns along the frieze over the pool. A gold ticket asks for one the Lido Office has never issued (Sailor, Bathing Cap, Pirate, a Flamingo the Office ruled close enough); fill it and the pattern is filed, with a standing provision: faster footwear, longer checkouts, better pay."
+  },
+  {
+   "roll": "Structure",
+   "value": "orders with deadlines (fill contracts for rewards)",
+   "became": "The Duck Desk. Guests order ducks by the room, each ticket due before checkout; a filled order pays Leisure Vouchers and its ducks go in the pool. A bell, Form 22b (Late Checkout) and another window keep more of them coming and going."
+  },
+  {
+   "roll": "Twist",
+   "value": "milestones: every 25 owned doubles it",
+   "became": "Sub-clause 25: every 25 of a kind of footwear constitutes a quorum, and a quorum knits twice as fast. The espadrilles, the hotel's towelling slippers, the brogues of the man in Room 9 who will not swim, and the swim fins (exempt from Regulation 4 under sub-clause 4a, which Left does not resent; she has filed a note to say so)."
+  },
+  {
+   "roll": "Ending",
+   "value": "hit a target",
+   "became": "Five hundred ducks in the pool, the number in Regulation 9(c), counted on the meter under the title. What the Lido Office does when it gets there is the ending."
+  },
+  {
+   "roll": "Look",
+   "value": "art deco poster",
+   "became": "A 1930s lido travel poster: sunburst, a stepped hotel tower with a clock, a frieze, a pool full of ducks in rows. Limelight for the capitals, Josefin Sans for the small print."
+  },
+  {
+   "roll": "Palette",
+   "value": "Ink",
+   "became": "Five inks, from near-black to cream, so the whole poster is printed in blue-greys, like an old lithograph. The ducks are cream: regulation colour."
+  },
+  {
+   "roll": "Music",
+   "value": "gamelan, dorian",
+   "became": "A gamelan on synthesizers in D Dorian: a gong at the start of every cycle like a stamp on a form, a core melody in even quarters, faster figures over it, and a soft drum. Everything arrives on schedule. It gets fuller as the week goes on, and every knit, chime and desk bell is on the same notes."
+  },
+  {
+   "roll": "Tone",
+   "value": "deadpan bureaucratic",
+   "became": "Regulations, sub-clauses, Form C (complaints), Form 22b (late checkout), a Lido Office that stamps things. Nobody raises their voice. The pile of complaints does nothing; that is what makes it a pile."
+  },
+  {
+   "roll": "Context",
+   "value": "none",
+   "became": "No calendar nod today: a week by the pool, any time of year."
+  }
+ ],
+ "outro": "Deadpan rule: nobody in the game finds any of this strange. The Lido Office has checked."
+}

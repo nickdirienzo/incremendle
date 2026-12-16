@@ -1,0 +1,11 @@
+{
+  "uix-solid--rubber-duck.svg": {
+    "icon": "uix-solid:rubber-duck",
+    "set": "UIX Icons Solid",
+    "setUrl": "https://github.com/mdrakibshekh/uix-icons",
+    "author": "MD Rakib Shekh",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/mdrakibshekh/uix-icons/blob/main/LICENSE",
+    "source": "https://icon-sets.iconify.design/uix-solid/rubber-duck/"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "libs": [
+    {
+      "name": "@strudel/web",
+      "version": "1.3.0",
+      "license": "AGPL-3.0-or-later",
+      "what": "pattern music: synths, samples, Tidal mini-notation",
+      "home": "https://strudel.cc",
+      "support": "https://opencollective.com/tidalcycles"
+    }
+  ],
+  "art": [
+    {
+      "set": "UIX Icons Solid",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/mdrakibshekh/uix-icons/blob/main/LICENSE",
+      "home": "https://github.com/mdrakibshekh/uix-icons",
+      "support": "https://github.com/mdrakibshekh/uix-icons",
+      "icons": [
+        {
+          "icon": "uix-solid:rubber-duck",
+          "author": "MD Rakib Shekh",
+          "source": "https://icon-sets.iconify.design/uix-solid/rubber-duck/"
+        }
+      ]
+    }
+  ],
+  "fonts": [
+    {
+      "name": "Limelight",
+      "license": "OFL-1.1",
+      "home": "https://fonts.google.com/specimen/Limelight"
+    },
+    {
+      "name": "Josefin Sans",
+      "license": "OFL-1.1",
+      "home": "https://fonts.google.com/specimen/Josefin+Sans"
+    }
+  ],
+  "palette": {
+    "name": "Ink",
+    "author": "",
+    "home": "https://lospec.com/palette-list/ink"
+  }
+}
