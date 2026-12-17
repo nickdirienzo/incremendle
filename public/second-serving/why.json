@@ -1,0 +1,25 @@
+{
+ "setup": "You are Lob, a tennis ball with a business plan, and you have promised Pinch the peg a Set: six Grand Slam dumplings. Drag a dumpling onto its twin to spin the two into a bigger one, tap Lob to serve more, and sell at the hatch when the price is good.",
+ "intro": "A roll of the dice picked every part of this game from fixed lists, and nothing was swapped out. Here is the pile of words that came up, and how they became a dumpling stall in a stained-glass window with two commentators and a peg.",
+ "rolls": [
+  { "roll": "Subject", "value": "🎾 a tennis with a business plan", "became": "Lob, a tennis ball. The plan is laminated and hangs in the window. Page one says SPIN, because spin is the one thing a tennis ball is any good at. Page two says ???. Page three says DUMPLINGS." },
+  { "roll": "Verb", "value": "spinning", "became": "How a dumpling gets bigger here: put two alike together, apply topspin, and the wrappers wind into one. Heavier Topspin means Lob serves them a size up to begin with." },
+  { "roll": "Object", "value": "dumplings", "became": "The only food made by going round. Sizes 1 to 8, one pleat per size, and a Size 8 is a Grand Slam. A ball has no hands, so every pleat is pinched shut by Pinch, a clothes-peg off the club's towel line. The readout keeps her count." },
+  { "roll": "Interaction", "value": "merge two alike into one", "became": "The whole sport. Drag a dumpling onto its twin (or tap one, then the other). Two Size 3s make a Size 4. Things that are not alike just swap panes." },
+  { "roll": "Scale", "value": "tens", "became": "Eight sizes, a Set of six, twenty panes, and a price board with two digits, so nothing at the hatch has ever cost more than 99." },
+  { "roll": "Drive", "value": "a promise", "became": "The plan had no money for wages, so Lob paid Pinch in a promise: the first full Set, six Grand Slams, is hers. It is on the meter from the first second." },
+  { "roll": "Obstacle", "value": "a critic", "became": "Verity Fault called lines at this club for thirty years and is a food critic now. Her column has two verdicts, IN and OUT, and the hatch pays accordingly. She wants the Grand Slams most of all." },
+  { "roll": "Initial", "value": "P", "became": "Pinch. And the plan, the pleats, the panes, the promise and the pigeon, who is the crowd." },
+  { "roll": "Structure", "value": "a market whose prices move", "became": "The price board above the window. Every size drifts on its own, and jumps or crashes when Fault raises her paddle. Sell what she has just called IN; sit on what she has called OUT. The Form Guide shows her next call." },
+  { "roll": "Twist", "value": "gambling or loot drops", "became": "The Lucky Steamer: pay its price (which also moves), tap the lid, and find a dumpling up to four sizes bigger than Lob serves. Or steam. Dez: “You pays your money.” Marguerite: “And you lifts your lid.”" },
+  { "roll": "Length", "value": "mini (10–60 min)", "became": "About twenty minutes: one sitting, one Set." },
+  { "roll": "Look", "value": "stained glass", "became": "The scorer's hut window, in grisaille: flat pieces of glass held by dark lead, a roundel each for Lob and Pinch, a lancet for Fault, and boarded panes until a glazier is paid." },
+  { "roll": "Palette", "value": "2bit demichrome", "became": "Four colours, all of them grey, which is what grisaille glass is. Odd sizes are pale glass, even sizes are darker, and IN and OUT are arrows because there is no red to be had." },
+  { "roll": "Music", "value": "steel drum calypso, minor", "became": "A steel pan in A minor that keeps its bounce anyway, quiet under the hatch. Kick and rim arrive with the ball machine, a second pan joins when Grand Slams are in the window, and it speeds up for Set Point." },
+  { "roll": "Tone", "value": "sports commentary", "became": "Dez and Marguerite, who call a dumpling stall like a final. Dez shouts. Marguerite keeps mentioning the peg." },
+  { "roll": "Context", "value": "a harmless historical anniversary on the release date", "became": "Released on 17 December. On that day in 1903 the first powered aeroplane stayed up for twelve seconds, so there is a winged dumpling to buy, Twelve Seconds Aloft. It has matched the record. It was thrown." },
+  { "roll": "Ending", "value": "an ending reached by holding back", "spoiler": true, "became": "A Grand Slam is the dearest thing on the board, and the promise is six of them in the window at once, unsold, taking up panes. At six it is Set Point: Fault offers 99 coins apiece, again and again, for twenty seconds, and the way to win is to do nothing." },
+  { "roll": "Turn", "value": "the helper was the hero", "spoiler": true, "became": "Fault's review: the spin was decorative; the pleats, every one of them, were IN. Five stars, to the peg. The halo Lob bought himself goes on Pinch, and page one of the plan is rewritten: PINCH." }
+ ],
+ "outro": "Nobody at the club has asked why the scorer's hut has a stained-glass window. It was there before the courts."
+}

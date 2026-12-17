@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Second Serving · Incremendle</title>
+<meta name="description" content="Lob, a tennis ball with a business plan, spins dumplings together in a stained-glass window and has promised six of the biggest to a clothes-peg. Incremendle.">
+<meta property="og:site_name" content="Incremendle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Second Serving">
+<meta property="og:description" content="Lob is a tennis ball with a business plan. Spin is the one thing he can do and the one thing a dumpling needs, so he serves them into a stained-glass window and spins two alike into one a size bigger, while Pinch the clothes-peg pleats every one for a promise: six Grand Slams. Verity Fault, line judge turned critic, calls each size IN or OUT, and she wants the big ones most.">
+<meta property="og:url" content="https://incremendle.com/second-serving/">
+<meta property="og:image" content="https://incremendle.com/second-serving/og.png?v=ad05aadb">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Second Serving: Lob is a tennis ball with a business plan. Spin is the one thing he can do and the one thing a dumpling needs, so he serves them into a stained-glass window and spins two alike into one a size bigger, while Pinch the clothes-peg pleats every one for a promise: six Grand Slams. Verity Fault, line judge turned critic, calls each size IN or OUT, and she wants the big ones most.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared/fonts/grenze-gotisch/font.css">
+<link rel="stylesheet" href="/shared/fonts/alegreya-sans/font.css">
+<style>
+  :root { --k: #211e20; --d: #555568; --m: #a0a08b; --l: #e9efec; color-scheme: dark; }
+  html, body { background: var(--k); color: var(--l); }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; font: 16px/1.35 'Alegreya Sans', system-ui, sans-serif;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: max(6px, env(safe-area-inset-top, 0px)) max(40px, env(safe-area-inset-bottom, 0px));
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; }
+  header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 0 0 4px; }
+  h1 { font: 700 32px/1.05 'Grenze Gotisch', serif; margin: 0; letter-spacing: .02em; }
+  .sub { margin: 0; color: var(--m); font-size: 15px; }
+  .game { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 20px; align-items: start; }
+  #stage { touch-action: none; display: block; width: 100%; margin: 0 auto; box-sizing: border-box; border: 3px solid var(--d); border-radius: 4px; cursor: pointer; outline: none; background: var(--k); }
+  #stage:focus-visible { border-color: var(--l); }
+
+  .meter { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 16px; align-items: end; margin-bottom: 6px; }
+  .stat { white-space: nowrap; line-height: 1; }
+  .stat b { font: 700 32px/0.95 'Grenze Gotisch', serif; }
+  .stat small { font-size: 15px; color: var(--m); margin-left: 4px; }
+  #goal { min-width: 0; text-align: right; line-height: 1.15; }
+  #goal span { display: block; font-size: 15px; color: var(--m); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #goal #goalName { color: var(--l); font-weight: 700; }
+  #pips { letter-spacing: 3px; }
+  .bar { grid-column: 1 / -1; height: 8px; border: 1.5px solid var(--m); overflow: hidden; border-radius: 2px; }
+  .bar i { display: block; height: 100%; width: 0; background: repeating-linear-gradient(90deg, var(--l) 0 10px, var(--m) 10px 12px); transition: width .3s; }
+
+  #market { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)) minmax(0, 2.6fr); gap: 4px; margin: 0 0 6px; }
+  .px { min-width: 0; text-align: center; background: var(--d); color: var(--l); border: 1.5px solid var(--d); border-radius: 3px; padding: 2px 0 1px; line-height: 1.05; position: relative; }
+  .px small { display: block; font-size: 12px; color: var(--m); }
+  .px b { font: 700 19px/1 'Grenze Gotisch', serif; }
+  .px i { font-style: normal; font-size: 11px; margin-left: 1px; }
+  .px.hi { background: var(--l); color: var(--k); border-color: var(--l); } .px.hi small { color: var(--d); }
+  .px.lo { background: var(--k); color: var(--m); border-color: var(--d); }
+  .px.none { background: transparent; color: var(--d); border-style: dashed; } .px.none small { color: var(--d); }
+  .px.call { animation: callIn .5s 3; }
+  .px.next::after { content: 'next'; position: absolute; left: 50%; top: -8px; transform: translateX(-50%); font-size: 10.5px; line-height: 1; background: var(--k); color: var(--l); padding: 1px 3px; border: 1px solid var(--m); border-radius: 2px; }
+  @keyframes callIn { 50% { transform: scale(1.14); } }
+  #steamBtn { min-width: 0; font: inherit; text-align: center; color: var(--k); background: var(--l); border: 1.5px solid var(--l); border-radius: 3px; padding: 2px 4px 1px; cursor: pointer; line-height: 1.05; }
+  #steamBtn small { display: block; font-size: 12px; color: var(--d); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #steamBtn b { font: 700 19px/1 'Grenze Gotisch', serif; white-space: nowrap; }
+  #steamBtn[aria-disabled="true"] { background: transparent; color: var(--m); border-color: var(--d); cursor: default; } #steamBtn[aria-disabled="true"] small { color: var(--m); }
+  #steamBtn.new { animation: pulse 1.2s infinite; }
+  #steamSlot { min-width: 0; display: grid; }
+
+  #chips { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 7px 0 2px; }
+  .chip { font-size: 14px; line-height: 1; padding: 4px 7px 3px; border: 1px solid var(--d); border-radius: 3px; white-space: nowrap; color: var(--m); }
+  .chip b { color: var(--l); font-weight: 700; }
+  #log { min-height: 4.1em; margin: 6px 0 0; max-width: 66ch; }
+  #log.flash { animation: logIn .5s; }
+  @keyframes logIn { from { opacity: .2; transform: translateY(3px); } }
+
+  aside { display: flex; flex-direction: column; gap: 9px; }
+  @media (min-width: 761px) { aside { position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow-y: auto; scrollbar-width: thin; padding: 0 5px 5px 0; } }
+  aside h2 { font: 700 23px/1 'Grenze Gotisch', serif; margin: 2px 0 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  #afford { color: var(--m); font: 15px/1 'Alegreya Sans', sans-serif; }
+  #shop { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; padding: 4px; }
+  .up { position: relative; min-width: 0; text-align: left; font: inherit; color: var(--k); background: var(--l); border: 2px solid var(--k); outline: 1.5px solid var(--m); border-radius: 3px; padding: 5px 8px 4px; cursor: pointer; }
+  .up b { display: block; font: 700 15.5px/1.15 'Alegreya Sans', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up span { display: block; font-size: 14.5px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up.silly { background: var(--m); }
+  .up[aria-disabled="true"] { background: transparent; color: var(--l); outline-color: var(--d); cursor: default; }
+  .up.silly[aria-disabled="true"] { color: var(--m); outline-style: dashed; }
+  .up.new { animation: pulse 1.2s infinite; }
+  .up.new::after { content: 'new'; position: absolute; top: -8px; right: -3px; font: 700 12px/1 'Alegreya Sans', sans-serif; letter-spacing: .06em; text-transform: uppercase; background: var(--k); color: var(--l); padding: 2px 5px; border: 1.5px solid var(--l); border-radius: 2px; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 4px rgba(233, 239, 236, .5); } }
+  #bought summary { cursor: pointer; font: 700 19px/1 'Grenze Gotisch', serif; color: var(--m); }
+  #boughtList { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  .bought { font: 14.5px/1 'Alegreya Sans', sans-serif; max-width: 136px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 5px 7px 4px; border: 1.3px solid var(--m); border-radius: 3px; background: transparent; color: var(--l); cursor: help; }
+  .bought.silly { color: var(--m); border-style: dashed; }
+
+  #tip {
+    position: fixed; z-index: 50; width: 266px; box-sizing: border-box; padding: 10px 13px 9px; background: var(--k); color: var(--l); border: 3px solid var(--m); border-radius: 4px;
+    box-shadow: 0 0 0 2px var(--k), 0 0 0 3.5px var(--d); pointer-events: none; font-size: 15.5px; line-height: 1.3;
+  }
+  #tip h3 { margin: 0 0 3px; font: 700 21px/1.1 'Grenze Gotisch', serif; }
+  #tip p { margin: 5px 0 0; }
+  #tip .now { border-top: 1px solid var(--d); padding-top: 5px; }
+  #tip .joke { color: var(--m); font-style: italic; }
+  #tip .price { font-weight: 700; }
+  #tip ul { margin: 4px 0 0; padding: 0 0 0 16px; }
+
+  #ending { margin-top: 18px; padding: 16px 20px 18px; border: 3px solid var(--m); border-radius: 4px; }
+  #ending h2 { font: 700 32px/1.1 'Grenze Gotisch', serif; margin: 0 0 6px; }
+  #ending p { margin: 7px 0; max-width: 66ch; }
+  #endStats { color: var(--m); }
+  #shareBtn, #againBtn { font: 700 20px/1 'Grenze Gotisch', serif; padding: 10px 16px 9px; border: 2px solid var(--l); border-radius: 3px; background: var(--l); color: var(--k); cursor: pointer; margin: 6px 8px 0 0; }
+  #againBtn { background: transparent; color: var(--l); }
+  @media (max-width: 760px) {
+    .game { grid-template-columns: 1fr; } .sub { display: none; } h1 { font-size: 23px; } header { margin-bottom: 1px; }
+    body { font-size: 15px; } .stat b { font-size: 25px; } .stat small { font-size: 13.5px; } .meter { gap: 1px 10px; margin-bottom: 4px; }
+    #goal span { font-size: 13.5px; } .bar { height: 6px; }
+    #market { gap: 3px; margin-bottom: 4px; } .px b, #steamBtn b { font-size: 16px; } .px small, #steamBtn small { font-size: 11px; } .px i { font-size: 9px; margin-left: 0; }
+    #log { min-height: 3.9em; line-height: 1.25; margin-top: 4px; } #chips { margin-top: 4px; gap: 3px 4px; } .chip { font-size: 12.5px; padding: 2px 5px 2px; }
+    #stage { border-width: 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .up.new, #log.flash, .px.call, #steamBtn.new { animation: none; } .bar i { transition: none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "@strudel/web": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/core": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/webaudio": "/shared/lib/@strudel/web@1.3.0/index.mjs",
+  "@strudel/soundfonts": "/shared/lib/@strudel/soundfonts@1.3.0/index.mjs"
+} }
+</script>
+<script src="/shared/daily.js" data-day="56" data-credits data-why></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Second Serving</h1>
+    <p class="sub">The scorer’s hut, behind Court 14 · dumplings, by a ball</p>
+  </header>
+  <div class="game">
+    <main>
+      <div class="meter">
+        <span class="stat"><b id="coins">0</b><small id="coinsLbl">coins</small></span>
+        <span id="goal"><span id="goalName">Promised to Pinch: a Set <span id="pips" style="display:inline"></span></span><span id="goalNote">0 of 6 Grand Slams in the window</span></span>
+        <div class="bar" id="goalBarWrap" role="progressbar" aria-label="Grand Slam dumplings held in the window, of the six promised to Pinch" aria-valuemin="0" aria-valuemax="6"><i id="goalBar"></i></div>
+      </div>
+      <div id="market" aria-label="Price board: what the hatch pays for each size of dumpling right now"></div>
+      <canvas id="stage" tabindex="0" aria-label="The window of the scorer’s hut. Tap Lob, the tennis ball, to serve a dumpling. Drag a dumpling onto its twin to spin them into a bigger one, or onto the hatch at the bottom to sell it."></canvas>
+      <div id="chips"></div>
+      <p id="log" aria-live="polite"></p>
+    </main>
+    <aside id="side">
+      <h2 id="shopHead" hidden>The Kit Bag <span id="afford"></span></h2>
+      <div id="shop"></div>
+      <details id="bought" hidden><summary>Bought · 0</summary><div id="boughtList"></div></details>
+    </aside>
+  </div>
+  <section id="ending" hidden>
+    <h2>Game, Set and Promise</h2>
+    <p>Six Grand Slams, unsold. Lob slides the Set along the sill to Pinch, as promised on page four of the business plan, under Wages. Verity Fault is given one, because Pinch is like that, and eats it standing up with her pencil out.</p>
+    <p>Her column runs on Thursday. “The spin: decorative. Dumplings do not need topspin and I am not certain they enjoyed it. The pleats, however: <span id="endPleats">several hundred</span> of them, every one of them IN. Five stars, to the peg.”</p>
+    <p>Lob reads it twice, takes the halo off, and hangs it on Pinch. Then he gets the business plan down and rewrites page one. It used to say SPIN. It says PINCH now, and under that, smaller: <i>also a ball</i>.</p>
+    <p id="endStats"></p>
+    <button id="shareBtn" type="button">Share result</button>
+  </section>
+</div>
+<div id="tip" hidden></div>
+<script type="module">
+import { createAudio, scale } from '/shared/kit/audio.mjs';
+import { createMusic } from '/shared/kit/music.mjs';
+import { createSoundtrack } from './music.mjs';
+import * as Sprites from '/shared/kit/sprites.mjs';
+import * as E from './economy.mjs';
+import * as Art from './art.mjs';
+const { PAL } = Art;
+
+const $ = id => document.getElementById(id);
+const KEY = window.DailyGame ? DailyGame.storageKey('save') : 'di:56:save';
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DEBUG = location.search.includes('debug');
+
+// ---------- save ----------
+let S = Object.assign(E.fresh(), { seen: {}, isNew: {}, boughtOpen: false, told: {}, served1: false });
+try {
+  const raw = localStorage.getItem(KEY);
+  if (raw) {
+    const got = JSON.parse(raw), base = E.fresh();
+    S = Object.assign(S, got);
+    S.lv = Object.assign(base.lv, got.lv || {});
+    for (const k of ['one', 'seen', 'isNew', 'told']) S[k] = Object.assign({}, got[k] || {});
+    S.board = Array.isArray(got.board) ? base.board.map((_, i) => (got.board[i] >= 0 && got.board[i] <= 9 ? got.board[i] | 0 : 0)) : base.board;
+    S.m = Array.isArray(got.m) && got.m.length === 9 ? got.m.map(v => (v > 0 ? +v : 1)) : base.m;
+  }
+} catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+// A finished save is drawn as the finished window, whatever else it holds.
+const FULL = () => {
+  const f = Object.assign(E.fresh(), { ended: true, lv: Object.fromEntries(E.UP_IDS.map(id => [id, E.upMax(id)])), one: Object.fromEntries(E.ONE_IDS.map(id => [id, 1])), maxSize: 8, grands: 6 });
+  f.board = new Array(20).fill(0); [6, 7, 8, 11, 12, 13].forEach(i => { f.board[i] = 8; });
+  return f;
+};
+let FULLS = null, finale = false, stage = 0;
+const V = () => (S.ended && !finale ? (FULLS ||= FULL()) : S);
+
+// ---------- words ----------
+const int = v => Math.floor(v + 1e-6).toLocaleString('en-US');
+const two = v => (Math.abs(v - Math.round(v)) < 0.005 ? String(Math.round(v)) : v.toFixed(2).replace(/0$/, ''));
+const pct = v => `${Math.round(v * 100)}%`;
+const arrow = (a, b) => `${a} → ${b}`;
+const cc = n => `${int(n)} ${n === 1 ? 'coin' : 'coins'}`;
+const clock = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return h ? `${h}h${String(m).padStart(2, '0')}m` : `${m}m${String(Math.floor(s % 60)).padStart(2, '0')}s`; };
+const sz = n => (n === E.GRAND ? 'Grand Slam' : `Size ${n}`);
+const every = g => (g ? `every ${two(g)}s` : 'not yet');
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+const OPENING = 'You are Lob, a tennis ball with a business plan, and you have promised Pinch the peg a Set: six Grand Slam dumplings. Drag a dumpling onto its twin to spin the two into a bigger one.';
+const UP_TEXT = {
+  machine: { does: 'A ball machine, borrowed from Court 14, serves dumplings into empty panes on its own. Every level is another barrel.', now: (S, n) => `Serves a dumpling ${arrow(every(E.machineGap(S)), every(E.machineGap(S, { machine: n })))}`, max: S => `Serves a dumpling ${every(E.machineGap(S))}`,
+    joke: 'It was built to fire tennis balls at people. It finds dumplings restful.' },
+  topspin: { does: 'Lob spins harder on the serve, so every dumpling he serves comes out a size bigger. The ball machine and the Lucky Steamer follow his lead.', now: (S, n) => `Serves ${arrow(sz(E.serveSize(S)), sz(E.serveSize(S, { topspin: n })))}`, max: S => `Serves ${sz(E.serveSize(S))}`,
+    joke: '“He’s getting real revolutions on the dough there.” “He is, and nobody asked him to.”' },
+  glazier: { does: 'A glazier unboards another row of the window: five more panes to work in.', now: (S, n) => `Panes ${arrow(E.panes(S), E.panes(S, { glazier: n }))}`, max: S => `Panes: ${E.panes(S)}`,
+    joke: 'The boards were put up after an incident with a ball. Lob says it was a different ball.' },
+  sauce: { does: 'A better dipping sauce on the sill. The hatch pays more for every dumpling, whatever Fault says.', now: (S, n) => `Prices ${arrow('×' + two(E.sauce(S)), '×' + two(E.sauce(S, { sauce: n })))} · a Size 5 goes for ${arrow(E.priceAt(5, S.m[5], E.sauce(S)), E.priceAt(5, S.m[5], E.sauce(S, { sauce: n })))} right now`, max: S => `Prices ×${two(E.sauce(S))}`,
+    joke: 'Soy, vinegar, and something Pinch will not discuss.' },
+};
+const ONE_TEXT = {
+  sweatband: { does: 'A sweatband, for Lob.', joke: 'A tennis ball does not sweat. It is felt. He wears it anyway, low, like he means it.' },
+  plan: { does: 'The business plan, laminated, hung up in the window where investors can see it.', joke: 'Page one: SPIN. Page two: ???. Page three: DUMPLINGS. In the margin, in pencil: “(a peg)”.' },
+  flyer: { does: 'A dumpling with wings, for the sky above the hatch.', joke: 'On this day in 1903 the first powered aeroplane stayed up for twelve seconds. This dumpling has matched it. This dumpling was thrown.' },
+  form: { does: 'Fault’s form guide, pinned up by her window. It shows her next call on the price board, and how long until she makes it.', now: () => 'The price board marks the next size she will call; the readout says IN or OUT and counts down', joke: 'She has called 4,000 lines in her career and regrets none of them.' },
+  bunting: { does: 'The club’s towel line, restrung across the top of the window as bunting.', joke: 'Pinch used to hold these towels up. She looks at them the way you look at an old office.' },
+  lid: { does: 'A four-leafed clover painted on the steamer. Fewer Lucky Steamers turn out to be nothing but steam.', now: S => `Empty steamers ${arrow(pct(E.dudChance(S, false)), pct(E.dudChance(S, true)))}`, joke: 'The clover is a club. From a pack of cards. Nobody tell the steamer.' },
+  chair: { does: 'An umpire’s chair, for Pinch.', joke: 'She can see every pleat from up there. She has not said thank you. She has pinched slightly faster.' },
+  trophy: { does: 'A trophy for Best Spin, awarded to Lob, by Lob.', joke: 'There was one entrant. The judging took a while anyway.' },
+  halo: { does: 'A halo, in the proper stained-glass manner, for the hero of the window.', joke: 'Lob has hung it on himself. Pinch watched him do it, and went back to pinching.' },
+};
+const SIZE_SAY = {
+  3: 'Marguerite: “Size 3! Two Size 2s, one spin, and Pinch on the pleats.” Dez: “She never misses, Marguerite. You never hear about that.”',
+  4: 'Dez: “A Size 4! You can sell those at the hatch: drag it down to the sill. Or keep spinning.” Marguerite: “The peg would keep spinning, Dez.”',
+  5: 'Marguerite: “Size 5, and the crowd, which is a pigeon, is on its feet.”',
+  6: 'Dez: “Size 6! We are into the second week of the dumpling now.”',
+  7: 'Marguerite: “A Size 7. One more spin like that, with its twin, and we are looking at a Grand Slam.”',
+};
+const GRAND_SAY = [
+  'Dez: “GRAND SLAM! Size 8! That is the first of the six he promised the peg!” Marguerite: “Verity Fault has seen it too, Dez. She has got her purse out.”',
+  'Marguerite: “Another Grand Slam, and the ball leaves it in the window.” Dez: “He could buy a lot of sweatbands with that.”',
+  'Dez: “Grand Slam! He’s holding it back. I don’t know how he’s holding it back.”',
+  'Marguerite: “That is a Grand Slam, pinched shut by the peg, who has not had a day off since the plan was laminated.”',
+];
+const SELL_GRAND = [
+  'Dez: “Oh, he’s SOLD it! A Grand Slam, to Fault, for cash!” Marguerite: “Pinch saw that, Dez. Pinch is a peg. Pegs remember.”',
+  'Marguerite: “And that Grand Slam goes out through the hatch. The promise will have to wait.” Dez: “The peg has gone very still.”',
+];
+const SELL_IN = ['Dez: “Sold while it’s IN! That’s reading the judge.”', 'Marguerite: “Straight through the hatch at the top of the market. Clinical.”', 'Dez: “She called it in, he cashed it in.”'];
+const SELL_OUT = ['Marguerite: “He’s sold it while it’s OUT, Dez.” Dez: “You hate to see it.”', 'Dez: “That one went cheap. Fault called it out and he blinked.”'];
+const FULL_SAY = ['Dez: “No room! Every pane’s taken. Spin a pair together or sell one at the hatch.”', 'Marguerite: “The window is full, and the ball has nowhere to serve.”'];
+const IN_SAY = [(s, p) => `Fault: “${sz(s)}: IN!” Dez: “And the hatch is paying ${p} for one.”`, (s, p) => `Fault: “IN!” Marguerite: “That’s the ${sz(s)}, up to ${cc(p)}. Sell it if you’ve got it.”`, (s, p) => `Fault raises the paddle: ${sz(s)}, IN. ${cc(p)} each while it lasts.`];
+const OUT_SAY = [(s, p) => `Fault: “${sz(s)}: OUT!” Marguerite: “Down to ${p}. I’d sit on those.”`, (s, p) => `Fault: “OUT!” Dez: “The ${sz(s)}, by a whisker, she says. ${cc(p)} now. Harsh.”`, (s, p) => `Fault holds the paddle sideways: ${sz(s)}, OUT. ${cc(p)} and falling.`];
+const IDLE = [
+  'Dez: “People ask why a tennis ball went into dumplings.” Marguerite: “Spin, Dez. It is the only thing he can do, and it is the only thing a dumpling needs.”',
+  'Marguerite: “The peg came off the towel line. She has not been paid.” Dez: “She’s been promised, Marguerite. Six Grand Slams. It’s in the plan.”',
+  'Dez: “Verity Fault called lines here for thirty years. She only knows two words and she’s a food critic now.”',
+  'Marguerite: “A dumpling is worth its dough, Dez, until Fault says otherwise.”',
+  'Dez: “He’s got no hands, of course.” Marguerite: “That is what the peg is for. That has always been what the peg is for.”',
+  'Marguerite: “Quiet, please. The ball is thinking.”',
+  'Dez: “Two alike make one bigger. That’s the whole sport, really.”',
+  'Marguerite: “The pigeon has not moved in an hour. I believe it is here for the dumplings.”',
+  'Dez: “Fault buys what she calls IN and sneers at what she calls OUT.” Marguerite: “And she wants the big ones most of all.”',
+  'Marguerite: “Every pleat in that window is the peg’s, Dez. The ball just goes round.”',
+];
+
+// ---------- audio ----------
+const A = createAudio({ sfxTrim: 1.5, musicTrim: 21.5 });
+const N = scale('minor', 57);   // A natural minor, the soundtrack's notes
+let lastMach = 0;
+const sfx = {
+  serve(size = 1) { A.tone({ type: 'pluck', freq: N(7 + size), dur: 0.08, vol: 0.45 }); },
+  pick() { A.tone({ type: 'triangle', freq: N(14), dur: 0.03, vol: 0.3 }); },
+  merge(size = 2) { A.tone({ type: 'bell', freq: N(6 + size), dur: 0.16, vol: 0.3 }); A.tone({ type: 'bell', freq: N(8 + size), dur: 0.24, vol: 0.3, at: A.now + 0.08 }); },
+  grand() { [7, 9, 11, 14, 16].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 0.3, vol: 0.2, at: A.now + i * 0.09 })); A.tone({ type: 'sine', freq: N(-7), dur: 0.8, vol: 0.2, attack: 0.01, release: 1.2, at: A.now + 0.4 }); },
+  sell(size = 3) { A.tone({ type: 'keys', freq: N(9), dur: 0.09, vol: 0.104 }); A.tone({ type: 'keys', freq: N(11 + Math.min(5, size)), dur: 0.12, vol: 0.104, at: A.now + 0.07 }); A.tone({ type: 'bell', freq: N(21), dur: 0.12, vol: 0.073, at: A.now + 0.14 }); },
+  callIn() { A.tone({ type: 'bell', freq: N(14), dur: 0.25, vol: 0.216 }); A.tone({ type: 'bell', freq: N(18), dur: 0.35, vol: 0.216, at: A.now + 0.12 }); },
+  callOut() { A.tone({ type: 'triangle', freq: N(9), dur: 0.14, vol: 0.26, cutoff: 1400 }); A.tone({ type: 'triangle', freq: N(5), dur: 0.22, vol: 0.26, cutoff: 1100, at: A.now + 0.13 }); },
+  steamer() { A.noiseHit('whoosh', { vol: 0.086, dur: 0.3 }); A.tone({ type: 'pluck', freq: N(4), dur: 0.1, vol: 0.288, at: A.now + 0.05 }); },
+  lid(k = 1) { A.noiseHit('whoosh', { vol: 0.1, dur: 0.25 }); [0, 2, 4, 7].slice(0, Math.max(2, Math.min(4, k + 1))).forEach((d, i) => A.tone({ type: 'bell', freq: N(d + 9), dur: 0.2, vol: 0.24, at: A.now + 0.1 + i * 0.07 })); },
+  dud() { A.noiseHit('whoosh', { vol: 0.16, dur: 0.5 }); A.tone({ type: 'triangle', freq: N(2), dur: 0.2, vol: 0.34, cutoff: 900, glide: 0.8, at: A.now + 0.1 }); },
+  cant() { A.tone({ type: 'triangle', freq: N(0), dur: 0.09, vol: 0.42, cutoff: 700 }); },
+  buy() { [2, 4, 7].forEach((d, i) => A.tone({ type: 'keys', freq: N(d + 7), dur: 0.1, vol: 0.104, at: A.now + i * 0.07 })); },
+  unlock() { A.tone({ type: 'bell', freq: N(11), dur: 0.25, vol: 0.224 }); A.tone({ type: 'bell', freq: N(13), dur: 0.3, vol: 0.224, at: A.now + 0.12 }); },
+  machine() { lastMach = A.now; A.tone({ type: 'pluck', freq: N(pick([7, 9, 11])), dur: 0.06, vol: 0.36 }); },
+  setpoint() { [7, 8, 9, 11].forEach((d, i) => A.tone({ type: 'keys', freq: N(d + 7), dur: 0.14, vol: 0.072, at: A.now + i * 0.12 })); A.tone({ type: 'sine', freq: N(-7), dur: 1.2, vol: 0.08, attack: 0.01, release: 1.4 }); },
+  offer() { A.tone({ type: 'bell', freq: N(16), dur: 0.18, vol: 0.28 }); A.tone({ type: 'bell', freq: N(16), dur: 0.18, vol: 0.28, at: A.now + 0.16 }); },
+  finale() {
+    [0, 2, 4, 6, 7, 9, 11, 14].forEach((d, i) => A.tone({ type: i % 2 ? 'bell' : 'keys', freq: N(d + 7), dur: 0.3, vol: 0.1, at: A.now + i * 0.18 }));
+    [0, 2, 4].forEach(d => A.tone({ type: 'pad', freq: N(d + 7), dur: 2.4, vol: 0.045, attack: 0.5, release: 1.8, at: A.now + 1.6 }));
+    A.tone({ type: 'sine', freq: N(-7), dur: 2.2, vol: 0.18, attack: 0.01, release: 2.4, at: A.now + 1.6 });
+    [14, 16, 18, 21].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 0.9, vol: 0.09, at: A.now + 2 + i * 0.28 }));
+  },
+};
+if (DEBUG) window.__game = { A, sfx, long: ['finale', 'grand', 'setpoint'], S: () => S, E, merge: (a, b) => doMerge(a, b), sell: i => doSell(i), serve: () => doServe() };
+
+let music = null, soundtrack = null;
+const phaseKey = () => (S.ended ? 'end' : S.sp > 0 ? 'setpoint' : E.held(S) >= 1 ? 'slam' : (S.lv.machine >= 1 || S.maxSize >= 5) ? 'rally' : 'warm');
+let lastPhase = phaseKey();
+function song() { soundtrack ??= createSoundtrack(music.strudel); return soundtrack(phaseKey()); }
+createMusic(A, { soundfonts: true, song }).then(m => { music = m; music.update(); if (DEBUG) window.__game.music = m; }).catch(e => console.warn('music', e));
+function phaseCheck() { const k = phaseKey(); if (k !== lastPhase) { lastPhase = k; if (music) music.update(); } }
+
+// ---------- log ----------
+let lastSay = 0;
+function say(text) {
+  const el = $('log'); el.textContent = text; lastSay = performance.now();
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+const quiet = ms => performance.now() - lastSay > ms;
+
+// ---------- tooltip ----------
+const tip = $('tip');
+let tipOwner = null, armed = null, lastPointer = 'mouse';
+document.addEventListener('pointerdown', e => { lastPointer = e.pointerType; if (tipOwner && !e.target.closest?.('button')) hideTip(); }, true);
+function showTip(el, html) {
+  tipOwner = el; tip.innerHTML = html; tip.hidden = false;
+  const r = el.getBoundingClientRect(), side = $('side').getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+  let x, y;
+  if (innerWidth > 760 && el.closest('#side')) { x = side.left - tw - 12; y = r.top; }
+  else { x = Math.max(8, Math.min(r.right - tw, innerWidth - tw - 8)); y = r.bottom + 10; if (y + th > innerHeight - 8) y = r.top - th - 10; }
+  tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, Math.min(y, innerHeight - th - 8)) + 'px';
+}
+function hideTip() { tipOwner = null; armed = null; tip.hidden = true; }
+function wire(el, html, act, { once = false } = {}) {
+  const show = () => showTip(el, html());
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
+  el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && tipOwner === el) hideTip(); });
+  el.addEventListener('focus', show);
+  el.addEventListener('blur', () => { if (tipOwner === el) hideTip(); });
+  el.addEventListener('click', () => {
+    if (lastPointer === 'touch' && armed !== el && !(once && wire.told.has(el.dataset.tipKey || el))) { wire.told.add(el.dataset.tipKey || el); show(); armed = el; return; }
+    if (act) act();
+    if (once && lastPointer === 'touch') hideTip();
+    else if (tipOwner === el && !el.hidden && el.isConnected) show(); else if (tipOwner === el) hideTip();
+  });
+}
+wire.told = new Set();
+const tipHtml = (name, parts) => `<h3>${name}</h3>` + parts.filter(Boolean).join('');
+
+// ---------- the price board and the Lucky Steamer ----------
+const pxEls = [];
+for (let s = 1; s <= E.GRAND; s++) {
+  const el = document.createElement('div'); el.className = 'px none'; el.innerHTML = `<small>${s === E.GRAND ? 'Slam' : 'Size ' + s}</small><b>·</b><i></i>`;
+  $('market').append(el); pxEls[s] = el;
+}
+const steamSlot = document.createElement('div'); steamSlot.id = 'steamSlot';
+const steamBtn = document.createElement('button'); steamBtn.type = 'button'; steamBtn.id = 'steamBtn'; steamBtn.hidden = true; steamBtn.dataset.tipKey = 'steam';
+steamBtn.innerHTML = '<small>Lucky Steamer</small><b></b>';
+steamSlot.append(steamBtn); $('market').append(steamSlot);
+wire(steamBtn, () => tipHtml('Lucky Steamer', [
+  '<p>A covered steamer, contents unknown, put in an empty pane. Tap it there to lift the lid. Its price moves like everything else at this hatch.</p>',
+  '<ul>' + E.loot(S).map(([p, k]) => `<li>${pct(p)}: ${k ? 'a ' + sz(E.lootSize(S, k)) : 'steam, and nothing else'}</li>`).join('') + '</ul>',
+  `<p class="now">A served dumpling (${sz(E.serveSize(S))}) is worth about ${E.BASE[E.serveSize(S)]}. The steamer usually costs ${3 * E.BASE[E.serveSize(S)]}.</p>`,
+  '<p class="joke">Dez: “You pays your money.” Marguerite: “And you lifts your lid.”</p>',
+  `<p class="price">Price now: ${cc(E.steamerPrice(S))}</p>`]), () => doSteamer(), { once: true });
+let callFlash = 0;
+function refreshMarket() {
+  const v = V(), top = Math.max(3, v.maxSize), next = S.one.form && S.next && !S.ended ? S.next.size : 0;
+  for (let s = 1; s <= E.GRAND; s++) {
+    const el = pxEls[s], shown = s <= top && !S.ended;
+    const t = shown ? (S.sp > 0 && s === E.GRAND ? 1 : E.trend(S, s)) : 0;
+    const cls = 'px' + (!shown ? ' none' : t > 0 ? ' hi' : t < 0 ? ' lo' : '') + (callFlash === s ? ' call' : '') + (next === s && shown ? ' next' : '');
+    if (el.className !== cls) el.className = cls;
+    const p = shown ? String(E.price(S, s)) : '·', a = t > 0 ? '▲' : t < 0 ? '▼' : '';
+    if (el._p !== p) { el.children[1].textContent = p; el._p = p; }
+    if (el._a !== a) { el.children[2].textContent = a; el._a = a; }
+  }
+  const open = E.steamerOpen(S) && !S.ended;
+  steamBtn.hidden = !open;
+  if (open) {
+    if (!S.told.steam) { S.told.steam = 1; S.isNew.steam = 1; sfx.unlock(); say('Marguerite: “The Lucky Steamer is on the sill: pay the price, lift the lid, and there is a dumpling in it. Usually.” Dez: “Usually!”'); }
+    steamBtn.classList.toggle('new', !!S.isNew.steam);
+    const c = E.steamerPrice(S), can = S.coins >= c && E.freePane(S) >= 0;
+    steamBtn.setAttribute('aria-disabled', can ? 'false' : 'true');
+    const txt = `${c}c ${S.sm < 0.8 ? '▼' : S.sm > 1.25 ? '▲' : ''}`;
+    if (steamBtn._t !== txt) { steamBtn.lastChild.textContent = txt; steamBtn._t = txt; }
+  }
+}
+steamBtn.addEventListener('pointerenter', () => { delete S.isNew.steam; });
+
+// ---------- shop ----------
+const cells = new Map();
+const kind = id => (E.UP[id] ? 'up' : 'one');
+const nameOf = id => (E.UP[id] || E.ONE[id]).name;
+const isSilly = id => kind(id) === 'one' && !E.ONE[id].real;
+function tipFor(id, owned) {
+  if (kind(id) === 'up') {
+    const l = S.lv[id], maxed = l >= E.upMax(id), t = UP_TEXT[id];
+    return tipHtml(`${nameOf(id)}${l ? ` · ${l}` : ''}`, [`<p>${t.does}</p>`,
+      maxed ? `<p class="now">${t.max(S)} (as far as it goes)</p>` : `<p class="now">${t.now(S, l + 1)}</p>`,
+      `<p class="joke">${t.joke}</p>`, maxed ? '' : `<p class="price">Price: ${cc(E.upCost(S, id))} · level ${l} of ${E.upMax(id)}</p>`]);
+  }
+  const o = E.ONE[id], t = ONE_TEXT[id];
+  return tipHtml(o.name, [`<p>${t.does}</p>`, t.now ? `<p class="now">${t.now(S)}</p>` : '', `<p class="joke">${t.joke}</p>`, owned ? '' : `<p class="price">Price: ${cc(o.cost)}${o.real ? '' : ' · does nothing, officially'}</p>`]);
+}
+function makeCell(id) {
+  const el = document.createElement('button');
+  el.type = 'button'; el.className = 'up' + (isSilly(id) ? ' silly' : '');
+  el.innerHTML = '<b></b><span></span>';
+  const clear = () => { if (S.isNew[id]) { delete S.isNew[id]; el.classList.remove('new'); } };
+  el.addEventListener('pointerenter', clear); el.addEventListener('focus', clear);
+  wire(el, () => tipFor(id, false), () => buy(id));
+  $('shop').append(el);
+  const c = { el }; cells.set(id, c);
+  return c;
+}
+function buy(id) {
+  A.unlock();
+  const k = kind(id), t = k === 'up' ? UP_TEXT[id] : ONE_TEXT[id];
+  let effect = '';
+  if (k === 'up' && S.lv[id] < E.upMax(id)) effect = t.now(S, S.lv[id] + 1);
+  else if (k === 'one' && t.now) effect = t.now(S);
+  const ok = k === 'up' ? E.buyUp(S, id) : E.buyOne(S, id);
+  if (!ok) { sfx.cant(); return; }
+  delete S.isNew[id];
+  sfx.buy();
+  if (isSilly(id)) say(t.joke);
+  else say(`${nameOf(id)}. ${effect}.${k === 'one' || S.lv[id] === 1 ? ' ' + t.joke : ''}`);
+  if (id === 'glazier') for (let i = E.panes(S) - 5; i < E.panes(S); i++) pop[i] = 1;
+  phaseCheck(); refresh(); save();
+}
+function shopList() {
+  const out = [];
+  for (const id of E.UP_IDS) { const l = S.lv[id], done = l >= E.upMax(id); out.push([id, !done && E.UP[id].open(S, l), done ? 0 : E.upCost(S, id), done]); }
+  for (const id of E.ONE_IDS) out.push([id, E.ONE[id].open(S), E.ONE[id].cost, !!S.one[id]]);
+  return out;
+}
+function refreshShop() {
+  let afford = 0, shown = 0, fresh = false;
+  for (const [id, open, cost, done] of shopList()) {
+    const k = kind(id), lvKey = k === 'up' ? id + S.lv[id] : id;
+    if (!S.seen[lvKey] && open && !done) { S.seen[lvKey] = 1; S.isNew[id] = 1; fresh = true; }
+    const vis = !!S.seen[lvKey] && !done;
+    let c = cells.get(id);
+    if (!vis) { if (c) { if (tipOwner === c.el) hideTip(); c.el.hidden = true; } continue; }
+    c ||= makeCell(id);
+    shown++;
+    const can = S.coins >= cost;
+    if (can) afford++;
+    c.el.hidden = false;
+    c.el.setAttribute('aria-disabled', can ? 'false' : 'true');
+    c.el.classList.toggle('new', !!S.isNew[id]);
+    const name = nameOf(id);
+    const sub = k === 'up' ? `${cost}c${S.lv[id] ? ' · has ' + S.lv[id] : ''}` : `${cost}c${E.ONE[id].real ? '' : ' · silly'}`;
+    if (c.name !== name) { c.el.firstChild.textContent = name; c.name = name; }
+    if (c.sub !== sub) { c.el.lastChild.textContent = sub; c.sub = sub; }
+  }
+  $('shopHead').hidden = !shown && !Object.keys(S.seen).length;
+  $('afford').textContent = shown ? (afford ? `· ${afford} affordable` : '· saving up') : Object.keys(S.seen).length ? '· nothing new yet' : '';
+  if (fresh && S.merges) sfx.unlock();
+  // the Bought shelf: one-offs, and leveled kit once it is as far as it goes
+  const got = [...E.UP_IDS.filter(id => S.lv[id] >= E.upMax(id)), ...E.ONE_IDS.filter(id => S.one[id])];
+  const shelf = $('bought');
+  shelf.hidden = !got.length;
+  const sig = got.join();
+  if (shelf.dataset.sig !== sig) {
+    shelf.dataset.sig = sig;
+    shelf.querySelector('summary').textContent = `Bought · ${got.length}`;
+    const list = $('boughtList'); list.textContent = '';
+    for (const id of got) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'bought' + (isSilly(id) ? ' silly' : '');
+      b.textContent = nameOf(id);
+      wire(b, () => tipFor(id, true), null);
+      list.append(b);
+    }
+  }
+}
+$('bought').open = !!S.boughtOpen;
+$('bought').addEventListener('toggle', () => { S.boughtOpen = $('bought').open; save(); });
+
+// ---------- stage ----------
+const cv = $('stage'), ctx = cv.getContext('2d');
+let W = 760, H = 560, narrow = false, dpr = 1, L = null;
+const layers = {};
+function layout() {
+  narrow = cv.parentElement.clientWidth < 560;
+  W = narrow ? 360 : 760; H = narrow ? 330 : 560;
+  dpr = Math.min(2, devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.aspectRatio = `${W} / ${H}`;
+  cv.style.maxWidth = narrow ? '' : Math.max(430, (innerHeight - 300) * W / H) + 'px';
+  L = Art.layoutOf(W, H);
+  for (const k in layers) delete layers[k];
+}
+function layer(name, sig, paint) {
+  let l = layers[name];
+  if (!l) { const c = document.createElement('canvas'); c.width = W * dpr; c.height = H * dpr; l = layers[name] = { c, q: c.getContext('2d'), sig: null }; }
+  if (l.sig !== sig) { l.sig = sig; l.q.setTransform(dpr, 0, 0, dpr, 0, 0); l.q.clearRect(0, 0, W, H); Art.use(l.q, L.lead); paint(); Art.use(ctx, L.lead); }
+  ctx.drawImage(l.c, 0, 0, W, H);
+}
+let T = 0, flash = 0, idleT = 0, squash = 0, pinchT = 0, callShow = null, callFresh = 0;
+const pop = new Array(20).fill(0), spin = new Array(20).fill(0), puff = [];
+const floats = [];
+function float(text, x, y, color = PAL.l, size = narrow ? 14 : 19) { if (floats.length < 14) floats.push({ text, x, y, t: 0, color, size }); }
+const center = i => { const p = Art.paneRect(L, i); return [p.x + p.w / 2, p.y + p.h / 2]; };
+
+let sel = -1, drag = null;
+function doServe() {
+  if (S.ended) return;
+  if (S.cool > 0) return;
+  const i = E.serve(S);
+  if (i < 0) { sfx.cant(); if (quiet(2500)) say(pick(FULL_SAY)); return; }
+  squash = 1; pop[i] = 1; idleT = 0; sfx.serve(S.board[i]);
+  if (!S.served1) { S.served1 = true; if (S.merges) say('Dez: “Served! He serves, the peg pinches. Two alike make one bigger, and six Grand Slams (that’s a Size 8) make the Set he promised her.”'); }
+  refresh();
+}
+function doMerge(a, b) {
+  if (S.ended) return false;
+  const before = S.maxSize, r = E.merge(S, a, b);
+  if (!r) return false;
+  spin[b] = 1; pinchT = 1; idleT = 0; sel = -1;
+  if (r.size === E.GRAND) {
+    sfx.grand(); flash = 0.35;
+    const h = E.held(S);
+    say(h >= E.SET ? 'Dez: “That’s SIX! Six Grand Slams in the window!” Marguerite: “And here comes Fault.”' : S.grands === 1 ? GRAND_SAY[0] : pick(GRAND_SAY.slice(1)) + ` ${h} of 6 in the window.`);
+  } else {
+    sfx.merge(r.size);
+    if (S.merges === 1) say('Marguerite: “And that’s a Size 2! Spun by the ball, pinched shut by the peg.” Dez: “Tap Lob, top left, and he’ll serve another.”');
+    else if (r.size > before && SIZE_SAY[r.size]) say(SIZE_SAY[r.size]);
+  }
+  phaseCheck(); refresh(); save();
+  return true;
+}
+function doSell(i) {
+  if (S.ended) return;
+  const size = S.board[i]; if (size < 1 || size > E.GRAND) return;
+  const t = E.trend(S, size), wasSp = S.sp > 0, got = E.sell(S, i);
+  if (!got) return;
+  sel = -1; idleT = 0; sfx.sell(size);
+  float(`+${got}`, L.hatch.x + L.hatch.w / 2, L.hatch.y);
+  if (size === E.GRAND) say(wasSp ? 'Dez: “He’s SOLD one! At Set Point! For ninety-nine coins!” Marguerite: “Five in the window. The peg is counting. The peg can count.”' : pick(SELL_GRAND));
+  else if (S.sales === 1) say(`Dez: “First sale of the day! ${cc(got)}. Coins buy kit, on the right.” Marguerite: “The price board up top says what each size fetches. It moves.”`);
+  else if (t > 0 && quiet(3000)) say(pick(SELL_IN));
+  else if (t < 0 && quiet(3000)) say(pick(SELL_OUT));
+  phaseCheck(); refresh(); save();
+}
+function doSteamer() {
+  if (S.ended) return;
+  A.unlock();
+  delete S.isNew.steam;
+  const c = E.steamerPrice(S);
+  if (S.coins < c) { sfx.cant(); say(`Marguerite: “The Lucky Steamer is ${cc(c)} at the moment, and the ball has ${cc(S.coins)}.”`); return; }
+  const i = E.buySteamer(S);
+  if (i < 0) { sfx.cant(); say(pick(FULL_SAY)); return; }
+  pop[i] = 1; sfx.steamer();
+  if (S.bought === 1) say('Dez: “A steamer in the window, lid on.” Marguerite: “Tap it, Dez. That is how lids work.”');
+  refresh(); save();
+}
+function doOpen(i) {
+  const r = E.openSteamer(S, i); if (!r) return;
+  idleT = 0;
+  const [x, y] = center(i);
+  for (let k = 0; k < 6; k++) puff.push({ x: x + (Math.random() - 0.5) * L.pw * 0.5, y, t: -k * 0.04, r: L.ph * (0.12 + Math.random() * 0.12) });
+  if (!r.size) { sfx.dud(); say(pick(['Dez: “Steam! Just steam! Oh, that’s cruel.”', 'Marguerite: “Empty. The steamer has kept the money and its dignity.”', 'Dez: “Nothing in it but weather.”'])); }
+  else {
+    pop[i] = 1;
+    if (r.size === E.GRAND) { sfx.grand(); flash = 0.35; say('Dez: “A GRAND SLAM! Out of a STEAMER!” Marguerite: “Pinch pleated that one in advance. I am told she does that.”'); }
+    else if (r.jackpot) { sfx.lid(4); flash = 0.2; say(`Dez: “The lid comes off and it’s a ${sz(r.size)}! The top prize!” Marguerite: “He will be unbearable now.”`); }
+    else { sfx.lid(r.size - E.serveSize(S)); if (quiet(2500)) say(`Marguerite: “Under the lid: a ${sz(r.size)}.”${r.size - E.serveSize(S) >= 3 ? ' Dez: “Oh, that’s a good steamer.”' : ''}`); }
+  }
+  phaseCheck(); refresh(); save();
+}
+
+function local(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; }
+const inHatch = (x, y) => y >= L.hatch.y - L.ph * 0.12;
+const onLob = (x, y) => Math.hypot(x - L.lob.x, y - L.lob.y) < L.lob.r * 1.5;
+cv.addEventListener('pointerdown', e => {
+  e.preventDefault(); cv.focus({ preventScroll: true }); A.unlock();
+  if (S.ended || !L) return;
+  const [x, y] = local(e);
+  if (onLob(x, y)) { doServe(); return; }
+  const i = Art.paneAt(L, x, y);
+  if (i >= 0 && i < E.panes(S) && S.board[i]) {
+    if (S.board[i] === E.STEAMER) { doOpen(i); return; }
+    drag = { i, x, y, sx: x, sy: y, moved: false, id: e.pointerId };
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+    sfx.pick();
+    return;
+  }
+  if (sel >= 0 && inHatch(x, y)) { doSell(sel); return; }
+  if (sel >= 0 && i >= 0 && i < E.panes(S) && !S.board[i]) { S.board[i] = S.board[sel]; S.board[sel] = 0; sel = -1; save(); return; }
+  sel = -1;
+});
+cv.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const [x, y] = local(e); drag.x = x; drag.y = y;
+  if (Math.hypot(x - drag.sx, y - drag.sy) > Math.min(L.pw, L.ph) * 0.28) drag.moved = true;
+});
+function drop(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag; drag = null;
+  if (S.ended) return;
+  const i = d.i;
+  if (!d.moved) {
+    // a tap: select, or act on the selection
+    if (sel >= 0 && sel !== i && E.canMerge(S, sel, i)) { doMerge(sel, i); return; }
+    sel = sel === i ? -1 : i;
+    return;
+  }
+  sel = -1;
+  if (inHatch(d.x, d.y)) { doSell(i); return; }
+  const j = Art.paneAt(L, d.x, d.y);
+  if (j < 0 || j >= E.panes(S) || j === i) return;
+  if (E.canMerge(S, i, j)) { doMerge(i, j); return; }
+  const tmp = S.board[j]; S.board[j] = S.board[i]; S.board[i] = tmp; save();   // move, or swap
+  if (tmp && tmp !== E.STEAMER && S.board[j] !== tmp && quiet(6000) && S.merges < 6) say('Marguerite: “Those two are not alike, so they have swapped panes. Only twins spin together.”');
+}
+cv.addEventListener('pointerup', drop);
+cv.addEventListener('pointercancel', e => { if (drag && e.pointerId === drag.id) drag = null; });
+addEventListener('keydown', e => {
+  if (document.activeElement !== cv && document.activeElement !== document.body) return;
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); A.unlock(); if (!e.repeat) doServe(); }
+});
+
+const backProps = v => ({ panes: E.panes(v), machine: v.lv.machine, sauce: v.lv.sauce, steam: E.steamerOpen(v), lid: !!v.one.lid, bunting: !!v.one.bunting, plan: !!v.one.plan, trophy: !!v.one.trophy, form: !!v.one.form, ended: S.ended && (!finale || stage >= 3) });
+function paint(dt) {
+  T += dt; squash = Math.max(0, squash - dt * 5); pinchT = Math.max(0, pinchT - dt * 3); callFresh = Math.max(0, callFresh - dt);
+  const v = V(), P = backProps(v), ended = S.ended && !finale;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  Art.use(ctx, L.lead);
+  layer('back', JSON.stringify(P), () => Art.paintBack(L, v, P));
+  if (v.one.flyer) Art.flyer(L, T, calm);
+  const haloOnPinch = S.ended && (!finale || stage >= 3);
+  Art.lob(L.lob.x, L.lob.y, L.lob.r, { t: T, squash, band: !!v.one.sweatband, halo: !!v.one.halo && !haloOnPinch, spin: v.lv.topspin, calm });
+  Art.pinch(L.pinch.x, L.pinch.y + L.pinch.r * 0.08, L.pinch.r * 1.05, { pinch: pinchT, chair: !!v.one.chair, halo: haloOnPinch, t: T, calm });
+  Art.fault(L.fault, { call: !S.ended && callShow && callShow.t > 0 ? callShow.c : null, fresh: callFresh, stars: S.ended && (!finale || stage >= 2), t: T });
+  // what is in the panes
+  const active = drag ? drag.i : sel, n = E.panes(v), b = v.board, s = Math.min(L.pw * 0.9, L.ph * 1.25);
+  for (let i = 0; i < n; i++) {
+    const val = b[i]; if (!val) continue;
+    const p = Art.paneRect(L, i), cx = p.x + p.w / 2, cy = p.y + p.h / 2;
+    pop[i] = Math.max(0, pop[i] - dt * 4); spin[i] = Math.max(0, spin[i] - dt * 2.6);
+    if (val === E.GRAND) Art.rays(p, T, calm);
+    if (drag && drag.moved && i === drag.i) { Art.ring(p, PAL.m, L.lead, 0.8, L.lead); continue; }
+    const k = 1 - pop[i] * 0.35;
+    if (val === E.STEAMER) Art.steamer(cx, cy + p.h * 0.08, s * 1.25 * k, { lucky: !!v.one.lid, wob: calm ? 0 : Math.sin(T * 5 + i) * 0.05 });
+    else Art.dumpling(cx, cy, s * 1.25 * k, val, { rot: calm ? 0 : -spin[i] * Math.PI * 2 });
+    if (!ended && val <= E.GRAND) {
+      const t = E.trend(S, val);
+      if (t) Art.label(t > 0 ? '▲' : '▼', p.x + p.w - L.lead * 5, p.y + L.lead * 5, { size: L.lead * 5, color: t > 0 ? PAL.l : PAL.m });
+    }
+    if (active >= 0 && !ended) {
+      if (i === active) Art.ring(p, PAL.l, L.lead * 1.4, 1, L.lead);
+      else if (val === b[active] && val < E.GRAND) Art.ring(p, PAL.l, L.lead * 1.2, calm ? 0.8 : 0.45 + 0.45 * Math.sin(T * 7), L.lead);
+    }
+  }
+  // the hatch
+  if (!S.ended) {
+    const held = active >= 0 ? b[active] : 0;
+    if (held >= 1 && held <= E.GRAND) Art.hatchText(L, held === E.GRAND ? (narrow ? `Promised! Sell: ${E.price(S, held)}c?` : `Promised to Pinch! Sell for ${E.price(S, held)}c?`) : narrow ? `Sell ${sz(held)}: ${E.price(S, held)}c` : `${drag && drag.moved ? 'Drop' : 'Tap'} here: sell ${sz(held)} for ${E.price(S, held)}c`, true, narrow);
+    else if (S.sp > 0) Art.hatchText(L, narrow ? `99c each! Refused: ${S.refused}` : `Fault’s offer: 99c each · offers refused: ${S.refused}`, !calm && Math.sin(T * 9) > 0, narrow);
+    else Art.hatchText(L, S.sales ? (narrow ? 'HATCH · sell here' : 'THE HATCH · drop here to sell') : 'THE HATCH', false, narrow);
+  } else Art.hatchText(L, narrow ? 'CLOSED' : 'CLOSED · gone to supper', false, narrow);
+  for (let i = puff.length - 1; i >= 0; i--) {
+    const f = puff[i]; f.t += dt; if (f.t < 0) continue;
+    ctx.globalAlpha = Math.max(0, 0.7 - f.t); ctx.fillStyle = PAL.l; ctx.beginPath(); ctx.arc(f.x, f.y - f.t * L.ph * 0.9, f.r * (1 + f.t), 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+    if (f.t > 0.7) puff.splice(i, 1);
+  }
+  if (drag && drag.moved) {
+    const val = S.board[drag.i];
+    if (val >= 1 && val <= E.GRAND) Art.dumpling(drag.x, drag.y - L.ph * 0.1, s * 1.4, val, { rot: calm ? 0 : Math.sin(T * 9) * 0.08, alpha: 0.95 });
+  }
+  // first-touch cues: the twins, then Lob
+  if (!S.ended && S.merges === 0) {
+    const tw = []; for (let i = 0; i < n && tw.length < 2; i++) if (b[i] === 1) tw.push(i);
+    if (tw.length === 2 && !(drag && drag.moved)) {
+      const [x0, y0] = center(tw[0]), [x1, y1] = center(tw[1]), k = calm ? 0.5 : (T * 0.8) % 1;
+      for (const i of tw) Art.ring(Art.paneRect(L, i), PAL.l, L.lead * 1.3, calm ? 0.9 : 0.5 + 0.5 * Math.sin(T * 6), L.lead);
+      Art.arrow(x0 + L.pw * 0.3, y0 + L.ph * 0.36, x1 - L.pw * 0.3, y1 + L.ph * 0.36, k);
+      Art.label('DRAG ONTO ITS TWIN', (x0 + x1) / 2, y0 + L.ph * 1.0, { size: narrow ? 15 : 22, back: true });
+    } else if (tw.length < 2 && !S.served1) lobCue();
+  } else if (!S.ended && !S.served1) lobCue();
+  if (S.sp > 0 && !S.ended) Art.banner(L, `SET POINT · ${Math.max(0, Math.ceil(E.SET_POINT - S.sp))}s`, 'Hold all six. Do not sell.', T);
+  for (let i = floats.length - 1; i >= 0; i--) {
+    const f = floats[i]; f.t += dt;
+    Art.label(f.text, f.x, f.y - f.t * 26, { size: f.size, color: f.color, alpha: Math.max(0, 1 - f.t / 1.2) });
+    if (f.t > 1.2) floats.splice(i, 1);
+  }
+  if (ended || (finale && stage >= 3)) Art.label('FIVE STARS · TO THE PEG', W / 2, L.gy + L.ph * 0.5, { size: narrow ? 16 : 26, back: true });
+  if (flash > 0) { ctx.fillStyle = PAL.l; ctx.globalAlpha = flash * 0.3; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; flash = Math.max(0, flash - dt * 1.4); }
+}
+function lobCue() {
+  const q = calm ? 0.5 : (T * 1.1) % 1, c = L.lob;
+  ctx.strokeStyle = PAL.l; ctx.lineWidth = 3; ctx.globalAlpha = 1 - q; ctx.beginPath(); ctx.arc(c.x, c.y, c.r * 1.3 + q * 12, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
+  Art.label('TAP LOB TO SERVE', c.x + c.r * 3.1, c.y + c.r * 1.05 + (calm ? 0 : Math.sin(T * 5) * 2), { size: narrow ? 14 : 20, back: true });
+}
+
+// ---------- the economy, live ----------
+let tally = { n: 0, t: 0 };
+function step(dt) {
+  if (S.ended) return;
+  const ev = E.tick(S, dt);
+  idleT += dt; tally.t += dt;
+  if (callShow) callShow.t -= dt;
+  if (ev.served.length) {
+    tally.n += ev.served.length;
+    for (const i of ev.served) pop[i] = 1;
+    if (!document.hidden && A.now - lastMach > 0.7) sfx.machine();
+  }
+  if (ev.call) {
+    const c = ev.call, p = E.price(S, c.size);
+    callShow = { c, t: 9 }; callFresh = 1; callFlash = c.size; setTimeout(() => { if (callFlash === c.size) callFlash = 0; }, 1600);
+    if (!document.hidden) (c.dir > 0 ? sfx.callIn : sfx.callOut)();
+    if (S.calls === 1) say(`Dez: “That’s Verity Fault at her window: line judge, thirty years, food critic now.” Fault: “${sz(c.size)}: ${c.dir > 0 ? 'IN' : 'OUT'}!” Marguerite: “And the price ${c.dir > 0 ? 'jumps' : 'drops'} to ${p}.”`);
+    else if (S.sp <= 0 && quiet(4000)) say(pick(c.dir > 0 ? IN_SAY : OUT_SAY)(c.size, p));
+  }
+  if (ev.setPoint === 'start') { sfx.setpoint(); flash = 0.3; say('Marguerite: “SET POINT. Six Grand Slams in the window, and Verity Fault is offering ninety-nine coins apiece.” Dez: “All he has to do now is nothing. Twenty seconds of nothing.”'); phaseCheck(); }
+  if (ev.setPoint === 'lost') { phaseCheck(); }
+  if (ev.offer) { sfx.offer(); say(pick([`Fault: “Ninety-nine. Each.” Dez: “That’s offer number ${ev.offer}, and he lets it go by!”`, `Marguerite: “Offer ${ev.offer} refused. The ball is not even looking at her.”`, `Fault taps the sill. Dez: “Ninety-nine again! He’s holding! Offer ${ev.offer}, refused!”`, `Dez: “Offer ${ev.offer}. The peg hasn’t blinked.” Marguerite: “Pegs don’t, Dez.”`])); }
+  if (ev.won) { end(false); return; }
+  if (tally.t > 60 && tally.n > 0) {
+    if (quiet(15000)) say(`Dez: “The ball machine has served ${tally.n} in the last minute, all by itself.” Marguerite: “It has the better first serve, frankly.”`);
+    tally = { n: 0, t: 0 };
+  }
+  if (S.merges > 0 && idleT > 35 && quiet(30000)) { idleT = 0; say(pick(IDLE)); }
+}
+let lastStep = performance.now();
+setInterval(() => {
+  const now = performance.now(); let dt = (now - lastStep) / 1000; lastStep = now;
+  if (dt > 10) return;   // the stall shuts while you're away: a mini game has no offline progress
+  while (dt > 0) { const d = Math.min(0.25, dt); step(d); dt -= d; }
+}, 100);
+let lastFrame = performance.now();
+function frame(now) {
+  const dt = Math.min(0.1, (now - lastFrame) / 1000); lastFrame = now;
+  if (L) paint(dt);
+  requestAnimationFrame(frame);
+}
+
+// ---------- readouts ----------
+const CHIPS = [
+  ['serve', () => S.served1 || S.lv.topspin > 0, () => `Lob serves <b>${sz(E.serveSize(S))}</b>`],
+  ['mach', () => S.lv.machine > 0, () => `Ball machine <b>${every(E.machineGap(S))}</b>`],
+  ['sauce', () => S.lv.sauce > 0, () => `Sauce: prices <b>×${two(E.sauce(S))}</b>`],
+  ['pleats', () => S.merges > 0, () => `Pleats by Pinch <b>${int(S.merges)}</b>`],
+  ['steam', () => S.opened > 0, () => `Empty steamers <b>${pct(E.dudChance(S))}</b>`],
+  ['fault', () => S.calls > 0, () => (S.one.form && S.next ? `Fault’s next call <b>${sz(S.next.size)} ${S.next.dir > 0 ? 'IN' : 'OUT'}</b> in ${Math.max(0, Math.ceil(S.callT))}s` : `Fault calls <b>every ~${E.CALL_GAP}s</b>`)],
+  ['sold', () => S.soldGrand > 0, () => `Grand Slams sold to Fault <b>${S.soldGrand}</b>`],
+];
+const chipEls = {};
+function refresh() {
+  const ended = S.ended && !finale, v = V();
+  $('coins').textContent = int(S.coins); $('coinsLbl').textContent = S.coins === 1 ? 'coin' : 'coins';
+  const h = ended ? E.SET : E.held(S);
+  $('pips').textContent = '●'.repeat(h) + '○'.repeat(Math.max(0, E.SET - h));
+  $('goalNote').textContent = ended ? 'Kept. Six Grand Slams, unsold.' : S.sp > 0 ? `SET POINT: hold all six for ${Math.max(0, Math.ceil(E.SET_POINT - S.sp))}s` : h ? `${h} of 6 Grand Slams in the window, unsold` : `0 of 6 Grand Slams · biggest yet: Size ${S.maxSize} of 8`;
+  $('goalBar').style.width = (ended ? 100 : (h + (h ? 0 : (S.maxSize - 1) / 7 * 0.9)) / E.SET * 100).toFixed(1) + '%'; $('goalBarWrap').setAttribute('aria-valuenow', h);
+  refreshMarket();
+  if (S.ended) { for (const id of ['shopHead', 'shop', 'chips', 'bought', 'market']) $(id).hidden = true; return; }
+  for (const [id, show, text] of CHIPS) {
+    let el = chipEls[id];
+    if (!show()) { if (el) el.hidden = true; continue; }
+    if (!el) { el = chipEls[id] = document.createElement('span'); el.className = 'chip'; $('chips').append(el); }
+    el.hidden = false; const t = text(); if (el._h !== t) { el.innerHTML = t; el._h = t; }
+  }
+  refreshShop();
+}
+
+// ---------- the ending ----------
+function finish() {
+  if (S.fin) return;
+  S.fin = 1; save();
+  if (window.DailyGame) DailyGame.finish({ lines: [`⏱ ${clock(S.time)}`, `🥟 ${int(S.merges)} pleats, every one IN`, `🎾 Set kept 6–${S.soldGrand}, ${S.refused} offers refused`, `⭐ five stars, to the peg`] });
+}
+function end(resumed) {
+  S.ended = true; S.sp = 0; save();
+  hideTip(); sel = -1; drag = null;
+  const show = () => {
+    $('ending').hidden = false;
+    if (S.merges) $('endPleats').textContent = int(S.merges);
+    $('endStats').textContent = resumed && !S.merges ? '' : `The scorecard: ${clock(S.time)} · ${int(S.serves)} dumplings served · ${int(S.merges)} pleats by Pinch · ${int(S.sales)} sold for ${cc(S.earned)} · ${S.opened} steamers (${S.duds} of them steam) · ${S.refused} offers refused · Grand Slams sold to Fault: ${S.soldGrand}.`;
+    if (!resumed) $('ending').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' });
+  };
+  if (resumed) { refresh(); show(); if (S.merges > 0) finish(); return; }
+  finale = true; stage = 0; refresh();
+  if (music) music.update();
+  const k = calm ? 0.3 : 1, at = (ms, fn) => setTimeout(fn, ms * k);
+  say('Dez: “GAME! SET! AND PROMISE! He’s held all six!” Marguerite: “Fault puts her purse away. I have never seen her put her purse away.”');
+  sfx.grand(); flash = 0.4;
+  at(4200, () => { stage = 1; pinchT = 1; say('Marguerite: “And the ball slides the whole Set along the sill to the peg. Six Grand Slams, as promised, page four, under Wages.” Dez: “She’s giving one to Fault! Why is she giving one to Fault?”'); });
+  at(9000, () => { stage = 2; flash = 0.3; sfx.finale(); say(`Fault, eating: “The spin: decorative. The pleats: ${int(S.merges)} of them, every one IN. Five stars. To the peg.”`); });
+  at(13500, () => { stage = 3; say('Dez: “He’s taking the halo off, Marguerite.” Marguerite: “And hanging it on the peg, Dez. Where it has belonged since the first serve.”'); });
+  at(17500, () => { finale = false; refresh(); show(); finish(); });
+}
+$('shareBtn').addEventListener('click', () => window.DailyGame && DailyGame.share());
+
+// ---------- go ----------
+try { await Promise.race([Promise.all([document.fonts.load('700 16px "Grenze Gotisch"'), document.fonts.load('16px "Alegreya Sans"')]), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
+Art.makeSprites(); if (Sprites.sheetRequested()) Sprites.showSheet();
+layout(); addEventListener('resize', () => { layout(); refresh(); });
+if (S.ended) end(true);
+else if (S.merges > 0) say(`Marguerite: “Play resumes at the scorer’s hut. ${E.held(S)} of 6 Grand Slams in the window, ${cc(S.coins)} in the tin, and the peg exactly where you left her.”`);
+else say(OPENING);
+refresh();
+setInterval(refresh, 250);
+setInterval(() => { if (!S.ended) save(); }, 5000);
+addEventListener('pagehide', () => { if (!S.ended) save(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && !S.ended) save(); });
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

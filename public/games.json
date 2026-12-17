@@ -2222,5 +2222,50 @@
     "tone": "deadpan bureaucratic",
     "context": "none",
     "palette": "ink"
+  },
+  {
+    "n": 56,
+    "slug": "second-serving",
+    "date": "2026-12-17",
+    "title": "Second Serving",
+    "tagline": "Lob is a tennis ball with a business plan. Spin is the one thing he can do and the one thing a dumpling needs, so he serves them into a stained-glass window and spins two alike into one a size bigger, while Pinch the clothes-peg pleats every one for a promise: six Grand Slams. Verity Fault, line judge turned critic, calls each size IN or OUT, and she wants the big ones most.",
+    "emoji": "🎾🥟",
+    "scale": "tens: dumpling sizes 1 to 8, a Set of six, and a price board with two digits that never passes 99",
+    "minutes": "15–30",
+    "seed": 2933832767,
+    "subject": {
+      "text": "a tennis with a business plan",
+      "emoji": "🎾",
+      "name": "tennis",
+      "subgroup": "sport",
+      "trait": "{} with a business plan"
+    },
+    "verb": "spinning",
+    "object": "dumplings",
+    "interaction": "merge two alike into one",
+    "arc": {
+      "drive": "a promise",
+      "obstacle": "a critic",
+      "turn": "the helper was the hero",
+      "initial": "P"
+    },
+    "length": "mini (10–60 min)",
+    "structure": [
+      "a market whose prices move"
+    ],
+    "twist": "gambling or loot drops",
+    "ending": "an ending reached by holding back",
+    "look": "stained glass",
+    "music": {
+      "style": "steel drum calypso",
+      "scale": "minor"
+    },
+    "tone": "sports commentary",
+    "context": {
+      "kind": "calendar",
+      "nod": "a harmless historical anniversary on the release date",
+      "topic": "the first powered aeroplane flight, 17 December 1903, which lasted twelve seconds: a winged dumpling called Twelve Seconds Aloft"
+    },
+    "palette": "2bit-demichrome"
   }
 ]

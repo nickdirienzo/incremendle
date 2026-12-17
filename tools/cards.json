@@ -3714,5 +3714,6 @@
     "gap": 3, "seq": 90, "frac": 0, "time": 3501, "ended": false,
     "seen": {"esp": 1, "slip": 1, "brog": 1, "fins": 1, "needles": 1, "bell": 1, "checkout": 1, "window": 1, "hat": 1, "cocktail": 1, "pageboy": 1, "regs": 1, "towel": 1, "postcard": 1},
     "told": {}, "isNew": {"postcard": 1}, "dayTold": 5
-  }
+  },
+  "second-serving": {"coins": 47, "board": [8, 8, 7, 6, 5, 4, 3, 9, 2, 5, 8, 6, 3, 3, 0, 0, 0, 0, 0, 0], "lv": {"machine": 3, "topspin": 1, "glazier": 1, "sauce": 2}, "one": {"sweatband": 1, "plan": 1, "flyer": 1, "form": 1, "bunting": 1, "lid": 1, "chair": 1, "trophy": 1}, "m": [1, 1.3, 0.7, 1.9, 1, 0.5, 1.4, 1, 1.1], "sm": 0.7, "merges": 212, "serves": 260, "sales": 70, "calls": 22, "opened": 6, "bought": 6, "maxSize": 8, "grands": 3, "soldGrand": 0, "earned": 520, "time": 640, "served1": true, "callT": 9, "next": {"size": 5, "dir": 1}, "last": {"size": 3, "dir": 1}, "seen": {"machine0": 1, "machine1": 1, "machine2": 1, "machine3": 1, "topspin0": 1, "topspin1": 1, "glazier0": 1, "glazier1": 1, "sauce0": 1, "sauce1": 1, "sweatband": 1, "plan": 1, "flyer": 1, "form": 1, "bunting": 1, "lid": 1, "chair": 1, "trophy": 1, "halo": 1}, "told": {"steam": 1}, "isNew": {"halo": 1}}
 }
