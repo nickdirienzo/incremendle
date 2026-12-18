@@ -2267,5 +2267,46 @@
       "topic": "the first powered aeroplane flight, 17 December 1903, which lasted twelve seconds: a winged dumpling called Twelve Seconds Aloft"
     },
     "palette": "2bit-demichrome"
+  },
+  {
+    "n": 57,
+    "slug": "heads-will-turn",
+    "date": "2026-12-18",
+    "title": "Heads Will Turn",
+    "tagline": "Every corner has a guy who flips a coin. On Easy Street it's Stilts, a flamingo, because a flamingo can stand on one leg all night and the other foot was just sitting there. He flips on the beat, for the look of the thing, and he has one rule: a dropped coin stays dropped. Then the street starts daring him, and somebody passes a hat.",
+    "emoji": "🦩🪙",
+    "scale": "thousands: heads turned, a few per catch at first and about thirty thousand in all by the time the hat goes round",
+    "minutes": "20–30",
+    "seed": 763817718,
+    "subject": {
+      "text": "a perfectionist flamingo",
+      "emoji": "🦩",
+      "name": "flamingo",
+      "subgroup": "animal-bird",
+      "trait": "perfectionist {}"
+    },
+    "verb": "launching",
+    "object": "coins",
+    "interaction": "rhythm taps",
+    "arc": {
+      "drive": "pride",
+      "obstacle": "a strict rule",
+      "turn": "a quiet, smaller win",
+      "initial": "E"
+    },
+    "length": "mini (10–60 min)",
+    "structure": [
+      "challenges: replay under a handicap for a reward"
+    ],
+    "twist": "achievements that grant multipliers",
+    "ending": "choose between two endings",
+    "look": "comic book",
+    "music": {
+      "style": "8-bit chiptune",
+      "scale": "in-sen"
+    },
+    "tone": "noir",
+    "context": "none",
+    "palette": "zughy-32"
   }
 ]

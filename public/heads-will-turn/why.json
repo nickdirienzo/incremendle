@@ -1,0 +1,99 @@
+{
+ "setup": "You’re Stilts, a flamingo with one leg on Easy Street and a penny on the other foot, and you want every head on this corner to turn. Tap to flip the coin, then tap again the moment it lands. Heads turned buy things; dares win bigger coins.",
+ "intro": "A roll of the dice picked every part of this game from fixed lists, and nothing was swapped out. Here is the pile of words that came up, and how they became a flamingo under a streetlamp who has never once bent down for a coin.",
+ "rolls": [
+  {
+   "roll": "Subject",
+   "value": "🦩 a perfectionist flamingo",
+   "became": "Stilts. Every corner in a town like this has a guy who leans under the lamp flipping a coin, and a flamingo is built for the job: he can stand on one leg all night without shifting his weight, and the other foot was just sitting there. Clean is what they call it when it isn’t perfect. He has never forgiven that."
+  },
+  {
+   "roll": "Verb",
+   "value": "launching",
+   "became": "The flip. One beat up, one beat down, off the flat of the foot. Buy Higher and it goes further in the same two beats: the awning, the fire escape, the rooftop, the moon."
+  },
+  {
+   "roll": "Object",
+   "value": "coins",
+   "became": "A penny to begin with, then whatever the street hands over: a nickel, a dime, a quarter, a half dollar, a silver dollar. The pigeons on the wire make do with bottle caps."
+  },
+  {
+   "roll": "Interaction",
+   "value": "rhythm taps",
+   "became": "Tap as the coin lands and he catches it and sends it straight back up, so the catches fall on beats one and three, where the kick drum is. On the dot is PERFECT and turns twice the heads. Too late and it is the pavement’s."
+  },
+  {
+   "roll": "Scale",
+   "value": "thousands",
+   "became": "Heads turned. A few per catch at first, a few hundred by the silver dollar, and about thirty thousand in all before anybody passes a hat."
+  },
+  {
+   "roll": "Drive",
+   "value": "pride",
+   "became": "He doesn’t flip for money; you can’t buy much with a coin you won’t put down. He flips to be looked at, so the currency is heads turned, and the heads are drawn along the kerb, looking."
+  },
+  {
+   "roll": "Obstacle",
+   "value": "a strict rule",
+   "became": "Rule One: a dropped coin stays dropped. He will not bend down for it, so every miss rolls to the gutter and stays there for the rest of the game, and a dare gives him three pennies and not one more."
+  },
+  {
+   "roll": "Initial",
+   "value": "E",
+   "became": "Easy Street, the Elbow Room (it is a laundromat; nobody has told him), and the thing at the top of the street’s hat."
+  },
+  {
+   "roll": "Structure",
+   "value": "challenges: replay under a handicap for a reward",
+   "became": "Dares. Once enough heads have turned, somebody on the street wants it done their way: sixteen flips, back on the plain penny, with a handicap. The Newsie wants quick ones. The Cabbie puts the lamp out. The Hat-Check Girl wants short, long, short, long. The Bookie flips his own coin beside yours. The Widow only counts the perfect ones. Win and they hand over a bigger coin."
+  },
+  {
+   "roll": "Twist",
+   "value": "achievements that grant multipliers",
+   "became": "Feats make the paper, and the paper gets pinned to the wall behind him. Every clipping multiplies heads from then on, because people come to look at what they’ve read about. STORM DRAIN NOW RICHEST RESIDENT OF EASY STREET is earned by dropping fifteen coins, so even a bad night is news."
+  },
+  {
+   "roll": "Length",
+   "value": "mini (10–60 min)",
+   "became": "About twenty-five minutes: one night on one corner."
+  },
+  {
+   "roll": "Look",
+   "value": "comic book",
+   "became": "One panel: ink outlines, flat colour, halftone dots in the lamplight, TINK! in a starburst, and the narration in a caption box under the frame."
+  },
+  {
+   "roll": "Palette",
+   "value": "Zughy 32",
+   "became": "Plum brick, a pink bird, one gold lamp and a cyan neon sign. The coins go from copper to silver as he moves up."
+  },
+  {
+   "roll": "Music",
+   "value": "8-bit chiptune, in-sen",
+   "became": "A slow noir prowl on a sound chip, in D in-sen (D, E flat, G, A, C): a walking bass, a pulse-wave lead playing at being a muted trumpet, and a kick on the beats you tap. Each bigger coin adds a layer and a few beats a minute. During a dare the tune drops out and leaves you the drums."
+  },
+  {
+   "roll": "Tone",
+   "value": "noir",
+   "became": "Hard-boiled narration about a bird on one leg. “The Widow opened her purse like a verdict.”"
+  },
+  {
+   "roll": "Context",
+   "value": "none",
+   "became": "No calendar nod today. It is always night on Easy Street anyway."
+  },
+  {
+   "roll": "Ending",
+   "value": "choose between two endings",
+   "spoiler": true,
+   "became": "After the last dare the street passes a hat, and what comes back is one coin: a Double Eagle, twenty dollars in gold. Two buttons. Flip the Eagle at midnight, under the sign, with everybody watching. Or put it in the hat unflipped, and flip the first penny at 4 a.m., round by the bins, with nobody watching at all."
+  },
+  {
+   "roll": "Turn",
+   "value": "a quiet, smaller win",
+   "spoiler": true,
+   "became": "The Eagle gets him the front page and his name on the sign, and it feels like a Tuesday. The penny gets him one perfect flip that only a sleeping pigeon was there for. Rule One never said anything about the ones you catch. That’s the flip he counts."
+  }
+ ],
+ "outro": "Nobody has ever seen him put the other foot down. There is a theory he can’t."
+}
