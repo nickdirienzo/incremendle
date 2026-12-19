@@ -2308,5 +2308,46 @@
     "tone": "noir",
     "context": "none",
     "palette": "zughy-32"
+  },
+  {
+    "n": 58,
+    "slug": "return-to-sender",
+    "date": "2026-12-19",
+    "title": "Return to Sender",
+    "tagline": "Rattles, the postbox on Marrow Lane, has minded everyone's post for sixty years and wants one night of mischief. So it turns its crank and smelts the glow out of the fireflies, then pours it together with letters and its own iron to see what comes out: a Forged Notice, a Knocker That Knocks, a gnome nobody ordered. The glow is its money and its bait, and the plate on its front says next collection 6:00.",
+    "emoji": "📮✨",
+    "scale": "thousands: light, one a turn at first and nine thousand held for the last recipe",
+    "minutes": "20–30",
+    "seed": 1977390675,
+    "subject": {
+      "text": "a jittery postbox",
+      "emoji": "📮",
+      "name": "postbox",
+      "subgroup": "mail",
+      "trait": "jittery {}"
+    },
+    "verb": "smelting",
+    "object": "fireflies",
+    "interaction": "turn a crank or dial",
+    "arc": {
+      "drive": "mischief",
+      "obstacle": "the neighbors",
+      "turn": "it gets undone, and that's fine",
+      "initial": "O"
+    },
+    "length": "mini (10–60 min)",
+    "structure": [
+      "a recipe book: combine things to discover new ones"
+    ],
+    "twist": "you pay with something you need (time, light, health)",
+    "ending": "hand it all over to someone else",
+    "look": "1-bit classic Mac",
+    "music": {
+      "style": "ambient pads",
+      "scale": "major pentatonic"
+    },
+    "tone": "breathless gossip",
+    "context": "none",
+    "palette": "inkpink"
   }
 ]

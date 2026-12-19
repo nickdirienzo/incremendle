@@ -1,0 +1,100 @@
+{
+ "setup": "You're Rattles, the postbox on Marrow Lane: sixty years of minding everyone's post, and tonight you want mischief. Turn your crank (drag round and round, or tap) to smelt the glow out of the fireflies, then pour two things together in the Recipe Book.",
+ "intro": "Every game here starts as a roll of unrelated words. This one came up postbox, smelting, fireflies, a crank and a recipe book, and then had to explain itself.",
+ "rolls": [
+  {
+   "roll": "Subject",
+   "value": "📮 a jittery postbox",
+   "became": "Rattles, who twitches on his bolts. Sixty years of holding everyone's business overnight and never once being allowed to do anything with it would give anyone the jitters."
+  },
+  {
+   "roll": "Verb",
+   "value": "smelting",
+   "became": "A cast-iron box with a door and a draught is already a furnace. The glow runs out of a firefly like metal out of ore; the firefly leaves dark, not a bother on it, and it grows back by morning. Like a fringe."
+  },
+  {
+   "roll": "Object",
+   "value": "fireflies",
+   "became": "A firefly comes to any glow it can see, which is the one rule the whole game runs on. They fly in at the slot because they take him for a very large one of their own."
+  },
+  {
+   "roll": "Core action",
+   "value": "turn a crank or dial",
+   "became": "The crank on his side is a flywheel: drag in circles or flick it and it coasts. Every turn smelts whatever is in the swarm. Later, clockwork moths chase the handle round for you. They think it's a candle. Nobody's had the heart."
+  },
+  {
+   "roll": "Number scale",
+   "value": "thousands",
+   "became": "Light. One a turn to begin with; nine thousand held at once for the last page of the book."
+  },
+  {
+   "roll": "Drive",
+   "value": "mischief",
+   "became": "Light is the only thing mischief can be made of at night. The meter counts recipes poured, and the clock in the menu bar runs from ten p.m. with them."
+  },
+  {
+   "roll": "Obstacle",
+   "value": "the neighbors",
+   "became": "Their porch lamps. Fireflies can't see a glow on a bright lane, so six of the recipes are pranks that get a lamp switched off: Mr. Pell turns his off to read a letter that glows, Miss Tuck turns hers off so whoever keeps knocking can't find the door."
+  },
+  {
+   "roll": "Initial",
+   "value": "O",
+   "became": "Odile, who is in the game from the first line. You'll see.",
+   "spoiler": true
+  },
+  {
+   "roll": "Turn",
+   "value": "it gets undone, and that's fine",
+   "became": "At six Odile takes the lot and returns it to sender: the light goes back to the fireflies and every lamp comes back on. Rattles doesn't mind. A postbox never keeps anything; he only wanted, for one night, to be what the post was about. And he is, because the breathless voice telling you all this was the postwoman, doing the rounds with it.",
+   "spoiler": true
+  },
+  {
+   "roll": "Length",
+   "value": "mini (10–60 min)",
+   "became": "About twenty-five minutes: seventeen recipes and a couple of dozen recastings."
+  },
+  {
+   "roll": "Structure",
+   "value": "a recipe book: combine things to discover new ones",
+   "became": "Glow, a letter and a bit of his own iron. Put any two in the crucible and pour: iron and a letter is a Forged Notice (forged twice, properly speaking), two ingots come out gnome-shaped and nobody knows why, and what you make goes back on the shelf to be poured again."
+  },
+  {
+   "roll": "Twist",
+   "value": "you pay with something you need (time, light, health)",
+   "became": "The glow he holds is his bait. The more of it, the more fireflies come, so every pour dims the lure, thins the swarm and darkens the picture until you crank it back. He's paying in bait."
+  },
+  {
+   "roll": "Ending",
+   "value": "hand it all over to someone else",
+   "became": "The plate on his front has said NEXT 6:00 all night. A postbox hands over everything it's holding; that's the job. You press one button and it all goes in the sack, moon included. The moon wants more stamps.",
+   "spoiler": true
+  },
+  {
+   "roll": "Look",
+   "value": "1-bit classic Mac",
+   "became": "Two colours and ordered dither, title bars with pinstripes, a menu bar with a Mischief menu. The one thing allowed a third colour is firefly light."
+  },
+  {
+   "roll": "Palette",
+   "value": "Inkpink",
+   "became": "Night ink and white for the lane, pink for anything made of glow, and the plums for the desktop pattern."
+  },
+  {
+   "roll": "Music",
+   "value": "ambient pads · major pentatonic",
+   "became": "Slow pads in E flat with high notes that wink on and off like the swarm. It fills out as the lamps go out, and every crank tick and chime is on the same five notes."
+  },
+  {
+   "roll": "Tone",
+   "value": "breathless gossip",
+   "became": "“I'm not one to talk, BUT.” Every line is somebody who never looks, she just happens to be facing that way."
+  },
+  {
+   "roll": "Calendar",
+   "value": "none",
+   "became": "Nothing. It's a summer night on Marrow Lane whenever you play it."
+  }
+ ],
+ "outro": "The gnome was not on the manifest."
+}

@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Return to Sender · Incremendle</title>
+<meta name="description" content="Rattles, the postbox on Marrow Lane, turns its crank to smelt the glow out of fireflies and pours it into one night of mischief. Incremendle.">
+<meta property="og:site_name" content="Incremendle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Return to Sender">
+<meta property="og:description" content="Rattles, the postbox on Marrow Lane, has minded everyone's post for sixty years and wants one night of mischief. So it turns its crank and smelts the glow out of the fireflies, then pours it together with letters and its own iron to see what comes out: a Forged Notice, a Knocker That Knocks, a gnome nobody ordered. The glow is its money and its bait, and the plate on its front says next collection 6:00.">
+<meta property="og:url" content="https://incremendle.com/return-to-sender/">
+<meta property="og:image" content="https://incremendle.com/return-to-sender/og.png?v=e9111a7b">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Return to Sender: Rattles, the postbox on Marrow Lane, has minded everyone's post for sixty years and wants one night of mischief. So it turns its crank and smelts the glow out of the fireflies, then pours it together with letters and its own iron to see what comes out: a Forged Notice, a Knocker That Knocks, a gnome nobody ordered. The glow is its money and its bait, and the plate on its front says next collection 6:00.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared/fonts/pixelify-sans/font.css">
+<style>
+  /* 1-bit classic Macintosh, in Inkpink: white windows, night ink, a dithered desktop, and pink for the light. */
+  :root { --white: #ffffff; --pink: #fe6c90; --magenta: #d03791; --plum: #87286a; --purple: #452459; --night: #260d34; color-scheme: light; }
+  html, body { background: var(--purple); color: var(--night); }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; font: 500 16px/1.3 'Pixelify Sans', ui-monospace, monospace;
+    background-image: repeating-conic-gradient(var(--purple) 0 25%, var(--plum) 0 50%); background-size: 4px 4px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: max(8px, env(safe-area-inset-top, 0px)) max(40px, env(safe-area-inset-bottom, 0px));
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; }
+  header { display: flex; align-items: center; gap: 18px; background: var(--white); border: 2px solid var(--night); border-radius: 8px 8px 0 0; padding: 2px 12px 1px; margin: 0 0 10px; white-space: nowrap; overflow: hidden; }
+  h1 { font: 700 21px/1.2 'Pixelify Sans', monospace; margin: 0 0 0 -8px; padding: 0 8px; background: var(--white); border-radius: 5px; }
+  header span { font-size: 16px; } header .dim { color: var(--plum); } header .r { margin-left: auto; }
+  .game { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 20px; align-items: start; }
+
+  .win { background: var(--white); border: 2px solid var(--night); box-shadow: 2px 2px 0 var(--night); }
+  .bar { display: flex; align-items: center; gap: 6px; height: 19px; padding: 0 5px; border-bottom: 2px solid var(--night); background: repeating-linear-gradient(var(--white) 0 2px, var(--night) 2px 3px) 0 3px / 100% 15px no-repeat var(--white); }
+  .bar i { width: 11px; height: 11px; box-sizing: border-box; border: 2px solid var(--night); background: var(--white); flex: none; box-shadow: 0 0 0 2px var(--white); }
+  .bar b { margin: 0 auto; background: var(--white); padding: 0 8px; font: 700 15px/19px 'Pixelify Sans', monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .meter { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 14px; align-items: end; padding: 4px 8px 6px; border-bottom: 2px solid var(--night); }
+  .stat { white-space: nowrap; line-height: 1; }
+  .stat b { font: 700 30px/1 'Pixelify Sans', monospace; }
+  .stat small { font-size: 15px; margin-left: 5px; }
+  #goal { text-align: right; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; }
+  .prog { grid-column: 1 / -1; height: 10px; border: 2px solid var(--night); margin-top: 3px; background: var(--white); }
+  .prog i { display: block; height: 100%; width: 0; background: repeating-conic-gradient(var(--night) 0 25%, var(--pink) 0 50%) 0 0 / 4px 4px; transition: width .3s; }
+  #stagewrap { position: relative; background: var(--night); line-height: 0; text-align: center; }
+  #stage { touch-action: none; display: inline-block; image-rendering: pixelated; cursor: grab; outline: none; }
+  #stage:active { cursor: grabbing; }
+  #stage:focus-visible { box-shadow: inset 0 0 0 2px var(--pink); }
+  #handBtn { position: absolute; right: 12px; top: 10px; line-height: 1.2; white-space: nowrap; font-size: 15px; padding: 4px 10px; }
+  #stagewrap.day { background: var(--white); }
+  .push { font: 700 17px/1.2 'Pixelify Sans', monospace; color: var(--night); background: var(--white); border: 2px solid var(--night); border-radius: 9px; padding: 5px 14px; cursor: pointer; box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--night); }
+  .push:active { background: var(--night); color: var(--white); }
+  .push[aria-disabled="true"] { color: var(--plum); border-style: dotted; box-shadow: none; cursor: default; background: var(--white); }
+  #chips { display: flex; flex-wrap: wrap; gap: 0; border-top: 2px solid var(--night); font-size: 15px; line-height: 1; }
+  .chip { padding: 5px 9px 4px; border-right: 2px solid var(--night); white-space: nowrap; flex: 1 1 auto; text-align: center; margin-bottom: -2px; border-bottom: 2px solid var(--night); }
+  .chip b { font-weight: 700; }
+  .chip.dip b { background: var(--night); color: var(--pink); }
+  #logwin { margin-top: 12px; max-width: 70ch; }
+  #log { margin: 0; padding: 6px 10px 7px; min-height: 5.2em; box-sizing: border-box; }
+  #log.flash { animation: logIn .4s steps(3); }
+  @keyframes logIn { from { background: var(--night); color: var(--white); } }
+
+  aside { display: flex; flex-direction: column; }
+  @media (min-width: 761px) { aside { position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow-y: auto; scrollbar-width: thin; } }
+  #book { margin: 0 4px 4px 0; }
+  #book .in { padding: 7px 9px 9px; display: flex; flex-direction: column; gap: 8px; }
+  aside h2 { font: 700 15px/19px 'Pixelify Sans', monospace; margin: 0; }
+  #afford { font-weight: 500; }
+  #crucible { display: grid; grid-template-columns: 40px auto 40px minmax(0, 1fr); gap: 6px; align-items: center; }
+  .slot, .thing, .bought { width: 40px; height: 40px; padding: 2px; box-sizing: border-box; border: 2px solid var(--night); background: var(--white); cursor: pointer; position: relative; font: 700 20px/1 'Pixelify Sans', monospace; color: var(--plum); line-height: 0; }
+  .slot { border-style: dotted; border-radius: 6px; line-height: 32px; }
+  .slot.full { border-style: solid; }
+  .slot canvas, .thing canvas, .bought canvas { width: 32px; height: 32px; image-rendering: pixelated; pointer-events: none; }
+  #crucible > span { font-weight: 700; font-size: 20px; }
+  #pourBtn { min-width: 0; padding: 4px 6px; font-size: 15px; line-height: 1.1; border-radius: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #pourBtn small { display: block; font: 500 13px/1.1 'Pixelify Sans', monospace; overflow: hidden; text-overflow: ellipsis; }
+  #leads { font-size: 14px; line-height: 1.15; margin: -2px 0 0; min-height: 1.15em; }
+  #things { display: grid; grid-template-columns: repeat(6, 40px); gap: 5px; justify-content: space-between; }
+  .thing.sel { background: var(--night); } .thing.sel canvas { filter: invert(1) hue-rotate(180deg); }
+  .thing.spark::before { content: ''; position: absolute; right: -2px; top: -2px; width: 8px; height: 8px; background: var(--pink); border: 2px solid var(--night); box-sizing: border-box; }
+  .thing.new, .up.new { animation: pulse 1s steps(2) infinite; }
+  .thing.new::after, .up.new::after { content: 'new'; position: absolute; top: -9px; right: -5px; font: 700 12px/1 'Pixelify Sans', monospace; background: var(--magenta); color: var(--white); padding: 2px 4px; border: 2px solid var(--night); z-index: 2; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 3px var(--pink); } }
+  #shopHead { border-top: 2px dotted var(--night); padding-top: 6px; margin-top: 1px; }
+  #shop { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .up { position: relative; min-width: 0; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 6px; align-items: center; text-align: left; font: inherit; color: var(--night); background: var(--white); border: 2px solid var(--night); border-radius: 7px; padding: 3px 5px; cursor: pointer; }
+  .up canvas { width: 32px; height: 32px; image-rendering: pixelated; grid-row: 1 / 3; }
+  .up b { font-size: 15px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up span { font-size: 14px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .up[aria-disabled="true"] { border-style: dotted; color: var(--plum); cursor: default; }
+  .up[aria-disabled="true"] canvas { opacity: .55; }
+  #bought { border-top: 2px dotted var(--night); padding-top: 6px; }
+  #bought summary { cursor: pointer; font: 700 15px/1.2 'Pixelify Sans', monospace; }
+  #boughtList { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .bought { cursor: help; }
+  .bought.silly { border-style: double; border-width: 4px; padding: 0; }
+
+  #tip { position: fixed; z-index: 50; width: 268px; box-sizing: border-box; padding: 8px 11px 9px; background: var(--white); color: var(--night); border: 2px solid var(--night); border-radius: 12px; box-shadow: 3px 3px 0 var(--night); pointer-events: none; font-size: 15px; line-height: 1.25; }
+  #tip h3 { margin: 0 0 3px; font: 700 18px/1.1 'Pixelify Sans', monospace; }
+  #tip p { margin: 5px 0 0; }
+  #tip .now { border-top: 2px dotted var(--night); padding-top: 5px; font-weight: 700; }
+  #tip .joke { color: var(--plum); }
+  #tip .price { color: var(--magenta); font-weight: 700; }
+
+  #ending { margin-top: 18px; max-width: 760px; }
+  #ending .in { padding: 10px 16px 16px; }
+  #ending h2 { font: 700 26px/1.1 'Pixelify Sans', monospace; margin: 4px 0 6px; }
+  #ending p { margin: 8px 0; max-width: 68ch; }
+  #shareBtn, #againBtn { font: 700 18px/1.2 'Pixelify Sans', monospace; color: var(--night); background: var(--white); border: 2px solid var(--night); border-radius: 9px; padding: 6px 16px; cursor: pointer; margin: 10px 14px 0 4px; box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--night); }
+  #againBtn { box-shadow: none; }
+  @media (max-width: 760px) {
+    .game { grid-template-columns: 1fr; } header { margin-bottom: 6px; gap: 10px; } header .menu { display: none; } h1 { font-size: 18px; }
+    body { font-size: 15px; } .stat b { font-size: 24px; } .meter { padding: 3px 6px 4px; } #goal, .stat small { font-size: 14px; }
+    .prog { height: 7px; } #chips { font-size: 13.5px; } .chip { padding: 4px 5px 3px; }
+    #logwin { margin-top: 8px; } #log { padding: 4px 8px 5px; min-height: 6.4em; line-height: 1.22; }
+    #things { grid-template-columns: repeat(auto-fill, 40px); justify-content: start; gap: 7px; } #book { margin: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .thing.new, .up.new, #log.flash { animation: none; } .prog i { transition: none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "@strudel/web": "/shared/lib/@strudel/web@1.3.0/index.mjs"
+} }
+</script>
+<script src="/shared/daily.js" data-day="58" data-credits data-why></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Return to Sender</h1>
+    <span class="menu">File</span><span class="menu">Edit</span><span class="menu">Mischief</span><span class="menu dim">Special</span>
+    <span class="r" id="clock">10:00 p.m.</span>
+  </header>
+  <div class="game">
+    <main>
+      <div class="win">
+        <div class="bar"><i></i><b id="winTitle">Marrow Lane</b></div>
+        <div class="meter">
+          <span class="stat"><b id="light">0</b><small>light held</small></span>
+          <span id="goal"></span>
+          <div class="prog" role="progressbar" aria-label="Mischief: recipes discovered" aria-valuemin="0" aria-valuemax="17" id="progWrap"><i id="prog"></i></div>
+        </div>
+        <div id="stagewrap">
+          <canvas id="stage" tabindex="0" aria-label="Marrow Lane at night. Rattles the postbox stands in front of five houses with a crank wheel on its side. Drag in circles, tap, or press Space to turn the crank and smelt light out of the fireflies."></canvas>
+          <button class="push" id="handBtn" type="button" hidden>Hand it all over</button>
+        </div>
+        <div id="chips"></div>
+      </div>
+      <div class="win" id="logwin">
+        <div class="bar"><i></i><b>Heard on the lane</b></div>
+        <p id="log" aria-live="polite"></p>
+      </div>
+    </main>
+    <aside id="side">
+      <div class="win" id="book" hidden>
+        <div class="bar"><i></i><b>Recipe Book</b></div>
+        <div class="in">
+          <h2>Pour two things together <span id="afford"></span></h2>
+          <div id="crucible">
+            <button class="slot" id="slotA" type="button" aria-label="First thing in the crucible"></button><span>+</span>
+            <button class="slot" id="slotB" type="button" aria-label="Second thing in the crucible"></button>
+            <button class="push" id="pourBtn" type="button" aria-disabled="true"></button>
+          </div>
+          <p id="leads"></p>
+          <div id="things"></div>
+          <h2 id="shopHead" hidden>Cast another</h2>
+          <div id="shop"></div>
+          <details id="bought" hidden><summary>Bought · 0</summary><div id="boughtList"></div></details>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <section id="ending" class="win" hidden>
+    <div class="bar"><i></i><b>Collection, 6:00 a.m.</b></div>
+    <div class="in">
+      <h2>All put back by breakfast</h2>
+      <div id="endText"></div>
+      <p id="endStats"></p>
+      <button id="shareBtn" type="button">Share result</button>
+    </div>
+  </section>
+</div>
+<div id="tip" hidden></div>
+<script type="module">
+import { createAudio, scale } from '/shared/kit/audio.mjs';
+import { createMusic } from '/shared/kit/music.mjs';
+import { createSoundtrack } from './music.mjs';
+import * as Sprites from '/shared/kit/sprites.mjs';
+import * as E from './economy.mjs';
+import * as Art from './art.mjs';
+
+const $ = id => document.getElementById(id);
+const KEY = window.DailyGame ? DailyGame.storageKey('save') : 'di:58:save';
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DEBUG = location.search.includes('debug');
+
+// ---------- save ----------
+let S = Object.assign(E.fresh(), { turned: false, sel: [null, null], isNew: {}, boughtOpen: false, gnomeAt: 0, said: {} });
+try {
+  const raw = localStorage.getItem(KEY);
+  if (raw) {
+    const got = JSON.parse(raw);
+    S = Object.assign(S, got);
+    S.lv = Object.assign({}, got.lv || {});
+    for (const k of Object.keys(S.lv)) if (!E.BY_ID[k]) delete S.lv[k];
+    S.isNew = Object.assign({}, got.isNew || {}); S.said = Object.assign({}, got.said || {});
+    S.sel = Array.isArray(got.sel) ? got.sel.slice(0, 2).map(x => (x && E.has(S, x) ? x : null)) : [null, null];
+    while (S.sel.length < 2) S.sel.push(null);
+    S.light = Math.max(0, +S.light || 0);
+    if (E.found(S) > 0 || S.total >= E.BOOK_AT) S.book = true;
+    if (S.ended) S.handed = true;
+  }
+} catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+// ---------- words ----------
+const int = v => Math.floor(v + 1e-6).toLocaleString('en-US');
+const num = v => (v >= 100 ? int(v) : (Math.round(v * 10) / 10).toFixed(v < 10 && v % 1 ? 1 : v < 100 && Math.round(v * 10) % 10 ? 1 : 0));
+const mult = v => '×' + (Math.round(v * 100) / 100).toFixed(2).replace(/0$/, '');
+const arrow = (a, b) => `${a} → ${b}`;
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const clockText = m => { const h = Math.floor(m / 60) % 24, mm = String(m % 60).padStart(2, '0'); return `${((h + 11) % 12) + 1}:${mm} ${h >= 12 ? 'p.m.' : 'a.m.'}`; };
+const played = s => `${Math.floor(s / 60)}m${String(Math.floor(s % 60)).padStart(2, '0')}s`;
+
+const OPENING = 'Well! You didn’t hear it from me, but you’re Rattles, the postbox on Marrow Lane: sixty years of minding everyone’s post, and tonight you want MISCHIEF. Turn your crank (drag round and round, or tap) to smelt the glow out of the fireflies.';
+const T = {
+  glow: { name: 'Glow', what: 'A ladle of smelted firefly. Warm, and a bit pleased with itself.' },
+  letter: { name: 'Letter', what: 'You’re full of them. Nobody counts.' },
+  iron: { name: 'Iron', what: 'A bit off your own door. You rattle anyway; who’d notice.' },
+  ingot: { name: 'Ingot', what: 'A bar of solid firefly, banked by the kerb. Every turn of the crank smelts more.',
+    joke: 'BARS of it. Stacked by the kerb like he’s the Bank of England, and him a postbox.' },
+  chain: { name: 'Chain Letter', what: '“Post this on to five neighbours or your slippers go missing.” One on every doormat.',
+    joke: 'It was back in him by Thursday. Eleven times. He was THRILLED.' },
+  glowletter: { name: 'Glowing Letter', what: 'A letter that reads itself, by its own light, on Mr. Pell’s doormat at No. 1.',
+    joke: 'Mr. Pell turned his porch lamp OFF to read it better. I know. And it was only his gas bill.' },
+  gear: { name: 'Hot Gear', what: 'A cog cast in glow, and a second one for company. The crank coasts much longer on a flick.',
+    joke: 'He’s GEARED now. I said to her at No. 4, I said, that is not Royal Mail issue.' },
+  notice: { name: 'Forged Notice', what: 'Forged twice over, properly speaking. “COUNCIL NOTICE: porch lamps off for the Moth Census.” Outside No. 2.',
+    joke: 'The Hendersons had theirs off inside a minute. They’d do anything a laminated sign told them. It isn’t even laminated.' },
+  lantern: { name: 'Lantern', what: 'An ingot in an iron cage, hung on a crook. The glow you hold carries further, so the lure pulls harder.',
+    joke: 'Fairy lights, if you please. On a POSTBOX. In June.' },
+  gnome: { name: 'Solid-Light Gnome', what: 'Two ingots run together come out gnome-shaped. Nobody knows why. It stands outside No. 5.',
+    joke: 'Mrs. Agnew says it isn’t hers. Well, it’s somebody’s, and it has been looking at her hydrangeas.' },
+  knocker: { name: 'Knocker That Knocks', what: 'Cast iron, self-starting, on the door of No. 3.',
+    joke: 'Miss Tuck answered that door SIX times. In her curlers. Then she switched the porch lamp off, so whoever it was couldn’t find the door.' },
+  moth: { name: 'Clockwork Moth', short: 'Moth', what: 'Paper wings, a hot gear and one idea: the handle. It turns the crank for you.',
+    joke: 'It thinks the handle’s a candle. Nobody’s had the heart.' },
+  guesswho: { name: 'Guess Who', what: 'A glowing card through every door: “Thinking of you. From next door.” Hearts in all the windows.',
+    joke: 'No. 2 thinks it’s No. 3, No. 3 thinks it’s No. 4, and Mr. Pell thinks it’s ME. I have never been so insulted. I’ve had my hair done.' },
+  skylantern: { name: 'Sky Lantern', what: 'An ingot in an envelope, which floats. It is drifting past the bedroom window of No. 4.',
+    joke: 'Mrs. Dunnock put her lamp out to see it better and rang the Gazette. “Unidentified,” she said. It has a second-class stamp on it, plain as day.' },
+  arrow: { name: 'FREE GNOMES Sign', what: 'The notice, improved with glow. It points at No. 5.',
+    joke: 'There is a QUEUE. At this hour. With wheelbarrows.' },
+  walker: { name: 'Gnome That Walks', what: 'A gear in the gnome. It only moves when nobody’s looking.',
+    joke: 'Mrs. Agnew is sat up in the dark with the lamp off, to catch it at it. It’s gone four feet since midnight. She blinks, that’s her trouble.' },
+  cuckoo: { name: 'Cuckoo Knocker', what: 'A gear in the knocker. It knocks the hour at No. 3, and a bird comes out to check. Always the wrong hour.',
+    joke: 'It knocked thirteen. Miss Tuck came down and counted. She is still counting.' },
+  cosy: { name: 'Lamp Cosy', what: 'Cast iron, tea-cosy pattern, with a bobble, for the street lamp. The last lamp on the lane.',
+    joke: 'Nobody’s said a word. They think the council knitted it. It weighs more than the vicar.' },
+  airmail: { name: 'Air Mail', what: 'Clockwork moths, delivering glowing letters down the chimneys.',
+    joke: 'First post I have ever seen arrive on time, and it’s a MOTH. Do not tell the sorting office.' },
+  moon: { name: 'The Other Moon', what: 'A sky lantern, as big as the lanterns will make it. Postmarked. It only fools anyone on a properly dark lane.',
+    joke: 'TWO moons. Over Marrow Lane. Everybody out in their dressing gowns, and you could have read a newspaper by it, if anyone had brought their glasses.' },
+};
+const WHO = ['', 'Mr. Pell’s porch lamp', 'the Hendersons’ porch lamp', 'Miss Tuck’s porch lamp', 'Mrs. Dunnock’s porch lamp', 'Mrs. Agnew’s porch lamp', 'the street lamp'];
+const IDLE = [
+  'I’m not one to talk. But that postbox has been SEEN. Twitching.',
+  'A firefly comes to any glow it can see. It’s the porch lamps that put them off, I have always said so.',
+  'The more glow he’s holding, the more of them turn up. It’s like a pub.',
+  'They go in lit and come out dark and not a bother on them. It grows back by morning. Like a fringe.',
+  'Sixty years he’s stood there with everyone’s business inside him. Would YOU have kept quiet? I wouldn’t.',
+  'The plate on his front says next collection six a.m. It has said so every night for sixty years. Just mentioning it.',
+  'Every time he pours, half the fireflies go home. He’s paying in bait, is what he’s doing.',
+  'Mind you, I never look. I just happen to be facing that way.',
+];
+const SAVING = ['He’s saving up. LOOK at the state of that glow. Something’s coming, you mark me.', 'I have not seen that many fireflies in one place since the Jubilee, and that was moths.'];
+
+// ---------- audio: E flat major pentatonic, the soundtrack's notes ----------
+const A = createAudio({ sfxTrim: 1, musicTrim: 6.7 });
+const N = scale('major pentatonic', 63);
+const sfx = {
+  tick(k = 0) { A.tone({ type: 'pluck', freq: N(-5 + [0, 2, 1, 3, 2, 4, 3, 1][k % 8]), dur: 0.13, vol: 0.42 }); },   // soft on purpose: it ticks twice a turn
+  smelt(k = 0) { A.tone({ type: 'bell', freq: N(5 + [0, 2, 4, 3, 1][k % 5]), dur: 0.16, vol: 0.36 }); },
+  moth() { A.tone({ type: 'triangle', freq: N(10), dur: 0.06, vol: 0.26, cutoff: 3000 }); },   // soft on purpose: once per moth turn
+  pick() { A.tone({ type: 'pluck', freq: N(3), dur: 0.1, vol: 0.56 }); },
+  cant() { A.tone({ type: 'triangle', freq: N(-7), dur: 0.1, vol: 0.5, cutoff: 700 }); },
+  pour() { A.noiseHit('whoosh', { vol: 0.12, dur: 0.3 }); [0, 2, 4].forEach((d, i) => A.tone({ type: 'pluck', freq: N(d + 3), dur: 0.12, vol: 0.32, at: A.now + 0.05 + i * 0.07 })); },
+  found() { [5, 7, 9, 10].forEach((d, i) => A.tone({ type: 'bell', freq: N(d), dur: 0.24, vol: 0.27, at: A.now + 0.22 + i * 0.09 })); },
+  lampOut() { A.tone({ type: 'keys', freq: N(4), dur: 0.12, vol: 0.24 }); A.tone({ type: 'keys', freq: N(0), dur: 0.3, vol: 0.24, at: A.now + 0.13, release: 0.4 }); },
+  book() { [0, 2, 5, 7].forEach((d, i) => A.tone({ type: 'bell', freq: N(d + 5), dur: 0.3, vol: 0.27, at: A.now + i * 0.11 })); },
+  moonUp() {
+    [0, 2, 4, 5, 7, 9, 10].forEach((d, i) => A.tone({ type: 'bell', freq: N(d + 5), dur: 0.5, vol: 0.24, at: A.now + i * 0.14 }));
+    [0, 2, 4].forEach(d => A.tone({ type: 'pad', freq: N(d), dur: 2.2, vol: 0.07, attack: 0.5, release: 1.8, at: A.now + 0.6 }));
+  },
+  odile() { [4, 2, 4, 5].forEach((d, i) => A.tone({ type: 'keys', freq: N(d), dur: 0.14, vol: 0.25, at: A.now + i * 0.16 })); },
+  give(k = 0) { A.tone({ type: 'pluck', freq: N(12 - (k % 13)), dur: 0.22, vol: 0.62 }); },
+  finale() {
+    [10, 9, 7, 5, 4, 2, 0].forEach((d, i) => A.tone({ type: 'bell', freq: N(d + 5), dur: 0.6, vol: 0.22, at: A.now + i * 0.2 }));
+    [0, 2, 4, 7].forEach(d => A.tone({ type: 'pad', freq: N(d), dur: 3, vol: 0.06, attack: 0.8, release: 2.4, at: A.now + 1.2 }));
+    A.tone({ type: 'bell', freq: N(10), dur: 1.4, vol: 0.24, at: A.now + 2.6 });
+  },
+};
+if (DEBUG) window.__game = { A, sfx, long: ['finale', 'moonUp'] };
+
+let music = null, soundtrack = null;
+const phaseKey = () => (S.ended ? 'end' : E.lv(S, 'moon') ? 'moon' : E.lampsOut(S) >= 3 ? 'dark' : 'dusk');
+let lastPhase = phaseKey();
+function song() { soundtrack ??= createSoundtrack(music.strudel); return soundtrack(phaseKey()); }
+createMusic(A, { song }).then(m => { music = m; music.update(); if (DEBUG) window.__game.music = m; }).catch(e => console.warn('music', e));
+function phaseCheck() { const k = phaseKey(); if (k !== lastPhase) { lastPhase = k; if (music) music.update(); } }
+
+// ---------- sprites ----------
+const ICON = {};
+for (const id of Object.keys(Art.ICONS)) ICON[id] = Sprites.register(id, Art.icon(Sprites.canvas, id));
+for (const [name, c] of Object.entries(Art.specimens(Sprites.canvas))) Sprites.register(name, c);
+const iconEl = id => { const c = document.createElement('canvas'); c.width = c.height = 16; c.getContext('2d').drawImage(ICON[id], 0, 0); return c; };
+
+// ---------- log ----------
+let lastSay = 0;
+function say(text) {
+  const el = $('log'); el.textContent = text; lastSay = performance.now();
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+const quiet = ms => performance.now() - lastSay > ms;
+
+// ---------- tooltip ----------
+const tip = $('tip');
+let tipOwner = null, tipKey = null, armed = null, lastPointer = 'mouse';
+document.addEventListener('pointerdown', e => { lastPointer = e.pointerType; if (tipOwner && !e.target.closest?.('button')) hideTip(); }, true);
+function showTip(el, html) {
+  tipOwner = el; tipKey = el.dataset.key || el.id || null; tip.innerHTML = html; tip.hidden = false;
+  const r = el.getBoundingClientRect(), side = $('side').getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+  let x, y;
+  if (innerWidth > 760 && el.closest('#side')) { x = side.left - tw - 12; y = r.top; }
+  else { x = Math.max(8, Math.min(r.left, innerWidth - tw - 8)); y = r.top - th - 10; if (y < 8) y = r.bottom + 10; }
+  tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, Math.min(y, innerHeight - th - 8)) + 'px';
+}
+function hideTip() { tipOwner = null; tipKey = null; armed = null; tip.hidden = true; }
+const told = new Set();
+// mode: 'arm' (touch: first tap explains, second acts) | 'once' (explains on the first tap of the session) | 'go' (acts, and explains as it does)
+function wire(el, html, act, mode = 'arm') {
+  const show = () => { const h = html(); if (h) showTip(el, h); };
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
+  el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && tipOwner === el) hideTip(); });
+  el.addEventListener('focus', show);
+  el.addEventListener('blur', () => { if (tipOwner === el) hideTip(); });
+  el.addEventListener('click', () => {
+    const key = el.dataset.key || el.id;
+    if (lastPointer === 'touch' && mode === 'arm' && armed !== key) { show(); armed = key; return; }
+    if (lastPointer === 'touch' && mode === 'once' && !told.has(key)) { told.add(key); show(); return; }
+    if (act) act();
+    if (mode === 'once' && lastPointer === 'touch') hideTip();
+  });
+}
+const tipHtml = (name, parts) => `<h3>${name}</h3>` + parts.filter(Boolean).map(p => (p.startsWith('<') ? p : `<p>${p}</p>`)).join('');
+const P = (cls, s) => (s ? `<p class="${cls}">${s}</p>` : '');
+
+// What a recipe does, as a number the player can see change: now → after the next one, or what it is now.
+function effect(id, next) {
+  const n = E.lv(S, id), r = E.BY_ID[id];
+  if (id === 'ingot') return next ? `Smelted per turn, before lure and dark: ${arrow(num(E.base(S)), num(E.base(S, { ingot: n + 1 })))}` : `Smelted per turn, before lure and dark: ${num(E.base(S))}`;
+  if (id === 'lantern') return next ? `Lure, holding what you hold now: ${arrow(mult(E.lure(S)), mult(E.lure(S, { lantern: n + 1 })))}` : `Lure, holding what you hold now: ${mult(E.lure(S))}`;
+  if (id === 'moth') return next ? `Moths turn the crank ${arrow(num(E.mothRate(S)), num(E.mothRate(S, { moth: n + 1 })))} times a second` : `Moths turn the crank ${num(E.mothRate(S))} times a second`;
+  if (id === 'gear') return `A flick keeps the crank spinning ${n ? '5 seconds (it was 2)' : arrow('2 s', '5 s')}`;
+  if (r.kind === 'lamp') return `Put out ${WHO[r.lamp]}: every lamp out is ×${E.DARK_STEP} fireflies. Dark is ${mult(E.dark(S))}, with ${E.lampsOut(S)} of ${E.LAMPS} out.`;
+  if (r.kind === 'moon') return 'The last recipe. After it, there’s only the six o’clock collection.';
+  return 'Smelts nothing. Does a great deal for the lane.';
+}
+const lureLine = c => `Your glow is your bait. Paying ${int(c)} takes the lure ${arrow(mult(E.lure(S)), mult(E.lure(S, { light: S.light - c })))} until you crank it back.`;
+
+// ---------- the Recipe Book ----------
+function pourState() {
+  const [a, b] = S.sel;
+  if (!a || !b) return { label: 'Pour', sub: 'pick two things', tip: () => tipHtml('The crucible', ['Tap two things on the shelf (the same one twice is allowed) and pour them together. If they make something, it says what it costs.', P('now', 'A pink corner marks what goes with the thing you picked.')]) };
+  const r = E.recipeFor(a, b);
+  if (!r) return { label: 'Nothing', sub: 'they just sit there', tip: () => tipHtml('Nothing', [`${T[a].name} and ${T[b].name} just sit there together. Try another pair.`]) };
+  const c = E.cost(S, r.id), n = E.lv(S, r.id);
+  if (n && r.kind !== 'tool') return { label: T[r.id].name, sub: 'already made', tip: () => thingTip(r.id) };
+  if (n && E.maxed(S, r.id)) return { label: T[r.id].name, sub: 'no room for more', tip: () => thingTip(r.id) };
+  if (n) return { id: r.id, label: `Cast · ${int(c)} ✦`, sub: `another ${T[r.id].name}`, tip: () => upTip(r.id) };
+  if (E.blocked(S, r.id)) return { label: '??? · too bright', sub: `${E.LAMPS - E.lampsOut(S)} lamps still on`, tip: () => tipHtml('???', ['This one only fools anybody on a properly dark lane.', P('now', `${E.lampsOut(S)} of ${E.LAMPS} lamps are out. It wants all ${E.LAMPS}.`), P('price', `Then ${int(c)} light.`)]) };
+  return { id: r.id, label: `Pour · ${int(c)} ✦`, sub: 'something new', tip: () => tipHtml('???', ['These two make something. Pour to find out what.', P('price', `Costs ${int(c)} light. You hold ${int(S.light)}.`), P('now', lureLine(c))]) };
+}
+const thingTip = id => tipHtml(T[id].name, [T[id].what, E.BY_ID[id] ? P('now', effect(id, false)) : P('now', 'Something to pour. Try it with anything, itself included.'), P('joke', T[id].joke)]);
+const upTip = id => { const c = E.cost(S, id), n = E.lv(S, id), r = E.BY_ID[id];
+  if (E.maxed(S, id)) return tipHtml(`${T[id].name} · ${n} of ${r.max}`, [T[id].what, P('now', effect(id, false)), P('joke', T[id].joke)]);
+  return tipHtml(`${T[id].name} · ${n} of ${r.max}`, [T[id].what, P('now', effect(id, true)), P('price', `Costs ${int(c)} light. You hold ${int(S.light)}.`), lureLine(c), P('joke', T[id].joke)]); };
+
+let pourNow = pourState();
+function selectThing(id) {
+  if (S.isNew[id]) delete S.isNew[id];
+  if (!S.sel[0]) S.sel[0] = id; else if (!S.sel[1]) S.sel[1] = id; else S.sel = [id, null];
+  sfx.pick(); renderBook();
+}
+function doPour(id) {
+  const r = E.BY_ID[id], first = !E.lv(S, id), c = E.cost(S, id);
+  if (!E.canPour(S, id)) { sfx.cant(); if (S.light < c) say(pick([`He’s ${int(c - S.light + 1)} light short, bless him. Keep that crank going.`, `Not enough glow in him for that. ${int(c - S.light + 1)} more.`])); return; }
+  E.pour(S, id); sfx.pour(); burst(); dipT = 2.5;
+  if (first) {
+    S.isNew[id] = 1; S.sel = [null, null]; sfx.found();
+    if (r.kind === 'lamp') { setTimeout(() => sfx.lampOut(), 620); }
+    if (r.kind === 'moon') { setTimeout(() => sfx.moonUp(), 500); odileIn(); }
+    say(`${T[id].name}! ${T[id].joke}`);
+  } else say(pick([`Another ${T[id].name}. That’s ${E.lv(S, id)}. ${T[id].joke}`, `${E.lv(S, id)} of them now. ${T[id].joke}`]));
+  if (!S.said.twist && S.pours >= 2) { S.said.twist = 1; setTimeout(() => say('And did you SEE? The moment he poured, half the fireflies went home. The glow he holds is his bait. He’s paying in bait!'), 5200); }
+  phaseCheck(); save(); renderBook(); renderStats(true);
+}
+
+function thingButton(id, cls) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = cls; b.dataset.key = cls.split(' ')[0] + ':' + id; b.setAttribute('aria-label', T[id].name);
+  b.append(iconEl(id));
+  return b;
+}
+function renderBook() {
+  $('book').hidden = !S.book || S.handed;
+  if (!S.book) return;
+  // the crucible
+  for (const [i, el] of [[0, $('slotA')], [1, $('slotB')]]) { el.replaceChildren(); const id = S.sel[i]; el.classList.toggle('full', !!id); if (id) el.append(iconEl(id)); else el.textContent = '?'; }
+  pourNow = pourState();
+  $('pourBtn').innerHTML = `${pourNow.label}<small>${pourNow.sub}</small>`;
+  // the shelf: everything that can still make something
+  const half = S.sel[0] && !S.sel[1] ? S.sel[0] : null;
+  const shelf = [...E.BASES, ...E.RECIPES.map(r => r.id).filter(id => E.lv(S, id) > 0)];
+  const things = $('things'); things.replaceChildren();
+  const done = [];
+  for (const id of shelf) {
+    if (!E.useful(S, id) && !E.BASES.includes(id)) { if (E.BY_ID[id].kind !== 'tool') done.push(id); continue; }
+    if (!E.useful(S, id)) continue;
+    const b = thingButton(id, 'thing' + (S.sel.includes(id) ? ' sel' : '') + (S.isNew[id] ? ' new' : ''));
+    if (half) { const r = E.recipeFor(half, id); if (r && !E.lv(S, r.id)) b.classList.add('spark'); }
+    wire(b, () => thingTip(id), () => selectThing(id), 'go');
+    b.addEventListener('pointerenter', () => { if (S.isNew[id]) { delete S.isNew[id]; b.classList.remove('new'); } });
+    things.append(b);
+  }
+  // cast another
+  const shop = $('shop'); shop.replaceChildren();
+  for (const id of E.TOOLS) {
+    if (!E.lv(S, id)) continue;
+    const b = document.createElement('button'), r = E.BY_ID[id];
+    b.type = 'button'; b.className = 'up' + (S.isNew['up:' + id] ? ' new' : ''); b.dataset.key = 'up:' + id; b.dataset.id = id;
+    const name = document.createElement('b'), price = document.createElement('span');
+    name.textContent = T[id].short || T[id].name; price.textContent = `×${E.lv(S, id)} · ` + (E.maxed(S, id) ? 'full' : `${int(E.cost(S, id))} ✦`);
+    b.append(iconEl(id), name, price);
+    wire(b, () => upTip(id), () => { delete S.isNew['up:' + id]; if (E.maxed(S, id)) return; doPour(id); });
+    shop.append(b);
+  }
+  $('shopHead').hidden = !shop.children.length;
+  // bought: one-offs with nothing left to make
+  const shelfEl = $('bought'); shelfEl.hidden = !done.length;
+  shelfEl.querySelector('summary').textContent = `Bought · ${done.length}`;
+  const list = $('boughtList'); list.replaceChildren();
+  for (const id of done) { const b = thingButton(id, 'bought' + (E.BY_ID[id].kind === 'silly' ? ' silly' : '')); wire(b, () => thingTip(id), null, 'go'); list.append(b); }
+  lastAfford = ''; afford();
+  if (tipKey && lastPointer === 'mouse') { const el = document.querySelector(`[data-key="${tipKey}"]`) || (tipKey === 'pourBtn' ? $('pourBtn') : null); if (el && el.matches(':hover')) el.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' })); else hideTip(); }
+}
+wire($('pourBtn'), () => pourNow.tip(), () => { if (pourNow.id) doPour(pourNow.id); else sfx.cant(); }, 'once');
+for (const [i, el] of [[0, $('slotA')], [1, $('slotB')]]) el.addEventListener('click', () => { if (S.sel[i]) { S.sel[i] = null; if (i === 0 && S.sel[1]) S.sel = [S.sel[1], null]; sfx.pick(); renderBook(); } });
+$('bought').open = !!S.boughtOpen;
+$('bought').addEventListener('toggle', () => { S.boughtOpen = $('bought').open; save(); });
+
+// Affordable things and the cheapest lead, which change as the light does.
+let lastAfford = '';
+function afford() {
+  if (!S.book) return;
+  const leads = E.leads(S).filter(r => !E.blocked(S, r.id)), tools = E.TOOLS.filter(id => E.lv(S, id) && !E.maxed(S, id));
+  const ready = leads.filter(r => S.light >= E.cost(S, r.id)).length + tools.filter(id => S.light >= E.cost(S, id)).length;
+  const cheapest = leads.length ? Math.min(...leads.map(r => E.cost(S, r.id))) : 0;
+  const moonLeft = !E.lv(S, 'moon') && E.has(S, 'skylantern') && E.has(S, 'lantern');
+  const line = leads.length ? `${leads.length} new ${leads.length === 1 ? 'recipe' : 'recipes'} in reach · the cheapest is ${int(cheapest)} ✦`
+    : E.lv(S, 'moon') ? 'Every page filled in.' : moonLeft ? `One page left. It wants a dark lane: ${E.lampsOut(S)} of ${E.LAMPS} lamps out.` : 'Nothing new in reach yet.';
+  const key = ready + '|' + line + '|' + Math.floor(S.light);
+  if (key === lastAfford) return; lastAfford = key;
+  $('afford').textContent = ready ? `· ${ready} ready` : '';
+  $('leads').textContent = line;
+  $('pourBtn').setAttribute('aria-disabled', pourNow.id && E.canPour(S, pourNow.id) ? 'false' : 'true');
+  for (const b of $('shop').children) b.setAttribute('aria-disabled', E.canPour(S, b.dataset.id) ? 'false' : 'true');
+}
+
+// ---------- readouts ----------
+let dipT = 0, lastStats = '';
+function renderStats(force) {
+  const f = E.found(S), m = S.ended ? 8 * 60 : E.clockMin(S) % 1440;
+  const key = [Math.floor(S.light * (S.light < 100 ? 10 : 1)), f, omega.toFixed(1), dipT > 0, S.ended].join('|');
+  if (!force && key === lastStats) return; lastStats = key;
+  $('light').textContent = S.ended ? '0' : num(S.light);
+  const ct = S.ended ? '8:00 a.m.' : E.lv(S, 'moon') ? '6:00 a.m.' : clockText(m);
+  $('clock').textContent = ct; $('winTitle').textContent = `Marrow Lane, ${ct}`;
+  $('goal').textContent = S.ended ? 'all put back' : E.lv(S, 'moon') ? 'Mischief: the lot · collection’s here' : `Mischief ${f} of ${E.DISCOVERIES} · collection at 6:00`;
+  $('prog').style.width = (S.ended ? 100 : 100 * f / E.DISCOVERIES) + '%'; $('progWrap').setAttribute('aria-valuenow', f);
+  const spin = Math.abs(omega) + E.mothRate(S);
+  $('chips').innerHTML = S.ended ? '<span class="chip">Lamps <b>all back on</b></span><span class="chip">Fireflies <b>lit again</b></span><span class="chip">Gnome <b>unaccounted for</b></span>' :
+    `<span class="chip" title="Light smelted by one turn of the crank: base × lure × dark">A turn <b>+${num(E.perTurn(S))}</b></span>` +
+    `<span class="chip" title="Smelted per turn before lure and dark. Ingots raise it.">Base <b>${num(E.base(S))}</b></span>` +
+    `<span class="chip${dipT > 0 ? ' dip' : ''}" title="The glow you hold draws fireflies in. Pouring spends it.">Lure <b>${mult(E.lure(S))}</b></span>` +
+    `<span class="chip" title="Every lamp out on the lane multiplies the swarm.">Dark <b>${mult(E.dark(S))}</b> · ${E.lampsOut(S)}/${E.LAMPS} lamps out</span>` +
+    `<span class="chip" title="How fast the crank is turning, moths included.">Crank <b>${spin.toFixed(1)}</b>/s</span>`;
+}
+
+// ---------- the crank ----------
+const cv = $('stage'), ctx = cv.getContext('2d');
+const buf = Sprites.canvas(Art.W, Art.H), bctx = buf.getContext('2d');
+const img = bctx.createImageData(Art.W, Art.H), u32 = new Uint32Array(img.data.buffer);
+let omega = 0, angle = -0.9, acc = 0, halfN = 0, turnN = 0, mothAcc = 0, mothGot = 0, mothT = 0;
+let drag = null;
+function fit() {
+  const avail = $('stagewrap').clientWidth, dpr = window.devicePixelRatio || 1;
+  let k = Math.max(1, Math.floor(avail * dpr / Art.W));
+  while (k > 1 && Art.H * k / dpr > Math.max(230, innerHeight * 0.6)) k--;
+  cv.width = Art.W * k; cv.height = Art.H * k; cv.style.width = Art.W * k / dpr + 'px'; cv.style.height = Art.H * k / dpr + 'px';
+  ctx.imageSmoothingEnabled = false;
+}
+addEventListener('resize', fit); fit();
+const local = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * Art.W, (e.clientY - r.top) / r.height * Art.H]; };
+const angAt = (x, y) => Math.atan2(y - Art.CRANK.y, x - Art.CRANK.x);
+function flick() { if (S.handed) return; const dir = omega < 0 ? -1 : 1; omega = dir * Math.min(E.MAX_SPIN, Math.abs(omega) + 1.1); }
+cv.addEventListener('pointerdown', e => {
+  if (S.handed) return;
+  cv.setPointerCapture?.(e.pointerId);
+  const [x, y] = local(e);
+  drag = { a: angAt(x, y), t: performance.now(), t0: performance.now(), moved: 0 };
+});
+cv.addEventListener('pointermove', e => {
+  if (!drag || S.handed) return;
+  const [x, y] = local(e);
+  if (Math.hypot(x - Art.CRANK.x, y - Art.CRANK.y) < 7) return;
+  const a = angAt(x, y), now = performance.now();
+  let d = a - drag.a; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI;
+  const dt = Math.max(8, now - drag.t) / 1000;
+  drag.a = a; drag.t = now; drag.moved += Math.abs(d);
+  const w = Math.max(-E.MAX_SPIN, Math.min(E.MAX_SPIN, d / (2 * Math.PI) / dt));
+  omega += (w - omega) * Math.min(1, dt * 9);
+  drag.live = now;
+});
+const lift = () => { if (!drag) return; if (drag.moved < 0.5 && performance.now() - drag.t0 < 450) flick(); drag = null; };
+cv.addEventListener('pointerup', lift); cv.addEventListener('pointercancel', () => { drag = null; });
+cv.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter' || e.key.startsWith('Arrow')) { e.preventDefault(); if (!e.repeat || e.key.startsWith('Arrow')) flick(); } });
+
+// ---------- fireflies and sparks ----------
+const flies = [], motes = [];
+const spawn = (anywhere) => { const edge = Math.random() < 0.5; flies.push({ x: anywhere ? Math.random() * Art.W : edge ? (Math.random() < 0.5 ? -4 : Art.W + 4) : Math.random() * Art.W, y: anywhere || edge ? 70 + Math.random() * 140 : 60, vx: 0, vy: 0, ph: Math.random() * 7, rate: 1.5 + Math.random() * 2.5, lit: true, st: 'wander' }); };
+function burst() { for (let i = 0; i < 14; i++) { const a = Math.random() * 7, v = 20 + Math.random() * 40; motes.push({ x: Art.SLOT.x, y: Art.SLOT.y + 30, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 20, life: 0.5 + Math.random() * 0.5 }); } }
+function stepFlies(dt, want) {
+  const roam = flies.filter(f => f.st === 'wander' || f.st === 'in').length;
+  if (roam < want && Math.random() < dt * 4) spawn(false);
+  if (roam > want) { const f = flies.find(f => f.st === 'wander'); if (f) f.st = 'home'; }
+  for (let i = flies.length - 1; i >= 0; i--) {
+    const f = flies[i];
+    if (f.st === 'wander') {
+      f.vx += (Math.random() - 0.5) * 60 * dt + (Art.SLOT.x + 60 - f.x) * 0.02 * dt; f.vy += (Math.random() - 0.5) * 60 * dt + (150 - f.y) * 0.05 * dt;
+      f.vx *= 0.985; f.vy *= 0.985;
+    } else if (f.st === 'in') {
+      const dx = Art.SLOT.x - f.x, dy = Art.SLOT.y - f.y, d = Math.hypot(dx, dy) || 1; f.vx = dx / d * 110; f.vy = dy / d * 110;
+      if (d < 4) { f.st = 'out'; f.lit = false; f.x = 24; f.y = 150; f.vx = -18 - Math.random() * 14; f.vy = -6 - Math.random() * 10; motes.push({ x: Art.SLOT.x, y: Art.SLOT.y, vx: 0, vy: -14, life: 0.4 }); }
+    } else if (f.st === 'home') { f.vx += (f.x < 160 ? -30 : 30) * dt; f.vy -= 10 * dt; }
+    f.x += f.vx * dt; f.y += f.vy * dt;
+    if (f.st === 'wander') { if (f.y < 58) f.vy += 40 * dt; if (f.y > 216) f.vy -= 60 * dt; if (f.x < 2) f.vx += 40 * dt; if (f.x > Art.W - 2) f.vx -= 40 * dt; }
+    else if (f.x < -6 || f.x > Art.W + 6 || f.y < -6) flies.splice(i, 1);
+  }
+  for (let i = motes.length - 1; i >= 0; i--) { const m = motes[i]; m.life -= dt; m.x += m.vx * dt; m.y += m.vy * dt; if (!m.to) m.vy += 60 * dt; if (m.life <= 0) motes.splice(i, 1); }
+}
+
+// ---------- Odile, and the handover ----------
+let odileX = null, hand = null, gone = new Set(), dayT = 0, sack = 0;
+function odileIn() { if (odileX == null) odileX = Art.W + 20; }
+if (E.lv(S, 'moon') && !S.ended) odileX = 158;
+if (S.ended) { odileX = 262; sack = 1; }
+function arrived() {
+  if (S.said.odile) return; S.said.odile = 1; sfx.odile();
+  say('And at six on the dot, who comes round the corner with the sack? Collection’s collection. A postbox hands over everything it’s holding. That’s the job, moon or no moon.');
+  save();
+}
+wire($('handBtn'), () => tipHtml('Hand it all over', ['Everything he’s holding goes in the sack: the light, the ingots, the lanterns, the book, the moon.', P('now', 'Nothing stays, and the night’s over. It’s what the plate on his front has said all along.')]), () => {
+  if (hand || S.handed) return;
+  S.handed = true; omega = 0; hideTip(); $('handBtn').hidden = true; renderBook();
+  const order = [...E.RECIPES.filter(r => E.lv(S, r.id) && r.kind !== 'lamp' && r.kind !== 'moon'), ...E.RECIPES.filter(r => E.lv(S, r.id) && r.kind === 'lamp'), ...E.RECIPES.filter(r => E.lv(S, r.id) && r.kind === 'moon')].map(r => r.id);
+  hand = { order, i: 0, t: 0, light0: S.light, done: 0 };
+  say('He handed it over. All of it. Not a rattle out of him.');
+}, 'once');
+function stepHand(dt) {
+  hand.t += dt;
+  const per = calm ? 0.12 : 0.34;
+  while (hand.i < hand.order.length && hand.t > (hand.i + 1) * per) {
+    const id = hand.order[hand.i]; gone.add(id); sfx.give(hand.i); hand.i++;
+    motes.push({ x: Art.SLOT.x + 20, y: 160, vx: (Art.SACK.x - Art.SLOT.x - 20) / 0.5, vy: (Art.SACK.y - 160) / 0.5, life: 0.5, to: 1, s: 2 });
+  }
+  const whole = hand.order.length * per + 0.6;
+  S.light = hand.light0 * Math.max(0, 1 - hand.t / whole); sack = Math.min(1, hand.t / whole);
+  if (hand.t > whole && !hand.done) { hand.done = 1; S.light = 0; flies.forEach(f => { f.lit = true; if (f.st === 'out') f.st = 'wander'; }); end(false); }
+}
+
+// ---------- the ending ----------
+function end(resumed) {
+  S.ended = true; S.handed = true; hand = null;
+  if (!resumed) { sfx.finale(); odileX = 190; }
+  phaseCheck(); save(); renderBook(); renderStats(true);
+  $('handBtn').hidden = true;
+  $('endText').innerHTML = [
+    'Well. Who do you think came round the corner at six with the sack? ME. Odile. Twenty-two years on this round, did I not say? And collection’s collection: he handed over the lot. The light, the bars, the lanterns, the recipe book, and the moon, which wants more stamps.',
+    'So I returned it all to sender. The fireflies had their tails lit again before the milk came. Every lamp on the lane is back on, Miss Tuck’s door is just a door, and Mrs. Agnew has finally had a sleep.',
+    'And he doesn’t mind a bit! A postbox never keeps anything, that’s the whole job. He only wanted, for one night, to be what the post was ABOUT. And he is: I’ve told it at every door on Marrow Lane this morning, and I’m starting on Quince Street after my tea.',
+    'The gnome wasn’t on the manifest. It’s a foot nearer to him than it was. I’m saying nothing. You didn’t hear it from me.',
+  ].map(p => `<p>${p}</p>`).join('');
+  $('endStats').textContent = S.pours ? `${E.found(S)} of ${E.DISCOVERIES} recipes poured · ${int(S.total)} light smelted in ${int(S.turns)} turns of the crank · ${played(S.time)}` : '';
+  $('ending').hidden = false;
+  say('All put back by breakfast, and that’s fine. You didn’t hear it from me.');
+  if (!resumed) {
+    if (!calm) setTimeout(() => $('ending').scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 2600);
+    if (window.DailyGame) DailyGame.finish({ lines: [`⏱ ${played(S.time)}`, `📮 ${E.found(S)}/${E.DISCOVERIES} recipes`, `🌕 ${E.lv(S, 'moon') ? 'one moon' : 'no moon'}, returned to sender`] });
+  }
+}
+$('shareBtn').addEventListener('click', () => window.DailyGame && DailyGame.share());
+
+// ---------- the loop ----------
+let last = performance.now(), TT = 0, jx = 0, jT = 0, lureR = 14, saveT = 0, idleT = 0, gnomeT = 0, uiT = 0, bookSaid = S.book;
+function frame(now) {
+  const dt = Math.min(0.25, (now - last) / 1000); last = now; TT += dt;
+  if (!S.ended && !S.handed) {
+    S.time += dt;
+    // the flywheel: a flick coasts for coast(S) seconds; a drag drives it directly
+    if (!(drag && drag.live && now - drag.live < 120)) omega *= Math.exp(-dt / (E.coast(S) / 3));
+    if (Math.abs(omega) < 0.02) omega = 0;
+    const manual = Math.abs(omega) * dt, auto = E.mothRate(S) * dt;
+    angle += (omega + (omega < 0 ? -1 : 1) * E.mothRate(S)) * dt * Math.PI * 2;
+    if (manual + auto > 0) {
+      const got = E.turn(S, manual + auto);
+      if (auto) { mothGot += got * auto / (manual + auto); mothAcc += auto; if (mothAcc >= 1) { mothAcc -= 1; if (!manual) sfx.moth(); } }
+      acc += manual;
+      while (acc >= 0.5) {
+        acc -= 0.5; halfN++; sfx.tick(halfN);
+        if (halfN % 2 === 0) { turnN++; sfx.smelt(turnN); }
+        const f = flies.find(f => f.st === 'wander' && f.lit); if (f) f.st = 'in';
+      }
+      if (!S.turned && S.turns >= 0.4 && manual) { S.turned = true; say('There he goes! Round and round. They fly in lit and come out dark, and not a bother on them. He’s keeping the glow.'); save(); }
+      if (S.book && !bookSaid) { bookSaid = true; sfx.book(); renderBook(); say('Now he’s got the Recipe Book out. Glow, letters, a bit of his own iron: pour any two together and see what comes. I am NOT watching.'); save(); }
+    }
+    // income that arrives on its own gets a word now and then
+    if (E.lv(S, 'moth')) { mothT += dt; if (mothT > 50 && quiet(9000) && mothGot >= 1) { say(pick([`Those moths have smelted ${int(mothGot)} light off their own bat while nobody was looking. Off their own MOTH.`, `${int(mothGot)} light, and he never touched the handle. The moths did it. I counted.`])); mothT = 0; mothGot = 0; } }
+    if (odileX != null && odileX > 158) { odileX = Math.max(158, odileX - dt * 34); if (odileX === 158) arrived(); }
+    $('handBtn').hidden = !(E.lv(S, 'moon') && odileX === 158);
+    if (S.turned && quiet(24000)) { idleT++; say(E.leads(S).length === 0 && !E.lv(S, 'moon') && E.lampsOut(S) === E.LAMPS ? pick(SAVING) : IDLE[idleT % IDLE.length]); }
+    if (E.lv(S, 'walker')) { gnomeT += dt; if (gnomeT > 7 && Math.abs(omega) > 0.2) { gnomeT = 0; S.gnomeAt = (S.gnomeAt + 1) % 5; } }
+  } else if (hand) stepHand(dt);
+  else if (S.ended) { dayT += dt; if (odileX < 262) odileX = Math.min(262, odileX + dt * 12); }
+  dipT = Math.max(0, dipT - dt);
+
+  // the picture
+  const day = S.ended, lure = E.lure(S); $('stagewrap').classList.toggle('day', day); const n = id => (day || gone.has(id) ? 0 : E.lv(S, id));
+  const lampOut = i => !day && E.RECIPES.some(r => r.lamp === i && n(r.id) > 0);
+  const out = [1, 2, 3, 4, 5, 6].filter(lampOut).length;
+  lureR += ((S.light > 0.5 ? 12 + 30 * Math.log2(lure) : 0) - lureR) * Math.min(1, dt * 3);
+  if (!calm) { jT -= dt; if (jT <= 0) { jT = 0.07 + Math.random() * 0.12; jx = Math.random() < (Math.abs(omega) > 0.3 ? 0.6 : 0.22) ? (Math.random() < 0.5 ? -1 : 1) : 0; } }
+  const want = day ? 7 : Math.max(3, Math.min(34, Math.round(4 + 5.5 * Math.log2(Math.max(1, E.perTurn(S))))));
+  if (!flies.length) for (let i = 0; i < want; i++) spawn(true);
+  stepFlies(dt, want);
+  const lights = [{ x: 268, y: 20, r: 17, k: 0.8 }];
+  if (lureR > 1) lights.push({ x: 48 + jx, y: 152, r: lureR, pink: 1, squash: 0.8 });
+  for (let i = 0; i < 5; i++) if (!lampOut(i + 1)) lights.push({ x: Art.HX[i] + 24, y: 121, r: 24, squash: 1.25 });
+  if (!lampOut(6)) lights.push({ x: Art.LAMP_POST.x, y: 78, r: 54, k: 1.1, squash: 0.75 });
+  for (let i = 0; i < n('lantern'); i++) lights.push({ x: 16, y: 106 + i * 13, r: 9, pink: 1 });
+  if (n('ingot')) lights.push({ x: 266, y: 204, r: 14 + n('ingot') * 2.2, pink: 1, k: 0.75, squash: 1.6 });
+  if (n('moon')) lights.push({ x: 96, y: 28, r: 64, pink: 1 });
+  if (n('skylantern')) lights.push({ x: 186, y: 30, r: 15, pink: 1, k: 0.9 });
+  if (odileX != null && sack > 0.05 && !day) lights.push({ x: odileX + 14, y: 206, r: 10 + sack * 26, pink: 1 });
+  Art.paintSky(u32, lights, day);
+  bctx.putImageData(img, 0, 0);
+  Art.drawLane(bctx, { n, lampOut, out, t: calm ? 0 : TT, angle, jx: day ? 0 : jx, cue: !S.turned && !S.ended, day, odile: odileX, sack, light: S.light, lure, clock: '6:00', flies, motes, gnomeAt: S.gnomeAt || 0, gnomeStays: day });
+  ctx.drawImage(buf, 0, 0, cv.width, cv.height);
+
+  uiT += dt; if (uiT > 0.12) { uiT = 0; renderStats(false); afford(); }
+  saveT += dt; if (saveT > 4) { saveT = 0; if (!S.ended) save(); }
+  requestAnimationFrame(frame);
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden && !S.ended) save(); else last = performance.now(); });
+
+if (Sprites.sheetRequested()) Sprites.showSheet();
+renderBook(); renderStats(true);
+if (S.ended) end(true);
+else say(S.turned ? (E.lv(S, 'moon') ? 'Six o’clock, two moons up, and the sack’s waiting. Collection’s collection.' : 'Back, are you? He hasn’t moved. Well, he has. He’s been twitching. Give that crank a turn.') : OPENING);
+if (DEBUG) window.__game.S = S;
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
